@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for forty-seven results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for fifty results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -57,6 +57,9 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 45 | [Commutators and discrepancy values](#45-commutators-and-discrepancy-values) | Conjecture false | Full result | None found for the conjecture |
 | 46 | [Spherical caps and HEALPix pixels](#46-spherical-caps-and-healpix-pixels) | Conjecture false at every resolution | Full result; larger counts by script | None found (journal version not read) |
 | 47 | [Determinants of Catalan-type residues](#47-determinants-of-catalan-type-residues) | Two conjectures proved, a third corrected | Full result | None found |
+| 48 | [Smallest eigenvalues of B-spline stiffness matrices](#48-smallest-eigenvalues-of-b-spline-stiffness-matrices) | Conjecture proved | Full conjecture; the convergence rate by hand | None found (some books not read) |
+| 49 | [Two Hankel determinants of Krattenthaler](#49-two-hankel-determinants-of-krattenthaler) | Both formulas false as printed; corrected | Full result | None found (journal version not read) |
+| 50 | [Sylvester matrices with Sylvester inverses](#50-sylvester-matrices-with-sylvester-inverses) | They exist exactly when q ≥ 3 | Full result | None found |
 
 ## The results
 
@@ -479,6 +482,33 @@ Folder: [cigler-catalan-determinants-mod-p](cigler-catalan-determinants-mod-p) �
 - **Lean.** All of these statements are checked in full, including the failure of (109) and its corrected form.
 - **Earlier claims.** None found.
 
+### 48. Smallest eigenvalues of B-spline stiffness matrices
+Folder: [iga-stiffness-smallest-eigenvalues](iga-stiffness-smallest-eigenvalues) · [Write-up](iga-stiffness-smallest-eigenvalues/writeup.md)
+
+- **Question.** Garoni, Manni, Pelosi, Serra-Capizzano and Speleers, *On the spectrum of stiffness matrices arising from isogeometric analysis*, Numer. Math. 127 (2014) 751–799, Conjecture 1. Isogeometric analysis solves equations such as those for vibrations with smooth piecewise polynomials called B-splines, which leads to a large stiffness matrix. As the grid is refined to n elements, does n² times the j-th smallest eigenvalue of this matrix approach the exact value j²π²?
+- **Result.** Yes, for every spline degree p ≥ 1 and every fixed j ≥ 1. The error is of order 1/n².
+- **How it is proved.** By hand. The matrix leaves out a correction called the mass matrix, and the error this causes is bounded by the stiffness matrix itself, so it fades for the lowest eigenvalues.
+- **Lean.** The whole conjecture is checked, starting from the definition of the B-splines, by a somewhat different route. The sharper two-sided bound and the 1/n² rate are by hand only.
+- **Earlier claims.** None found. We could not read the books on generalized locally Toeplitz sequences by Garoni and Serra-Capizzano, so an earlier proof there cannot be ruled out.
+
+### 49. Two Hankel determinants of Krattenthaler
+Folder: [krattenthaler-hankel-conjecture-16](krattenthaler-hankel-conjecture-16) · [Write-up](krattenthaler-hankel-conjecture-16/writeup.md)
+
+- **Question.** Krattenthaler, *A determinant identity for moments of orthogonal polynomials that implies Uvarov's formula for the orthogonal polynomials of rationally related densities*, [arXiv:2103.03969](https://arxiv.org/abs/2103.03969) (2021), Conjecture 16. Two formulas are proposed for determinants built from central binomial coefficients and a variable Y. Are they right for every size n?
+- **Result.** Both formulas are false as printed. The first already fails at n = 1. The second fails at n = 2, where it misses a factor of 2. We give corrected formulas and prove them for every n.
+- **How it is proved.** By hand, with orthogonal polynomials: the entries are moments of a measure related to the Chebyshev polynomials. Exact computations for n up to 24 agree.
+- **Lean.** Both corrected formulas are checked for every n, and so is the failure of the printed ones.
+- **Earlier claims.** None found. We could not read a journal version, which may contain corrected formulas.
+
+### 50. Sylvester matrices with Sylvester inverses
+Folder: [sylvester-inverse-sylvester](sylvester-inverse-sylvester) · [Write-up](sylvester-inverse-sylvester/writeup.md)
+
+- **Question.** Mariot, Gadouleau, Formenti and Leporati, *Mutually orthogonal latin squares based on cellular automata*, Designs, Codes and Cryptography 88 (2020), [arXiv:1906.08249](https://arxiv.org/abs/1906.08249), Section 6. A secret-sharing scheme uses the Sylvester matrix of two polynomials, each of degree n with a nonzero constant term. Over the field with two elements, its inverse is never again a Sylvester matrix. Can it be over larger finite fields?
+- **Result.** Yes, over every finite field with q ≥ 3 elements. It happens exactly when the polynomials are a + bxⁿ and c + dxⁿ with ad ≠ bc, which gives (q − 1)³(q − 2) pairs for every n.
+- **How it is proved.** By hand, with a short elementary argument that works over every field. A script confirms it for small cases.
+- **Lean.** The full result is checked, including the count.
+- **Earlier claims.** None found.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -488,7 +518,7 @@ Folder: [cigler-catalan-determinants-mod-p](cigler-catalan-determinants-mod-p) �
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 

@@ -1,0 +1,9 @@
+direct determinants agree with closed forms, n<=24, three values of Y: True
+W_n for n=1..12: [Fraction(1, 2), Fraction(1, 1), Fraction(1, 1), Fraction(1, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 2), Fraction(1, 2)]
+shift 0 kernel terms k=0..11: ['1', '0', '1', '1', '0', '1', '1', '0', '1', '1', '0', '1']
+shift 1 kernel terms k=0..11: ['1', '1/2', '1', '1/2', '1', '0', '1', '1/2', '1', '1/2', '1', '0']
+periodic mod 3 (shift 0) for k<=60: True
+periodic mod 6 (shift 1) for k<=60: True
+partial sums match floor formulas n<=61: True
+(7.17) as printed holds for n in [8, 10] (n<=24); first failure n = 1
+(7.18) as printed holds for n in [1, 4, 5, 6, 7, 10, 11, 12, 13, 16, 17, 18, 19, 22, 23, 24] (n<=24); first failure n = 2
