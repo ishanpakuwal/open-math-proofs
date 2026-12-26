@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for eleven results on open questions and conjectures in graph theory and combinatorics.
+Write-ups, Lean files and check scripts for thirteen results on open questions and conjectures in graph theory and combinatorics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -21,6 +21,8 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 9 | [Trees with few distinct level eigenvalues](#9-trees-with-few-distinct-level-eigenvalues) | Partial: 3 and 4 eigenvalues settled | Spectra of two special trees only | **One part already known** |
 | 10 | [Two binary tree patterns](#10-two-binary-tree-patterns) | Yes, the counts are equal | Full result | **Unsettled** |
 | 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | None | None found |
+| 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | None | None found |
+| 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | None | **Unsettled** |
 
 ## The results
 
@@ -118,6 +120,25 @@ Folder: [few-inversions-conjecture-15](few-inversions-conjecture-15) · [Write-u
 - **Lean.** None.
 - **Earlier claims.** None found. The method is close to standard techniques, so the argument may already be known to experts.
 
+### 12. Bijections of p-element subsets
+Folder: [p-subset-bijections-fixed-intersection](p-subset-bijections-fixed-intersection) · [Write-up](p-subset-bijections-fixed-intersection/writeup.md)
+
+- **Question.** Gruslys, *Degrees in oriented hypergraphs and sparse Ramsey theory*, [arXiv:1311.7082](https://arxiv.org/abs/1311.7082) (2013), Question 24, repeated in his Cambridge thesis (2018). Take all p-element subsets of an r-element set and permute them. For which r and p must some two distinct subsets keep the same intersection size? Gruslys proved that this holds when r is at least a large constant times p².
+- **Result.** A partial answer. It holds whenever r ≥ 3p − 1 (and, by taking complements, whenever r ≤ (3p + 1)/2), and for every r when p or r − p is at most 8. The range between these bounds is still open when both p and r − p are at least 9.
+- **How it is proved.** The bound r ≥ 3p − 1 is proved by hand. The remaining cases with p ≤ 8 are computer-assisted: a script finds a certificate for each one and verifies it in exact arithmetic.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
+### 13. Sandpile group of a cycle of cliques
+Folder: [sandpile-cycle-of-cliques](sandpile-cycle-of-cliques) · [Write-up](sandpile-cycle-of-cliques/writeup.md)
+
+- **Question.** Tamimi, *The Sandpile & Smith Groups of Certain Classes of Graphs*, PhD thesis, University of Essex (2022), Conjecture 4.4.2. Glue a separate copy of the complete graph K_n onto each edge of a cycle of length r. The conjecture gives an exact formula for the sandpile group of the resulting graph.
+- **Result.** The conjecture is true for all r, n ≥ 3: the group is (ℤ/n)^(r(n−2)−2) ⊕ ℤ/(2rn).
+- **How it is proved.** By hand. Direct computation agrees with the formula for all r and n from 3 to 9.
+- **Source not read.** The thesis could not be opened, so the wording of the conjecture comes from a catalogue of open problems, and any partial results in the thesis were not checked.
+- **Lean.** None.
+- **Earlier claims. Priority is unsettled.** Zenodo record 25040136 (Z. He, 2026), "Critical groups of complete-graph tiles on a cyclic spine", has a title matching this question. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
+
 ## Rerunning the checks
 
 **Lean.** The files need [Mathlib](https://github.com/leanprover-community/mathlib4) at the matching tag:
@@ -134,14 +155,14 @@ Folder: [few-inversions-conjecture-15](few-inversions-conjecture-15) · [Write-u
 
 In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Python.** Install the packages with `pip install numpy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean versions.** Results 1, 4, 6 and 11 have no Lean proof yet, and results 2 and 9 are only partly covered.
+- **Lean versions.** Results 1, 4, 6, 11, 12 and 13 have no Lean proof yet, and results 2 and 9 are only partly covered.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
