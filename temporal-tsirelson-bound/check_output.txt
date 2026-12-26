@@ -1,0 +1,7 @@
+part 1: all channels, bound 2*sqrt(2) = 2.8284271247461903
+  dimension 2: largest of 2000 random models 1.8495, after optimising 2.828427
+  dimension 3: largest of 2000 random models 1.5407, after optimising 2.282736
+part 2: maximally mixed qubit input, entanglement-breaking middle channel, conjectured bound 2
+  explicit example: 2.081138830084189  (1+sqrt(10))/2 = 2.08113883008419
+part 3: search for the true maximum in part 2, over all channels and all measure-and-prepare channels with 4 outcomes
+  largest found 2.0997976; best of the two-angle family 2.0997976

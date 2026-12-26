@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fifty-four results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for fifty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -69,6 +69,8 @@ Physics results, described in their [own section](#physics):
 |---|---|---|---|---|
 | 53 | [Telling noisy quantum states apart](#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
 | 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result, from the paper's equations | Underlying geometry known since 1990 |
+| 55 | [Correlations in time and Tsirelson's bound](#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
+| 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | Full result, given one published theorem | None found |
 
 ## The results
 
@@ -557,6 +559,24 @@ Folder: [qubit-optimal-probe-states](qubit-optimal-probe-states) · [Write-up](q
 - **How it is proved.** By hand. Two parallel rings of states on the Bloch sphere give an explicit optimal set, and a short argument rules out M ≤ 3 and M = 5.
 - **Lean.** The full result is checked, starting from the paper's equations (B.3) to (B.6). The step from optimality to those equations is a theorem in the paper and is not in Lean.
 - **Earlier claims.** The underlying geometry was known. Optimal sets are the same as spherical 2-designs on the sphere, and Y. Mimura (Graphs and Combinatorics 6 (1990) 369–372) proved that these exist exactly for 4 points and for 6 or more. What is added here is the link that settles the conjecture, a short proof with explicit states, and the Lean check. We found no earlier note that the conjecture fails.
+
+### 55. Correlations in time and Tsirelson's bound
+Folder: [temporal-tsirelson-bound](temporal-tsirelson-bound) · [Write-up](temporal-tsirelson-bound/writeup.md)
+
+- **Question.** Le, Pollock, Paterek, Paternostro and Modi, *Divisible quantum dynamics satisfies temporal Tsirelson's bound*, J. Phys. A 50 (2017), [arXiv:1510.04425](https://arxiv.org/abs/1510.04425). Bell's inequality limits correlations between distant measurements to 2 in classical physics, and Tsirelson's bound limits them to 2√2 in quantum theory. The paper studies the same quantity for one system measured at different times, and makes two conjectures for a qubit. First, it is at most 2√2 whenever the evolution does not depend on what was measured. Second, it is at most 2 if the system starts in the maximally mixed state and the middle step of the evolution is entanglement-breaking.
+- **Result.** The first conjecture is true, in every finite dimension. The second is false: an explicit qubit example reaches (1 + √10)/2 ≈ 2.081. Numerically the largest value in that setting is about 2.0998, but that is not proved.
+- **How it is proved.** By hand. The bound follows from two standard operator inequalities, and the counterexample can be checked line by line.
+- **Lean.** The bound for all finite dimensions and the counterexample are checked, with nothing assumed. The value 2.0998 is by script only.
+- **Earlier claims.** None found. The paper itself proves special cases of both conjectures. We read its arXiv version, not the journal version.
+
+### 56. Telling qutrit SIC measurements apart
+Folder: [qutrit-sics-estimation-fidelity](qutrit-sics-estimation-fidelity) · [Write-up](qutrit-sics-estimation-fidelity/writeup.md)
+
+- **Question.** Zhu, *Quantum measurements in the light of quantum state estimation*, PRX Quantum 3 (2022) 030306, [arXiv:2111.02841](https://arxiv.org/abs/2111.02841), Conjecture 1. A SIC is a highly symmetric quantum measurement. For three-level systems (qutrits) there is a whole one-parameter family of them. Do two of them perform equally well at estimating an unknown state from three copies only when they are the same up to a change of basis?
+- **Result.** Yes. There is also a simple formula for how the performance depends on the parameter, and it strictly increases over the range that covers all cases.
+- **How it is proved.** By hand. Symmetry reduces the problem to a few explicit eigenvalues. The step from the family to all qutrit SICs uses the published classification of Hughston and Salamon, [arXiv:1410.5862](https://arxiv.org/abs/1410.5862).
+- **Lean.** The conjecture is checked for the whole one-parameter family with nothing assumed. For all qutrit SICs, Lean takes the Hughston–Salamon classification as a stated hypothesis and does not prove it.
+- **Earlier claims.** None found. An open GitHub issue from October 2026 lists the conjecture as a problem to attempt.
 
 ## Rerunning the checks
 

@@ -1,0 +1,24 @@
+norms (distinct outcomes, distinct blocks, 27*norm): count, at phi = 0.1
+   (1, 1, np.float64(24.0)) 9
+   (2, 1, np.float64(11.468626967)) 54
+   (2, 2, np.float64(11.468626967)) 162
+   (3, 1, np.float64(3.75)) 18
+   (3, 2, np.float64(6.865275995)) 324
+   (3, 3, np.float64(4.164252048)) 54
+   (3, 3, np.float64(6.486075071)) 54
+   (3, 3, np.float64(7.168132644)) 54
+constant C0 = 4985.072847192007
+phi 0.00000  direct 0.609981754595  closed form 0.609981754595
+phi 0.02909  direct 0.610587657563  closed form 0.610587657563
+phi 0.05818  direct 0.611145000074  closed form 0.611145000074
+phi 0.08727  direct 0.611652676840  closed form 0.611652676840
+phi 0.11636  direct 0.612109678293  closed form 0.612109678293
+phi 0.14544  direct 0.612515093398  closed form 0.612515093398
+phi 0.17453  direct 0.612868112201  closed form 0.612868112201
+phi 0.20362  direct 0.613168028094  closed form 0.613168028094
+phi 0.23271  direct 0.613414239790  closed form 0.613414239790
+phi 0.26180  direct 0.613606253012  closed form 0.613606253012
+phi 0.29089  direct 0.613743681876  closed form 0.613743681876
+phi 0.31998  direct 0.613826249976  closed form 0.613826249976
+phi 0.34907  direct 0.613853791155  closed form 0.613853791155
+strictly increasing on [0, pi/9]
