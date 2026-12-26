@@ -1,0 +1,1 @@
+all checks passed: 27840 fat hooks (m,n<=8, a<=30); family cases {'L%m==0': 8840, 'b%H==0': 2930, 'n%b==0': 4352, 'm%a==0': 288}

@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for eighteen results on open questions and conjectures in graph theory, combinatorics and computational mathematics.
+Write-ups, Lean files and check scripts for twenty-two results on open questions and conjectures in graph theory, combinatorics and computational mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -28,6 +28,10 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | None | **Unsettled** |
 | 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | None | None found |
 | 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards with a side of 3 to 14 | None | None found |
+| 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Six explicit counterexamples | None found |
+| 20 | [Counting king permutations](#20-counting-king-permutations) | Two counting questions answered | None | **Unsettled** |
+| 21 | [Billiard orbits in fat hooks](#21-billiard-orbits-in-fat-hooks) | Partial: a fast method, closed formulas in four cases | None | None found |
+| 22 | [Representation number of bishop graphs](#22-representation-number-of-bishop-graphs) | Partial: boards with four rows | None | None found |
 
 ## The results
 
@@ -189,6 +193,42 @@ Folder: [king-graph-representation-number](king-graph-representation-number) · 
 - **Lean.** None.
 - **Earlier claims.** None found.
 
+### 19. Representation number of toroidal grids
+Folder: [toroidal-grid-representation-number](toroidal-grid-representation-number) · [Write-up](toroidal-grid-representation-number/writeup.md)
+
+- **Question.** Alshammari, Kitaev and Pyatkin, [arXiv:2507.16469](https://arxiv.org/abs/2507.16469) (2025), Conjecture 1. A toroidal grid is an m × n grid whose opposite edges are joined up. The conjecture says that its representation number (defined under result 18) is at least 4 whenever m, n ≥ 3 and m + n ≥ 8.
+- **Result.** The conjecture is false. The representation number is 3 for every grid with 3 rows, and for every grid with 4 rows and at least 6 columns. The smallest counterexample is 3 × 5. The general case with both sides at least 5 is open, although the conjecture also fails for 5 × 6, 5 × 7 and 6 × 6.
+- **How it is proved.** Explicit words that repeat a fixed block, with a hand proof that checking finitely many lengths is enough, and a computer check of those lengths. The lower bound of 3 was already known.
+- **Lean.** Six explicit counterexamples are checked: 3 × 5, 3 × 6, 3 × 7, 3 × 8, 4 × 6 and 4 × 7. The infinite families are not.
+- **Earlier claims.** None found.
+
+### 20. Counting king permutations
+Folder: [king-permutations-321-baxter](king-permutations-321-baxter) · [Write-up](king-permutations-321-baxter/writeup.md)
+
+- **Question.** Li and Kitaev, *King permutations and partially ordered patterns*, Integers (2026), paper A59. A king permutation has no two neighbouring entries that are consecutive numbers. The authors ask for the number of king permutations that avoid the pattern 321 (equivalently 123), and for the number that are Baxter permutations.
+- **Result.** An explicit generating function for each of the two counts.
+- **How it is proved.** By hand, with inclusion and exclusion over runs of consecutive entries. Direct counts agree up to length 24 for the first question and length 12 for the second.
+- **Lean.** None.
+- **Earlier claims. Priority is unsettled.** Zenodo record 24700481 (Z. He), "Marked bonds and exact enumeration of four classes of king permutations", has a title that suggests the same method. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
+
+### 21. Billiard orbits in fat hooks
+Folder: [fat-hook-billiard-orbits](fat-hook-billiard-orbits) · [Write-up](fat-hook-billiard-orbits/writeup.md)
+
+- **Question.** Hemmer, *Billiard orbits in Young diagrams*, [arXiv:2609.16533](https://arxiv.org/abs/2609.16533) (2026), Problem 7.3. A ball travels diagonally inside a "fat hook", an L-shaped region made of m rows of length a above n rows of length b. Is there an explicit formula for the number of closed paths?
+- **Result.** A partial answer. The number of paths equals the number of cycles of a simple explicit permutation of m + n points, so it can be computed in about m + n steps however long the rows are. This gives closed formulas in four families of cases. A closed formula for the remaining cases is still open.
+- **How it is proved.** By hand, by cutting the region along a line and unfolding the paths. A script confirms the results on 27,840 fat hooks, using Hemmer's own formula for comparison.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
+### 22. Representation number of bishop graphs
+Folder: [bishop-graph-representation-number](bishop-graph-representation-number) · [Write-up](bishop-graph-representation-number/writeup.md)
+
+- **Question.** Kitaev and Pyatkin, [arXiv:2609.22311](https://arxiv.org/abs/2609.22311) (2026), the same paper as result 18. In the bishop graph, two squares are joined when they lie on a common diagonal. The authors left its representation number open for boards with at least 4 rows and 4 columns.
+- **Result.** A partial answer: it is 3 for every board with four rows and at least four columns. Larger boards are still open in general.
+- **How it is proved.** Computer-assisted, with the method of result 18: one finite certificate, found with a SAT solver and checked by a separate script, covers every length. The lower bound is the authors'.
+- **Lean.** None.
+- **Earlier claims.** None found for this result. An earlier GitHub write-up (RyGuy108/conjecture-lab, December 2026) gives general bounds, which for four rows leave the value open.
+
 ## Rerunning the checks
 
 **Lean.** The files need [Mathlib](https://github.com/leanprover-community/mathlib4) at the matching tag:
@@ -203,16 +243,16 @@ Folder: [king-graph-representation-number](king-graph-representation-number) · 
 | `binary-tree-patterns-wilf-equivalence/TreePatterns.lean` | v4.36.0 |
 | `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` | v4.38.0-rc2 |
 
-In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
+In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. `toroidal-grid-representation-number/lean/TorusWords.lean` does not need Mathlib: run `lean TorusWords.lean` (checked with v4.36.0). None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean versions.** Results 1, 4, 6, and 11 to 18 have no Lean proof yet, and results 2 and 9 are only partly covered.
+- **Lean versions.** Results 1, 4, 6, 11 to 18 and 20 to 22 have no Lean proof yet, and results 2, 9 and 19 are only partly covered.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

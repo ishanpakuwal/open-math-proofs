@@ -1,0 +1,52 @@
+word_4x6.txt True
+word_4x7.txt True
+word_4x8.txt True
+word_5x6.txt True
+word_5x7.txt True
+word_6x6.txt True
+even family W_8: True
+even family W_10: True
+even family W_12: True
+even family W_14: True
+even family W_16: True
+even family W_18: True
+even family W_20: True
+even family W_22: True
+even family W_24: True
+even family W_26: True
+even family W_28: True
+even family W_30: True
+even family W_32: True
+even family W_34: True
+even family W_36: True
+even family W_38: True
+even family W_40: True
+odd family W_9: True
+odd family W_11: True
+odd family W_13: True
+odd family W_15: True
+odd family W_17: True
+odd family W_19: True
+odd family W_21: True
+odd family W_23: True
+odd family W_25: True
+odd family W_27: True
+odd family W_29: True
+odd family W_31: True
+odd family W_33: True
+odd family W_35: True
+odd family W_37: True
+odd family W_39: True
+odd family W_41: True
+odd family W_43: True
+odd family W_45: True
+odd family W_47: True
+odd family W_49: True
+odd family W_51: True
+odd family W_53: True
+odd family W_55: True
+odd family W_57: True
+odd family W_59: True
+odd family W_61: True
+X block offsets range: 0 5
+Y columns range: 0 8
