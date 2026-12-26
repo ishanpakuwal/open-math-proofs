@@ -1,0 +1,4 @@
+n = 2: 1 cross classes, compared up to length 11; cross classes that split: 0
+n = 3: 2 cross classes, compared up to length 16; cross classes that split: 0
+n = 4: 5 cross classes, compared up to length 25; cross classes that split: 0
+n = 5: 21 cross classes, compared up to length 42; cross classes that split: 0

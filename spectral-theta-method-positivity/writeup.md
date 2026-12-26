@@ -6,7 +6,7 @@
 
 **Result.** The conjecture holds for every even m ≥ 4, every θ ∈ [0, 1] and every ν > 0. So the Fourier spectral collocation discretization of uₜ = a uₓ (periodic), combined with any θ-method, is never positivity preserving when the number of grid points is even.
 
-**What is not covered.** The companion conjecture for finite-difference stencils (Remark 16 of the paper) is not covered here. The argument below uses the linear symbol ψ(x) = x of the spectral method in an essential way.
+**What is not covered.** The companion conjecture for arbitrary centered finite-difference stencils (Remark 16 of the paper) fails as worded: some consistent 5-point centered schemes give M₁,ₘ > 0 (see [centered-fd-advection-counterexample](../centered-fd-advection-counterexample/writeup.md)). It stays open for the standard maximal-order centered schemes. Our numerics support it there (orders 2 to 16, even m ≤ 160, see `check.py`), but the argument below uses the linear symbol ψ(x) = x of the spectral method in an essential way.
 
 ## Setting
 
@@ -69,7 +69,7 @@ because sin(Ku) ≤ 0 on [y_k, y_k + π/K] (there Ku ∈ [(2k−1)π, 2kπ]) and
 1. M₁,ₘ < 0 and the formula for M₁,ₘ, for 1,160 random (m, θ, ν) with even m from 4 to 60, θ ∈ [0, 1], ν from e⁻⁵ to e⁷.
 2. The lemma, on a fine grid, for all N < 200.
 3. The integral representation (★) for n ∈ {2, 3, 5, 8}, t ∈ {0.2, 1, 5}: agreement to 10 digits.
-4. Numerics only, not part of the result: for the standard maximal-order centered finite-difference stencils, t·S stays positive for orders 2 to 16, even m ≤ 160, t from e⁻⁶ to e⁸ (smallest value 2.1·10⁻⁴, at large t, where the sum decays like 1/t).
+4. Remark 16 (finite differences): for the standard maximal-order centered stencils (still open), t·S stays positive for orders 2 to 16, even m ≤ 160, t from e⁻⁶ to e⁸ (smallest value 2.1·10⁻⁴, at large t, where the sum decays like 1/t).
 
 ## Earlier work
 
@@ -81,4 +81,4 @@ File: [SpectralTheta.lean](SpectralTheta.lean). Compiled with Lean 4.36.0 and Ma
 
 - **Checked by Lean:** the whole result, starting from the matrices of the method: `not_positivity_preserving` covers every even m ≥ 4, every ν > 0 and every θ ≥ 0. The Fejér–Jackson inequality and the bound on the Gibbs maximum are proved too.
 - **Assumed:** Nothing beyond Mathlib.
-- **By hand only:** nothing in the theorem. Remark 16 of the paper (finite differences) is not covered.
+- **By hand only:** nothing in the theorem. Remark 16 of the paper (finite differences) fails as worded for some centered schemes (see [centered-fd-advection-counterexample](../centered-fd-advection-counterexample/writeup.md)) and is open for the standard maximal-order schemes.

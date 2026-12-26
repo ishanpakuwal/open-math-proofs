@@ -1,0 +1,8 @@
+n=1: all 1 naturally labelled posets pass (a); bijection (b) checked
+n=2: all 2 naturally labelled posets pass (a); bijection (b) checked
+n=3: all 7 naturally labelled posets pass (a); bijection (b) checked
+n=4: all 40 naturally labelled posets pass (a); bijection (b) checked
+n=5: all 357 naturally labelled posets pass (a); bijection (b) checked
+n=6: all 4824 naturally labelled posets pass (a)
+n=7: random posets pass (a)
+total posets checked: 5291

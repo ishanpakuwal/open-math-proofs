@@ -1,0 +1,6 @@
+alpha=1: identity, palindromicity and log-concavity checked for n <= 7
+alpha=2: identity, palindromicity and log-concavity checked for n <= 7
+alpha=3: identity, palindromicity and log-concavity checked for n <= 6
+alpha=4: identity, palindromicity and log-concavity checked for n <= 5
+alpha=5: identity, palindromicity and log-concavity checked for n <= 5
+bijection invariants checked (alpha = 2, 3; n = 3, 4; m <= 4)

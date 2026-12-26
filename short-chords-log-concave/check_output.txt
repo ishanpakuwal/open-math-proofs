@@ -1,0 +1,6 @@
+recurrence = direct count, n<=6: True
+formula L(n,s) = n!/s! * c_{n-s}/2^(n-s), n<=200: True
+rows log-concave, n<=200: True
+c_r log-concave for N=4..120, r<=400: True
+E - 2(a+1)(r+2)(a-1) = -4*(r + 2)*(r*t + r + t**2 + 3*t)
+base case: (3N-7)^2-((N-1)^2+16) = 8*(N - 4)*(N - 1)

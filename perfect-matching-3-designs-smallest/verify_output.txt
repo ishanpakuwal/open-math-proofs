@@ -1,0 +1,6 @@
+points 12 |D| 4158 of 10395 perfect matchings; triples 13860 counts seen [6]
+VALID non-trivial (n-3,1,1,1)-factorisation
+points 12 |D| 4851 of 10395 perfect matchings; triples 13860 counts seen [7]
+VALID non-trivial (n-3,1,1,1)-factorisation
+points 14 |D| 15444 of 135135 perfect matchings; triples 45045 counts seen [12]
+VALID non-trivial (n-3,1,1,1)-factorisation

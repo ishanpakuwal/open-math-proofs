@@ -1,0 +1,12 @@
+averaged 5-point scheme (u_{j+1}-u_{j-1}+u_{j+2}-u_{j-2})/(6h)  m = 8
+   consistency sum r*c_r = 1.0
+   theta=1 nu=57.0 : M_{1,m} in [0.006843995119665, 0.006843995119665]  ->  positive: True
+   theta=1/2 nu=114.0 : M_{1,m} in [0.01368799023933, 0.01368799023933]  ->  positive: True
+   theta=1/4 nu=228.0 : M_{1,m} in [0.02737598047866, 0.02737598047866]  ->  positive: True
+   matrix check (orientation +1): first row of M equals (54); M_{1,m} = 6.843995e-03, min entry of M = -3.309e-02
+5-point scheme [25(u_{j+1}-u_{j-1})-12(u_{j+2}-u_{j-2})]/(2h), positive symbol  m = 16
+   consistency sum r*c_r = 1
+   theta=1 nu=0.4836 : M_{1,m} in [0.00640578177133372, 0.00640578177133372]  ->  positive: True
+   theta=1/2 nu=0.9672 : M_{1,m} in [0.0128115635426674, 0.0128115635426674]  ->  positive: True
+   theta=1/4 nu=1.9344 : M_{1,m} in [0.0256231270853349, 0.0256231270853349]  ->  positive: True
+   matrix check (orientation +1): first row of M equals (54); M_{1,m} = 6.405782e-03, min entry of M = -8.377e-02

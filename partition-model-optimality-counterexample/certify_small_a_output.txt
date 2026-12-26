@@ -1,0 +1,2 @@
+a=0.01 (M=33, L=7): E D(p||E) <= 0.144102 ; partition models: 0.451367 ; fails: True
+a=0.05 (M=6.4, L=3.85): E D(p||E) <= 0.382602 ; partition models: 0.412705 ; fails: True

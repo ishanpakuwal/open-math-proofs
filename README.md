@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for thirty-three results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for forty-two results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -43,6 +43,15 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
 | 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | None yet | None found |
+| 34 | [Partition models are not always optimal](#34-partition-models-are-not-always-optimal) | Conjecture false | Counterexample for tiny prior parameters; the uniform prior by script | None found |
+| 35 | [Flag descents in wreath product quotients](#35-flag-descents-in-wreath-product-quotients) | Conjecture proved | Full result | None found |
+| 36 | [Inverse descents and Lipschitz polytopes](#36-inverse-descents-and-lipschitz-polytopes) | Conjecture proved | Full result | None found (published version partly read) |
+| 37 | [Short chords in chord diagrams](#37-short-chords-in-chord-diagrams) | Conjecture proved | Full result | None found |
+| 38 | [A graph family from order polynomials](#38-a-graph-family-from-order-polynomials) | Problem answered, conjecture proved | Full result | None found |
+| 39 | [Singer cycles from tridiagonal matrices](#39-singer-cycles-from-tridiagonal-matrices) | Partial: one conjecture and half of another | Everything claimed | None found |
+| 40 | [Finite-difference schemes for advection](#40-finite-difference-schemes-for-advection) | False as worded; open for the standard schemes | Counterexamples checked | None found |
+| 41 | [Wilf equivalence and cross equivalence](#41-wilf-equivalence-and-cross-equivalence) | Partial: one direction false, the other open | Counterexample checked | None found |
+| 42 | [Smallest 3-designs of perfect matchings](#42-smallest-3-designs-of-perfect-matchings) | Smallest order found | Smallest order checked | Question already answered by others |
 
 ## The results
 
@@ -244,7 +253,7 @@ Folder: [bishop-graph-representation-number](bishop-graph-representation-number)
 Folder: [spectral-theta-method-positivity](spectral-theta-method-positivity) · [Write-up](spectral-theta-method-positivity/writeup.md)
 
 - **Question.** Hadjimichael, Ketcheson and Lóczi, *Positivity preservation of implicit discretizations of the advection equation*, [arXiv:2105.07403](https://arxiv.org/abs/2105.07403) (2021), Section 4.2. The advection equation, which describes something being carried along at constant speed, is solved on a periodic grid with the Fourier spectral method in space and a θ-method in time. The authors conjecture that when the number of grid points is even, the scheme can always turn nonnegative data negative.
-- **Result.** The conjecture is true for every even number of grid points from 4 up, every time step and every θ from 0 to 1. The paper's companion conjecture about finite-difference schemes is not covered.
+- **Result.** The conjecture is true for every even number of grid points from 4 up, every time step and every θ from 0 to 1. The paper's companion conjecture about finite-difference schemes is the subject of [result 40](#40-finite-difference-schemes-for-advection).
 - **How it is proved.** By hand. One entry of the scheme's matrix is written as an integral, and its sign follows from the location of the Gibbs maximum of a sine sum. Numerical checks on 1,160 random cases agree.
 - **Lean.** The full result is checked, starting from the matrices of the method.
 - **Earlier claims.** None found.
@@ -339,6 +348,87 @@ Folder: [type-b-indivisible-noncrossing](type-b-indivisible-noncrossing) · [Wri
 - **Lean.** There is no Lean proof yet.
 - **Earlier claims.** None found. Ehrenborg and Hetyei say in [arXiv:2407.08577](https://arxiv.org/abs/2407.08577) (version 3, September 2026) that they are developing the analogous results for type B. We found no paper of theirs on it yet.
 
+### 34. Partition models are not always optimal
+Folder: [partition-model-optimality-counterexample](partition-model-optimality-counterexample) · [Write-up](partition-model-optimality-counterexample/writeup.md)
+
+- **Question.** Montúfar and Rauh, *Scaling of model approximation errors and expected entropy distances*, Kybernetika 50(2) (2014) 234–245, [arXiv:1207.3399](https://arxiv.org/abs/1207.3399), Section 4. A statistical model is judged by how far, on average, a random distribution lies from it, measured by Kullback–Leibler divergence. The authors conjecture that among exponential families of a given dimension, partition models (constant on each block of a partition) always do best under a symmetric Dirichlet prior.
+- **Result.** The conjecture is false, already for distributions on three points and models of dimension 1. An explicit family beats every partition model for the uniform prior (parameter a = 1), for a = 0.05 and a = 0.01, and for all sufficiently small a. For other values of a there is only numerical evidence.
+- **How it is proved.** By an explicit family. For small a the bound is worked out by hand. The cases a = 1, 0.05 and 0.01 rest on scripts that use interval arithmetic, which keeps track of rounding errors.
+- **Lean.** The Lean disproof covers every prior parameter a up to 10⁻¹⁶, which is enough to refute the conjecture. The uniform prior a = 1 rests on the interval arithmetic script, not on Lean.
+- **Earlier claims.** None found.
+
+### 35. Flag descents in wreath product quotients
+Folder: [flag-eulerian-wreath-quotient](flag-eulerian-wreath-quotient) · [Write-up](flag-eulerian-wreath-quotient/writeup.md)
+
+- **Question.** Hedmark, Hettle and Olsen, *Flag descents and Eulerian polynomials for wreath product quotients*, [arXiv:1611.06259](https://arxiv.org/abs/1611.06259) (2016), Conjecture 4.1 and Question 4.2. The authors count coloured permutations by a statistic called flag descents. They conjecture that the resulting polynomials have coefficients that read the same in both directions and rise to a single peak.
+- **Result.** The conjecture is true for all sizes and all numbers of colours. The polynomial is the classical Eulerian polynomial times a power of 1 + x + ⋯ + x^(α−1), where α is the number of colours. This also answers Question 4.2.
+- **How it is proved.** By hand, with a short bijection. A brute-force count agrees.
+- **Lean.** The factorisation, the conjecture and Question 4.2 are checked in full. Two side remarks, on log-concavity and real roots, are by hand.
+- **Earlier claims.** None found.
+
+### 36. Inverse descents and Lipschitz polytopes
+Folder: [lipschitz-polytope-inverse-descents](lipschitz-polytope-inverse-descents) · [Write-up](lipschitz-polytope-inverse-descents/writeup.md)
+
+- **Question.** Sanyal and Stump, *Lipschitz polytopes of posets and permutation statistics*, J. Combin. Theory Ser. A (2018), [arXiv:1703.10586](https://arxiv.org/abs/1703.10586), Conjecture 3.12. Every finite partially ordered set has a Lipschitz polytope, whose lattice points are counted by its h\*-polynomial. Can that polynomial be read off from the inverse descents of a certain set of permutations?
+- **Result.** Yes, for every finite partially ordered set.
+- **How it is proved.** By hand, with a bijection. A script confirms it for all 5,231 labelled posets with at most 6 elements.
+- **Lean.** The full result is checked, including the theorem of Sanyal and Stump that it builds on.
+- **Earlier claims.** None found. We could read the published journal version only as far as Example 3.6, so it may already settle the conjecture.
+
+### 37. Short chords in chord diagrams
+Folder: [short-chords-log-concave](short-chords-log-concave) · [Write-up](short-chords-log-concave/writeup.md)
+
+- **Question.** Cameron and Killpatrick, *Statistics on linear chord diagrams*, DMTCS 21:2 (2019) #11, [arXiv:1902.09021](https://arxiv.org/abs/1902.09021), Conjecture 1. Pair up 2n points on a line and count the pairs of neighbours, called short chords. Is the number of pairings with a given number of short chords a log-concave sequence, meaning that each term squared is at least the product of its two neighbours?
+- **Result.** Yes, for every n.
+- **How it is proved.** By hand, from a closed formula and bounds on ratios of its terms. A script confirms it for n up to 200.
+- **Lean.** The full result is checked.
+- **Earlier claims.** None found.
+
+### 38. A graph family from order polynomials
+Folder: [order-polynomial-family-W-cocomparability](order-polynomial-family-W-cocomparability) · [Write-up](order-polynomial-family-W-cocomparability/writeup.md)
+
+- **Question.** Dong, *New expressions for order polynomials and chromatic polynomials*, J. Graph Theory 94(1) (2020) 30–58, [arXiv:1909.02310](https://arxiv.org/abs/1909.02310), Problem 5.1 and Conjecture 5.1. Which graphs belong to a family W that arises from vertex orderings, and which trees belong to it?
+- **Result.** W is exactly the known class of cocomparability graphs. The trees in W are exactly the caterpillars, which are the trees that become a path when their leaves are removed, as conjectured.
+- **How it is proved.** By hand. This is a modest result: the ingredients are classical, and the new part is the connection between them.
+- **Lean.** Both statements are checked in full.
+- **Earlier claims.** None found.
+
+### 39. Singer cycles from tridiagonal matrices
+Folder: [singer-cycles-tridiagonal-matrices](singer-cycles-tridiagonal-matrices) · [Write-up](singer-cycles-tridiagonal-matrices/writeup.md)
+
+- **Question.** Farrokhi, *Lattice paths inside a table: Rows and columns linear combinations*, [arXiv:1910.09844](https://arxiv.org/abs/1910.09844) (2019), Conjectures 4.1 and 4.2. Two families of simple n × n tridiagonal matrices are viewed over the field with q elements. When do they have the largest possible order, qⁿ − 1?
+- **Result.** Partial, for n ≥ 2. Conjecture 4.1 is true: for the first family this happens only if q is 2 or 3, and then 2n + 1 must also be prime. Only one direction of Conjecture 4.2 is proved: for the second family it happens only if q = 3 and n is a power of 2. The other direction, that it does happen in all those cases, is checked only for n = 2, 4, …, 128 and is still open.
+- **How it is proved.** By hand, using determinants and factorisations of the characteristic polynomials.
+- **Lean.** Both proved statements are checked in full.
+- **Earlier claims.** None found.
+
+### 40. Finite-difference schemes for advection
+Folder: [centered-fd-advection-counterexample](centered-fd-advection-counterexample) · [Write-up](centered-fd-advection-counterexample/writeup.md)
+
+- **Question.** Hadjimichael, Ketcheson and Lóczi, [arXiv:2105.07403](https://arxiv.org/abs/2105.07403) (2021), the same paper as result 23, Section 4.1, Remark 16. The authors conjecture that for any centered finite-difference scheme in space with a θ-method in time, one particular entry of the scheme's matrix is negative whenever the number of grid points is even.
+- **Result.** The conjecture is false as worded. Two explicit 5-point centered schemes, on 8 and on 16 grid points, make the entry positive for some time steps. The conjecture is still open for the standard centered schemes of maximal order, where our numerical tests support it. The two examples still do not preserve positivity at those time steps, because other entries are negative.
+- **How it is proved.** By explicit examples, computed in exact arithmetic.
+- **Lean.** The refutation and both examples are checked, starting from the matrices of the method.
+- **Earlier claims.** None found.
+
+### 41. Wilf equivalence and cross equivalence
+Folder: [wilf-vs-cross-equivalence](wilf-vs-cross-equivalence) · [Write-up](wilf-vs-cross-equivalence/writeup.md)
+
+- **Question.** Hadjiloucas, Michos and Savvidou, *On super-strong Wilf equivalence classes of permutations*, Electron. J. Combin. 25(2) (2018) P2.54, [arXiv:1611.04014](https://arxiv.org/abs/1611.04014), Problem 1. Two permutations are Wilf equivalent if they are contained in equally many words of each length and letter sum. Cross equivalence compares the distances between letters. Does either one imply the other?
+- **Result.** Cross equivalence does not imply Wilf equivalence: 214356 and 215634 are cross equivalent but not Wilf equivalent, and no shorter example exists. In the other direction, a computer check shows that Wilf equivalence implies cross equivalence for length up to 8. In general that is still open.
+- **How it is proved.** By an explicit example, counted in two independent ways. The statements about all permutations of a given length are exact computations.
+- **Lean.** The example is checked. The statements for all permutations up to length 8 are by script.
+- **Earlier claims.** None found.
+
+### 42. Smallest 3-designs of perfect matchings
+Folder: [perfect-matching-3-designs-smallest](perfect-matching-3-designs-smallest) · [Write-up](perfect-matching-3-designs-smallest/writeup.md)
+
+- **Question.** Bamberg and Klawuhn, *On the association scheme of perfect matchings and their designs*, Algebraic Combinatorics 9(3) (2026), [arXiv:2507.00813](https://arxiv.org/abs/2507.00813), Section 6, open question (3). Is there a collection of perfect matchings of a point set, neither empty nor containing all of them, in which every three disjoint pairs of points appear together equally often?
+- **Result.** Such collections had already been found by others. Our addition is the smallest order: at least 12 points are needed (n = 6), and 12 are enough. We give two examples on 12 points and one on 14.
+- **How it is proved.** The lower bound is by hand. The examples were found by computer and are verified by direct counting.
+- **Lean.** The smallest order is checked, including the examples on 12 points. The example on 14 points is checked by script only.
+- **Earlier claims.** The question itself was answered earlier in [KenWuqianghao/kenwu-lab](https://github.com/KenWuqianghao/kenwu-lab) (16 points) and [sparklesviii23/solved-conjectures](https://github.com/sparklesviii23/solved-conjectures) (large n). We found no earlier claim about the smallest order.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -348,7 +438,7 @@ Folder: [type-b-indivisible-noncrossing](type-b-indivisible-noncrossing) · [Wri
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 

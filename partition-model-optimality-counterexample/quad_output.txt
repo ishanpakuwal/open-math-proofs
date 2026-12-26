@@ -1,0 +1,17 @@
+# output of quad.py (adaptive 2-D quadrature of E_{Dir(a,a,a)} D(p||E) with the exact moment-matching projection;
+# M optimized per a), run 2026-12-26
+1.0 M*=1.2816  E D(p||E)=0.121576 (quad err 4.4e-09)  partition 0.128765  diff 0.00719
+1.5 M*=1.1809  E D(p||E)=0.090357 (quad err 1.9e-09)  partition 0.093457  diff 0.00310
+2.0 M*=1.1330  E D(p||E)=0.071538 (quad err 1.0e-09)  partition 0.073209  diff 0.00167
+3.0 M*=1.0869  E D(p||E)=0.050296 (quad err 1.1e-09)  partition 0.050987  diff 0.00069
+5.0 M*=1.0513  E D(p||E)=0.031447 (quad err 7.9e-10)  partition 0.031675  diff 0.00023
+# output of mc.py (200,000 Dirichlet samples, grid over theta, best M from a short list)
+0.1 E-fam 0.1928±0.0007 (M=6)  partition 0.3723
+0.2 E-fam 0.2182±0.0006 (M=3)  partition 0.3103
+0.3 E-fam 0.2088±0.0005 (M=2)  partition 0.2653
+0.4 E-fam 0.1950±0.0004 (M=2)  partition 0.2312
+0.5 E-fam 0.1788±0.0004 (M=1.5)  partition 0.2046
+0.6 E-fam 0.1641±0.0004 (M=1.5)  partition 0.1833
+0.8 E-fam 0.1409±0.0003 (M=1.5)  partition 0.1514
+1.0 E-fam 0.1221±0.0003 (M=1.2)  partition 0.1288
+1.5 E-fam 0.0904±0.0002 (M=1.2)  partition 0.0935

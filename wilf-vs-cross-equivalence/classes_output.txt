@@ -1,0 +1,6 @@
+n 3 L 9 Wilf classes 2 cross classes 2 cross classes split by Wilf 0 wilf spanning 0
+n 4 L 12 Wilf classes 5 cross classes 5 cross classes split by Wilf 0 wilf spanning 0
+n 5 L 15 Wilf classes 21 cross classes 21 cross classes split by Wilf 0 wilf spanning 0
+n 6 L 20 Wilf classes 126 cross classes 108 cross classes split by Wilf 18 wilf spanning 0
+n 7 L 20 Wilf classes 922 cross classes 737 cross classes split by Wilf 185 wilf spanning 0
+n 8 L 17 Wilf classes 7739 cross classes 5795 cross classes split by Wilf 1698 wilf spanning 0

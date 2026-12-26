@@ -1,0 +1,1 @@
+ranked naturally labelled posets with n <= 6: 3262; reversal check passed; gamma-nonnegative: 3262

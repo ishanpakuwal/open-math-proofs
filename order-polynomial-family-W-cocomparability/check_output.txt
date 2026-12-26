@@ -1,0 +1,2 @@
+S(2,2,2) in W: False
+trees checked 95 mismatches 0
