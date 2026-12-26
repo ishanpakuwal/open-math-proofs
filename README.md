@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fifty results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for fifty-two results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -60,6 +60,8 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 48 | [Smallest eigenvalues of B-spline stiffness matrices](#48-smallest-eigenvalues-of-b-spline-stiffness-matrices) | Conjecture proved | Full conjecture; the convergence rate by hand | None found (some books not read) |
 | 49 | [Two Hankel determinants of Krattenthaler](#49-two-hankel-determinants-of-krattenthaler) | Both formulas false as printed; corrected | Full result | None found (journal version not read) |
 | 50 | [Sylvester matrices with Sylvester inverses](#50-sylvester-matrices-with-sylvester-inverses) | They exist exactly when q ≥ 3 | Full result | None found |
+| 51 | [Permutations with order coprime to m](#51-permutations-with-order-coprime-to-m) | Yes, for every square-free m | Full result | None found |
+| 52 | [A field problem behind permutation codes](#52-a-field-problem-behind-permutation-codes) | Conjecture proved; computer claim corrected | Conjecture and correction; large odd sizes by hand | None found (journal version not read) |
 
 ## The results
 
@@ -508,6 +510,24 @@ Folder: [sylvester-inverse-sylvester](sylvester-inverse-sylvester) · [Write-up]
 - **How it is proved.** By hand, with a short elementary argument that works over every field. A script confirms it for small cases.
 - **Lean.** The full result is checked, including the count.
 - **Earlier claims.** None found.
+
+### 51. Permutations with order coprime to m
+Folder: [coprime-order-permutations-monotonicity](coprime-order-permutations-monotonicity) · [Write-up](coprime-order-permutations-monotonicity/writeup.md)
+
+- **Question.** Bamberg, Glasby, Harper and Praeger, *Permutations with orders coprime to a given integer*, Electron. J. Combin. 27(1) (2020) P1.6, [arXiv:1807.10450](https://arxiv.org/abs/1807.10450), Question 5. Take the proportion of permutations of n points whose order has no common factor with m, rescaled so that it tends to a limit. Along n = b, m + b, 2m + b, …, does it eventually only rise or only fall, for every square-free m? The authors prove this when m is prime.
+- **Result.** Yes, for every square-free m, with one starting point that works for all b. The proof does not say how large the starting point is. In numerical tests it can be large, near n = 27,900 for m = 30.
+- **How it is proved.** By hand, from the behaviour of the generating function near roots of unity.
+- **Lean.** The full result is checked, prime m included, by a somewhat different route. The numerical starting points are by script only.
+- **Earlier claims.** None found.
+
+### 52. A field problem behind permutation codes
+Folder: [kendall-tau-permutation-code-field-problem](kendall-tau-permutation-code-field-problem) · [Write-up](kendall-tau-permutation-code-field-problem/writeup.md)
+
+- **Question.** Wang, Zhang, Yang and Ge, *New bounds of permutation codes under Hamming metric and Kendall's τ-metric*, Des. Codes Cryptogr. 85 (2017), [arXiv:1611.07188](https://arxiv.org/abs/1611.07188), Section 4. To improve a bound on error-correcting codes, the authors look for pairs (a, b) in the field with q elements for which a certain system of two equations in i, j, k has no solution. They report such pairs for q = 11, 13, 17, 19 and 23, and conjecture that they exist for infinitely many q.
+- **Result.** The conjecture is true: every power of 4 works as the problem is printed, and every power of 2 works if i, j, k must be distinct, which is what the application needs. The reported pairs for 11, 13, 17, 19 and 23 do not exist under either reading. Among odd q, only 3, 5 and 9 work for distinct i, j, k, and none works as printed.
+- **How it is proved.** By hand for powers of 2, with a trace argument, and for odd q ≥ 29, with Weil's bound for character sums. The odd q up to 27 are an exhaustive computer search.
+- **Lean.** The conjecture and the non-existence for 11, 13, 17, 19 and 23 are checked, with nothing assumed. The theorem for odd q ≥ 29 is by hand only, and the other small odd q are by script only.
+- **Earlier claims.** None found. We did not read the published journal version.
 
 ## Rerunning the checks
 

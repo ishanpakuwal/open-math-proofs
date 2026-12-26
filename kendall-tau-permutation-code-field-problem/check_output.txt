@@ -1,0 +1,17 @@
+q=2: irreducible pairs 1, good (distinct) 1, good even with repeats 0, good with a primitive root y+i 1 | a=1 pairs 1: all good True, all good with repeats False, some primitive True
+q=4: irreducible pairs 6, good (distinct) 6, good even with repeats 6, good with a primitive root y+i 6 | a=1 pairs 2: all good True, all good with repeats True, some primitive True
+q=8: irreducible pairs 28, good (distinct) 16, good even with repeats 0, good with a primitive root y+i 16 | a=1 pairs 4: all good True, all good with repeats False, some primitive True
+q=16: irreducible pairs 120, good (distinct) 24, good even with repeats 24, good with a primitive root y+i 24 | a=1 pairs 8: all good True, all good with repeats True, some primitive True
+q=32: irreducible pairs 496, good (distinct) 16, good even with repeats 0, good with a primitive root y+i 16 | a=1 pairs 16: all good True, all good with repeats False, some primitive True
+q=64: irreducible pairs 2016, good (distinct) 96, good even with repeats 96, good with a primitive root y+i 96 | a=1 pairs 32: all good True, all good with repeats True, some primitive True
+q=3: irreducible pairs 3, good (distinct) 3, good even with repeats 0, good with a primitive root y+i 3
+q=5: irreducible pairs 10, good (distinct) 5, good even with repeats 0, good with a primitive root y+i 5
+q=7: irreducible pairs 21, good (distinct) 0, good even with repeats 0
+q=9: irreducible pairs 36, good (distinct) 18, good even with repeats 0, good with a primitive root y+i 18
+q=11: irreducible pairs 55, good (distinct) 0, good even with repeats 0
+q=13: irreducible pairs 78, good (distinct) 0, good even with repeats 0
+q=17: irreducible pairs 136, good (distinct) 0, good even with repeats 0
+q=19: irreducible pairs 171, good (distinct) 0, good even with repeats 0
+q=23: irreducible pairs 253, good (distinct) 0, good even with repeats 0
+q=25: irreducible pairs 300, good (distinct) 0, good even with repeats 0
+q=27: irreducible pairs 351, good (distinct) 0, good even with repeats 0

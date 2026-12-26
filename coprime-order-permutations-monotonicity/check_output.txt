@@ -1,0 +1,6 @@
+m=6: every residue class is monotone from n = 503 up to n = 30000; f(30000) = 0.187685
+m=10: every residue class is monotone from n = 1889 up to n = 30000; f(30000) = 0.179168
+m=14: every residue class is monotone from n = 10275 up to n = 30000; f(30000) = 0.165072
+m=15: every residue class is monotone from n = 989 up to n = 30000; f(30000) = 0.282848
+m=21: every residue class is monotone from n = 4367 up to n = 30000; f(30000) = 0.286621
+m=30: every residue class is monotone from n = 27863 up to n = 30000; f(30000) = 0.045443
