@@ -12,9 +12,9 @@ Kitaev and Pyatkin, *On the representation number of chessboard graphs* (Acta In
 
 ## Result
 
-**Theorem.** R(King_{m,n}) = 3 whenever 3 ≤ m ≤ 14 and n ≥ 3. By symmetry, the same holds whenever 3 ≤ min(m, n) ≤ 14.
+**Theorem.** R(King_{m,n}) = 3 whenever 3 ≤ m ≤ 16 and n ≥ 3. By symmetry, the same holds whenever 3 ≤ min(m, n) ≤ 16.
 
-The lower bound is the authors' own. King_{3,3} is an induced subgraph, and it has R(King_{3,3}) ≥ 3 by their Lemma 2. Hence R ≥ 3. The new content is the upper bound for m = 5, …, 14 and every n. The method also reproduces m = 3 and 4.
+The lower bound is the authors' own. King_{3,3} is an induced subgraph, and it has R(King_{3,3}) ≥ 3 by their Lemma 2. Hence R ≥ 3. The new content is the upper bound for m = 5, …, 16 and every n. For m = 15 it follows from m = 16: King_{15,n} is King_{16,n} with one outer row removed, and deleting that row's letters from a 3-uniform word for King_{16,n} leaves a 3-uniform word for King_{15,n}. The method also reproduces m = 3 and 4.
 
 ## Method: column insertion with a finite certificate
 
@@ -50,18 +50,18 @@ Now let y be a new letter, and choose the consecutive occurrences given by condi
 
 Finally, condition 3 together with the placement rule gives (I2) for the new column. Treating an actually adjacent gap as non-tight is harmless, since both sub-slots then coincide in the right order. ∎
 
-The certificates are `cert_m3.json` … `cert_m14.json`. They are explicit lists of A, B, T_A, T_B, M1 and M2.
+The certificates are `cert_m3.json` … `cert_m14.json` and `cert_m16.json`. They are explicit lists of A, B, T_A, T_B, M1 and M2. There is no separate certificate for m = 15, because that case follows from m = 16.
 
 ## Checks
 
 - `find_certificate.py m` encodes conditions 1–3 as a SAT problem (CaDiCaL via PySAT) and writes `cert_m{m}.json`.
-- `check_certificate.py` reads each certificate and checks conditions 1–3 directly, without the SAT encoding. All certificates m = 3, …, 14 pass.
-- `verify.py` is written separately from the SAT encoding. It reads each certificate, builds Y_n by literal insertion, and asserts at every step that the claimed tight pairs are adjacent. It then checks by brute force that Y_n is 3-uniform and represents King_{m,n}, comparing all vertex pairs. It passes for every m = 3, …, 14, with n up to 9 for m ≤ 8, up to 8 for m = 9 and 10, up to 7 for m = 11 and 12, up to 6 for m = 13, and up to 5 for m = 14.
+- `check_certificate.py` reads each certificate and checks conditions 1–3 directly, without the SAT encoding. All certificates (m = 3, …, 14 and m = 16) pass.
+- `verify.py` is written separately from the SAT encoding. It reads each certificate, builds Y_n by literal insertion, and asserts at every step that the claimed tight pairs are adjacent. It then checks by brute force that Y_n is 3-uniform and represents King_{m,n}, comparing all vertex pairs. It passes for every m = 3, …, 14 and m = 16, with n up to 9 for m ≤ 8, up to 8 for m = 9 and 10, up to 7 for m = 11 and 12, up to 6 for m = 13, up to 5 for m = 14, and up to 6 for m = 16.
 - A separate unstructured SAT search also found 3-representations of King_{5,5}, King_{6,6} and King_{7,7} directly.
 
 ## What is still open
 
-The general case, with both sides at least 15, is still open. Certificates are found in minutes for each m tried, which suggests R(King_{m,n}) = 3 for all m, n ≥ 3. But no uniform pattern in m has been found. Several regularity assumptions are all unsatisfiable:
+The general case, with both sides at least 17, is still open. Certificates are found in minutes for each m tried, which suggests R(King_{m,n}) = 3 for all m, n ≥ 3. But no uniform pattern in m has been found. Several regularity assumptions are all unsatisfiable:
 - column words that are translation-invariant in the row index;
 - the authors' diagonal word, used for every column;
 - certificates that are doubly periodic.

@@ -27,7 +27,7 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | None | None found |
 | 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | None | **Unsettled** |
 | 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | None | None found |
-| 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards with a side of 3 to 14 | None | None found |
+| 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards whose shorter side is 3 to 16 | None | None found |
 | 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Six explicit counterexamples | None found |
 | 20 | [Counting king permutations](#20-counting-king-permutations) | Two counting questions answered | None | **Unsettled** |
 | 21 | [Billiard orbits in fat hooks](#21-billiard-orbits-in-fat-hooks) | Partial: a fast method, closed formulas in four cases | None | None found |
@@ -188,8 +188,8 @@ Folder: [ppr-beta-inequality](ppr-beta-inequality) · [Write-up](ppr-beta-inequa
 Folder: [king-graph-representation-number](king-graph-representation-number) · [Write-up](king-graph-representation-number/writeup.md)
 
 - **Question.** Kitaev and Pyatkin, *On the representation number of chessboard graphs*, Acta Informatica (2026), [arXiv:2609.22311](https://arxiv.org/abs/2609.22311). In the king graph, the squares of an m × n board are joined when a chess king can move between them. The representation number is the smallest k for which the graph can be encoded by a word using every vertex exactly k times, with two vertices alternating exactly when they are joined. The authors proved that it is 3 for boards with 3 or 4 rows, and left larger boards open.
-- **Result.** A partial answer: it is 3 for every board whose shorter side is between 3 and 14, whatever the longer side. Boards with both sides at least 15 are still open.
-- **How it is proved.** Computer-assisted. A hand proof shows that one finite certificate for each number of rows is enough for every length. The certificates were found with a SAT solver, are included here, and are checked by a separate script. The lower bound is the authors'.
+- **Result.** A partial answer: it is 3 for every board whose shorter side is between 3 and 16, whatever the longer side. Boards with both sides at least 17 are still open.
+- **How it is proved.** Computer-assisted. A hand proof shows that one finite certificate for a given number of rows is enough for every length. The case of 15 rows follows from 16 by removing a row. The certificates were found with a SAT solver, are included here, and are checked by a separate script. The lower bound is the authors'.
 - **Lean.** None.
 - **Earlier claims.** None found.
 
