@@ -18,29 +18,29 @@ A = [ 13+8i   -7+15i   -3+24i ]      B = [  -9-24i   -9-8i   -10-17i ]
 
 Then, for k = 3 (the trace norm),
 
-  Σ_{i≤3} σ_i([A,B]) = ‖[A,B]‖_\* ≥ 6218.277,  while  2 Σ_{i≤3} δ_i(A) δ_i(B) ≤ 6206.445.
+  Σ_{i≤3} σ_i([A,B]) = ‖[A,B]‖\_\* ≥ 6218.277,  while  2 Σ_{i≤3} δ_i(A) δ_i(B) ≤ 6206.445.
 
 The weak majorization therefore fails at its last partial sum. The first two partial sums do hold (3120.4 ≤ 4335.0 and 6107.6 ≤ 6189.0).
 
 ## Two readings of the discrepancy values
 
-Write ‖X‖_(k) for the Ky Fan k-norm (the sum of the k largest singular values).
+Write ‖X‖\_(k) for the Ky Fan k-norm (the sum of the k largest singular values).
 
 * **Definition 3.1 (the paper's definition).** s_k(A) = max Σ_{j≤k} Re⟨A x_j, y_j⟩ over orthonormal x_1..x_k and orthonormal y_1..y_k with Σ⟨x_j, y_j⟩ = 0. Equivalently, the maximum of Re tr(AM) over M = Σ x_j y_j\* with tr M = 0.
-* **Min formula.** s_k^min(A) = min_α ‖A − αI‖_(k). The paper's Theorem 4.3 asserts that s_k = s_k^min. Google DeepMind's Lean formalization defines the seminorm this way.
+* **Min formula.** s_k^min(A) = min_α ‖A − αI‖\_(k). The paper's Theorem 4.3 asserts that s_k = s_k^min. Google DeepMind's Lean formalization defines the seminorm this way.
 
 In both readings δ_k = s_k − s_{k−1} (with s_0 = 0), sorted decreasingly. Theorem 4.3 is **not** true in general (see the remark below), so we certify the counterexample separately under each reading.
 
 ## Certificate under the min formula (verify.py, exact arithmetic)
 
-1. **Upper bounds.** For any rational α, s_k^min(A) ≤ ‖A − αI‖_(k). The singular values are isolated rigorously, as roots of the characteristic polynomial of (A − αI)\*(A − αI) (sympy root isolation, width 1e-30).
-2. **Lower bounds.** By weak duality, Re tr(AM) = Re tr((A − αI)M) ≤ ‖A − αI‖_(k) for every α, whenever M is traceless with ‖M‖ ≤ 1 and ‖M‖_\* ≤ k. So any such M gives s_k^min ≥ Re tr(AM). We take a rational M near the optimum, make it exactly traceless, bound its norms rigorously and scale it to be feasible.
+1. **Upper bounds.** For any rational α, s_k^min(A) ≤ ‖A − αI‖\_(k). The singular values are isolated rigorously, as roots of the characteristic polynomial of (A − αI)\*(A − αI) (sympy root isolation, width 1e-30).
+2. **Lower bounds.** By weak duality, Re tr(AM) = Re tr((A − αI)M) ≤ ‖A − αI‖\_(k) for every α, whenever M is traceless with ‖M‖ ≤ 1 and ‖M‖\_\* ≤ k. So any such M gives s_k^min ≥ Re tr(AM). We take a rational M near the optimum, make it exactly traceless, bound its norms rigorously and scale it to be feasible.
 3. **The bound.** With all six seminorms pinned to intervals of width below 1e-6, we maximise 2Σ(s_i(A) − s_{i−1}(A))(s_i(B) − s_{i−1}(B)) over the box. It is linear in each variable, so the 64 vertices suffice. The result is RHS ≤ 6206.4446.
 4. **The left side.** The exact singular values of [A,B] give LHS ≥ 6218.2770.
 
 ## Certificate under Definition 3.1 (verify_def31.py, exact arithmetic, no use of Theorem 4.3)
 
-Let S_k be the rigorous upper bounds from step 1 above. They also bound the Definition 3.1 values: if Σ⟨x_j, y_j⟩ = 0, then Σ⟨A x_j, y_j⟩ = Σ⟨(A − αI)x_j, y_j⟩ ≤ ‖A − αI‖_(k).
+Let S_k be the rigorous upper bounds from step 1 above. They also bound the Definition 3.1 values: if Σ⟨x_j, y_j⟩ = 0, then Σ⟨A x_j, y_j⟩ = Σ⟨(A − αI)x_j, y_j⟩ ≤ ‖A − αI‖\_(k).
 
 For lower bounds we construct explicit feasible systems in exact arithmetic (lower_exact.py):
 
@@ -57,7 +57,7 @@ The rest of the argument is as follows. Write a_k = s_k(A) − s_{k−1}(A), b_k
 3. By Abel summation, Σ a_i b_i = Σ_k s_k(A)(b_k − b_{k+1}) with b_4 = 0. Every coefficient is ≥ 0, so this is at most Σ_k S_k(A)(b_k − b_{k+1}) = Σ D_i b_i.
 4. D is decreasing and nonnegative. The same summation in the other variable gives Σ D_i b_i ≤ Σ D_i (S_i(B) − S_{i−1}(B)).
 
-Hence 2Σ δ_i(A)δ_i(B) ≤ 6206.4446 < 6218.2770 ≤ ‖[A,B]‖_\*. Numerically the Definition 3.1 values are s_3(A) ≈ 66.6855 < s_2(A) ≈ 66.7494, so δ_3(A) ≈ −0.064 < 0. Under this reading the violation is slightly larger.
+Hence 2Σ δ_i(A)δ_i(B) ≤ 6206.4446 < 6218.2770 ≤ ‖[A,B]‖\_\*. Numerically the Definition 3.1 values are s_3(A) ≈ 66.6855 < s_2(A) ≈ 66.7494, so δ_3(A) ≈ −0.064 < 0. Under this reading the violation is slightly larger.
 
 ## Remarks
 
@@ -84,8 +84,8 @@ Hence 2Σ δ_i(A)δ_i(B) ≤ 6206.4446 < 6218.2770 ≤ ‖[A,B]‖_\*. Numerical
 `CommutatorDiscrepancy.lean` (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound).
 
 * **Checked:** Conjecture 7.1 is false for the matrices A and B above, at k = 3, under both readings of the discrepancy values:
-  * with the min formula s_k(A) = min_α ‖A − αI‖_(k), the reading of Google DeepMind's formalization (`conjecture_false`);
+  * with the min formula s_k(A) = min_α ‖A − αI‖\_(k), the reading of Google DeepMind's formalization (`conjecture_false`);
   * with the paper's Definition 3.1 (`conjecture_false_def31`), stated for matrices whose discrepancy values are already in decreasing order, so sorting plays no role.
 * **Assumed:** nothing. Singular values are Mathlib's `LinearMap.singularValues`. Ky Fan's inequality is proved in the file (`ky_fan`).
-* The certificates are lighter than the ones above. Half-integer or integer values of α give upper bounds 2Σ δ_i(A)δ_i(B) ≤ 6214, against ‖[A,B]‖_\* > 6217. Singular values are located by the signs of the characteristic polynomial of X\*X at three rational points. Under the min formula, the seminorms s_k are automatically increasing and concave in k (`disc_nonneg`, `disc_antitone`), so no lower bounds for them are needed. Under Definition 3.1, five small systems of Gaussian-integer vectors give the lower bounds that fix the order.
+* The certificates are lighter than the ones above. Half-integer or integer values of α give upper bounds 2Σ δ_i(A)δ_i(B) ≤ 6214, against ‖[A,B]‖\_\* > 6217. Singular values are located by the signs of the characteristic polynomial of X\*X at three rational points. Under the min formula, the seminorms s_k are automatically increasing and concave in k (`disc_nonneg`, `disc_antitone`), so no lower bounds for them are needed. Under Definition 3.1, five small systems of Gaussian-integer vectors give the lower bounds that fix the order.
 * **By script or by hand:** the sharper constants above, the failure of Theorem 4.3 for diag(1, −1, 0), and the searches.
