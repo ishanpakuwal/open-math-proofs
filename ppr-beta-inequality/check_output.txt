@@ -1,0 +1,1 @@
+cases 63180 all checks passed; min over f>=0 of LHS/RHS(K->inf) = 1.0

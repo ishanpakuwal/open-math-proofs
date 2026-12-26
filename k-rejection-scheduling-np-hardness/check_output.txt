@@ -1,0 +1,8 @@
+[1, 2, 5] False False True gap/nu^2 0.2529
+[1, 1, 2] True True True gap/nu^2 -0.2480
+[3, 5, 8, 2] False False True gap/nu^2 0.2528
+[1, 5, 8, 7, 7] True True True gap/nu^2 -0.2468
+[7, 5, 5, 3] True True True gap/nu^2 -0.2459
+[6, 6, 6] False False True gap/nu^2 4.2523
+bad 0 yes 21 no 19
+identity mismatches 0

@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fourteen results on open questions and conjectures in graph theory and combinatorics.
+Write-ups, Lean files and check scripts for eighteen results on open questions and conjectures in graph theory, combinatorics and computational mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -24,6 +24,10 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | None | None found |
 | 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | None | **Unsettled** |
 | 14 | [Distance-critical graphs](#14-distance-critical-graphs) | Partial: a smaller example, exact minimum open | None | None found |
+| 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | None | None found |
+| 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | None | **Unsettled** |
+| 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | None | None found |
+| 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards with a side of 3 to 14 | None | None found |
 
 ## The results
 
@@ -149,6 +153,42 @@ Folder: [distance-critical-nonhamiltonian-complement](distance-critical-nonhamil
 - **Lean.** None.
 - **Earlier claims.** None found.
 
+### 15. Scheduling with k rejections
+Folder: [k-rejection-scheduling-np-hardness](k-rejection-scheduling-np-hardness) · [Write-up](k-rejection-scheduling-np-hardness/writeup.md)
+
+- **Question.** Yang, *Solutions to sequencing and bargaining games*, PhD thesis, University of Twente (2021), Conjecture 3.1. Jobs run on one machine, exactly k of them must be rejected, and rejecting a job costs an amount proportional to its weight. The conjecture says that finding the cheapest schedule is weakly NP-hard, and says the same of a second problem, with a "0-1 learning function".
+- **Result.** The k-rejection half is true: the problem is NP-hard, and it can be solved in pseudo-polynomial time. The learning-function half is still open.
+- **How it is proved.** By hand, with a reduction from the Partition problem. A script confirms the reduction in exact arithmetic on 40 small instances.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
+### 16. Worst-case divergence from exponential families
+Folder: [rauh-exponential-family-divergence](rauh-exponential-family-divergence) · [Write-up](rauh-exponential-family-divergence/writeup.md)
+
+- **Question.** Rauh, *Optimally approximating exponential families*, Kybernetika 49(2) (2013), Conjecture 5.4 (Conjecture 29 in [arXiv:1111.0483](https://arxiv.org/abs/1111.0483)). How well can a k-dimensional exponential family approximate every probability distribution on N states? The conjecture gives the smallest possible worst-case divergence as log⌈N/(k+1)⌉, and also describes certain families that attain it.
+- **Result.** The numerical part is true: the value is log⌈N/(k+1)⌉ for all 0 ≤ k < N. The second part, on which families attain it, is still open.
+- **How it is proved.** By hand, using Tverberg's theorem. A numerical check on 300 random families agrees.
+- **Lean.** None.
+- **Earlier claims. Priority is unsettled.** Zenodo record 24777358 (Z. He, 2026), "Minimax KL approximation and Rauh's Conjecture 5.4", names this conjecture in its title. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
+
+### 17. A beta-function inequality
+Folder: [ppr-beta-inequality](ppr-beta-inequality) · [Write-up](ppr-beta-inequality/writeup.md)
+
+- **Question.** Jain et al., *PAC Mode Estimation using PPR Martingale Confidence Sequences*, AISTATS 2022, [arXiv:2109.05047](https://arxiv.org/abs/2109.05047), Appendix C.2. The authors compare two stopping rules for finding the most common outcome of a random source. Their claim that one never stops later than the other rests on an inequality between beta functions, which they checked by computer for values up to 200 and conjectured in general.
+- **Result.** The inequality is true in general, and strict. Together with the authors' own reduction, which was read but not rechecked in detail, this completes their comparison.
+- **How it is proved.** By hand. A high-precision numerical check of 63,180 cases agrees.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
+### 18. Representation number of king graphs
+Folder: [king-graph-representation-number](king-graph-representation-number) · [Write-up](king-graph-representation-number/writeup.md)
+
+- **Question.** Kitaev and Pyatkin, *On the representation number of chessboard graphs*, Acta Informatica (2026), [arXiv:2609.22311](https://arxiv.org/abs/2609.22311). In the king graph, the squares of an m × n board are joined when a chess king can move between them. The representation number is the smallest k for which the graph can be encoded by a word using every vertex exactly k times, with two vertices alternating exactly when they are joined. The authors proved that it is 3 for boards with 3 or 4 rows, and left larger boards open.
+- **Result.** A partial answer: it is 3 for every board whose shorter side is between 3 and 14, whatever the longer side. Boards with both sides at least 15 are still open.
+- **How it is proved.** Computer-assisted. A hand proof shows that one finite certificate for each number of rows is enough for every length. The certificates were found with a SAT solver, are included here, and are checked by a separate script. The lower bound is the authors'.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
 ## Rerunning the checks
 
 **Lean.** The files need [Mathlib](https://github.com/leanprover-community/mathlib4) at the matching tag:
@@ -165,14 +205,14 @@ Folder: [distance-critical-nonhamiltonian-complement](distance-critical-nonhamil
 
 In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Python.** Install the packages with `pip install numpy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean versions.** Results 1, 4, 6, 11, 12, 13 and 14 have no Lean proof yet, and results 2 and 9 are only partly covered.
+- **Lean versions.** Results 1, 4, 6, and 11 to 18 have no Lean proof yet, and results 2 and 9 are only partly covered.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

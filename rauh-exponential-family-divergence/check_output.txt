@@ -1,0 +1,1 @@
+trials 300 min over trials of [max_j D(P_j||E) - log c] = 0.0003750443577581475
