@@ -1,0 +1,5 @@
+8 9996 bicrucial 56 irreducible 56
+9 37044 bicrucial 1092 irreducible 84
+10 107604 bicrucial 19362 irreducible 8568
+11 213444 bicrucial 111804 irreducible 0
+12 213444 bicrucial 213444 irreducible 0

@@ -1,0 +1,8 @@
+[6, 10, 4, 7, 8, 9, 1, 2, 3, 5] length 10
+  (5,4)-bicrucial: True
+  bicrucial after deleting each entry: [False, False, False, False, False, False, False, False, False, False]
+  irreducible: True
+[4, 1, 6, 3, 2, 8, 5, 10, 9, 7] length 10
+  (5,4)-bicrucial: True
+  bicrucial after deleting each entry: [False, False, False, False, False, False, False, False, False, False]
+  irreducible: True

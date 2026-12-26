@@ -1,0 +1,7 @@
+leading coefficients: prism 73/72  C7-complement 52123/51840
+prism r = 1/1000000  rho > baseline: True  ratio = 1.0138868342356444
+prism r = 1/1000  rho > baseline: True  ratio = 1.0118363388712055
+prism r = 1/200  rho > baseline: True  ratio = 1.003668248723942
+prism r = 1/150  rho > baseline: True  ratio = 1.0002847639318144
+prism r = 1/120  rho > baseline: False  ratio = 0.996912976443329
+C7-complement r = 1/10000  rho > baseline: True  ratio = 1.005156546385832

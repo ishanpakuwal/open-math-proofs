@@ -1,0 +1,3 @@
+3 2 rot 2 valshift 2
+4 8 rot 6 valshift 4
+5 26 rot 24 valshift 6

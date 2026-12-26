@@ -1,0 +1,9 @@
+5 25 bicrucial 5 irreducible 5
+6 25 bicrucial 25 irreducible 10
+6 106 bicrucial 9 irreducible 9
+7 196 bicrucial 56 irreducible 0
+8 196 bicrucial 196 irreducible 70
+7 392 bicrucial 14 irreducible 14
+8 980 bicrucial 140 irreducible 0
+9 1764 bicrucial 588 irreducible 0
+10 1764 bicrucial 1764 irreducible 588
