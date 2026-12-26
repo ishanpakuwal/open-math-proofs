@@ -35,7 +35,7 @@ For s = 2 the theorem is Ore's theorem on Hamilton-connected graphs. If S contai
 **Lemma 2.** It is enough to find an admissible tree T such that one of these holds:
  (a) G[R] has no bad edge (T need not contain z); (b) T contains z as a leaf; (c) T contains z, and z has a leaf neighbour x in T, where x is a vertex of second-smallest degree in Q if |Q| ≥ 2, and any vertex of S if |Q| = 1.
 
-*Proof.* (a) is Lemma 1. In (b) and (c): if |Q| = 1 then R ∩ Q = ∅ and there is no bad edge in G[R]. If |Q| ≥ 2, T has a leaf q ∈ Q whose degree is at most that of every vertex of R ∩ Q. While |R ∩ Q| ≥ 2, attach the two vertices of least degree in R ∩ Q to q as leaves (Q is a clique, and q gets degree 3), and let one of them be the new q. This ends with |R ∩ Q| ≤ 1. If R ∩ Q = {z*} and z*y is a bad edge with y ∈ R, then d(q) + d(y) ≤ d(z*) + d(y) ≤ n, so q ~ y. Attach z* and y to q. Now R ∩ Q = ∅. ∎
+*Proof.* (a) is Lemma 1. In (b) and (c): if |Q| = 1 then R ∩ Q = ∅ and there is no bad edge in G[R]. If |Q| ≥ 2, T has a leaf q ∈ Q whose degree is at most that of every vertex of R ∩ Q. While |R ∩ Q| ≥ 2, attach the two vertices of least degree in R ∩ Q to q as leaves (Q is a clique, and q gets degree 3), and let one of them be the new q. This ends with |R ∩ Q| ≤ 1. If R ∩ Q = {z\*} and z\*y is a bad edge with y ∈ R, then d(q) + d(y) ≤ d(z\*) + d(y) ≤ n, so q ~ y. Attach z\* and y to q. Now R ∩ Q = ∅. ∎
 
 ## Step 2. The case where G[W] has a Hamilton path, or W = ∅
 We get (b). By [WW, Lemma 2.3] (whose proof uses the degree condition only on nonadjacent pairs) there is an admissible path T₀. It has two leaves, and r = s − 2 ≥ 2. If z ∈ T₀, then z is a leaf. Let z ∈ R.

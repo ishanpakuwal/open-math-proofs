@@ -15,7 +15,7 @@ G is a graph on n ≥ 2 vertices, λ = λ₂(G) its algebraic connectivity, D th
 
 **Theorem 1.** λ ≥ f.
 
-**Theorem 2.** If G is connected and D ≠ ∅, then λ = f exactly when G is a *balanced double broom*: V = P ∪ Q ∪ R ∪ {a,b}, |P| = |Q| = k ≥ 1, D = P ∪ Q, a~b, every vertex of P is adjacent to a, every vertex of Q to b, every vertex of R to both a and b, and all other edges lie inside P, inside Q or inside R.
+**Theorem 2.** If G is connected and D ≠ ∅, then λ = f exactly when G is a *balanced double broom*: V = P ∪ Q ∪ R ∪ {a,b}, |P| = |Q| = k ≥ 1, D = P ∪ Q, a∼b, every vertex of P is adjacent to a, every vertex of Q to b, every vertex of R to both a and b, and all other edges lie inside P, inside Q or inside R.
 
 ## Setup
 
@@ -23,7 +23,7 @@ g(1) = −k ≤ 0, so f ≤ 1, and λ ≥ 1 needs no proof. If G is disconnected
 
 (★) (m − λ)(1 − λ) ≤ kλ.
 
-Let x be an eigenvector: λx_w = Σ_{z~w}(x_w − x_z) for all w, and Σx = 0. Among ordered nonadjacent pairs of distinct vertices choose (u,v) with M = x_u − x_v maximal. Then M > 0. Otherwise x is constant on every nonadjacent pair, so x is in the kernel of the Laplacian of the complement and λ = n > 1. Scale so M = 1. Thus
+Let x be an eigenvector: λx_w = Σ_{z∼w}(x_w − x_z) for all w, and Σx = 0. Among ordered nonadjacent pairs of distinct vertices choose (u,v) with M = x_u − x_v maximal. Then M > 0. Otherwise x is constant on every nonadjacent pair, so x is in the kernel of the Laplacian of the complement and λ = n > 1. Scale so M = 1. Thus
 
 (1) x_w ≤ x_u for every w not adjacent to v, and x_w ≥ x_v for every w not adjacent to u.
 
@@ -42,11 +42,11 @@ Replacing x by −x if necessary, assume Δ = X − Y ≥ 0. Put s = λΔ/(2−�
 ## The weighted sum
 
 For w ∈ V let
-- F_w = Σ_{c∈S, c~w}(x_c − x_w) if w ∉ S, and F_w = 0 if w ∈ S;
-- G_w = Σ_{c∈T, c~w}(x_w − x_c) if w ∉ T, and G_w = 0 if w ∈ T;
+- F_w = Σ_{c∈S, c∼w}(x_c − x_w) if w ∉ S, and F_w = 0 if w ∈ S;
+- G_w = Σ_{c∈T, c∼w}(x_w − x_c) if w ∉ T, and G_w = 0 if w ∈ T;
 - H_w = (1+s)F_w + (1−s)G_w + 2s·x_w.
 
-Edges inside S cancel in Σ_{c∈S}Σ_{w~c}(x_c − x_w), so Σ_w F_w = λΣ_S x_c = λX(|S| − λ) by (2). Likewise Σ_w G_w = λY(|T| − λ). With Σx = 0,
+Edges inside S cancel in Σ_{c∈S}Σ_{w∼c}(x_c − x_w), so Σ_w F_w = λΣ_S x_c = λX(|S| − λ) by (2). Likewise Σ_w G_w = λY(|T| − λ). With Σx = 0,
 
 (3) Σ_w H_w = λ(1+s)X(|S| − λ) + λ(1−s)Y(|T| − λ).
 
@@ -89,11 +89,11 @@ Since D ≠ ∅, g(1) = −k < 0, so f < 1.
 
 - *S∩D.* H_w = G_w ≥ 0, while the bound is −λ/2 + λ/2 − α_w = −α_w. So α_w = 0, x_w = 1/2, and w has no neighbour in T. Symmetrically, w ∈ T∩D has x_w = −1/2 and no neighbour in S.
 - *S∖D.* Here G_w = l(x_w + 1/2) − (sum of β over neighbours of w in T) must equal x_w + 1/2 − λ/2. As x_w + 1/2 > 0, this forces l = 1, and the neighbour has β = λ/2. By (2) at most one vertex b ∈ T has β_b = λ/2, and then all other β vanish. The same holds with S and T exchanged.
-- Since Σ_Sα = λ/2 > 0, some α_c > 0, so c ∉ D and b exists. As β_b > 0, b ∉ D, so there is a ∈ S with α_a = λ/2, and a ∉ D. The only S-neighbour of b is a. Every vertex of S∖D is adjacent to b, so S∖D = {a}. Likewise T∖D = {b}, and a~b.
-- *D∖(S∪T).* The case j = l = 0 gives H_w = 0 ≠ −λ/2 and the case j,l ≥ 1 gives H_w > 0, so exactly one of j, l is positive. If j ≥ 1, equality forces x_w = 1/2 and a~w. If l ≥ 1, x_w = −1/2 and b~w.
-- *R := V∖(D∪{a,b}).* Equality forces a~w and b~w. Also x_w < 1/2: otherwise x_w = 1/2, and as every neighbour z of w has x_z ≤ 1/2, the equation at w gives λ/2 ≥ (1/2 − x_a) + (1/2 − x_b) = λ/2 + (1 − λ/2), which is false. Similarly x_w > −1/2.
+- Since Σ_Sα = λ/2 > 0, some α_c > 0, so c ∉ D and b exists. As β_b > 0, b ∉ D, so there is a ∈ S with α_a = λ/2, and a ∉ D. The only S-neighbour of b is a. Every vertex of S∖D is adjacent to b, so S∖D = {a}. Likewise T∖D = {b}, and a∼b.
+- *D∖(S∪T).* The case j = l = 0 gives H_w = 0 ≠ −λ/2 and the case j,l ≥ 1 gives H_w > 0, so exactly one of j, l is positive. If j ≥ 1, equality forces x_w = 1/2 and a∼w. If l ≥ 1, x_w = −1/2 and b∼w.
+- *R := V∖(D∪{a,b}).* Equality forces a∼w and b∼w. Also x_w < 1/2: otherwise x_w = 1/2, and as every neighbour z of w has x_z ≤ 1/2, the equation at w gives λ/2 ≥ (1/2 − x_a) + (1/2 − x_b) = λ/2 + (1 − λ/2), which is false. Similarly x_w > −1/2.
 
-Let P, Q be the vertices of D with x = 1/2 and x = −1/2. Then D = P∪Q. For w ∈ P all neighbours have x ≤ 1/2 and the equation at w reads λ/2 = Σ_{z~w}(1/2 − x_z). A neighbour in Q would contribute 1 and b would contribute 1 − λ/2, both more than λ/2. For w ∉ S∪T, a~w is known, contributes exactly λ/2, and so excludes neighbours in R. For w ∈ S∩D, a neighbour r ∈ R would give j ≥ 2 at r, and equality at r then forces x_r = 1/2, which was excluded. So the neighbours of w lie in P∪{a}, and the equation forces a~w. Hence the only neighbour of P outside P is a, and symmetrically the only neighbour of Q outside Q is b.
+Let P, Q be the vertices of D with x = 1/2 and x = −1/2. Then D = P∪Q. For w ∈ P all neighbours have x ≤ 1/2 and the equation at w reads λ/2 = Σ_{z∼w}(1/2 − x_z). A neighbour in Q would contribute 1 and b would contribute 1 − λ/2, both more than λ/2. For w ∉ S∪T, a∼w is known, contributes exactly λ/2, and so excludes neighbours in R. For w ∈ S∩D, a neighbour r ∈ R would give j ≥ 2 at r, and equality at r then forces x_r = 1/2, which was excluded. So the neighbours of w lie in P∪{a}, and the equation forces a∼w. Hence the only neighbour of P outside P is a, and symmetrically the only neighbour of Q outside Q is b.
 
 Sum the equations over R: λΣ_R x = 2Σ_R x − |R|(x_a + x_b) = 2Σ_R x, so Σ_R x = 0. Add the equations at a and b. The left side is 0 and the right side is −(λ/2)|P| + (λ/2)|Q|, so |P| = |Q| = k. This is a balanced double broom. ∎
 
