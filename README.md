@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fifty-two results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for fifty-four results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -62,6 +62,13 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 50 | [Sylvester matrices with Sylvester inverses](#50-sylvester-matrices-with-sylvester-inverses) | They exist exactly when q ≥ 3 | Full result | None found |
 | 51 | [Permutations with order coprime to m](#51-permutations-with-order-coprime-to-m) | Yes, for every square-free m | Full result | None found |
 | 52 | [A field problem behind permutation codes](#52-a-field-problem-behind-permutation-codes) | Conjecture proved; computer claim corrected | Conjecture and correction; large odd sizes by hand | None found (journal version not read) |
+
+Physics results, described in their [own section](#physics):
+
+| # | Result | Answer | Lean coverage | Earlier claims |
+|---|---|---|---|---|
+| 53 | [Telling noisy quantum states apart](#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
+| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result, from the paper's equations | Underlying geometry known since 1990 |
 
 ## The results
 
@@ -528,6 +535,28 @@ Folder: [kendall-tau-permutation-code-field-problem](kendall-tau-permutation-cod
 - **How it is proved.** By hand for powers of 2, with a trace argument, and for odd q ≥ 29, with Weil's bound for character sums. The odd q up to 27 are an exhaustive computer search.
 - **Lean.** The conjecture and the non-existence for 11, 13, 17, 19 and 23 are checked, with nothing assumed. The theorem for odd q ≥ 29 is by hand only, and the other small odd q are by script only.
 - **Earlier claims.** None found. We did not read the published journal version.
+
+## Physics
+
+These are mathematical statements about quantum theory. They say what the theory allows, and are not new claims about nature.
+
+### 53. Telling noisy quantum states apart
+Folder: [noisy-state-discrimination-tradeoff](noisy-state-discrimination-tradeoff) · [Write-up](noisy-state-discrimination-tradeoff/writeup.md)
+
+- **Question.** Schmid and Spekkens, *Contextual advantage for state discrimination*, Phys. Rev. X 8 (2018) 011015, [arXiv:1706.04588](https://arxiv.org/abs/1706.04588). Two quantum states are to be told apart in a noisy experiment. The authors find a one-qubit experiment whose success rate is given by a formula in the noise and in how easily the two states are confused (their equation 36). They conjecture that no qubit experiment does better.
+- **Result.** The conjecture is true, and it holds in every finite dimension, not only for qubits. The possible combinations of success rate, confusability and noise are described exactly, and a qubit already reaches all of them. Infinite-dimensional systems are not covered.
+- **How it is proved.** By hand, with an argument of the same type as Tsirelson's proof of the quantum bound for Bell's inequality. A numerical search over about 57,000 models found no violation.
+- **Lean.** The full result is checked, with nothing assumed.
+- **Earlier claims.** The answer was already known numerically. Tavakoli, Zambrini Cruzeiro, Uola and Abbott, *Bounding and simulating contextual correlations in quantum theory*, PRX Quantum 2 (2021), [arXiv:2010.04751](https://arxiv.org/abs/2010.04751), confirmed the formula by computer to within 10⁻⁵ on a grid of values, and the credit for that is theirs. What is added here is an exact proof for all values. We found no earlier one.
+
+### 54. Probe states for a one-qubit detector
+Folder: [qubit-optimal-probe-states](qubit-optimal-probe-states) · [Write-up](qubit-optimal-probe-states/writeup.md)
+
+- **Question.** Xiao, Wang, Dong and Zhang, *Optimal and two-step adaptive quantum detector tomography*, Automatica 141 (2022) 110296, [arXiv:2106.09255](https://arxiv.org/abs/2106.09255), Appendix B. A quantum detector is calibrated by sending it known probe states. The authors conjecture that optimal sets of M one-qubit probe states exist only for M = 4, 6, 8, 12 and 20, the numbers of corners of the five Platonic solids.
+- **Result.** The conjecture is false. Optimal sets exist exactly for M = 4 and every M ≥ 6. The smallest number that the conjecture misses is 7.
+- **How it is proved.** By hand. Two parallel rings of states on the Bloch sphere give an explicit optimal set, and a short argument rules out M ≤ 3 and M = 5.
+- **Lean.** The full result is checked, starting from the paper's equations (B.3) to (B.6). The step from optimality to those equations is a theorem in the paper and is not in Lean.
+- **Earlier claims.** The underlying geometry was known. Optimal sets are the same as spherical 2-designs on the sphere, and Y. Mimura (Graphs and Combinatorics 6 (1990) 369–372) proved that these exist exactly for 4 points and for 6 or more. What is added here is the link that settles the conjecture, a short proof with explicit states, and the Lean check. We found no earlier note that the conjecture fails.
 
 ## Rerunning the checks
 

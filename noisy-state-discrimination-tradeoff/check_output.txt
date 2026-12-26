@@ -1,0 +1,6 @@
+part 1: largest deviation from Table II over 5000 pairs (c, eps): 4.996003610813204e-16
+part 2: d=2: s - (36), best random -0.0185, best after optimising -2.2e-16
+part 2: d=4 anticommuting: s - (36), best random -0.1561, best after optimising -1.2e-06
+part 2: d=4 commuting: s - (36), best random -0.1305, best after optimising -4.1e-07
+part 2: d=6 anticommuting: s - (36), best random -0.1763, best after optimising -4.1e-05
+models tried 57414; largest s - (36): -2.2e-16; largest constraint error 1.1e-16
