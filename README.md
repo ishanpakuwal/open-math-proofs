@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for forty-three results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for forty-five results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -53,6 +53,8 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 41 | [Wilf equivalence and cross equivalence](#41-wilf-equivalence-and-cross-equivalence) | Partial: one direction false, the other open | Counterexample checked | None found |
 | 42 | [Smallest 3-designs of perfect matchings](#42-smallest-3-designs-of-perfect-matchings) | Smallest order found | Smallest order checked | Question already answered by others |
 | 43 | [Sums behind Riemann's non-differentiable function](#43-sums-behind-riemanns-non-differentiable-function) | Conjecture false; true order found | Full result | None found |
+| 44 | [Clearing the diagonals of two matrices](#44-clearing-the-diagonals-of-two-matrices) | Conjecture false for every n ≥ 3 | Full result | A 2025 preprint claims the opposite |
+| 45 | [Commutators and discrepancy values](#45-commutators-and-discrepancy-values) | Conjecture false | Full result | None found for the conjecture |
 
 ## The results
 
@@ -439,6 +441,24 @@ Folder: [riemann-l4-norm-log-half](riemann-l4-norm-log-half) · [Write-up](riema
 - **Lean.** The full result is checked, with explicit constants: the norm lies between (log N)^(1/2) and 8 (log N)^(1/2) for every N ≥ 2. The Lean proof uses a shorter argument than the write-up, which is also described there.
 - **Earlier claims.** None found.
 
+### 44. Clearing the diagonals of two matrices
+Folder: [conjugate-hollowization-counterexample](conjugate-hollowization-counterexample) · [Write-up](conjugate-hollowization-counterexample/writeup.md)
+
+- **Question.** Damm and Faßbender, *Simultaneous hollowisation, joint numerical range, and stabilization by noise*, SIAM J. Matrix Anal. Appl. (2020), [arXiv:1910.08813](https://arxiv.org/abs/1910.08813), Conjecture 22. Take two real n × n matrices A and B with trace zero. Is there always one orthogonal matrix V for which VᵀAV has a zero diagonal and VBVᵀ has a diagonal that is zero except for its last two entries?
+- **Result.** No, for every n ≥ 3. A simple pair is A = diag(−(n−1), 1, …, 1) and B with a single symmetric pair of ones off the diagonal. A relaxed version, where the two nonzero entries may sit anywhere on the diagonal, is still open.
+- **How it is proved.** By hand, in four short steps. A zero diagonal for VᵀAV forces every entry of the first row of V to be ±1/√n, and then the first diagonal entry of VBVᵀ is ±2/n.
+- **Lean.** The full result is checked, for every n ≥ 3.
+- **Earlier claims.** A 2025 preprint, [arXiv:2508.00096](https://arxiv.org/abs/2508.00096), claims a proof of the conjecture in the real case, and this example contradicts it. Its Hermitian theorem is not affected by this example. The write-up says which statements are concerned. We found no earlier counterexample.
+
+### 45. Commutators and discrepancy values
+Folder: [commutator-discrepancy-counterexample](commutator-discrepancy-counterexample) · [Write-up](commutator-discrepancy-counterexample/writeup.md)
+
+- **Question.** Habib Zadeh and Sra, *Introducing discrepancy values of matrices with application to bounding norms of commutators*, Linear Algebra and its Applications (2022), [arXiv:2111.11855](https://arxiv.org/abs/2111.11855), Conjecture 7.1. The commutator AB − BA measures how far two matrices are from commuting. The conjecture bounds the partial sums of its singular values by the discrepancy values of A and B, which measure how far each matrix is from a multiple of the identity.
+- **Result.** The conjecture is false. An explicit pair of complex 3 × 3 matrices, whose entries have whole-number real and imaginary parts, violates it for the sum of all three singular values. It is still open for real matrices and for the shorter partial sums.
+- **How it is proved.** By an explicit example, found by a computer search and certified in exact arithmetic. The paper's Theorem 4.3 gives a second formula for discrepancy values that does not always agree with the definition, so the example is certified for both.
+- **Lean.** The counterexample is checked under both readings of the discrepancy values.
+- **Earlier claims.** None found for the conjecture. The problem with Theorem 4.3 had already been noticed in Google DeepMind's formalization of the paper, which lists the conjecture as open.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -448,7 +468,7 @@ Folder: [riemann-l4-norm-log-half](riemann-l4-norm-log-half) · [Write-up](riema
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 

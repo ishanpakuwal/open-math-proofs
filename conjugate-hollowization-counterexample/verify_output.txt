@@ -1,0 +1,7 @@
+n=3: min over 200 local searches of |diag(R^T L R)|^2+(RMR^T)_11^2 = 0.413793  (theory: >0; on hollow set (RMR^T)_11=+-0.6667)
+   r1^T M r1 for a sign row: 0.6666666666666669
+n=4: min over 200 local searches of |diag(R^T L R)|^2+(RMR^T)_11^2 = 0.235294  (theory: >0; on hollow set (RMR^T)_11=+-0.5000)
+   r1^T M r1 for a sign row: 0.5
+n=5: min over 200 local searches of |diag(R^T L R)|^2+(RMR^T)_11^2 = 0.152672  (theory: >0; on hollow set (RMR^T)_11=+-0.4000)
+   r1^T M r1 for a sign row: 0.39999999999999997
+unitary n=3 best residual: 1.573159109047178e-15

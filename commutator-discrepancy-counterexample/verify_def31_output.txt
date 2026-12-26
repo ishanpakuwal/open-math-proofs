@@ -1,0 +1,13 @@
+S_A [0.0, 45.43812177187423, 66.74935938548873, 68.35941563033523]
+S_B [0.0, 47.70182964668329, 91.19355852918447, 96.7077492116511]
+L_A [0.0, 45.43812175785055, 66.7493593748257]
+L_B [0.0, 47.701829613679394, 91.1935585082852, 96.55851999772231]
+OK   delta1(B) >= delta2(B)   [2 L1(B) >= S2(B)]
+OK   delta2(B) >= delta3(B)   [2 L2(B) >= S1(B)+S3(B)]
+OK   delta3(B) >= 0           [L3(B) >= S2(B)]
+OK   delta1(A) >= delta2(A)   [2 L1(A) >= S2(A)]
+OK   delta2(A) >= delta3(A)   [2 L2(A) >= S1(A)+S3(A)]
+OK   D(A) = differences of S_A decreasing and nonnegative
+LHS = ||[A,B]||_* >= 6218.27707203359    2*sum delta_i(A)delta_i(B) <= 2*sum D_i(A)D_i(B) = 6206.444539625317
+OK   weak majorization fails at k=3 (Definition 3.1 reading)
+CERTIFIED (Definition 3.1)
