@@ -51,8 +51,10 @@ For profile (1, A, B, C), a Gröbner basis of the double-eigenvalue conditions t
 
 - μ = −3 is impossible, since it would force 0 = −3.
 - B ≥ 1 forces μ ≤ −2. Then C > 0 forces μ < −3.
-- Write b = B, so μ = −(b+3)/2 with b ≥ 4. Then C = (b+3)(b−1)/(4b) and A = (b+3)²/(4b), so A − C = 1 + 3/b.
-- For A and C to be integers, b must divide 3, which contradicts b ≥ 4. ∎
+- Write b = B, so μ = −(b+3)/2. As μ < −3, we have b > 3. The third and second relations give C = (b+3)(b−1)/(4(b−3)) and A = (b+3)(b−9)/(4(b−3)).
+- A > 0 forces b > 9.
+- C − A = 2(b+3)/(b−3) = 2 + 12/(b−3) is an integer, so b − 3 divides 12. With b − 3 > 6 this leaves only b = 15.
+- For b = 15, C = 18·14/48 = 21/4 is not an integer. ∎
 
 ## Lemma 4: lmax = 4 with two double eigenvalues forces the profile (1,1,6,1,1)
 
@@ -94,12 +96,19 @@ For general k, the Corollary reduces Question 1 to deciding which profiles have 
 
 ## What was checked, and how
 
-- **Lean 4 / Mathlib** (`LevelSpectrum.lean`, no `sorry`, standard axioms only):
+- **Lean 4 / Mathlib:** both theorems are proved in full in `LevelClassification.lean`; see the last section. An earlier file, `LevelSpectrum.lean` (no `sorry`, standard axioms only), checks the two special spectra:
   - For (1,4,1): the identity L³ − 2L² − 8L = 0, so every eigenvalue lies in {0, 4, −2}, together with explicit eigenvectors for 4, 0 and two independent ones for −2.
   - For (1,1,6,1,1): the identity L⁴ − 6L³ − 68L² − 48L = 0, so every eigenvalue is a root of x(x−12)(x²+6x+4), together with explicit eigenvectors for 12, 0 and −3 + s, where s² = 5 (the same proof covers −3 − √5).
-  - Lemmas 1 to 4 are not formalised. Their algebra is reproduced in check.py with sympy Gröbner bases.
 - **check.py and check_output.txt:**
   - the Gröbner bases and the conic intersection;
   - exact characteristic polynomials;
   - simple spectra of P_2 to P_8;
   - an exhaustive floating-point check over all level profiles with n ≤ 22, confirming multiplicity ≤ 2 and Theorems A and B (0 violations).
+
+## Lean check
+
+File: [LevelClassification.lean](LevelClassification.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean LevelClassification.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** Theorems A and B in full. `theoremA` and `theoremB` characterise the rooted trees with exactly three and exactly four distinct level eigenvalues by their level profiles, for actual trees and graph distances. `mult_le` is Lemma 1, and `bounds` is its corollary, including the value for paths.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in Theorems A and B.
