@@ -162,6 +162,15 @@ By (a), conjugate the tuple to make the balanced atom b₀ in front. The rest li
   - Krattenthaler–Müller, Theorem 7 (type B decomposition numbers).
   - Mühle–Nadeau–Williams, Theorem 5.1 (type A Hurwitz transitivity, from Lando–Zvonkin).
   - Standard facts on NC^B and Raney numbers.
-- **Not done:** no Lean formalization. Conjecture 8.1 of the same paper (an EL-labeling of the type A poset) is not addressed here; it is treated by Ehrenborg and Hetyei (below).
+- **Not done:** Conjecture 8.1 of the same paper (an EL-labeling of the type A poset) is not addressed here; it is treated by Ehrenborg and Hetyei (below).
 - **Prior art:** a search on 26 December 2026 found no earlier claim of a proof. It covered GitHub code search (arXiv id, title words), Zenodo, and a web search for "k-indivisible" type B.
 - **Related work.** R. Ehrenborg and G. Hetyei, *On the structure of the d-indivisible noncrossing partition posets*, arXiv:2407.08577 (v3, September 2026), study the type A poset. Their abstract says the bijection between maximal chains and parking functions gives an EL-labeling, which is what Conjecture 8.1 asks for. In the closing remarks of Section 9 they note that Mühle, Nadeau and Williams proposed a type B analogue, and say that "the authors are currently developing the analogous results for noncrossing partitions of these types". As of 26 December 2026 we found no type B paper of theirs on arXiv or by web search, so nothing there claims Conjectures 8.2 or 8.3.
+
+## Lean check
+
+`TypeBNoncrossing.lean` (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound).
+
+* **Checked:** the counts in Conjectures 8.2 and 8.3 for all k, n ≥ 1 (`TypeB.main`): the Hurwitz orbit of t has k^{n−1} nⁿ elements, there are 2·C(nk+n−1, n−1) prefixes, and the number of multichains x₁ ≤ ⋯ ≤ x_p is (p+1)·C(nkp+n−1, n−1), which is the zeta polynomial at q = p+1.
+* **Assumed:** one cited theorem, Krattenthaler–Müller, Theorem 7(i). It is a visible hypothesis, `KrattenthalerMuller N`.
+* **Proved from scratch in Lean:** transitivity of the Hurwitz action (`TypeB.transitive`, so Theorem 5.1 of Mühle–Nadeau–Williams is not needed), the correspondence between multichains and factorizations (`TypeB.chains_card`), and the Raney convolution. The route through Lemmas A, G and C is replaced by a count of ascents along the factors, so the Lean proof is not a line-by-line copy of the text above.
+* **By hand:** the rank sizes and the Möbius number as separate statements, and the description in part 1 as a stand-alone theorem.

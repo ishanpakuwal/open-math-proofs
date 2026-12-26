@@ -1,0 +1,13 @@
+Conjecture 14 -> (identity holds for all inputs, span dim, states) = (True, 33, 45)
+Conjecture 13 (109), corrected sign -> (identity holds for all inputs, span dim, states) = (True, 141, 175)
+Conjecture 13 (109), sign as stated -> (identity holds for all inputs, span dim, states) = (False, 141, 175)
+Conjecture 12 -> (identity holds for all inputs, span dim, states) = (True, 161, 225)
+Conj 14 automaton = direct sum, i<200: True
+Conj 13 as-stated automaton = direct sum: True ; nonzero sums: 76
+Conj 12 (no delta) automaton = direct sum: True ; nonzero sums: 30
+Conj 14, n=1..40: True
+k=6, n=4 matrix: [[0, 1, 0, 0], [1, 0, 1, 0], [0, 0, 0, 1], [0, 0, 1, 0]] det = 1 ; Cigler predicts -1 (C_4^(6) = 429 )
+(109) as stated fails at 26 pairs with k<=40,n<=24; first: [(6, 4), (6, 12), (10, 8), (10, 24), (12, 8), (12, 24), (14, 4), (14, 8)]
+(109) corrected, k<=40, n<=24: True
+(110), m<=6, n<=12: True
+Conj 12, N=40: True

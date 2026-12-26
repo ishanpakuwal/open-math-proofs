@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for forty-five results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for forty-seven results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -42,7 +42,7 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | None found |
 | 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
-| 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | None yet | None found |
+| 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | Counting formulas, given one cited theorem | None found |
 | 34 | [Partition models are not always optimal](#34-partition-models-are-not-always-optimal) | Conjecture false | Counterexample for tiny prior parameters; the uniform prior by script | None found |
 | 35 | [Flag descents in wreath product quotients](#35-flag-descents-in-wreath-product-quotients) | Conjecture proved | Full result | None found |
 | 36 | [Inverse descents and Lipschitz polytopes](#36-inverse-descents-and-lipschitz-polytopes) | Conjecture proved | Full result | None found (published version partly read) |
@@ -55,6 +55,8 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 43 | [Sums behind Riemann's non-differentiable function](#43-sums-behind-riemanns-non-differentiable-function) | Conjecture false; true order found | Full result | None found |
 | 44 | [Clearing the diagonals of two matrices](#44-clearing-the-diagonals-of-two-matrices) | Conjecture false for every n ≥ 3 | Full result | A 2025 preprint claims the opposite |
 | 45 | [Commutators and discrepancy values](#45-commutators-and-discrepancy-values) | Conjecture false | Full result | None found for the conjecture |
+| 46 | [Spherical caps and HEALPix pixels](#46-spherical-caps-and-healpix-pixels) | Conjecture false at every resolution | Full result; larger counts by script | None found (journal version not read) |
+| 47 | [Determinants of Catalan-type residues](#47-determinants-of-catalan-type-residues) | Two conjectures proved, a third corrected | Full result | None found |
 
 ## The results
 
@@ -348,7 +350,7 @@ Folder: [type-b-indivisible-noncrossing](type-b-indivisible-noncrossing) · [Wri
 - **Question.** Mühle, Nadeau and Williams, *k-indivisible noncrossing partitions*, Séminaire Lotharingien de Combinatoire 81 (2020), B81j, [arXiv:1904.05573](https://arxiv.org/abs/1904.05573), Conjectures 8.2 and 8.3. Noncrossing partitions have a type B version, with a symmetry built in. The authors propose a k-indivisible form of it, and conjecture formulas for the number of its elements, its zeta polynomial (which counts chains of elements), and the size of a related set of factorizations.
 - **Result.** Both conjectures are true for all k, n ≥ 1. The elements are also described directly, by the lengths of their cycles.
 - **How it is proved.** By hand, using published theorems of Krattenthaler and Müller and of Mühle, Nadeau and Williams. A script confirms the formulas for all kn ≤ 10.
-- **Lean.** There is no Lean proof yet.
+- **Lean.** Not a complete Lean proof. The counting formulas are checked for all k and n, but one published theorem (Krattenthaler and Müller, Theorem 7(i)) is taken as a stated hypothesis. The rank sizes and the Möbius number are by hand.
 - **Earlier claims.** None found. Ehrenborg and Hetyei say in [arXiv:2407.08577](https://arxiv.org/abs/2407.08577) (version 3, September 2026) that they are developing the analogous results for type B. We found no paper of theirs on it yet.
 
 ### 34. Partition models are not always optimal
@@ -459,6 +461,24 @@ Folder: [commutator-discrepancy-counterexample](commutator-discrepancy-counterex
 - **Lean.** The counterexample is checked under both readings of the discrepancy values.
 - **Earlier claims.** None found for the conjecture. The problem with Theorem 4.3 had already been noticed in Google DeepMind's formalization of the paper, which lists the conjecture as open.
 
+### 46. Spherical caps and HEALPix pixels
+Folder: [healpix-cap-pixel-count-counterexample](healpix-cap-pixel-count-counterexample) · [Write-up](healpix-cap-pixel-count-counterexample/writeup.md)
+
+- **Question.** Ferizović, Hofstadler and Mastrianni, *The spherical cap discrepancy of HEALPix points*, [arXiv:2203.07552](https://arxiv.org/abs/2203.07552) (2022), Conjecture 1. HEALPix divides the sphere into 12·4^ℓ pixels of equal area and is widely used for maps of the sky. How many pixels can the edge of one spherical cap meet? The authors conjecture that the maximum is exactly 2^(3+ℓ).
+- **Result.** The conjecture is false at every resolution ℓ = 0, 1, 2, …. Some great circle always meets at least 2^(3+ℓ) + 2 pixels. For ℓ = 3 to 8, computed examples do better, for instance 2,196 pixels instead of 2,048 at ℓ = 8. Whether the conjecture is at least asymptotically right is still open, though the numbers suggest that it is not.
+- **How it is proved.** By following a great circle through the pixel grid and counting the pixels it must cross. The case ℓ = 0 can be checked by hand. The larger counts come from a script.
+- **Lean.** The full result is checked for every ℓ. The larger computed counts are not in Lean.
+- **Earlier claims.** None found. We could not read the journal version (Proc. Steklov Inst. Math., 2023), so we do not know whether the conjecture was changed there.
+
+### 47. Determinants of Catalan-type residues
+Folder: [cigler-catalan-determinants-mod-p](cigler-catalan-determinants-mod-p) · [Write-up](cigler-catalan-determinants-mod-p/writeup.md)
+
+- **Question.** Cigler, *Some observations about determinants which are connected with Catalan numbers and related topics*, [arXiv:1902.10468](https://arxiv.org/abs/1902.10468) (2019), Conjectures 12, 13 and 14. Replace each entry in certain matrices of binomial coefficients by its remainder modulo 2 or 3. Are the determinants and inverses given by remainders of Catalan-type numbers?
+- **Result.** Conjectures 12 and 14 are true. Conjecture 13 has two formulas. The first, (109), is false as printed: its sign is wrong for some even k, first at k = 6 and n = 4. We prove a version with the correct sign. The second, (110), is true and follows from Conjecture 12.
+- **How it is proved.** With Lucas's theorem on binomial coefficients modulo a prime. The write-up's proof ends in a finite exact computation, and the Lean proof replaces that by induction on digits.
+- **Lean.** All of these statements are checked in full, including the failure of (109) and its corrected form.
+- **Earlier claims.** None found.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -468,14 +488,14 @@ Folder: [commutator-discrepancy-counterexample](commutator-discrepancy-counterex
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** The main theorems of results 2 and 33 are not yet proved in Lean. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proof of result 33 takes one published theorem as a hypothesis. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
