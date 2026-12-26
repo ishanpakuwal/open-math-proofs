@@ -14,7 +14,7 @@ The same conjecture is restated for generalized B-splines by F. Roman (arXiv 170
 
     xᵀ K x = (1/n) ∫₀¹ v'²,      xᵀ M x = n ∫₀¹ v²,
 
-where K = K_n^[p] (paper's eq. (55): nK = [∫N'_{j+1}N'_{i+1}]) and M = M_n^[p] (the paper's mass matrix, with (1/n)M = [∫N_{j+1}N_{i+1}]). Let μ_j = μ_j(n,p) be the Rayleigh–Ritz (Galerkin) eigenvalues of −u'' = μu, u(0)=u(1)=0, in this spline space. These are the eigenvalues of the pencil (n²K, M).
+where K = K\_n^[p] (paper's eq. (55): nK = [∫N'\_{j+1}N'\_{i+1}]) and M = M\_n^[p] (the paper's mass matrix, with (1/n)M = [∫N\_{j+1}N\_{i+1}]). Let μ\_j = μ\_j(n,p) be the Rayleigh–Ritz (Galerkin) eigenvalues of −u'' = μu, u(0)=u(1)=0, in this spline space. These are the eigenvalues of the pencil (n²K, M).
 
 ## Theorem
 

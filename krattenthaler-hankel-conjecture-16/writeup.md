@@ -40,7 +40,7 @@ Small cases: D_2 = −(Y+1)/2, D_3 = −(2Y+1)/8, D_4 = −(3Y+1)/512; E_2 = (3Y
 **1. Moments.** Let μ be the arcsine measure dx/(π√(1−x²)) on [−1, 1], with total mass 1. Its moments are ∫x^{2k} dμ = b_k := 4^{−k} binom(2k, k), and its odd moments vanish.
 
 * For (7.17): a_m := 2^{−m}c_m. This equals b_k when m = 2k and 2b_k when m = 2k − 1. These are exactly the moments of ν_0 := (1 + 2x) μ = 2(x + 1/2) μ, because ∫x^{2k−1}(1+2x) dμ = 2b_k and ∫x^{2k}(1+2x) dμ = b_k.
-* For (7.18): a'_m := 2^{−m−1}c_{m+1}. This is 2b_{k+1} for m = 2k and b_k for m = 2k − 1. These are the moments of ν_1 := x(2x + 1) μ = 2x(x + 1/2) μ.
+* For (7.18): a'\_m := 2^{−m−1}c\_{m+1}. This is 2b\_{k+1} for m = 2k and b\_k for m = 2k − 1. These are the moments of ν\_1 := x(2x + 1) μ = 2x(x + 1/2) μ.
 
 The constant Y is the m-th moment of Y·δ_1 (a point mass at x = 1). So D_n and E_n are the Hankel determinants of ν_0 + Yδ_1 and ν_1 + Yδ_1.
 
