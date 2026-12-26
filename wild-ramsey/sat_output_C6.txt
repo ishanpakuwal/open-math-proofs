@@ -1,0 +1,6 @@
+s=6 t=7: valid colouring on n=t: True; on n=t+1: False  (0.0s)
+s=6 t=8: valid colouring on n=t: True; on n=t+1: False  (0.1s)
+s=6 t=9: valid colouring on n=t: True; on n=t+1: False  (0.5s)
+s=6 t=10: valid colouring on n=t: True; on n=t+1: False  (4.0s)
+s=6 t=11: valid colouring on n=t: True; on n=t+1: False  (30.2s)
+s=6 t=12: valid colouring on n=t: True; on n=t+1: False  (413.8s)

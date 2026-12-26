@@ -1,0 +1,13 @@
+Lean 4.38.0-rc2, Mathlib tag v4.38.0-rc2 (3b556f8)
+../proj/Counting.lean:0
+../proj/Insertion.lean:0
+'OreTrees.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Insertion exit 0
+'OreTrees.inter_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.merge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.case4b_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.case4b_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.case4b_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.case4b_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OreTrees.case4b_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counting exit 0
