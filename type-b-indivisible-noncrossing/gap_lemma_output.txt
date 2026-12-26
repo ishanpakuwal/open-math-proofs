@@ -1,0 +1,6 @@
+N=1: |NC^B|=2, identity (I) failures 0, lemma (G) mismatches by k []
+N=2: |NC^B|=6, identity (I) failures 0, lemma (G) mismatches by k [(2, 0)]
+N=3: |NC^B|=20, identity (I) failures 0, lemma (G) mismatches by k [(3, 0)]
+N=4: |NC^B|=70, identity (I) failures 0, lemma (G) mismatches by k [(2, 0), (4, 0)]
+N=5: |NC^B|=252, identity (I) failures 0, lemma (G) mismatches by k [(5, 0)]
+N=6: |NC^B|=924, identity (I) failures 0, lemma (G) mismatches by k [(2, 0), (3, 0), (6, 0)]

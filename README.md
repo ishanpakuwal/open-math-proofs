@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for thirty-two results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
+Write-ups, Lean files and check scripts for thirty-three results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -42,6 +42,7 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | None found |
 | 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
+| 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | None yet | None found |
 
 ## The results
 
@@ -329,6 +330,15 @@ Folder: [irreducible-bicrucial-lengths](irreducible-bicrucial-lengths) · [Write
 - **Lean.** The example is fully checked. The tables of counts are computations.
 - **Earlier claims.** None found.
 
+### 33. Type B noncrossing partitions
+Folder: [type-b-indivisible-noncrossing](type-b-indivisible-noncrossing) · [Write-up](type-b-indivisible-noncrossing/writeup.md)
+
+- **Question.** Mühle, Nadeau and Williams, *k-indivisible noncrossing partitions*, Séminaire Lotharingien de Combinatoire 81 (2020), B81j, [arXiv:1904.05573](https://arxiv.org/abs/1904.05573), Conjectures 8.2 and 8.3. Noncrossing partitions have a type B version, with a symmetry built in. The authors propose a k-indivisible form of it, and conjecture formulas for the number of its elements, its zeta polynomial (which counts chains of elements), and the size of a related set of factorizations.
+- **Result.** Both conjectures are true for all k, n ≥ 1. The elements are also described directly, by the lengths of their cycles.
+- **How it is proved.** By hand, using published theorems of Krattenthaler and Müller and of Mühle, Nadeau and Williams. A script confirms the formulas for all kn ≤ 10.
+- **Lean.** There is no Lean proof yet.
+- **Earlier claims.** None found. Ehrenborg and Hetyei say in [arXiv:2407.08577](https://arxiv.org/abs/2407.08577) (version 3, September 2026) that they are developing the analogous results for type B. We found no paper of theirs on it yet.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -345,7 +355,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Result 2 is the only one whose main theorem is not yet proved in Lean. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** The main theorems of results 2 and 33 are not yet proved in Lean. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
