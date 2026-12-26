@@ -42,5 +42,13 @@ The eigenvector of D^L(Γ') for 7 + √3 is (13, 29 + 22√3, −12 + 3√3, −
 
 ## Files
 
-- `DLDigraph.lean` contains `answer_no`. It proves that every complex eigenvalue μ of D^L(Γ) has ‖μ‖ ≤ 8, that 7 + √3 is an eigenvalue of D^L(Γ'), and that 7 + √3 > 8. It also checks the two distance matrices against the arc lists through the shortest-path (Bellman) equations, using `decide`, and checks that D^L = T − D (`L1_def`, `L2_def`). The fact that the Bellman equations determine shortest-path distances is standard and stated, not formalised. The script check.py recomputes the distances independently.
+- `DLDigraph.lean` contains `answer_no`. It proves that every complex eigenvalue μ of D^L(Γ) has ‖μ‖ ≤ 8, that 7 + √3 is an eigenvalue of D^L(Γ'), and that 7 + √3 > 8. It also checks the two distance matrices against the arc lists through the shortest-path (Bellman) equations, using `decide`, and checks that D^L = T − D (`L1_def`, `L2_def`). The final theorem `question_8_12` also proves that these are the actual shortest-path distances and states the result for spectral radii; see the last section. The script check.py recomputes the distances independently.
 - `check.py` and `check_output.txt` contain the exact characteristic polynomials (sympy), the exhaustive counts for 3 and 4 vertices, and the family above.
+
+## Lean check
+
+File: [DLDigraph.lean](DLDigraph.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean DLDigraph.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole counterexample. `question_8_12` gives a digraph on four vertices and a new arc for which the spectral radius of the distance Laplacian strictly increases. The distances are proved to be least lengths of directed walks, and `radius1` says that the first radius is exactly 8.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the counts over all small digraphs and the larger examples, which are computations.

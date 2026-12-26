@@ -52,3 +52,11 @@ Checked 2026-12-26:
 - The catalogue lists the question as open.
 - RyGuy108/conjecture-lab has only the bounds quoted above for bishop graphs. It settles the rook graphs, and bounds the knight graphs.
 - The DeepMind Lean formalization of the paper and GitHub code search show nothing else.
+
+## Lean check
+
+File: [BishopGraphs.lean](BishopGraphs.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean BishopGraphs.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem. `bishop_repNumber` says that the bishop graph on a 4 × n board has representation number 3 for every n ≥ 4. The certificate is checked in Lean's kernel.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorem. The remarks on five or more rows rest on computer searches.

@@ -82,3 +82,11 @@ Values of r_M(C_s, C_t) found by SAT:
 - The source paper is 2 days old and lists only the lower bound for s ≥ 5.
 - The earlier purple-edge paper (Lesgourgues–Liebenau–Taylor, arXiv:2505.01034) is about cliques.
 - A GitHub search of issues, including the open-math-agents repository, found no mention of this paper.
+
+## Lean check
+
+File: [WildRamsey.lean](WildRamsey.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean WildRamsey.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem. `least5` and `rM_five` say that r_M(C_5, C_t) = t + 1 for every t ≥ 5. Both the lower and the upper bound are proved.
+- **Assumed:** nothing beyond Mathlib. The Chvátal–Erdős argument is proved in the file. The small cases, done above with a SAT solver, are proved again with decision trees that Lean's kernel checks.
+- **By hand only:** nothing in the theorem. The computed values for longer cycles are not proved.

@@ -51,4 +51,12 @@ Hence c(G) = k and cc(G) = k + j. ∎
 * `run21.py`: the construction for k=2, j=1 (H = C6, q = 2, 56 vertices): connected, no C4, **c = 2, cc = 3** by exhaustive solving. `run74.py`: the same for H from TD(2,2) (74 vertices): also c = 2, cc = 3.
 * `general.py`: builds the graph for (k,j,q) ∈ {(2,1,2),(2,1,3),(3,1,3),(3,2,3),(4,1,5),(4,2,5),(4,3,5),(5,2,5),(5,4,5),(6,3,7)} (up to 10,637 vertices). It checks no C4, Facts 2 and 3, the single-cover property used for c ≥ k, and plays the two cop strategies against every robber start and every robber reply. All pass.
 
-Not formalized in Lean (no cop-game library in Mathlib; a full formalization of both games on this family would be a large project).
+The theorem is also proved in full in Lean; see the next section.
+
+## Lean check
+
+File: [CopsAttackingRobbers.lean](CopsAttackingRobbers.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean CopsAttackingRobbers.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole result, with both games defined from scratch. `main` gives, for all 1 ≤ j < k, a finite connected graph with c = k and cc = k + j. `ratios` says that the ratios cc/c are exactly the rational numbers in [1, 2], `closure_ratios` is the density question, and `le_and_le` is c ≤ cc ≤ 2c.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorem.

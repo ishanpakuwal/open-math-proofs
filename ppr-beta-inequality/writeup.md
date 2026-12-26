@@ -66,6 +66,14 @@ So G(f+1) > G(f) for all f ≥ 0, and by Step 0, G(f) ≥ G(0) = (K/(K−1)) · 
 
 ## What is proved, what is checked, what stays open
 
-- **Proved by hand:** the conjectured inequality for all integers K ≥ 3, a > b ≥ 1, f ≥ 0. The proof gives the stronger statement that the left side increases with f and never drops below its f = 0 value, which does not depend on K. By the authors' reduction, this completes their claim that PPR-1v1 stops no later than PPR-1vr. That reduction is theirs and was not re-checked here beyond reading it. There is no Lean proof.
+- **Proved by hand:** the conjectured inequality for all integers K ≥ 3, a > b ≥ 1, f ≥ 0. The proof gives the stronger statement that the left side increases with f and never drops below its f = 0 value, which does not depend on K. By the authors' reduction, this completes their claim that PPR-1v1 stops no later than PPR-1vr. That reduction is theirs and was not re-checked here beyond reading it. The inequality is also proved in full in Lean; see the last section.
 - **Checked numerically** (`check.py`, 50-digit arithmetic, output in `check_output.txt`): 63,180 cases with 2 ≤ a ≤ 40, 1 ≤ b < a and 0 ≤ f ≤ 80. The script checks the location of θ*, the strict increase of G, the Step 3 lower bound, the original inequality for K = 3 and K → ∞, and F(t) > 0 at sampled t up to 10⁵.
 - **Earlier answers:** none found on 26 Dec 2026. GitHub code search found only the catalog entry. Web search found no follow-up proof, and the catalog says a September 2026 reuse of the paper proves a different property. No matching deleted Zenodo record was found by web search, but deleted Zenodo records cannot be searched directly.
+
+## Lean check
+
+File: [BetaInequality.lean](BetaInequality.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean BetaInequality.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole result. `beta_inequality` is the conjectured inequality in the paper's notation (strict, and for every K ≥ 1), `strictly_increasing` is the increase in f, and `exists_unique_theta` shows that θ* exists and is unique.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the inequality. The authors' reduction from their stopping-time claim to this inequality is theirs and is not formalised.

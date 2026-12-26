@@ -88,3 +88,11 @@ A Zenodo record by Z. He, "Marked bonds and exact enumeration of four classes of
 ## Files
 
 writeup.md, count_321_king.py, count_baxter_king.c, check_formulas.py, check_output.txt
+
+## Lean check
+
+File: [KingPermutations.lean](KingPermutations.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean KingPermutations.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** both theorems, for the actual counts of permutations. `king_321` and `king_321_quadratic` are Theorem 1, and `baxter_king` is Theorem 2 (the generating function of Baxter king permutations in terms of that of Baxter permutations).
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the growth rate, and the known formula for the number of Baxter permutations if one wants explicit numbers in Theorem 2.

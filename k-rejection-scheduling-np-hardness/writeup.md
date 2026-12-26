@@ -85,5 +85,13 @@ Output: `check_output.txt`.
 
 - **Proved:** the k-rejection problem of Definition 3.5 is weakly NP-hard. This uses common rejection cost e·w_j, exactly k rejections, and k and e as part of the input.
 - **Not covered:** the other half of Conjecture 3.1, the "0-1 learning function" problem. There, the cost is W(S) + p(S)·w(N∖S) with |S| = k, so the rejection rate is p(S) and is not a free input. The same idea does not carry over directly, because the cross terms no longer collapse to a multiple of X². Conjecture 3.2 (general learning functions) is also not covered.
-- **No Lean formalization.**
+- **Lean.** The reduction, the size bounds and the dynamic program are proved in Lean; see the last section.
 - **Earlier work:** Mnich and Wiese (arXiv 1311.4021) prove W[1]-hardness for at most k rejections with general job-specific costs e_j. Engels et al. prove weak NP-hardness for general e_j with no limit on the number of rejections. Neither covers costs proportional to weight with exactly k rejections, which is why Yang states it as a conjecture. No later answer was found on Google search, GitHub code search (including the AI proof repositories sparklesviii23/solved-conjectures, 1337isnot1337/solved-conjectures, the-omega-institute/trureturing, aadrianvv/kiwi-math-slopdrop and lefttosolve2/open-math-agents) or Zenodo, on 26 December 2026.
+
+## Lean check
+
+File: [KRejection.lean](KRejection.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean KRejection.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the reduction and what makes it valid. `reduction` says that the explicit instance has a schedule within the threshold exactly when the Partition instance has a solution. `pp_pos` and `numbers_small` say that the processing times are positive and that every number has polynomially many digits. `dp_correct` says that the dynamic program returns the least cost.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the standard steps that turn these facts into the words "weakly NP-hard": Partition is NP-hard, and the instance can be written down in polynomial time. Mathlib has no theory of NP-hardness. The Lean instance rounds the numbers to explicit natural numbers, where the write-up uses exact fractions.

@@ -87,3 +87,11 @@ That is 27,840 fat hooks, all passing ([check_output.txt](check_output.txt)).
 - `writeup.md`: this note
 - `check.py`: independent checks (run `python3 check.py 8 30`)
 - `check_output.txt`: output of that run
+
+## Lean check
+
+File: [FatHook.lean](FatHook.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean FatHook.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** Theorem 1 and Corollaries 2 and 3. `sigma_eq` says that the number of billiard orbits is the number of cycles of the permutation T. `sigma_periodic` is Corollary 2, and `sigma_1` to `sigma_4` are the four closed forms.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the step count in Corollary 4.

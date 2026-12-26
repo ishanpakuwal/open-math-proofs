@@ -64,8 +64,16 @@ For each (r,p) with 2p ≤ r ≤ 3p − 2 and p ≤ 8, `check.py` runs an exact 
   1. A direct backtracking search finds no non-fixing bijection for (4,2), (5,2), (6,2), (6,3), (7,3). This confirms Theorems A and B independently on small cases. The same search, allowed to drop injectivity, does find non-fixing functions for (4,2) and (6,3), so the search code itself works.
   2. Exact certificates are verified for all 28 middle-band pairs with p ≤ 8.
 - `lp_failures_p_le_12.log`: the same certificate search for p ≤ 12, listing where the relaxation is feasible.
-- No Lean proof: Mathlib has no Johnson-scheme spectral theory. The exact certificates are machine-checked by `check.py`.
+- **Lean.** Theorems A and B and the Corollary are proved in full in `PSubsets.lean`; see the last section.
 
 ## Status and prior art
 
 A search on 2026-12-26 (web, arXiv, GitHub code search, the open-problem catalogue) found no answer. Gruslys's own bound is r ≥ cp². Theorem A improves it to r ≥ 3p − 1, with a different spectral argument. The full question ("all pairs?") stays open for min(p, r − p) ≥ 9 in the band 2p ≤ r ≤ 3p − 2.
+
+## Lean check
+
+File: [PSubsets.lean](PSubsets.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean PSubsets.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** everything claimed. `theoremA`, `theoremB` and `corollary` are the three results, for actual bijections of p-subsets.
+- **Assumed:** nothing beyond Mathlib. The eigenspaces, eigenvalues and multiplicities of the Johnson scheme are proved in the file, and the 28 certificates are checked in Lean's kernel.
+- **By hand only:** nothing in the results. The list of pairs where the method fails is a computation.

@@ -2,7 +2,7 @@
 
 **AI-assisted proof (Claude)**
 
-**Status:** a proof by hand plus computer checks. There is no Lean proof.
+**Status:** proved, with a complete Lean 4 proof, a proof by hand and computer checks.
 
 ## The conjecture
 
@@ -125,6 +125,10 @@ The conjecture has been open since 2014. I searched:
 
 The closest result is Gupta–Lather–Balaji 2026, which proves the connectivity of the sign sets but not monotonicity. Deshpande and Lather (arXiv:2609.04768, September 2026) still describe the tree case only through that connectivity result. I found no proof of the monotone Case (i)/(ii) statement.
 
-## Not done
+## Lean check
 
-- There is no Lean proof. It would need Perron–Frobenius theory and eigenvalue variational facts for symmetric matrices over ℝ in Mathlib. That is possible in principle but a much larger job.
+File: [NathPaul.lean](NathPaul.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean NathPaul.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole conjecture. `nath_paul` says that for a tree on at least two vertices every eigenvector of the largest eigenvalue of the distance Laplacian satisfies Case (i) or Case (ii), with the monotone paths and the uniqueness included. `not_both` says that the cases exclude each other.
+- **Assumed:** nothing beyond Mathlib. The Lean proof uses signs of quadratic forms in place of Perron values, so it does not need Lemma 2.
+- **By hand only:** nothing in the theorem.

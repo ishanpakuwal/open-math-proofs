@@ -1,6 +1,6 @@
-# Representation number of king graphs with at most fourteen rows
+# Representation number of king graphs with at most sixteen rows
 
-AI-assisted proof (Claude)
+**AI-assisted proof (Claude)**
 
 ## The question
 
@@ -74,3 +74,11 @@ Checked 2026-12-26:
 - The open-problem catalogue lists the question as open (checked 2026-10-08).
 - The DeepMind Lean formalization of the paper (google-deepmind/formal-papers-2026) covers only the paper's proved statements.
 - GitHub code search (including the large AI-proof repositories) and Zenodo found nothing on king graphs beyond four rows.
+
+## Lean check
+
+File: [KingGraphs.lean](KingGraphs.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean KingGraphs.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem. `king_repNumber` says that the king graph on an m × n board has representation number 3 whenever 3 ≤ min(m, n) ≤ 16. The certificates are checked in Lean's kernel.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorem.

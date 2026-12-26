@@ -65,3 +65,11 @@ Let u be the number of unmatched vertices in W. Then |W| ≤ u + 2 + 2 + c.
 Proved so far: r_M(C_5, C_t) = t + 1 for t ≥ 5, and r_M(C_6, C_t) = t + 1 for t ≥ 7.
 
 Next case: s = 7, where the bound is t + 2. The single low-degree vertex is replaced by a pair, so the extremal colouring needs |A| = 2. A proof would need a new idea: B minus *two* vertices must be Hamiltonian, and that does not come out of this argument directly.
+
+## Lean check
+
+File: [WildRamsey.lean](WildRamsey.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean WildRamsey.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem. `least6` and `rM_six` say that r_M(C_6, C_t) = t + 1 for every t ≥ 7. Both the lower and the upper bound are proved.
+- **Assumed:** nothing beyond Mathlib. The Chvátal–Erdős argument is proved in the file. The small cases, done above with a SAT solver, are proved again with decision trees that Lean's kernel checks.
+- **By hand only:** nothing in the theorem. The computed values for longer cycles are not proved.

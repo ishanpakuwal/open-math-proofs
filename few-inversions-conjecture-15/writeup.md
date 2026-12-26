@@ -89,7 +89,7 @@ The formula reproduces the paper's P_1, …, P_4 exactly, for example P_2 = −1
 ## What is checked, and how
 
 - **`check.py`** (output in `check_output.txt`). It computes I_n(k) exactly for n ≤ 80 and compares, for each i ≤ 15, the series (xⁱS_{−i} − S_0C^{−i})(1−x)ⁱ with the P_i of the theorem. All coefficients agree through about x^64 or beyond, and deg P_i = 3i − 2 in every case. This independently tests Steps 1–3.
-- **No Lean file.** Mathlib has no Lagrange inversion for formal power series, so a formal proof would be a large project. The proof uses only the pentagonal-number product, coefficient extraction, and the cited Lagrange inversion theorem.
+- **Lean.** Conjecture 15 is proved in full in `FewInversions.lean`; see the last section.
 
 ## Prior work and status
 
@@ -97,3 +97,11 @@ The formula reproduces the paper's P_1, …, P_4 exactly, for example P_2 = −1
 - google-deepmind/formal-papers-2023 has no entry for this paper.
 - The catalogue records the conjecture as open after a search on 11 October 2026.
 - The method here (Euler's product plus Lagrange inversion) is close to how such diagonal generating functions are usually handled. The paper itself derives S_0 differently. So this argument may be known to experts without having been written down for Conjecture 15.
+
+## Lean check
+
+File: [FewInversions.lean](FewInversions.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean FewInversions.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole conjecture. `conjecture_15` says that for every i ≥ 1 there is an integer polynomial P_i of degree exactly 3i − 2 with xⁱ S_{−i}(x) = S_0(x) C(x)^{−i} + P_i(x)/(1−x)ⁱ, and `S_coeff` ties the series S_{−i} to the actual inversion counts I_n(n+i).
+- **Assumed:** nothing beyond Mathlib. Lagrange inversion is not assumed: the Lean proof uses the recurrence I_n(k) = I_n(k−1) + I_{n−1}(k) − I_{n−1}(k−n) instead.
+- **By hand only:** the explicit formula for P_i in the write-up. Lean proves existence and the degree by a different route.

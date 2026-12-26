@@ -40,7 +40,15 @@ The parts T_j are disjoint, so Σ_j Q̄(T_j) ≤ 1. Hence some j has Q̄(T_j) �
 
 ## What is proved, what is checked, what stays open
 
-- **Proved:** the numerical part of the conjecture, for all N and k, by hand. It uses Tverberg's theorem and standard facts about rI-projections. There is no Lean proof.
+- **Proved:** the numerical part of the conjecture, for all N and k, by hand. It uses Tverberg's theorem and standard facts about rI-projections. It is also proved in full in Lean; see the last section.
 - **Checked numerically** (`check.py`, output in `check_output.txt`): 300 random families with k ∈ {1, 2}, N ≤ 7, and random reference measures. For each, the script finds a Tverberg partition by LP, computes Q̄, recomputes each P_j's projection independently, and confirms max_j D_E(P_j) ≥ log c. The smallest margin was 3.8·10⁻⁴. Separately, a numerical minimization of max_P D_E(P) over 1-dimensional families on 5 states found nothing below log 3, up to optimizer accuracy.
 - **Still open:** the second clause of Rauh's conjecture, that every dimension-optimal family *containing the uniform distribution* is a partition model, when k+1 does not divide N. The numerics show optimal families without the uniform distribution that are not partition models. For example, on 5 states with k = 1, a family with statistic (0, 0, 0.44, 1, 1) and reference weights (1, 1, 1.45, 0.49, 0.49) has maximal divergence about log 3.
 - **Possible earlier claim:** Zenodo record 24777358, "Minimax KL approximation and Rauh's Conjecture 5.4" by Z. He (2026, version 1.0). Zenodo removed it on 18 Dec 2026 as spam ("User was blocked"), and only a deletion notice remains, so its content cannot be read and priority is unsettled. No other answer was found: the 10m-u open problems catalog listed the problem as open on 5 Oct 2026, and GitHub code search found nothing.
+
+## Lean check
+
+File: [RauhDivergence.lean](RauhDivergence.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean RauhDivergence.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem. `main` says that for 0 ≤ k < N the least value of the largest divergence, over all k-dimensional exponential families on N states, is log ⌈N/(k+1)⌉, and that it is attained.
+- **Assumed:** nothing beyond Mathlib. Tverberg's theorem is proved in the file, not assumed.
+- **By hand only:** nothing in the theorem. The Lean proof compares divergences directly instead of using rI-projections.

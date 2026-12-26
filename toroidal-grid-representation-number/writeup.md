@@ -129,7 +129,7 @@ So every pair in W_n with odd n ≥ 27 behaves exactly like a pair in W_27, and 
 - It confirms the SAT words for 3 × 5, 3 × 6, 3 × 7 and 3 × 8, and the family W_n for every n from 7 to 60 (verify_output.txt; 58 checks, all True; the four-row checks are in verify4_output.txt). The proof needs only n = 7, 8, 9; the rest is a sanity check of the window argument.
 - family.py builds W_n for three rows. family4.py builds the four-row words (word for even n, word_odd for odd n).
 - check_words.py confirms the four-row family for every even n from 8 to 40 and every odd n from 9 to 61. It also confirms the SAT words for 4 × 6 and 4 × 7.
-- lean/TorusWords.lean is a self-contained Lean 4 file (core Lean 4.15, no Mathlib). Using `decide`, it checks that the explicit words for 3 × 5, 3 × 6, 3 × 7, 3 × 8, 4 × 6 and 4 × 7 are 3-uniform and represent the torus. A deliberately corrupted word is rejected. So the smallest counterexample, 3 × 5, is machine-checked. The infinite families are not formalized.
+- lean/TorusWords.lean is a self-contained Lean 4 file (core Lean 4.15, no Mathlib). Using `decide`, it checks that the explicit words for 3 × 5, 3 × 6, 3 × 7, 3 × 8, 4 × 6 and 4 × 7 are 3-uniform and represent the torus. A deliberately corrupted word is rejected. So the smallest counterexample, 3 × 5, is machine-checked. The infinite families are proved in ToroidalGrids.lean; see the last section.
 - A second check by Claude went through the window argument and found no gap; a separate checker confirmed W_n for n = 7 to 14 and the 3 × 5 word.
 
 ## Computed, not proved
@@ -145,4 +145,12 @@ No claim found as of 2026-12-26. Searches covered GitHub code search for the arX
 
 ## Files
 
-writeup.md, check_words.py, family.py, word_3x5.txt to word_3x8.txt, word_4x6.txt, word_4x7.txt, word_4x8.txt, word_5x6.txt, word_5x7.txt, word_6x6.txt, family4.py, verify_output.txt, verify4_output.txt, lean/TorusWords.lean
+writeup.md, check_words.py, family.py, word_3x5.txt to word_3x8.txt, word_4x6.txt, word_4x7.txt, word_4x8.txt, word_5x6.txt, word_5x7.txt, word_6x6.txt, family4.py, verify_output.txt, verify4_output.txt, ToroidalGrids.lean, lean/TorusWords.lean
+
+## Lean check
+
+File: [ToroidalGrids.lean](ToroidalGrids.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean ToroidalGrids.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** both theorems. `torus3` is R(C_3 □ C_n) = 3 for every n ≥ 3, `torus4` is R(C_4 □ C_n) = 3 for every n ≥ 6, and `conjecture_false` refutes the conjecture as stated in the paper.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the facts that 4 × 4, 4 × 5 and 5 × 5 need at least 4, which come from a SAT solver.

@@ -3,7 +3,7 @@
 **AI-assisted proof (Claude)**
 
 **Status.** Hand proof, found with AI assistance on 2026-12-25.
-Theorem 1 is fully checked in Lean 4 (`AlgebraicConnectivity.lean`), against the definitions and statement copied from google-deepmind/formal-conjectures. It has no `sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Theorem 2 is not formalized. It is a hand proof, plus a check on small graphs.
+Both theorems are fully checked in Lean 4 (`AlgebraicConnectivity.lean`), against the definitions and statement copied from google-deepmind/formal-conjectures. It has no `sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Details are in the last section.
 
 Theorem 1 is Conjecture 1 of Barrett, Evans, Hall and Kempton, *New conjectures on algebraic connectivity and the Laplacian spread of graphs*, [arXiv:2201.04225](https://arxiv.org/abs/2201.04225), listed as "research open" in formal-conjectures on 2026-12-25.
 
@@ -107,3 +107,11 @@ To recheck the Lean file: Lean 4.36.0 with Mathlib v4.36.0, then `lake env lean 
 ## Consequences stated in the source paper
 
 The authors show that Conjecture 1 implies the Laplacian spread inequality λ₂(G) + λ₂(Gᶜ) ≥ 1 and max{λ₂(G), λ₂(Gᶜ)} ≥ 2 − √2. Both were already known by other methods.
+
+## Lean check
+
+File: [AlgebraicConnectivity.lean](AlgebraicConnectivity.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean AlgebraicConnectivity.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** both theorems. `algebraic_connectivity_lower_bound` is Theorem 1. `equality_iff` is Theorem 2: for a connected graph with a vertex of eccentricity at least 3, equality holds exactly for the balanced double brooms, and then the far vertices are P ∪ Q.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorems.

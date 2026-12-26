@@ -50,8 +50,16 @@ This r × r relation matrix has determinant 2r·3^{r−1}, so |G| = 6r·3^{r−2
 
 ## Checks
 
-`check.gp` (PARI/GP) computes the Smith normal form of the reduced Laplacian of Γ(r,n) directly. It matches the formula for all 3 ≤ r, n ≤ 9 (49 cases; see `check_output.txt`). No Lean proof: Mathlib has no sandpile groups or Smith normal form over ℤ for this setting.
+`check.gp` (PARI/GP) computes the Smith normal form of the reduced Laplacian of Γ(r,n) directly. It matches the formula for all 3 ≤ r, n ≤ 9 (49 cases; see `check_output.txt`). The theorem is also proved in full in Lean; see the last section.
 
 ## Prior art
 
 No published proof was found (web, arXiv, GitHub code search, catalogue last checked 12 October 2026). A Zenodo record, "Critical groups of complete-graph tiles on a cyclic spine" (Z. He, 2026, record 25040136), has a title that matches this question. Zenodo removed it as spam on 2026-12-18 and its content can't be read, so it may contain an earlier proof. The thesis itself couldn't be read from here, so its partial results (for example, small r or n) were not checked.
+
+## Lean check
+
+File: [Sandpile.lean](Sandpile.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean Sandpile.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem, for all r, n ≥ 3. `conjecture` gives the isomorphism between (ℤ/n)^{r(n−2)−2} ⊕ ℤ/(2rn) and the sandpile group, defined as the torsion part of the cokernel of the integer Laplacian of the graph.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorem.

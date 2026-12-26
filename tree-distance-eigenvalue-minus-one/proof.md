@@ -79,9 +79,9 @@ By Step 3, every T ∈ T(4n+2) has dim K = 1, τ ⊥ K and F = −1. Since n −
 
 ## Verification
 
-- **Lean 4 (Mathlib v4.36.0):** [TreeMinusOne.lean](TreeMinusOne.lean). The final theorem is `TreeMinusOne.distance_minus_one_simple`, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`.
+- **Lean 4 (Mathlib v4.36.0):** [TreeMinusOne.lean](TreeMinusOne.lean). The final theorem is `TreeMinusOne.zhang_lin`, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`.
   - The family is defined inductively (`GoodD`), together with the adjacency matrix and the distance matrix. The new path's distances are d(i, aₖ) = d(i, v) + k + 1 and d(aₖ, aₗ) = |k − l|.
-  - Lean proves (G1), (G2) and the symmetries by induction, then Steps 1 to 4. The conclusion is that the solutions of Dx = −x form exactly a one-dimensional space over ℚ.
+  - Lean proves (G1), (G2) and the symmetries by induction, then Steps 1 to 4. The conclusion is that the solutions of Dx = −x form exactly a one-dimensional space over ℝ (`distance_minus_one_simple`).
   - The only modelling step is that these recursively defined matrices are the tree's adjacency and distance matrices. check.py confirms this against breadth-first distances on random trees.
 - **Numerics:**
   - [exhaustive.py](exhaustive.py) runs every tree of T(4n+2) up to 22 vertices, up to isomorphism: 1, 3, 15, 91 and 620 trees for 6, 10, 14, 18 and 22 vertices. In every case −1 has multiplicity 1.
@@ -97,3 +97,11 @@ The question has been open since December 2021. I found no answer:
 - A look at the papers that cite it and appear in the searches.
 
 I could not read the journal version of the paper, so I have not checked whether it changed the question. The Graham–Lovász identities (G1) and (G2) are classical (Graham and Lovász 1978; Bapat). The reduction of the multiplicity of −1 in D to the Laplacian eigenvalue 2 is routine given them. What is new here is the invariance under attaching a P₄ and its consequence for this family.
+
+## Lean check
+
+File: [TreeMinusOne.lean](TreeMinusOne.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean TreeMinusOne.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the whole theorem, for actual graphs. `Family` is the family T(2) ∪ T(6) ∪ ⋯ up to isomorphism, `family_isTree` says that its members are trees, and `zhang_lin` says that the eigenspace of −1 of the distance matrix (with Mathlib's graph distance) has dimension exactly 1.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** nothing in the theorem.

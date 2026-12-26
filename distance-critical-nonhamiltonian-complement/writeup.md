@@ -56,3 +56,11 @@ Writing s = |B| + |C|, we need |Q| = |A| > s. When Q is properly colourable with
 ## Prior art
 
 The thesis gives the range [12, 27]. The 10m-u open-problems catalogue lists the question as open (Q18). It notes that the 2025 Cooper–Tauscheck paper and later searches gave no resolution. The arXiv version of Cooper and Tauscheck, *Distance Critical Graphs* (arXiv 2405.09656), and its Lean formalization (google-deepmind/formal-papers-2024) do not discuss complements' Hamiltonicity. Two Zenodo records on distance-critical graphs (24664152 and 24800644, S. Schubr, Nov–Dec 2026) answer other questions from the paper's Section 6, not this one. No smaller example was found on the web, in GitHub code search, or among deleted Zenodo records (checked 2026-12-26).
+
+## Lean check
+
+File: [DistanceCritical.lean](DistanceCritical.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean DistanceCritical.lean` inside a Mathlib v4.36.0 checkout.
+
+- **Checked by Lean:** the example. `main` says that there is a distance-critical graph on 17 vertices whose complement is not Hamiltonian, with Mathlib's graph distance and Hamiltonicity.
+- **Assumed:** nothing beyond Mathlib.
+- **By hand only:** the general scheme behind the example, and the lower bound 12, which is from the thesis. The search for smaller examples is a computer search.

@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for twenty-two results on open questions and conjectures in graph theory, combinatorics and computational mathematics.
+Write-ups, Lean files and check scripts for thirty-two results on open questions and conjectures in graph theory, combinatorics, and computational and applied mathematics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -10,28 +10,38 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
-| 1 | [Wild-matching Ramsey numbers of cycles](#1-wild-matching-ramsey-numbers-of-cycles) | Two families of values determined | None | None found |
+| 1 | [Wild-matching Ramsey numbers of cycles](#1-wild-matching-ramsey-numbers-of-cycles) | Two families of values determined | Full result | None found |
 | 2 | [Subcubic spanning trees](#2-subcubic-spanning-trees-under-an-ore-type-condition) | Yes | Some steps only | None found |
-| 3 | [Algebraic connectivity bound](#3-algebraic-connectivity-and-far-apart-vertices) | Conjecture proved | Full conjecture | **Unsettled** |
-| 4 | [Cops and Attacking Robbers ratios](#4-cops-and-attacking-robbers-ratios) | Yes, in a stronger form | None | **Original question already claimed by others** |
+| 3 | [Algebraic connectivity bound](#3-algebraic-connectivity-and-far-apart-vertices) | Conjecture proved | Full result | **Unsettled** |
+| 4 | [Cops and Attacking Robbers ratios](#4-cops-and-attacking-robbers-ratios) | Yes, in a stronger form | Full result | **Original question already claimed by others** |
 | 5 | [Distance eigenvalue −1 of trees](#5-the-distance-eigenvalue-1-of-a-family-of-trees) | Yes | Full result | None found |
-| 6 | [Nath–Paul conjecture](#6-the-nathpaul-conjecture) | Conjecture proved | None | None found |
+| 6 | [Nath–Paul conjecture](#6-the-nathpaul-conjecture) | Conjecture proved | Full result | None found |
 | 7 | [Bapat's monotonicity conjectures](#7-bapats-monotonicity-conjectures) | Both disproved | Full counterexamples | None found |
-| 8 | [Adding an arc to a digraph](#8-adding-an-arc-to-a-digraph) | No (a small counterexample) | Counterexample checked | None found |
-| 9 | [Trees with few distinct level eigenvalues](#9-trees-with-few-distinct-level-eigenvalues) | Partial: 3 and 4 eigenvalues settled | Spectra of two special trees only | **One part already known** |
+| 8 | [Adding an arc to a digraph](#8-adding-an-arc-to-a-digraph) | No (a small counterexample) | Full counterexample | None found |
+| 9 | [Trees with few distinct level eigenvalues](#9-trees-with-few-distinct-level-eigenvalues) | Partial: 3 and 4 eigenvalues settled | Full result (3 and 4 eigenvalues) | **One part already known** |
 | 10 | [Two binary tree patterns](#10-two-binary-tree-patterns) | Yes, the counts are equal | Full result | **Unsettled** |
-| 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | None | None found |
-| 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | None | None found |
-| 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | None | **Unsettled** |
-| 14 | [Distance-critical graphs](#14-distance-critical-graphs) | Partial: a smaller example, exact minimum open | None | None found |
-| 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | None | None found |
-| 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | None | **Unsettled** |
-| 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | None | None found |
-| 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards whose shorter side is 3 to 16 | None | None found |
-| 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Six explicit counterexamples | None found |
-| 20 | [Counting king permutations](#20-counting-king-permutations) | Two counting questions answered | None | **Unsettled** |
-| 21 | [Billiard orbits in fat hooks](#21-billiard-orbits-in-fat-hooks) | Partial: a fast method, closed formulas in four cases | None | None found |
-| 22 | [Representation number of bishop graphs](#22-representation-number-of-bishop-graphs) | Partial: boards with four rows | None | None found |
+| 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | Full result | None found |
+| 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | Everything claimed | None found |
+| 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | Full result | **Unsettled** |
+| 14 | [Distance-critical graphs](#14-distance-critical-graphs) | Partial: a smaller example, exact minimum open | Example checked | None found |
+| 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | Reduction and algorithm; the term "NP-hard" is by hand | None found |
+| 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | Full numerical part | **Unsettled** |
+| 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | Full inequality | None found |
+| 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards whose shorter side is 3 to 16 | Everything claimed | None found |
+| 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Full result (3 and 4 rows) | None found |
+| 20 | [Counting king permutations](#20-counting-king-permutations) | Two counting questions answered | Full result | **Unsettled** |
+| 21 | [Billiard orbits in fat hooks](#21-billiard-orbits-in-fat-hooks) | Partial: a fast method, closed formulas in four cases | Everything claimed | None found |
+| 22 | [Representation number of bishop graphs](#22-representation-number-of-bishop-graphs) | Partial: boards with four rows | Everything claimed | None found |
+| 23 | [Fourier spectral method for advection](#23-fourier-spectral-method-for-advection) | Conjecture proved | Full result | None found |
+| 24 | [Positivity of three-stage Runge–Kutta methods](#24-positivity-of-three-stage-rungekutta-methods) | Conjecture proved | Full result | None found |
+| 25 | [Limit of a permutation-mixture permanent](#25-limit-of-a-permutation-mixture-permanent) | Conjecture proved | Full result | None found |
+| 26 | [Triangular ratio metric balls](#26-triangular-ratio-metric-balls) | Conjecture proved | Full result | None found |
+| 27 | [Consecutive patterns in cyclic permutations](#27-consecutive-patterns-in-cyclic-permutations) | One conjecture proved, one question answered | Full result | None found |
+| 28 | [Non-extendable crucial permutations](#28-non-extendable-crucial-permutations) | No others exist | Full result | None found |
+| 29 | [Equal splits in cross-fit likelihood ratio tests](#29-equal-splits-in-cross-fit-likelihood-ratio-tests) | Partial: conjecture false for small error levels | Everything claimed | None found |
+| 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | None found |
+| 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
+| 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
 
 ## The results
 
@@ -40,8 +50,8 @@ Folder: [wild-ramsey](wild-ramsey)
 
 - **Question.** Crawford, Dawkins, Heath, Henderschedt and Schwieder, *Wild-matching Ramsey numbers*, [arXiv:2612.40025](https://arxiv.org/abs/2612.40025) (2026). For cycles C_s and C_t with s ≥ 5 they give only a lower bound for the wild-matching Ramsey number r_M(C_s, C_t).
 - **Result.** r_M(C_5, C_t) = t + 1 for every t ≥ 5 ([proof](wild-ramsey/C5_vs_Ct.md)), and r_M(C_6, C_t) = t + 1 for every t ≥ 7 ([proof](wild-ramsey/C6_vs_Ct.md)). The lower bounds are theirs.
-- **How it is proved.** By hand for t ≥ 12 (C_5) and t ≥ 13 (C_6). The smaller cases rest on a SAT solver, so they depend on that computation.
-- **Lean.** None.
+- **How it is proved.** By hand for t ≥ 12 (C_5) and t ≥ 13 (C_6). The smaller cases were found with a SAT solver and are now also proved in Lean.
+- **Lean.** The full result is checked, including both bounds. The small cases, first found with a SAT solver, are proved again with decision trees that Lean checks itself.
 - **Earlier claims.** None found.
 
 ### 2. Subcubic spanning trees under an Ore-type condition
@@ -58,7 +68,7 @@ Folder: [algebraic-connectivity-eccentricity](algebraic-connectivity-eccentricit
 
 - **Question.** Barrett, Evans, Hall and Kempton, *New conjectures on algebraic connectivity and the Laplacian spread of graphs*, [arXiv:2201.04225](https://arxiv.org/abs/2201.04225) (2022), Conjecture 1. It gives a lower bound for the algebraic connectivity of a graph in terms of the number of vertices of eccentricity at least 3.
 - **Result.** The conjecture is true (Theorem 1). For connected graphs with at least one such vertex, the graphs attaining the bound are also described exactly (Theorem 2).
-- **Lean.** Theorem 1 is fully checked, using the definitions and statement from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures). Theorem 2 is a hand proof only.
+- **Lean.** Both theorems are fully checked, using the definitions and statement from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 - **Earlier claims. Priority is unsettled.** Zenodo record [25123330](https://zenodo.org/records/25123330) (Z. He, 2026), "Algebraic connectivity from eccentricity counts: a quadratic bound and balanced minimizers", has a title matching both theorems. Zenodo deleted it on 18 December 2026, marked as spam, before this proof was written. Its content could not be read, so we do not know whether it held a correct proof. [Gausz/behk-conjecture1](https://github.com/Gausz/behk-conjecture1) had earlier checked the bound by computer for n ≤ 12 and conjectured the equality case.
 
 ### 4. Cops and Attacking Robbers ratios
@@ -66,8 +76,8 @@ Folder: [cops-attacking-robbers-ratios](cops-attacking-robbers-ratios) · [Proof
 
 - **Question.** Brendle, Lacaze-Masmonteil and Ueckerdt, *The game of Cops and Attacking Robbers: when the cops need backup*, [arXiv:2612.35905](https://arxiv.org/abs/2612.35905) (2026), Question 7.3. Here c(G) is the usual cop number, and cc(G) is the cop number when the robber can attack. They ask whether the ratios cc(G)/c(G) are dense in [1, 2].
 - **Result.** A stronger, exact form: the ratios are exactly the rational numbers in [1, 2]. For all k ≥ 2 and 1 ≤ j ≤ k − 1 there is a connected graph with c = k and cc = k + j.
-- **Depends on.** The source paper's proof that its graphs have no 4-cycle, and its Theorem 3.8 for ratio 2.
-- **Lean.** None.
+- **Depends on.** The hand proof uses the source paper's proof that its graphs have no 4-cycle, and its Theorem 3.8 for ratio 2. The Lean proof does not depend on either.
+- **Lean.** The full result is checked, with both games defined from scratch and nothing taken from the source paper.
 - **Earlier claims.** The density question itself was **already answered** in two GitHub write-ups: `pranavbijwe/brendle-cops-attacking-robbers-dense-ratios` and `blakestone-x/math`. Neither claims exact values, and we found no earlier claim of the exact form.
 
 ### 5. The distance eigenvalue −1 of a family of trees
@@ -75,7 +85,7 @@ Folder: [tree-distance-eigenvalue-minus-one](tree-distance-eigenvalue-minus-one)
 
 - **Question.** Zhang and Lin, *Graphs with three distinct distance eigenvalues*, [arXiv:2112.10375](https://arxiv.org/abs/2112.10375) (2021), end of Section 4. The family T(4n+2) consists of the trees built from a single edge by repeatedly attaching a 4-vertex path by one of its ends. They ask whether −1 always has multiplicity one as an eigenvalue of the distance matrix.
 - **Result.** Yes, for every tree in the family.
-- **Lean.** The full result is checked, for matrices defined recursively. That these are the trees' adjacency and distance matrices is not proved in Lean. A script checks it on random trees.
+- **Lean.** The full result is checked, for the actual trees and their distance matrices.
 - **Earlier claims.** None found. The journal version of the paper was not read, so we have not confirmed that it leaves the question open.
 
 ### 6. The Nath–Paul conjecture
@@ -83,7 +93,7 @@ Folder: [nath-paul-distance-laplacian](nath-paul-distance-laplacian) · [Proof](
 
 - **Question.** Nath and Paul, *On the distance Laplacian spectra of graphs*, Linear Algebra Appl. 460 (2014) 97–110, in the precise form given by Bapat, [arXiv:1411.0210](https://arxiv.org/abs/1411.0210) (2014). They conjecture that for a tree, an eigenvector for the largest distance Laplacian eigenvalue has the same monotone structure as a Fiedler vector. Bapat proved it for paths.
 - **Result.** True for every tree on at least 3 vertices, and for every eigenvector of that eigenvalue.
-- **Lean.** None. This is a hand proof, supported by numerical checks on all trees with up to 15 vertices.
+- **Lean.** The full conjecture is checked. Numerical checks on all trees with up to 15 vertices agree.
 - **Earlier claims.** None found for the full statement. Gupta, Lather and Balaji (Arch. Math. 126 (2026) 483–491) proved a weaker connectivity property.
 
 ### 7. Bapat's monotonicity conjectures
@@ -100,7 +110,7 @@ Folder: [distance-laplacian-digraph-arc-addition](distance-laplacian-digraph-arc
 - **Question.** Hogben and Reinhart, *Spectra of variants of distance matrices of graphs and digraphs: a survey*, [arXiv:2103.00647](https://arxiv.org/abs/2103.00647) (2021), Question 8.12. Adding an edge to a graph never increases the spectral radius of its distance Laplacian. They ask whether the same holds for adding an arc to a digraph.
 - **Result.** No. This is a modest result: a single 4-vertex digraph where adding one arc raises the spectral radius from 8 to 7 + √3 ≈ 8.73.
 - **Conflict with the survey.** The survey says the answer is yes for digraphs with at most five vertices, citing earlier computer checks. Our exhaustive computation disagrees: 504 of the 7,440 possible arc additions on 4 labelled vertices increase the spectral radius. We do not know the reason for the difference.
-- **Lean.** The counterexample is checked. That the equations used for the distance matrices determine shortest-path distances is a standard fact, stated but not proved in Lean.
+- **Lean.** The full counterexample is checked, including that the matrices record the true shortest-path distances. The counts over all small digraphs are computations outside Lean.
 - **Earlier claims.** None found. The published journal version was not read, so the question may have been reworded or corrected there.
 
 ### 9. Trees with few distinct level eigenvalues
@@ -109,7 +119,7 @@ Folder: [level-matrix-distinct-eigenvalues](level-matrix-distinct-eigenvalues) �
 - **Question.** Dossou-Olory, *The level matrix of a tree and its spectrum*, [arXiv:2309.11194](https://arxiv.org/abs/2309.11194) (2023), Question 1. The level matrix of a rooted tree records the differences between the levels of its vertices. The paper asks for conditions on the number of distinct nonzero eigenvalues, and whether the rooted trees with exactly k distinct eigenvalues can be characterised for k > 3.
 - **Result.** A partial answer: complete lists of the rooted trees with exactly 3 and exactly 4 distinct level eigenvalues. Every nonzero level eigenvalue is also shown to have multiplicity at most 2. The question for general k stays open.
 - **How it is proved.** By hand, with some of the algebra (Gröbner bases) done by computer.
-- **Lean.** Only the spectra of two special trees, on 6 and 10 vertices. The classification itself is **not** checked in Lean.
+- **Lean.** Both classifications and the bound on multiplicities are fully checked, for actual trees.
 - **Earlier claims.** The paper also says that the rooted star is the only tree with exactly two distinct nonzero level eigenvalues, which is false. That was **already pointed out** in [google-deepmind/formal-papers-2023](https://github.com/google-deepmind/formal-papers-2023). No earlier classification was found.
 
 ### 10. Two binary tree patterns
@@ -126,7 +136,7 @@ Folder: [few-inversions-conjecture-15](few-inversions-conjecture-15) · [Write-u
 - **Question.** Claesson, Franklín and Steingrímsson, *Permutations with few inversions*, Electron. J. Combin. 30(4) (2023), P4.7, Conjecture 15. The conjecture is not in the arXiv version. Let I_n(k) be the number of permutations of n elements with k inversions. For each i ≥ 1, the conjecture relates the generating function of the numbers I_n(n+i) to that of the numbers I_n(n), up to a correction given by a polynomial of degree 3i − 2. The authors checked it for i ≤ 50.
 - **Result.** The conjecture is true for every i ≥ 1, with an explicit formula for the polynomial.
 - **How it is proved.** By hand, using Euler's product and the Lagrange inversion formula. A script compares the formula with exact counts for i ≤ 15.
-- **Lean.** None.
+- **Lean.** The full conjecture is checked, by a different route that does not use Lagrange inversion. The explicit formula for the polynomial is proved by hand only.
 - **Earlier claims.** None found. The method is close to standard techniques, so the argument may already be known to experts.
 
 ### 12. Bijections of p-element subsets
@@ -135,7 +145,7 @@ Folder: [p-subset-bijections-fixed-intersection](p-subset-bijections-fixed-inter
 - **Question.** Gruslys, *Degrees in oriented hypergraphs and sparse Ramsey theory*, [arXiv:1311.7082](https://arxiv.org/abs/1311.7082) (2013), Question 24, repeated in his Cambridge thesis (2018). Take all p-element subsets of an r-element set and permute them. For which r and p must some two distinct subsets keep the same intersection size? Gruslys proved that this holds when r is at least a large constant times p².
 - **Result.** A partial answer. It holds whenever r ≥ 3p − 1 (and, by taking complements, whenever r ≤ (3p + 1)/2), and for every r when p or r − p is at most 8. The range between these bounds is still open when both p and r − p are at least 9.
 - **How it is proved.** The bound r ≥ 3p − 1 is proved by hand. The remaining cases with p ≤ 8 are computer-assisted: a script finds a certificate for each one and verifies it in exact arithmetic.
-- **Lean.** None.
+- **Lean.** Everything claimed here is checked, including the certificates.
 - **Earlier claims.** None found.
 
 ### 13. Sandpile group of a cycle of cliques
@@ -145,7 +155,7 @@ Folder: [sandpile-cycle-of-cliques](sandpile-cycle-of-cliques) · [Write-up](san
 - **Result.** The conjecture is true for all r, n ≥ 3: the group is (ℤ/n)^(r(n−2)−2) ⊕ ℤ/(2rn).
 - **How it is proved.** By hand. Direct computation agrees with the formula for all r and n from 3 to 9.
 - **Source not read.** The thesis could not be opened, so the wording of the conjecture comes from a catalogue of open problems, and any partial results in the thesis were not checked.
-- **Lean.** None.
+- **Lean.** The full theorem is checked, for all r, n ≥ 3.
 - **Earlier claims. Priority is unsettled.** Zenodo record 25040136 (Z. He, 2026), "Critical groups of complete-graph tiles on a cyclic spine", has a title matching this question. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
 
 ### 14. Distance-critical graphs
@@ -154,7 +164,7 @@ Folder: [distance-critical-nonhamiltonian-complement](distance-critical-nonhamil
 - **Question.** Tauscheck, *Generalizations of the Graham–Pollak Tree Theorem*, PhD thesis, University of South Carolina (2024), Question 6.5. A connected graph is distance-critical if deleting any vertex changes the distance between some two of the remaining vertices. What is the smallest distance-critical graph whose complement has no Hamiltonian cycle? The thesis shows that the answer is between 12 and 27 vertices.
 - **Result.** A partial answer: an explicit example with 17 vertices, so the smallest one has between 12 and 17. The exact minimum is still open.
 - **How it is proved.** By hand, and a script confirms both properties of the graph. A separate computer search found no example on 13 or 14 vertices of one particular kind (diameter 2, with a clique on more than half the vertices). That does not rule out other small examples.
-- **Lean.** None.
+- **Lean.** The 17-vertex example is checked. The lower bound of 12 comes from the thesis, and the search for smaller examples is a computation.
 - **Earlier claims.** None found.
 
 ### 15. Scheduling with k rejections
@@ -163,7 +173,7 @@ Folder: [k-rejection-scheduling-np-hardness](k-rejection-scheduling-np-hardness)
 - **Question.** Yang, *Solutions to sequencing and bargaining games*, PhD thesis, University of Twente (2021), Conjecture 3.1. Jobs run on one machine, exactly k of them must be rejected, and rejecting a job costs an amount proportional to its weight. The conjecture says that finding the cheapest schedule is weakly NP-hard, and says the same of a second problem, with a "0-1 learning function".
 - **Result.** The k-rejection half is true: the problem is NP-hard, and it can be solved in pseudo-polynomial time. The learning-function half is still open.
 - **How it is proved.** By hand, with a reduction from the Partition problem. A script confirms the reduction in exact arithmetic on 40 small instances.
-- **Lean.** None.
+- **Lean.** The reduction is checked, together with the size of its numbers and the correctness of the pseudo-polynomial algorithm. The last step, from there to the words "weakly NP-hard", is by hand: it uses the known fact that Partition is NP-hard, and Mathlib has no theory of NP-hardness.
 - **Earlier claims.** None found.
 
 ### 16. Worst-case divergence from exponential families
@@ -172,7 +182,7 @@ Folder: [rauh-exponential-family-divergence](rauh-exponential-family-divergence)
 - **Question.** Rauh, *Optimally approximating exponential families*, Kybernetika 49(2) (2013), Conjecture 5.4 (Conjecture 29 in [arXiv:1111.0483](https://arxiv.org/abs/1111.0483)). How well can a k-dimensional exponential family approximate every probability distribution on N states? The conjecture gives the smallest possible worst-case divergence as log⌈N/(k+1)⌉, and also describes certain families that attain it.
 - **Result.** The numerical part is true: the value is log⌈N/(k+1)⌉ for all 0 ≤ k < N. The second part, on which families attain it, is still open.
 - **How it is proved.** By hand, using Tverberg's theorem. A numerical check on 300 random families agrees.
-- **Lean.** None.
+- **Lean.** The full numerical part is checked, including Tverberg's theorem.
 - **Earlier claims. Priority is unsettled.** Zenodo record 24777358 (Z. He, 2026), "Minimax KL approximation and Rauh's Conjecture 5.4", names this conjecture in its title. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
 
 ### 17. A beta-function inequality
@@ -181,7 +191,7 @@ Folder: [ppr-beta-inequality](ppr-beta-inequality) · [Write-up](ppr-beta-inequa
 - **Question.** Jain et al., *PAC Mode Estimation using PPR Martingale Confidence Sequences*, AISTATS 2022, [arXiv:2109.05047](https://arxiv.org/abs/2109.05047), Appendix C.2. The authors compare two stopping rules for finding the most common outcome of a random source. Their claim that one never stops later than the other rests on an inequality between beta functions, which they checked by computer for values up to 200 and conjectured in general.
 - **Result.** The inequality is true in general, and strict. Together with the authors' own reduction, which was read but not rechecked in detail, this completes their comparison.
 - **How it is proved.** By hand. A high-precision numerical check of 63,180 cases agrees.
-- **Lean.** None.
+- **Lean.** The full inequality is checked. The authors' reduction from their stopping rules to this inequality is not.
 - **Earlier claims.** None found.
 
 ### 18. Representation number of king graphs
@@ -190,7 +200,7 @@ Folder: [king-graph-representation-number](king-graph-representation-number) · 
 - **Question.** Kitaev and Pyatkin, *On the representation number of chessboard graphs*, Acta Informatica (2026), [arXiv:2609.22311](https://arxiv.org/abs/2609.22311). In the king graph, the squares of an m × n board are joined when a chess king can move between them. The representation number is the smallest k for which the graph can be encoded by a word using every vertex exactly k times, with two vertices alternating exactly when they are joined. The authors proved that it is 3 for boards with 3 or 4 rows, and left larger boards open.
 - **Result.** A partial answer: it is 3 for every board whose shorter side is between 3 and 16, whatever the longer side. Boards with both sides at least 17 are still open.
 - **How it is proved.** Computer-assisted. A hand proof shows that one finite certificate for a given number of rows is enough for every length. The case of 15 rows follows from 16 by removing a row. The certificates were found with a SAT solver, are included here, and are checked by a separate script. The lower bound is the authors'.
-- **Lean.** None.
+- **Lean.** The full theorem for shorter sides 3 to 16 is checked, including the certificates.
 - **Earlier claims.** None found.
 
 ### 19. Representation number of toroidal grids
@@ -199,7 +209,7 @@ Folder: [toroidal-grid-representation-number](toroidal-grid-representation-numbe
 - **Question.** Alshammari, Kitaev and Pyatkin, [arXiv:2507.16469](https://arxiv.org/abs/2507.16469) (2025), Conjecture 1. A toroidal grid is an m × n grid whose opposite edges are joined up. The conjecture says that its representation number (defined under result 18) is at least 4 whenever m, n ≥ 3 and m + n ≥ 8.
 - **Result.** The conjecture is false. The representation number is 3 for every grid with 3 rows, and for every grid with 4 rows and at least 6 columns. The smallest counterexample is 3 × 5. The general case with both sides at least 5 is open, although the conjecture also fails for 5 × 6, 5 × 7 and 6 × 6.
 - **How it is proved.** Explicit words that repeat a fixed block, with a hand proof that checking finitely many lengths is enough, and a computer check of those lengths. The lower bound of 3 was already known.
-- **Lean.** Six explicit counterexamples are checked: 3 × 5, 3 × 6, 3 × 7, 3 × 8, 4 × 6 and 4 × 7. The infinite families are not.
+- **Lean.** Both infinite families and the failure of the conjecture are fully checked. That the 4 × 4, 4 × 5 and 5 × 5 grids need at least 4 rests on a SAT solver, not on Lean.
 - **Earlier claims.** None found.
 
 ### 20. Counting king permutations
@@ -208,7 +218,7 @@ Folder: [king-permutations-321-baxter](king-permutations-321-baxter) · [Write-u
 - **Question.** Li and Kitaev, *King permutations and partially ordered patterns*, Integers (2026), paper A59. A king permutation has no two neighbouring entries that are consecutive numbers. The authors ask for the number of king permutations that avoid the pattern 321 (equivalently 123), and for the number that are Baxter permutations.
 - **Result.** An explicit generating function for each of the two counts.
 - **How it is proved.** By hand, with inclusion and exclusion over runs of consecutive entries. Direct counts agree up to length 24 for the first question and length 12 for the second.
-- **Lean.** None.
+- **Lean.** Both theorems are fully checked, for the actual counts of permutations.
 - **Earlier claims. Priority is unsettled.** Zenodo record 24700481 (Z. He), "Marked bonds and exact enumeration of four classes of king permutations", has a title that suggests the same method. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
 
 ### 21. Billiard orbits in fat hooks
@@ -217,7 +227,7 @@ Folder: [fat-hook-billiard-orbits](fat-hook-billiard-orbits) · [Write-up](fat-h
 - **Question.** Hemmer, *Billiard orbits in Young diagrams*, [arXiv:2609.16533](https://arxiv.org/abs/2609.16533) (2026), Problem 7.3. A ball travels diagonally inside a "fat hook", an L-shaped region made of m rows of length a above n rows of length b. Is there an explicit formula for the number of closed paths?
 - **Result.** A partial answer. The number of paths equals the number of cycles of a simple explicit permutation of m + n points, so it can be computed in about m + n steps however long the rows are. This gives closed formulas in four families of cases. A closed formula for the remaining cases is still open.
 - **How it is proved.** By hand, by cutting the region along a line and unfolding the paths. A script confirms the results on 27,840 fat hooks, using Hemmer's own formula for comparison.
-- **Lean.** None.
+- **Lean.** The reduction to a permutation and the four closed formulas are fully checked.
 - **Earlier claims.** None found.
 
 ### 22. Representation number of bishop graphs
@@ -226,33 +236,116 @@ Folder: [bishop-graph-representation-number](bishop-graph-representation-number)
 - **Question.** Kitaev and Pyatkin, [arXiv:2609.22311](https://arxiv.org/abs/2609.22311) (2026), the same paper as result 18. In the bishop graph, two squares are joined when they lie on a common diagonal. The authors left its representation number open for boards with at least 4 rows and 4 columns.
 - **Result.** A partial answer: it is 3 for every board with four rows and at least four columns. Larger boards are still open in general.
 - **How it is proved.** Computer-assisted, with the method of result 18: one finite certificate, found with a SAT solver and checked by a separate script, covers every length. The lower bound is the authors'.
-- **Lean.** None.
+- **Lean.** The full theorem for four rows is checked, including the certificate.
 - **Earlier claims.** None found for this result. An earlier GitHub write-up (RyGuy108/conjecture-lab, December 2026) gives general bounds, which for four rows leave the value open.
+
+### 23. Fourier spectral method for advection
+Folder: [spectral-theta-method-positivity](spectral-theta-method-positivity) · [Write-up](spectral-theta-method-positivity/writeup.md)
+
+- **Question.** Hadjimichael, Ketcheson and Lóczi, *Positivity preservation of implicit discretizations of the advection equation*, [arXiv:2105.07403](https://arxiv.org/abs/2105.07403) (2021), Section 4.2. The advection equation, which describes something being carried along at constant speed, is solved on a periodic grid with the Fourier spectral method in space and a θ-method in time. The authors conjecture that when the number of grid points is even, the scheme can always turn nonnegative data negative.
+- **Result.** The conjecture is true for every even number of grid points from 4 up, every time step and every θ from 0 to 1. The paper's companion conjecture about finite-difference schemes is not covered.
+- **How it is proved.** By hand. One entry of the scheme's matrix is written as an integral, and its sign follows from the location of the Gibbs maximum of a sine sum. Numerical checks on 1,160 random cases agree.
+- **Lean.** The full result is checked, starting from the matrices of the method.
+- **Earlier claims.** None found.
+
+### 24. Positivity of three-stage Runge–Kutta methods
+Folder: [erk33-positivity-step-size](erk33-positivity-step-size) · [Write-up](erk33-positivity-step-size/writeup.md)
+
+- **Question.** Fekete, Ketcheson and Lóczi, *Positivity for convective semi-discretizations*, [arXiv:1610.00228](https://arxiv.org/abs/1610.00228), J. Sci. Comput. 74 (2018), Conjecture 1. Which three-stage, third-order explicit Runge–Kutta methods keep solutions nonnegative for the largest possible step size (coefficient 1)? The authors conjecture that all the methods in an explicit bow-tie-shaped region of parameters do, and proved it for one of them.
+- **Result.** The conjecture is true. Together with the authors' necessary conditions, this describes exactly which methods in the generic family have coefficient 1.
+- **How it is proved.** A short hand argument reduces the question to 37 explicit rational functions, whose signs a script certifies in exact arithmetic.
+- **Lean.** The full result is checked, including the exact description.
+- **Earlier claims.** None found. The published journal version was not read, so a later proof there is possible.
+
+### 25. Limit of a permutation-mixture permanent
+Folder: [permutation-mixture-permanent-limit](permutation-mixture-permanent-limit) · [Write-up](permutation-mixture-permanent-limit/writeup.md)
+
+- **Question.** Liang and Han, *Sharp mean-field analysis of permutation mixtures and permutation-invariant decisions*, [arXiv:2509.12584](https://arxiv.org/abs/2509.12584) (2025), Remark 2.7. Each entry of a doubly stochastic matrix with positive entries is spread over an m × m block. The authors prove a lower bound for the limit of the suitably scaled permanent as m grows, and conjecture that it is the exact limit.
+- **Result.** The conjecture is true. The same formula, with singular values in place of eigenvalues, also holds for matrices that are not symmetric.
+- **How it is proved.** By hand. The permanent is rewritten as the probability that a random walk is at one point, and a local limit theorem gives its size. Numerical checks agree.
+- **Lean.** The full result is checked, with the limit theorem proved rather than assumed.
+- **Earlier claims.** None found.
+
+### 26. Triangular ratio metric balls
+Folder: [triangular-ratio-ball-inclusion](triangular-ratio-ball-inclusion) · [Write-up](triangular-ratio-ball-inclusion/writeup.md)
+
+- **Question.** Rainio, *Inclusion properties of the triangular ratio metric balls*, Bull. Iranian Math. Soc. 49 (2023), [arXiv:2207.01495](https://arxiv.org/abs/2207.01495), Conjecture 5.5. Inside the unit ball, distances can be measured with the triangular ratio metric or with the hyperbolic metric. The conjecture gives the largest hyperbolic ball inside a triangular ratio ball with the same centre, and the smallest one around it.
+- **Result.** The conjecture is true, in every dimension.
+- **How it is proved.** By hand, with elementary inequalities and a Möbius map of the ball. Numerical checks agree.
+- **Lean.** The full conjecture is checked, including that the radii cannot be improved.
+- **Earlier claims.** None found.
+
+### 27. Consecutive patterns in cyclic permutations
+Folder: [cyclic-consecutive-pattern-avoidability](cyclic-consecutive-pattern-avoidability) · [Write-up](cyclic-consecutive-pattern-avoidability/writeup.md)
+
+- **Question.** Li, *Vincular pattern avoidance on cyclic permutations*, [arXiv:2107.12353](https://arxiv.org/abs/2107.12353), Enumerative Combinatorics and Applications 2:4 (2022), Conjecture 6.3 and Question 7.3. A set of patterns of length k is unavoidable if every long enough cyclic permutation contains one of them in consecutive positions. How small can such a set be? And do all the largest avoidable sets have the one form found in the paper?
+- **Result.** The smallest unavoidable set has (k − 1)! patterns, as conjectured. For every k ≥ 4 there are also largest avoidable sets of another form.
+- **How it is proved.** By hand. The first part takes a few lines from a result in the paper. The second uses an explicit family of permutations, which a script confirms for k from 4 to 12.
+- **Lean.** Both results are fully checked.
+- **Earlier claims.** None found.
+
+### 28. Non-extendable crucial permutations
+Folder: [crucial-permutations-non-extendable](crucial-permutations-non-extendable) · [Write-up](crucial-permutations-non-extendable/writeup.md)
+
+- **Question.** Avgustinovich, Kitaev and Taranenko, *On five types of crucial permutations with respect to monotone patterns*, Electron. J. Combin. 30(1) (2023), P1.40, [arXiv:2206.12499](https://arxiv.org/abs/2206.12499), Problem 6. A crucial permutation avoids an increasing pattern of length k and a decreasing pattern of length ℓ, but stops avoiding them when extended at certain sides. It is non-extendable if no insertion anywhere gives another one of the same type. Are there any besides those of the maximal length (k−1)(ℓ−1)?
+- **Result.** No, for each of the five types. This is a modest result, since most of the work is in an earlier theorem.
+- **How it is proved.** By hand. A short lemma reduces the question to a theorem of Damásdi, Keszegh, Malec, Tompkins, Wang and Zamora (European J. Combin. 95 (2021)). Computer enumeration of small cases agrees.
+- **Lean.** The full result is checked, including the theorem it relies on.
+- **Earlier claims.** None found.
+
+### 29. Equal splits in cross-fit likelihood ratio tests
+Folder: [crossfit-lrt-split-counterexample](crossfit-lrt-split-counterexample) · [Write-up](crossfit-lrt-split-counterexample/writeup.md)
+
+- **Question.** Dunn, Ramdas, Balakrishnan and Wasserman, *Gaussian universal likelihood ratio testing*, Biometrika 110(2) (2023), [arXiv:2104.14676](https://arxiv.org/abs/2104.14676), Section 3.1. The cross-fit method splits normally distributed data into two parts to build a confidence set for the mean. The authors conjecture that splitting the data in half gives the smallest expected squared diameter.
+- **Result.** A partial answer. The conjecture is false in every dimension and for every even sample size of at least 4, once the error level α is small enough: any fixed unequal split then does better. For moderate α, including the value 0.1 used in the paper's simulations, the question is still open.
+- **How it is proved.** By hand, by comparing the confidence sets with intersections of balls. Numerical computations suggest that unequal splits already win at α = 0.01 in dimensions 1 and 2.
+- **Lean.** The failure for small α is fully checked, starting from the statistical model. The sharper explicit condition in dimension 1 is by hand, and the numerical values are computations.
+- **Earlier claims.** None found. The published version was not read. The latest arXiv version still states the conjecture.
+
+### 30. Symmetries of the Gauss–Kuzmin measure
+Folder: [gauss-kuzmin-symmetry-density](gauss-kuzmin-symmetry-density) · [Write-up](gauss-kuzmin-symmetry-density/writeup.md)
+
+- **Question.** Singh, Zhang and Hildebrand, *An Elementary Characterization of the Gauss–Kuzmin Measure in the Theory of Continued Fractions*, Integers 25 (2025), [arXiv:2511.01992](https://arxiv.org/abs/2511.01992), Conjectures 4 to 6. The Gauss–Kuzmin measure gives the frequency of each string of continued fraction digits. Reversing a string never changes its frequency. The authors conjecture that strings where some other rearrangement keeps the frequency become vanishingly rare.
+- **Result.** A partial answer. Conjectures 4, 5(i) and 6 are true, with a proportion of order at most 1/N among strings with digits up to N. Conjecture 5(ii), on the exact growth rate for four digits, is still open.
+- **How it is proved.** By hand. Each rearrangement gives a nonzero polynomial equation, and such an equation has few solutions. A script reproduces the paper's counts.
+- **Lean.** All three conjectures are fully checked, with a slightly weaker constant.
+- **Earlier claims.** None found.
+
+### 31. Replacer invaders on regular graphs
+Folder: [replacer-fixation-baseline-counterexample](replacer-fixation-baseline-counterexample) · [Write-up](replacer-fixation-baseline-counterexample/writeup.md)
+
+- **Question.** Pecho, Svoboda, Kopfová, Tkadlec and Chatterjee, *Replacers and their evolutionary stability in the Moran process on graphs*, [arXiv:2608.06552](https://arxiv.org/abs/2608.06552) (2026), Discussion. In this model of evolution, invaders of fitness r always replace a neighbour of the other type. The authors prove that their chance of taking over is below a standard baseline when r = 1 and when r ≥ 2, and ask whether this holds for every r.
+- **Result.** A partial answer: no, not for small r. On the triangular prism, a graph with 6 vertices, the invaders beat the baseline for every r up to 1/150. The range 1 < r < 2 is still open.
+- **How it is proved.** By an exact computation on the prism, with a hand argument for the limit of small r. The paper already notes a related failure on a graph that is not regular.
+- **Lean.** The prism counterexample is fully checked, with the exact range of r. The remarks on other graphs are computations.
+- **Earlier claims.** None found.
+
+### 32. Irreducible bicrucial permutations
+Folder: [irreducible-bicrucial-lengths](irreducible-bicrucial-lengths) · [Write-up](irreducible-bicrucial-lengths/writeup.md)
+
+- **Question.** Avgustinovich, Kitaev and Taranenko, [arXiv:2206.12499](https://arxiv.org/abs/2206.12499) (2023), the same paper as result 28, Problem 2. A bicrucial permutation is irreducible if deleting any one entry never leaves a bicrucial one. For k > ℓ, do these exist only in the lengths k + 2ℓ − 5 and 2k + ℓ − 5?
+- **Result.** A partial answer: no, other lengths occur. For (k, ℓ) = (5, 4), where the two lengths are 8 and 9, the permutation 6 10 4 7 8 9 1 2 3 5 of length 10 is an example. Which lengths occur in general is still open.
+- **How it is proved.** By an explicit example. Most of it can be checked by hand, and irreducibility is checked by computer.
+- **Lean.** The example is fully checked. The tables of counts are computations.
+- **Earlier claims.** None found.
 
 ## Rerunning the checks
 
-**Lean.** The files need [Mathlib](https://github.com/leanprover-community/mathlib4) at the matching tag:
+**Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
 
-| File | Lean and Mathlib version |
-|---|---|
-| `algebraic-connectivity-eccentricity/AlgebraicConnectivity.lean` | v4.36.0 |
-| `tree-distance-eigenvalue-minus-one/TreeMinusOne.lean` | v4.36.0 |
-| `bapat-monotone-laplacian-conjectures/BapatCounterexample.lean` | v4.36.0 |
-| `distance-laplacian-digraph-arc-addition/DLDigraph.lean` | v4.36.0 |
-| `level-matrix-distinct-eigenvalues/LevelSpectrum.lean` | v4.36.0 |
-| `binary-tree-patterns-wilf-equivalence/TreePatterns.lean` | v4.36.0 |
-| `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` | v4.38.0-rc2 |
+- `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
+- `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. `toroidal-grid-representation-number/lean/TorusWords.lean` does not need Mathlib: run `lean TorusWords.lean` (checked with v4.36.0). None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
+In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean versions.** Results 1, 4, 6, 11 to 18 and 20 to 22 have no Lean proof yet, and results 2, 9 and 19 are only partly covered.
+- **Lean proofs.** Result 2 is the only one whose main theorem is not yet proved in Lean. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
