@@ -594,7 +594,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proof of result 33 takes one published theorem as a hypothesis. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proofs of results 33 and 56 each take one published theorem as a hypothesis. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
