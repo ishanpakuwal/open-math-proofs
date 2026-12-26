@@ -1,0 +1,3 @@
+n 17 connected True diameter 2 clique 9
+non-critical vertices: []
+complement Hamiltonian: False

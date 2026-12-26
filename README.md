@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for thirteen results on open questions and conjectures in graph theory and combinatorics.
+Write-ups, Lean files and check scripts for fourteen results on open questions and conjectures in graph theory and combinatorics.
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -23,6 +23,7 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | None | None found |
 | 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | None | None found |
 | 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | None | **Unsettled** |
+| 14 | [Distance-critical graphs](#14-distance-critical-graphs) | Partial: a smaller example, exact minimum open | None | None found |
 
 ## The results
 
@@ -139,6 +140,15 @@ Folder: [sandpile-cycle-of-cliques](sandpile-cycle-of-cliques) · [Write-up](san
 - **Lean.** None.
 - **Earlier claims. Priority is unsettled.** Zenodo record 25040136 (Z. He, 2026), "Critical groups of complete-graph tiles on a cyclic spine", has a title matching this question. Zenodo removed it on 18 December 2026 as spam, before this proof was written. Its content could not be read, so we do not know whether it held a proof.
 
+### 14. Distance-critical graphs
+Folder: [distance-critical-nonhamiltonian-complement](distance-critical-nonhamiltonian-complement) · [Write-up](distance-critical-nonhamiltonian-complement/writeup.md)
+
+- **Question.** Tauscheck, *Generalizations of the Graham–Pollak Tree Theorem*, PhD thesis, University of South Carolina (2024), Question 6.5. A connected graph is distance-critical if deleting any vertex changes the distance between some two of the remaining vertices. What is the smallest distance-critical graph whose complement has no Hamiltonian cycle? The thesis shows that the answer is between 12 and 27 vertices.
+- **Result.** A partial answer: an explicit example with 17 vertices, so the smallest one has between 12 and 17. The exact minimum is still open.
+- **How it is proved.** By hand, and a script confirms both properties of the graph. A separate computer search found no example on 13 or 14 vertices of one particular kind (diameter 2, with a clique on more than half the vertices). That does not rule out other small examples.
+- **Lean.** None.
+- **Earlier claims.** None found.
+
 ## Rerunning the checks
 
 **Lean.** The files need [Mathlib](https://github.com/leanprover-community/mathlib4) at the matching tag:
@@ -155,14 +165,14 @@ Folder: [sandpile-cycle-of-cliques](sandpile-cycle-of-cliques) · [Write-up](san
 
 In a Mathlib checkout at that tag, run `lake exe cache get`, then `lake env lean <path to file>`. None of the files uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Python.** Install the packages with `pip install numpy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy networkx sympy mpmath python-sat`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean versions.** Results 1, 4, 6, 11, 12 and 13 have no Lean proof yet, and results 2 and 9 are only partly covered.
+- **Lean versions.** Results 1, 4, 6, 11, 12, 13 and 14 have no Lean proof yet, and results 2 and 9 are only partly covered.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
