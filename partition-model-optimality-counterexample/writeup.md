@@ -37,7 +37,7 @@ with E[Σ p_j log p_j] = ψ(2) − ψ(4) = −5/6, because ∫_c p_j dA = area(c
 
 *Part 2 (small a), certify_small_a.py.* Let R_i = {p_i is the largest coordinate} and use the fixed member q⁽ⁱ⁾ = q_t with t = e^{−L}, 1, e^{L} on R_1, R_2, R_3. By exchangeability, E[1_{R_i} p_i] = μ/3 and E[1_{R_i} p_j] = (1 − μ)/6 for j ≠ i, where μ = E[max_j p_j]. Since −log q ≥ 0, μ ≤ 1 and μ ≥ E[Σ p_j²] = (a+1)/(3a+1) (because max_j p_j ≥ Σ p_j²), we get
 
-  ⟨D(p‖E_M)⟩ ≤ ψ(a+1) − ψ(3a+1) − (1/3) Σ_i log q⁽ⁱ⁾_i − ((1 − μ_lo)/6) Σ_{i≠j} log q⁽ⁱ⁾_j,  μ_lo = (a+1)/(3a+1).
+  ⟨D(p‖E\_M)⟩ ≤ ψ(a+1) − ψ(3a+1) − (1/3) Σ\_i log q⁽ⁱ⁾\_i − ((1 − μ\_lo)/6) Σ\_{i≠j} log q⁽ⁱ⁾\_j,  μ\_lo = (a+1)/(3a+1).
 
 This is evaluated in interval arithmetic for (a, M, L) = (0.05, 6.4, 3.85) and (0.01, 33, 7).
 
