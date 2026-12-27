@@ -8,10 +8,12 @@ The prior-art searches were done from 25 to 27 December 2026. They can miss thin
 
 ## Overview
 
+In the "Lean coverage" column, **not complete** means that part of the main answer is proved by hand only or rests on a published theorem that Lean takes as given.
+
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
 | 1 | [Wild-matching Ramsey numbers of cycles](#1-wild-matching-ramsey-numbers-of-cycles) | Two families of values determined | Full result | **Claimed earlier by others** |
-| 2 | [Subcubic spanning trees](#2-subcubic-spanning-trees-under-an-ore-type-condition) | Yes | Some steps only | **Claimed earlier by others** |
+| 2 | [Subcubic spanning trees](#2-subcubic-spanning-trees-under-an-ore-type-condition) | Yes | **Not complete:** some steps only | **Claimed earlier by others** |
 | 3 | [Algebraic connectivity bound](#3-algebraic-connectivity-and-far-apart-vertices) | Conjecture proved | Full result | **Claimed earlier by others** |
 | 4 | [Cops and Attacking Robbers ratios](#4-cops-and-attacking-robbers-ratios) | Yes, in a stronger form | Full result | **Original question already claimed by others** |
 | 5 | [Distance eigenvalue −1 of trees](#5-the-distance-eigenvalue-1-of-a-family-of-trees) | Yes | Full result | None found |
@@ -20,15 +22,15 @@ The prior-art searches were done from 25 to 27 December 2026. They can miss thin
 | 8 | [Adding an arc to a digraph](#8-adding-an-arc-to-a-digraph) | No (a small counterexample) | Full counterexample | None found |
 | 9 | [Trees with few distinct level eigenvalues](#9-trees-with-few-distinct-level-eigenvalues) | Partial: 3 and 4 eigenvalues settled | Full result (3 and 4 eigenvalues) | **One part already known** |
 | 10 | [Two binary tree patterns](#10-two-binary-tree-patterns) | Yes, the counts are equal | Full result | **Claimed earlier by others** |
-| 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | Full result | **Claimed earlier by others** |
+| 11 | [Permutations with few inversions](#11-permutations-with-few-inversions) | Conjecture proved | Full conjecture; an explicit formula by hand | **Claimed earlier by others** |
 | 12 | [Bijections of p-element subsets](#12-bijections-of-p-element-subsets) | Partial: a middle range stays open | Everything claimed | None found |
 | 13 | [Sandpile group of a cycle of cliques](#13-sandpile-group-of-a-cycle-of-cliques) | Conjecture proved | Full result | **Claimed earlier by others** |
 | 14 | [Distance-critical graphs](#14-distance-critical-graphs) | Partial: a smaller example, exact minimum open | Example checked | None found |
-| 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | Reduction and algorithm; the term "NP-hard" is by hand | None found |
+| 15 | [Scheduling with k rejections](#15-scheduling-with-k-rejections) | One half of a conjecture proved | **Not complete:** reduction and algorithm; the step to "NP-hard" by hand | None found |
 | 16 | [Worst-case divergence from exponential families](#16-worst-case-divergence-from-exponential-families) | Numerical part of a conjecture proved | Full numerical part | **Claimed earlier by others** |
-| 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | Full inequality | **Claimed earlier by others** |
+| 17 | [A beta-function inequality](#17-a-beta-function-inequality) | Conjecture proved | Full inequality; not the authors' reduction to it | **Claimed earlier by others** |
 | 18 | [Representation number of king graphs](#18-representation-number-of-king-graphs) | Partial: boards whose shorter side is 3 to 16 | Everything claimed | None found |
-| 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Full result (3 and 4 rows) | None found |
+| 19 | [Representation number of toroidal grids](#19-representation-number-of-toroidal-grids) | Conjecture disproved | Disproof and both families; three small grids by SAT solver | None found |
 | 20 | [Counting king permutations](#20-counting-king-permutations) | Two counting questions answered | Full result | **Claimed earlier by others** |
 | 21 | [Billiard orbits in fat hooks](#21-billiard-orbits-in-fat-hooks) | Partial: a fast method, closed formulas in four cases | Everything claimed | **Partly claimed earlier** |
 | 22 | [Representation number of bishop graphs](#22-representation-number-of-bishop-graphs) | Partial: boards with four rows | Everything claimed | **Claimed earlier by others** |
@@ -38,13 +40,13 @@ The prior-art searches were done from 25 to 27 December 2026. They can miss thin
 | 26 | [Triangular ratio metric balls](#26-triangular-ratio-metric-balls) | Conjecture proved | Full result | **Claimed earlier by others** |
 | 27 | [Consecutive patterns in cyclic permutations](#27-consecutive-patterns-in-cyclic-permutations) | One conjecture proved, one question answered | Full result | **Partly claimed earlier** |
 | 28 | [Non-extendable crucial permutations](#28-non-extendable-crucial-permutations) | No others exist | Full result | None found |
-| 29 | [Equal splits in cross-fit likelihood ratio tests](#29-equal-splits-in-cross-fit-likelihood-ratio-tests) | Partial: conjecture false for small error levels | Everything claimed | **Claimed earlier by others** |
+| 29 | [Equal splits in cross-fit likelihood ratio tests](#29-equal-splits-in-cross-fit-likelihood-ratio-tests) | Partial: conjecture false for small error levels | Main statement; a sharper condition in dimension 1 by hand | **Claimed earlier by others** |
 | 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | **Claimed earlier by others** |
 | 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
-| 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | Counting formulas, given one cited theorem | **Claimed earlier by others** |
+| 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | **Not complete:** counting formulas only, assuming one cited theorem | **Claimed earlier by others** |
 | 34 | [Partition models are not always optimal](#34-partition-models-are-not-always-optimal) | Conjecture false | Counterexample for tiny prior parameters; the uniform prior by script | None found |
-| 35 | [Flag descents in wreath product quotients](#35-flag-descents-in-wreath-product-quotients) | Conjecture proved | Full result | None found |
+| 35 | [Flag descents in wreath product quotients](#35-flag-descents-in-wreath-product-quotients) | Conjecture proved | Full conjecture; two side remarks by hand | None found |
 | 36 | [Inverse descents and Lipschitz polytopes](#36-inverse-descents-and-lipschitz-polytopes) | Conjecture proved | Full result | None found (published version partly read) |
 | 37 | [Short chords in chord diagrams](#37-short-chords-in-chord-diagrams) | Conjecture proved | Full result | None found |
 | 38 | [A graph family from order polynomials](#38-a-graph-family-from-order-polynomials) | Problem answered, conjecture proved | Full result | None found |
@@ -65,8 +67,8 @@ The prior-art searches were done from 25 to 27 December 2026. They can miss thin
 | 61 | [The path has the fewest alternating labelings](#61-the-path-has-the-fewest-alternating-labelings) | Conjecture proved | Full result | None found (journal version not read) |
 | 62 | [When greedy change-making stays optimal](#62-when-greedy-change-making-stays-optimal) | Conjecture false | Full result | None found (journal version not read) |
 | 63 | [Involutions avoiding 3412 and a layered pattern](#63-involutions-avoiding-3412-and-a-layered-pattern) | Conjecture proved | Full conjecture; the explicit formula by hand | **Claimed earlier by others** |
-| 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | Full result (the easy cases k ≤ 2 by hand) | None found |
-| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Full result, using two textbook facts to read the definition | None found (journal version not read) |
+| 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | All cases m, k ≥ 3; the easy cases k ≤ 2 by hand | None found |
+| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Both conjectures; two textbook facts behind the definition are not in Lean | None found (journal version not read) |
 | 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
 | 71 | [Up steps in lattice paths](#71-up-steps-in-lattice-paths) | Conjecture proved, with a more general formula | Full result | None found |
 
@@ -75,18 +77,18 @@ Physics results, described in their [own section](#physics):
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
 | 53 | [Telling noisy quantum states apart](#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
-| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result, from the paper's equations | Underlying geometry known since 1990 |
+| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | **Not complete:** starts from the paper's equations; a theorem of the paper leads to them | Underlying geometry known since 1990 |
 | 55 | [Correlations in time and Tsirelson's bound](#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
-| 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | Full result, given one published theorem | None found |
+| 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | **Not complete:** assumes one published theorem | None found |
 | 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
-| 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | Not complete: key steps only | None found |
-| 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Full result; that there are infinitely many cases is by hand | None found (journal version not read) |
-| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
+| 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | **Not complete:** key steps only | None found |
+| 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Counterexample in full; that there are infinitely many is by hand | None found (journal version not read) |
+| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | **Not complete:** both counterexamples; one short step for the second uses a theorem of the paper | None found |
 | 67 | [The output of a hysteresis model](#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
 | 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
 | 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
 | 70 | [Conserved quantities of relativistic particles](#70-conserved-quantities-of-relativistic-particles) | Conjectured formulas proved for every number of particles | Full result | None found (journal version not read) |
-| 72 | [Eigenvectors of products of random matrices](#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | Main part; one known first step by hand | None found |
+| 72 | [Eigenvectors of products of random matrices](#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | **Not complete:** main part; one known first step by hand | None found |
 | 73 | [Dimers with two empty boundary sites](#73-dimers-with-two-empty-boundary-sites) | Conjecture proved for every even square | Full conjecture | None found |
 
 ## The results
@@ -106,7 +108,7 @@ Folder: [ore-subcubic-trees](ore-subcubic-trees) · [Proof](ore-subcubic-trees/p
 - **Question.** Wang and Wu, *Subcubic spanning trees with a prescribed set of odd-degree vertices*, [arXiv:2612.41223](https://arxiv.org/abs/2612.41223) (2026), Question 4.2. They ask whether an extra degree assumption in their theorem can be dropped.
 - **Result.** Yes. Let G have n ≥ 2 vertices, with d(x) + d(y) ≥ n + 1 for all distinct nonadjacent x and y. Then for every nonempty vertex set S of even size, G has a spanning tree with degree 1 or 3 at each vertex of S and degree 2 everywhere else.
 - **Depends on.** Sections 2 and 3 of the Wang–Wu paper, itself an unreviewed preprint when this was written.
-- **Lean.** Partial: the insertion lemma and some counting steps. The theorem as a whole is **not** checked in Lean.
+- **Lean.** Not complete. Lean checks only the insertion lemma and some counting steps. The theorem as a whole is **not** checked in Lean.
 - **Earlier claims. Claimed on the same day, some hours earlier.** [JuryBu/swarm_math](https://github.com/JuryBu/swarm_math/tree/main/results/348_wang_wu_2612_41223_subcubic_spanning_ore_q42) (commit dated 25 December 2026, 16:59 UTC) gives a written proof that the answer is yes for all n ≥ 2. [nogueira6767/math-results](https://github.com/nogueira6767/math-results/tree/main/odd-degree-spanning-trees) (commit dated 25 December 2026, 23:36 UTC) states the same and includes a Lean proof. The proof here was found on the evening of 25 December (UTC) and published on 26 December. [ZackaryLoevseth/prescribed-odd-vertices-lean](https://github.com/ZackaryLoevseth/prescribed-odd-vertices-lean) added another complete Lean proof later on 26 December. We read the statements, not the proofs, and did not compile the Lean files. The proof here was found separately.
 
 ### 3. Algebraic connectivity and far-apart vertices
@@ -219,7 +221,7 @@ Folder: [k-rejection-scheduling-np-hardness](k-rejection-scheduling-np-hardness)
 - **Question.** Yang, *Solutions to sequencing and bargaining games*, PhD thesis, University of Twente (2021), Conjecture 3.1. Jobs run on one machine, exactly k of them must be rejected, and rejecting a job costs an amount proportional to its weight. The conjecture says that finding the cheapest schedule is weakly NP-hard, and says the same of a second problem, with a "0-1 learning function".
 - **Result.** The k-rejection half is true: the problem is NP-hard, and it can be solved in pseudo-polynomial time. The learning-function half is still open.
 - **How it is proved.** By hand, with a reduction from the Partition problem. A script confirms the reduction in exact arithmetic on 40 small instances.
-- **Lean.** The reduction is checked, together with the size of its numbers and the correctness of the pseudo-polynomial algorithm. The last step, from there to the words "weakly NP-hard", is by hand: it uses the known fact that Partition is NP-hard, and Mathlib has no theory of NP-hardness.
+- **Lean.** Not complete. The reduction is checked, together with the size of its numbers and the correctness of the pseudo-polynomial algorithm. The last step, from there to the words "weakly NP-hard", is by hand: it uses the known fact that Partition is NP-hard, and Mathlib has no theory of NP-hardness.
 - **Earlier claims.** None found.
 
 ### 16. Worst-case divergence from exponential families
@@ -637,7 +639,7 @@ Folder: [qubit-optimal-probe-states](qubit-optimal-probe-states) · [Write-up](q
 - **Question.** Xiao, Wang, Dong and Zhang, *Optimal and two-step adaptive quantum detector tomography*, Automatica 141 (2022) 110296, [arXiv:2106.09255](https://arxiv.org/abs/2106.09255), Appendix B. A quantum detector is calibrated by sending it known probe states. The authors conjecture that optimal sets of M one-qubit probe states exist only for M = 4, 6, 8, 12 and 20, the numbers of corners of the five Platonic solids.
 - **Result.** The conjecture is false. Optimal sets exist exactly for M = 4 and every M ≥ 6. The smallest number that the conjecture misses is 7.
 - **How it is proved.** By hand. Two parallel rings of states on the Bloch sphere give an explicit optimal set, and a short argument rules out M ≤ 3 and M = 5.
-- **Lean.** The full result is checked, starting from the paper's equations (B.3) to (B.6). The step from optimality to those equations is a theorem in the paper and is not in Lean.
+- **Lean.** Not complete. The result is checked starting from the paper's equations (B.3) to (B.6). The step from optimality to those equations is a theorem in the paper and is not in Lean.
 - **Earlier claims.** The underlying geometry was known. Optimal sets are the same as spherical 2-designs on the sphere, and Y. Mimura (Graphs and Combinatorics 6 (1990) 369–372) proved that these exist exactly for 4 points and for 6 or more. What is added here is the link that settles the conjecture, a short proof with explicit states, and the Lean check. We found no earlier note that the conjecture fails.
 
 ### 55. Correlations in time and Tsirelson's bound
@@ -655,7 +657,7 @@ Folder: [qutrit-sics-estimation-fidelity](qutrit-sics-estimation-fidelity) · [W
 - **Question.** Zhu, *Quantum measurements in the light of quantum state estimation*, PRX Quantum 3 (2022) 030306, [arXiv:2111.02841](https://arxiv.org/abs/2111.02841), Conjecture 1. A SIC is a highly symmetric quantum measurement. For three-level systems (qutrits) there is a whole one-parameter family of them. Do two of them perform equally well at estimating an unknown state from three copies only when they are the same up to a change of basis?
 - **Result.** Yes. There is also a simple formula for how the performance depends on the parameter, and it strictly increases over the range that covers all cases.
 - **How it is proved.** By hand. Symmetry reduces the problem to a few explicit eigenvalues. The step from the family to all qutrit SICs uses the published classification of Hughston and Salamon, [arXiv:1410.5862](https://arxiv.org/abs/1410.5862).
-- **Lean.** The conjecture is checked for the whole one-parameter family with nothing assumed. For all qutrit SICs, Lean takes the Hughston–Salamon classification as a stated hypothesis and does not prove it.
+- **Lean.** Not complete. The conjecture is checked for the whole one-parameter family with nothing assumed. For all qutrit SICs, Lean takes the Hughston–Salamon classification as a stated hypothesis and does not prove it.
 - **Earlier claims.** None found. An open GitHub issue from October 2026 lists the conjecture as a problem to attempt.
 
 ### 57. Bound entanglement as a measurement resource
@@ -691,7 +693,7 @@ Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivit
 - **Question.** Abramsky and Barbosa, *The logic of contextuality*, CSL 2021, [arXiv:2011.03064](https://arxiv.org/abs/2011.03064), Conjectures 30 and 31. Partial Boolean algebras describe yes/no events that cannot all be measured together. One principle says that events which exclude each other can be measured together. Another says only that the probabilities of such events add up to at most 1. The first implies the second. The authors conjecture that the second also implies the first (30), and a similar converse for single states (31).
 - **Result.** Both conjectures are false. The counterexamples have 12 and 30 events. This is about the logical framework, not about nature, since quantum theory satisfies both principles.
 - **How it is proved.** By hand, with explicit examples: two three-outcome measurements that refine each other, and five measurements arranged in a cycle.
-- **Lean.** Both counterexamples are checked, with nothing assumed. For Conjecture 31, Lean proves a more general statement, and the short step from it to the paper's construction uses the paper's Theorem 1.
+- **Lean.** Not complete. Both counterexamples are checked, with nothing assumed. For Conjecture 31, Lean proves a more general statement, and the short step from it to the paper's construction uses the paper's Theorem 1.
 - **Earlier claims.** No answer to either conjecture found. The 12-event algebra was already known: Liu, Wang, Wang, He and Wang, [arXiv:2506.15071](https://arxiv.org/abs/2506.15071), use it as an example where the first principle fails, but do not discuss the conjectures.
 
 ### 67. The output of a hysteresis model
@@ -736,7 +738,7 @@ Folder: [ginibre-product-overlap](ginibre-product-overlap) · [Write-up](ginibre
 - **Question.** Burda, Spisak and Vivo, *Eigenvector statistics of the product of Ginibre matrices*, Phys. Rev. E 95, 022134 (2017), [arXiv:1610.09184](https://arxiv.org/abs/1610.09184), Eq. (59). Multiply m random N × N matrices whose entries are independent complex Gaussian numbers. Such products model transfer through many random layers. The eigenvectors of the product are not perpendicular, and a number called the overlap measures by how much. It also controls how strongly small disturbances can move an eigenvalue. From small cases and simulations, the authors conjectured that the mean overlap is 1 + (m/2)(N − 1).
 - **Result.** The formula is true for every m ≥ 1 and every N ≥ 1. This is an exact statement about a standard random matrix model, not a new prediction about a particular physical system.
 - **How it is proved.** By hand. The matrices are first brought to triangular form, a known step that the paper also starts from. Following all cyclic shifts of the product at once then turns the average into a determinant in a single operator, which has a closed form.
-- **Lean.** The formula is checked for all m and N, with the average written in the triangular form. The step from the original matrices to that form is a known theorem (Akemann and Burda, 2012) and is not in Lean.
+- **Lean.** Not complete. The formula is checked for all m and N, with the average written in the triangular form. The step from the original matrices to that form is a known theorem (Akemann and Burda, 2012) and is not in Lean.
 - **Earlier claims.** None found for the general formula. The case m = 1 is due to Chalker and Mehlig, and the paper itself proves N = 2 and the case N = 3, m = 2. We could not go through the full list of papers that cite it.
 
 ### 73. Dimers with two empty boundary sites
@@ -764,7 +766,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proofs of results 33 and 56 each take one published theorem as a hypothesis. In result 58, part (ii) and the last step of part (i) are by hand only. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Eight results do not have a complete Lean proof yet: 2, 15, 33, 54, 56, 58, 60 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

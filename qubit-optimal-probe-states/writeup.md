@@ -49,7 +49,7 @@ The paper also asks for which M optimal sets exist in dimension d, beyond M = d�
 
 ## What Lean checks
 
-`ProbeStates.lean` (Lean 4.36.0, Mathlib v4.36.0) contains the full qubit result, starting from equations (B.3) to (B.6). It has no `sorry` and uses only the standard axioms.
+`ProbeStates.lean` (Lean 4.36.0, Mathlib v4.36.0) checks the qubit result starting from equations (B.3) to (B.6). It has no `sorry` and uses only the standard axioms.
 
 - `ops_iff`: for M ≥ 1, M distinct optimal states exist if and only if M = 4 or M ≥ 6.
 - `conjecture_false`: the conjecture as printed is false.
