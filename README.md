@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and seven results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -85,6 +85,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 105 | [Roots of the polynomials F_r of Alabdulmohsin](#105-roots-of-the-polynomials-f_r-of-alabdulmohsin) | Conjecture disproved | Full counterexample; the counts for other r by computer | None found |
 | 106 | [Products of associated Hermite polynomials](#106-products-of-associated-hermite-polynomials) | Conjecture disproved | Full counterexample | None found |
 | 107 | [Diagram matroids and positroids](#107-diagram-matroids-and-positroids) | Two conjectures proved | Both conjectures | None found |
+| 108 | [Counting permutations sortable by block swaps](#108-counting-permutations-sortable-by-block-swaps) | Conjecture proved, and a formula for the other half of the cases | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -785,6 +786,15 @@ Folder: [diagram-matroid-positroid-tutte](diagram-matroid-positroid-tutte) · [W
 - **Lean.** Conjecture 5.4, and Conjecture 5.8 with the swapped labels, are checked with nothing assumed, from the paper's definitions. Conjecture 5.3 is not part of the Lean proof, because it also uses Pawlowski's Theorem 1.1.
 - **Earlier claims.** None found.
 
+### 108. Counting permutations sortable by block swaps
+Folder: [cds-sortable-permutations-count](cds-sortable-permutations-count) · [Write-up](cds-sortable-permutations-count/writeup.md)
+
+- **Question.** Adamyk, Holmes, Mayfield, Moritz, Scheepers, Tenner and Wauck, *Sorting permutations: games, genomes, and cycles*, Discrete Math. Algorithms Appl. (2017), [arXiv:1410.2353](https://arxiv.org/abs/1410.2353), Conjecture 8.1, due to Holmes and Plummer. A context directed swap exchanges two blocks of a permutation and is a model of how certain single-celled organisms rearrange their genes. Is the number of permutations of 2k + 1 letters that can be sorted by such swaps equal to (k + 1)(2k)!?
+- **Result.** Yes, for every k. For an even number n of letters, where the paper has no conjecture, the number is (n − 1)!(n² + 3n − 2)/(2(n + 2)).
+- **How it is proved.** By hand. A theorem of the paper turns the question into counting long cycles whose product with a fixed cycle separates two points. That count follows from the total number of cycles in such products, which is computed with a sum over signs.
+- **Lean.** Both formulas are checked with nothing assumed, from the definition of the swaps. This includes the theorem of the paper that the proof uses.
+- **Earlier claims.** No earlier proof found. A machine-made program in the LODA collection, fitted to the 14 known values, gives the same numbers for odd and even n, without a formula or a proof. We have not seen Holmes and Plummer's own note.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -1104,7 +1114,7 @@ Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fi
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-Results 99 to 101 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101).
+Results 99 to 101 and 108 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build.
 
 For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 

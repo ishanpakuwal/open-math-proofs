@@ -1,0 +1,15 @@
+name = "cds"
+defaultTargets = ["Cds", "Cnt"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Cds"
+globs = ["Cds.+"]
+
+[[lean_lib]]
+name = "Cnt"
+globs = ["Cnt.+"]
