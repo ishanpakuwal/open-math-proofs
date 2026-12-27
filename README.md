@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -86,6 +86,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 106 | [Products of associated Hermite polynomials](#106-products-of-associated-hermite-polynomials) | Conjecture disproved | Full counterexample | None found |
 | 107 | [Diagram matroids and positroids](#107-diagram-matroids-and-positroids) | Two conjectures proved | Both conjectures | None found |
 | 108 | [Counting permutations sortable by block swaps](#108-counting-permutations-sortable-by-block-swaps) | Conjecture proved, and a formula for the other half of the cases | Full result | None found |
+| 109 | [An operator inequality conjecture of Conde, Moslehian and Seddik](#109-an-operator-inequality-conjecture-of-conde-moslehian-and-seddik) | Conjecture settled: true for k = 0, false for every other k up to 2 | Full result; a consequence for a theorem of the paper is by hand | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -794,6 +795,16 @@ Folder: [cds-sortable-permutations-count](cds-sortable-permutations-count) · [W
 - **How it is proved.** By hand. A theorem of the paper turns the question into counting long cycles whose product with a fixed cycle separates two points. That count follows from the total number of cycles in such products, which is computed with a sum over signs.
 - **Lean.** Both formulas are checked with nothing assumed, from the definition of the swaps. This includes the theorem of the paper that the proof uses.
 - **Earlier claims.** No earlier proof found. A machine-made program in the LODA collection, fitted to the 14 known values, gives the same numbers for odd and even n, without a formula or a proof. We have not seen Holmes and Plummer's own note.
+
+### 109. An operator inequality conjecture of Conde, Moslehian and Seddik
+Folder: [corach-porta-recht-k-conjecture](corach-porta-recht-k-conjecture) · [Write-up](corach-porta-recht-k-conjecture/writeup.md)
+
+- **Question.** Conde, Moslehian and Seddik, *Operator inequalities related to the Corach–Porta–Recht inequality*, Linear Algebra Appl. 436 (2012), [arXiv:1109.1778](https://arxiv.org/abs/1109.1778), Conjecture 2.8. Fix k between 0 and 2, and take nonzero numbers λ₁, …, λₙ with |λᵢ/λⱼ + λⱼ/λᵢ + k| ≥ k + 2 for all i and j. Is the matrix with entries λᵢλⱼ/(λᵢ² + λⱼ² + kλᵢλⱼ) always positive semidefinite?
+- **Result.** Only for k = 0. For every k with 0 < k ≤ 2 there is a counterexample with three numbers. For k = 2, the numbers 6, −36 and −1 work.
+- **How it is proved.** For k = 0 the matrix is an integral of squares. For k > 0, choose the numbers so that two pairs meet the condition with equality. An explicit vector then gives a negative value.
+- **Lean.** The full answer, for every k from 0 to 2, is checked with nothing assumed.
+- **Further result, outside Lean.** Theorem 2.9 of the paper assumes the conjecture. By hand, the description it gives fails for every k with 0 < k ≤ 2 once the space has dimension at least 3.
+- **Earlier claims.** None found. Some of the papers that cite this one could not be read in full.
 
 ## Physics
 
