@@ -1,0 +1,5 @@
+first algebra: elements 12 | largest exclusive sum in a sample state 1 | exclusive pairs that are not commeasurable 4
+measurements A-B-C: elements 28 | largest exclusive sum in a sample state 1 | exclusive pairs that are not commeasurable 8
+second algebra: elements 30 | largest exclusive sum in the state 1 | exclusive pairs that are not commeasurable 16
+second algebra: nu(a or b) + nu(c) = 3/2 although a and b are both exclusive with c
+all checks passed

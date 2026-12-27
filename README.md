@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fifty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for sixty results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -73,6 +73,8 @@ Physics results, described in their [own section](#physics):
 | 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | Full result, given one published theorem | None found |
 | 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
 | 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | Not complete: key steps only | None found |
+| 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Full result; that there are infinitely many cases is by hand | None found (journal version not read) |
+| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
 
 ## The results
 
@@ -597,6 +599,24 @@ Folder: [dual-unitary-transfer-matrix](dual-unitary-transfer-matrix) · [Write-u
 - **How it is proved.** By hand. Powers of the matrix have the same form as the matrix itself, which bounds every eigenvalue. Part (ii) then follows from one explicit example for each pair of dimensions listed.
 - **Lean.** Not complete. Lean checks the eigenvalue bound, that the bound is reached, and the counterexample to the trace inequality from which the authors hoped to derive part (i). The last step to the paper's matrix, and everything about almost all W, including part (ii), is by hand only.
 - **Earlier claims.** None found. We read version 2 on arXiv, which its authors describe as the journal version.
+
+### 59. A layer invisible from both sides
+Folder: [two-sided-invisibility](two-sided-invisibility) · [Write-up](two-sided-invisibility/writeup.md)
+
+- **Question.** Mostafazadeh, J. Phys. A 49 (2016) 445302, [arXiv:1605.06292](https://arxiv.org/abs/1605.06292), Conjecture 1. A thin layer with balanced gain and loss can let light through from one side almost as if the layer were not there, while reflecting light from the other side. The paper solves the standard model of such a layer exactly. It conjectures that the Bessel functions J_(ν+1) and J_(1−ν) have no common zeros other than 0 when ν > 0. If so, the layer is exactly invisible from both sides only at a simple list of wavenumbers.
+- **Result.** The conjecture is false. The two functions share a zero at ν ≈ 1.1353, x ≈ 5.3068, and there are infinitely many such cases. Each gives a layer that is exactly invisible from both sides at a wavenumber missing from the paper's list. This is a statement about the model, not a proposal for a device.
+- **How it is proved.** By hand. As ν grows from 1 to 2, the zeros of one function move up and those of the other move down, so they must cross.
+- **Lean.** The common zero, the invisibility from both sides and the failure of the paper's "only if" statement are checked, with nothing assumed. That there are infinitely many common zeros is by hand only.
+- **Earlier claims.** None found. It was already known that Bessel functions of other orders can share zeros. We read the paper's arXiv version, not the journal version.
+
+### 60. Exclusive events in quantum logic
+Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivity) · [Write-up](partial-boolean-algebra-exclusivity/writeup.md)
+
+- **Question.** Abramsky and Barbosa, *The logic of contextuality*, CSL 2021, [arXiv:2011.03064](https://arxiv.org/abs/2011.03064), Conjectures 30 and 31. Partial Boolean algebras describe yes/no events that cannot all be measured together. One principle says that events which exclude each other can be measured together. Another says only that the probabilities of such events add up to at most 1. The first implies the second. The authors conjecture that the second also implies the first (30), and a similar converse for single states (31).
+- **Result.** Both conjectures are false. The counterexamples have 12 and 30 events. This is about the logical framework, not about nature, since quantum theory satisfies both principles.
+- **How it is proved.** By hand, with explicit examples: two three-outcome measurements that refine each other, and five measurements arranged in a cycle.
+- **Lean.** Both counterexamples are checked, with nothing assumed. For Conjecture 31, Lean proves a more general statement, and the short step from it to the paper's construction uses the paper's Theorem 1.
+- **Earlier claims.** No answer to either conjecture found. The 12-event algebra was already known: Liu, Wang, Wang, He and Wang, [arXiv:2506.15071](https://arxiv.org/abs/2506.15071), use it as an example where the first principle fails, but do not discuss the conjectures.
 
 ## Rerunning the checks
 

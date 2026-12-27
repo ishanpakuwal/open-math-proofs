@@ -1,0 +1,9 @@
+common zeros of J_(nu+1) and J_(1-nu), 1 < nu < 2
+  nu = 1.1352822849281   x = 5.306751169864
+  nu = 1.0804525372386   x = 8.5271866449629
+  nu = 1.0574504173737   x = 11.701231961865
+  nu = 1.0447150792345   x = 14.860651628597
+layer of length 1 pi, k = nu:   |R_left| = 5.28e-12  |R_right| = 6.06e-12  |T - 1| = 2.41e-13
+layer of length 2 pi, k = nu:   |R_left| = 1.6e-10  |R_right| = 1.7e-10  |T - 1| = 6.56e-13
+for comparison, k = nu + 0.05: |R_left| = 0.17  |R_right| = 0.14  |T - 1| = 0.0214
+all checks passed
