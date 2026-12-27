@@ -119,7 +119,7 @@ Computer science results, described in their [own section](#computer-science):
 | 95 | [Sets that correct erasures](#95-sets-that-correct-erasures) | Partial: a better lower bound, conjecture open | Full lower bound; the exact values up to r = 6 by computer | None found |
 | 96 | [Stopping redundancy of MDS codes (Schwartz–Vardy)](#96-stopping-redundancy-of-mds-codes-schwartzvardy) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
 | 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
-| 98 | [Growth of the single-exclusion number](#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found |
+| 98 | [Growth of the single-exclusion number](#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found; **the link to codes was claimed earlier by others** |
 
 ## The results
 
@@ -1005,7 +1005,7 @@ Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fi
 - **Result.** No, for every k ≥ 2. It is asymptotic to 2·C(n, k)/(2k + 1), and it is never smaller than that for n ≥ k + 2. By [result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel), this is also the growth of the stopping redundancy of MDS codes of dimension k. The paper's second question, a comparison with Turán numbers, is settled only for fixed k.
 - **How it is proved.** By hand. The lower bound is a counting argument. The upper bound is a random construction, which uses a published theorem of Kang, Kühn, Methuku and Osthus on nearly perfect matchings in hypergraphs.
 - **Lean.** Only the lower bound is checked, for the single-exclusion number and for the stopping redundancy of MDS codes. The upper bound, and so the exact constant, is proved by hand only.
-- **Earlier claims.** None found.
+- **Earlier claims.** None found for the growth question. The link to stopping redundancy, which is the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), was claimed earlier by Yang-Guang Yang.
 
 ## Rerunning the checks
 
