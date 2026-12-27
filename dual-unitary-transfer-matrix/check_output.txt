@@ -1,0 +1,14 @@
+part 1: swap gate, d = 2
+  n=2: left side of (B21) 36.0000, right side 24.0000; largest singular value, two largest |eigenvalues|: [4. 2. 0.]
+  n=3: left side of (B21) 100.0000, right side 40.0000; largest singular value, two largest |eigenvalues|: [8. 2. 0.]
+part 2: Haar-random W. Claim: largest |eigenvalue| = d, second one smaller. Largest singular value is above d
+  chi=2 d=2 n=2, 200 samples: |eigenvalue| 2.000000 to 2.000000, second at most 1.9812, singular value 2.0102 to 3.5766
+  chi=2 d=2 n=3, 40 samples: |eigenvalue| 2.000000 to 2.000000, second at most 1.9620, singular value 2.0775 to 4.9211
+  chi=3 d=2 n=2, 40 samples: |eigenvalue| 2.000000 to 2.000000, second at most 1.9334, singular value 2.0945 to 2.7919
+  chi=2 d=3 n=2, 60 samples: |eigenvalue| 3.000000 to 3.000000, second at most 2.6596, singular value 3.1923 to 4.1102
+  chi=3 d=3 n=2, 10 samples: |eigenvalue| 3.000000 to 3.000000, second at most 2.7807, singular value 3.3037 to 3.5215
+  chi=4 d=2 n=2, 4 samples: |eigenvalue| 2.000000 to 2.000000, second at most 1.9330, singular value 2.1827 to 2.5463
+part 3: why random test states miss it (d=2, n=2): largest |<a|N|a>| over 5000 random a, against d and the true maximum
+  random 1.212, d = 2, true 2.3100
+  random 1.065, d = 2, true 2.2323
+  random 1.229, d = 2, true 2.1978

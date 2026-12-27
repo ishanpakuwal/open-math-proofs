@@ -1,0 +1,15 @@
+1. states that reach the conjectured value, and the proved general limit
+  d   min eig PT     QFI        16 sqrt d/(1+sqrt d)   general limit
+  1     0.0e+00    8.000000     8.000000               8.574374
+  2    -1.6e-17    9.372583     9.372583               9.697661
+  3    -1.7e-17   10.143594    10.143594              10.366456
+  4    -1.8e-17   10.666667    10.666667              10.833990
+  5    -1.6e-17   11.055728    11.055728              11.188345
+  10: conjecture 12.15595, general limit 12.21715
+  100: conjecture 14.54545, general limit 14.54859
+  10000: conjecture 15.84158, general limit 15.84159
+2. random and perturbed PPT states: QFI against both limits
+  d=1: largest parity-symmetric 7.99931, largest general 7.99931, conjecture 8.00000, limit 8.57437
+  d=2: largest parity-symmetric 9.37075, largest general 9.37075, conjecture 9.37258, limit 9.69766
+  d=3: largest parity-symmetric 10.14151, largest general 10.14151, conjecture 10.14359, limit 10.36646
+all checks passed

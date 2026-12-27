@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for fifty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for fifty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -71,6 +71,8 @@ Physics results, described in their [own section](#physics):
 | 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result, from the paper's equations | Underlying geometry known since 1990 |
 | 55 | [Correlations in time and Tsirelson's bound](#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
 | 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | Full result, given one published theorem | None found |
+| 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
+| 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | Not complete: key steps only | None found |
 
 ## The results
 
@@ -578,6 +580,24 @@ Folder: [qutrit-sics-estimation-fidelity](qutrit-sics-estimation-fidelity) · [W
 - **Lean.** The conjecture is checked for the whole one-parameter family with nothing assumed. For all qutrit SICs, Lean takes the Hughston–Salamon classification as a stated hypothesis and does not prove it.
 - **Earlier claims.** None found. An open GitHub issue from October 2026 lists the conjecture as a problem to attempt.
 
+### 57. Bound entanglement as a measurement resource
+Folder: [ppt-metrology-bound](ppt-metrology-bound) · [Write-up](ppt-metrology-bound/writeup.md)
+
+- **Question.** Pál, Tóth, Bene and Vértesi, *Bound entangled singlet-like states for quantum metrology*, Phys. Rev. Research 3 (2021) 023101, [arXiv:2002.12409](https://arxiv.org/abs/2002.12409), Conjecture 1. Some entangled states cannot be distilled into pure entanglement, but can still make a measurement more precise. Two parties each hold a qubit and a further system of dimension d. How precise can a measurement get with states that have a positive partial transpose (PPT), which include these? The conjecture says that the quantum Fisher information is at most 16√d/(1+√d). Separable states reach 8, and no state exceeds 16.
+- **Result (partial).** The conjecture is true for every PPT state with no coherence between the even qubit sector (00, 11) and the odd one (01, 10). For all PPT states we prove a slightly weaker limit, at most 3.5% above the conjectured value. The conjectured value is reached for every d. The exact maximum is still open for PPT states that do have coherence between the two sectors.
+- **How it is proved.** By hand. A bound on the Fisher information from any decomposition of the state is combined with an inequality that follows from the positive partial transpose.
+- **Lean.** All three statements above are checked, with nothing assumed. The conjecture itself is not proved in full, by hand or in Lean.
+- **Earlier claims.** No proof or disproof found, in whole or in part. The states that reach the value are due to the authors, and the version for every d is due to Haobo Ma and Wenlin Zhang on GitHub, who settled a different question from the paper.
+
+### 58. Entanglement in dual-unitary circuits
+Folder: [dual-unitary-transfer-matrix](dual-unitary-transfer-matrix) · [Write-up](dual-unitary-transfer-matrix/writeup.md)
+
+- **Question.** Reid and Bertini, *Entanglement barriers in dual-unitary circuits*, Phys. Rev. B 104 (2021) 014301, [arXiv:2103.12794](https://arxiv.org/abs/2103.12794), Appendix B. The late-time entanglement in a class of quantum circuits is governed by high powers of a matrix built from a unitary W, which acts on two systems of dimensions χ and d. The authors conjecture that (i) its norm, meaning its largest singular value, is d² for all W, and (ii) for almost all W, what remains after removing the leading part has norm below d².
+- **Result (partial).** As written, part (i) is false: the swap gate is a counterexample. With eigenvalues in place of singular values, part (i) is true for every W. Part (ii) for eigenvalues is proved when χ divides d or χ is a power of d. In those cases this is enough for the paper's use of the conjecture. Part (ii) for eigenvalues is open for all other χ and d.
+- **How it is proved.** By hand. Powers of the matrix have the same form as the matrix itself, which bounds every eigenvalue. Part (ii) then follows from one explicit example for each pair of dimensions listed.
+- **Lean.** Not complete. Lean checks the eigenvalue bound, that the bound is reached, and the counterexample to the trace inequality from which the authors hoped to derive part (i). The last step to the paper's matrix, and everything about almost all W, including part (ii), is by hand only.
+- **Earlier claims.** None found. We read version 2 on arXiv, which its authors describe as the journal version.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -594,7 +614,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proofs of results 33 and 56 each take one published theorem as a hypothesis. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** The main theorem of result 2 is not yet proved in Lean, and the Lean proofs of results 33 and 56 each take one published theorem as a hypothesis. In result 58, part (ii) and the last step of part (i) are by hand only. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
