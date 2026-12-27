@@ -1,0 +1,11 @@
+N = 2  left 0.77258872223978123767  right 0.77258872223978123767
+N = 3  left -0.22741127776021876233  right -0.22741127776021876233
+N = 4  left -1.0236152931807746611  right -1.0236152931807746611
+N = 5  left -1.9422196560317575509  right -1.9422196560317575509
+N = 6  left -3.0304273198366953859  right -3.0304273198366953859
+largest error, (2.102), relative: 4.76e-40
+largest error, unfolding: 7.05e-38
+largest error, sum of squares: 3.76e-37
+largest error, sine product: 1.01e-39
+largest error, eta formula: 9.09e-39
+all checks passed for N = 2..30, 50, 80

@@ -1,0 +1,5 @@
+n 4 terms 25 negative 0 z-nonintegral 0 mfact-nonintegral 0
+n 6 terms 126 negative 0 z-nonintegral 0 mfact-nonintegral 0
+n 8 terms 444 negative 0 z-nonintegral 0 mfact-nonintegral 0
+n 10 terms 1300 negative 0 z-nonintegral 0 mfact-nonintegral 0
+n 12 terms 3356 negative 0 z-nonintegral 0 mfact-nonintegral 0

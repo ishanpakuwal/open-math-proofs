@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for sixty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for sixty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -63,6 +63,11 @@ The prior-art searches were done on 25 and 26 December 2026. They can miss thing
 | 51 | [Permutations with order coprime to m](#51-permutations-with-order-coprime-to-m) | Yes, for every square-free m | Full result | None found |
 | 52 | [A field problem behind permutation codes](#52-a-field-problem-behind-permutation-codes) | Conjecture proved; computer claim corrected | Conjecture and correction; large odd sizes by hand | None found (journal version not read) |
 | 61 | [The path has the fewest alternating labelings](#61-the-path-has-the-fewest-alternating-labelings) | Conjecture proved | Full result | None found (journal version not read) |
+| 62 | [When greedy change-making stays optimal](#62-when-greedy-change-making-stays-optimal) | Conjecture false | Full result | None found (journal version not read) |
+| 63 | [Involutions avoiding 3412 and a layered pattern](#63-involutions-avoiding-3412-and-a-layered-pattern) | Conjecture proved | Full conjecture; the explicit formula by hand | None found (journal version not read) |
+| 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | Full result (the easy cases k ≤ 2 by hand) | None found |
+| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Full result, using two textbook facts to read the definition | None found (journal version not read) |
+| 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
 
 Physics results, described in their [own section](#physics):
 
@@ -76,6 +81,9 @@ Physics results, described in their [own section](#physics):
 | 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | Not complete: key steps only | None found |
 | 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Full result; that there are infinitely many cases is by hand | None found (journal version not read) |
 | 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
+| 67 | [The output of a hysteresis model](#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
+| 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
+| 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
 
 ## The results
 
@@ -552,9 +560,54 @@ Folder: [tree-euler-number-path-minimum](tree-euler-number-path-minimum) · [Wri
 - **Lean.** The full conjecture is checked, including the case of equality, with nothing assumed.
 - **Earlier claims.** None found. We read the paper's arXiv version, not the journal version.
 
+### 62. When greedy change-making stays optimal
+Folder: [change-making-subcurrency-counterexample](change-making-subcurrency-counterexample) · [Write-up](change-making-subcurrency-counterexample/writeup.md)
+
+- **Question.** Adamaszek and Adamaszek, *Combinatorics of the change-making problem*, European J. Combin. 31 (2010) 47–63, [arXiv:0801.0120](https://arxiv.org/abs/0801.0120), Conjecture 7.6. Paying an amount greedily means always taking the largest coin that fits. For some sets of coins this always uses the fewest coins. If it does for the coins 1, a₁, a₂, …, does it still do so when only 1, a₁, a₂ and one later coin (the fourth or beyond) are kept?
+- **Result.** No. Greedy is optimal for the coins 1, 2, 6, 7, 12, 13, 18, 24. With only 1, 2, 6, 13 it pays 18 as 13 + 2 + 2 + 1, although 6 + 6 + 6 uses fewer coins. The same happens in an infinite family of examples, one for every a ≥ 6. Whether it can fail when the later coin is exactly a₄ is not settled. In the counterexamples it is a₅.
+- **How it is proved.** By hand. Giving each coin a weight yields a lower bound on the number of coins, and greedy meets it exactly.
+- **Lean.** The full result is checked, for the whole family, with nothing assumed.
+- **Earlier claims.** None found. We read the paper's arXiv version, not the journal version.
+
+### 63. Involutions avoiding 3412 and a layered pattern
+Folder: [restricted-involutions-layered-symmetry](restricted-involutions-layered-symmetry) · [Write-up](restricted-involutions-layered-symmetry/writeup.md)
+
+- **Question.** Egge, *Restricted 3412-avoiding involutions: continued fractions, Chebyshev polynomials and enumerations*, [arXiv:math/0307050](https://arxiv.org/abs/math/0307050) (2003), Conjecture 6.10. Count the permutations of n elements that are their own inverse and avoid two patterns: 3412 and a layered pattern, made of decreasing blocks of chosen sizes. Does the count stay the same when the block sizes are put in another order?
+- **Result.** Yes, for any number of blocks of any sizes, and for every n. The write-up also gives an explicit formula for the generating function.
+- **How it is proved.** By hand. The permutations are turned into forests, and each block size corresponds to a matrix. These matrices commute, so their order does not matter.
+- **Lean.** The full conjecture is checked by a shorter route, with nothing assumed. The explicit formula is by hand only.
+- **Earlier claims.** None found. We did not read the journal version.
+
+### 64. Two patterns in Schröder-type permutations
+Folder: [schroder-permutations-wilf-equivalence](schroder-permutations-wilf-equivalence) · [Write-up](schroder-permutations-wilf-equivalence/writeup.md)
+
+- **Question.** Reifegerste, *On the diagram of Schröder permutations*, Electron. J. Combin. 9(2) (2003) R8, [arXiv:math/0209227](https://arxiv.org/abs/math/0209227), Conjecture 5.2. Take the permutations of n elements that avoid every pattern of length m whose last two entries are m, m − 1. Among them, do equally many avoid 12…k as avoid 213…k?
+- **Result.** Yes, for all m ≥ 3, all k and all n. One explicit bijection works for all m at once.
+- **How it is proved.** By hand, with the known method of rook placements on Ferrers boards and one new lemma. Direct counts agree for m and k from 3 to 6 and n up to 11.
+- **Lean.** The conjecture is checked for all m, k ≥ 3 and every n, with nothing assumed. The cases k ≤ 2 are trivial and are left out of the Lean file.
+- **Earlier claims.** None found. We did not search everything that cites the paper.
+
+### 65. Signs in a tree invariant
+Folder: [tree-chromatic-connector-positivity](tree-chromatic-connector-positivity) · [Write-up](tree-chromatic-connector-positivity/writeup.md)
+
+- **Question.** Martin, Morin and Wagner, *On distinguishing trees by their chromatic symmetric functions*, J. Combin. Theory Ser. A 115 (2008), [arXiv:math/0609339](https://arxiv.org/abs/math/0609339), Conjectures 6 and 7. The paper recovers a polynomial invariant of a tree from its chromatic symmetric function, by pairing it with a fixed symmetric function Ψ. Do the coefficients of Ψ in the complete homogeneous basis have the predicted signs, and do they become whole numbers after multiplying by a standard factor? The authors checked both for n up to 20.
+- **Result.** Yes to both, for every n. The second holds in a stronger form, with a smaller factor.
+- **How it is proved.** By hand, from a generating function for Ψ.
+- **Lean.** Both conjectures and the stronger form are checked, with nothing assumed in the proofs. Lean writes Ψ in independent variables. That this is the same Ψ rests on two textbook facts about symmetric functions, which are not in the Lean file.
+- **Earlier claims.** None found. We did not read the journal version.
+
+### 66. Factoring the region count of a graph
+Folder: [graphical-arrangement-q-factorization-counterexample](graphical-arrangement-q-factorization-counterexample) · [Write-up](graphical-arrangement-q-factorization-counterexample/writeup.md)
+
+- **Question.** Oh, Postnikov and Yoo, *Bruhat order, smooth Schubert varieties, and hyperplane arrangements*, J. Combin. Theory Ser. A 115 (2008), [arXiv:0709.3259](https://arxiv.org/abs/0709.3259), Conjecture 24. Count the ways to direct the edges of a graph without creating a cycle, sorted by the number of edges that point from a larger to a smaller label. The paper shows that the resulting polynomial splits into simple factors, called q-numbers, whenever the vertices can be ordered in a certain nice way. Is the converse true?
+- **Result.** No. There are counterexamples with 6 vertices, including a chordal one. It also fails for inversion graphs of permutations, the paper's main setting, first for permutations of 8 elements.
+- **How it is proved.** With explicit examples, found by computer. An exhaustive search shows that no graph with 5 or fewer vertices is a counterexample.
+- **Lean.** Both 6-vertex counterexamples are checked in full, with nothing assumed. The exhaustive searches and the inversion graphs are by script only.
+- **Earlier claims.** None found. We did not read the journal version.
+
 ## Physics
 
-These are mathematical statements about quantum theory. They say what the theory allows, and are not new claims about nature.
+These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
 
 ### 53. Telling noisy quantum states apart
 Folder: [noisy-state-discrimination-tradeoff](noisy-state-discrimination-tradeoff) · [Write-up](noisy-state-discrimination-tradeoff/writeup.md)
@@ -628,6 +681,33 @@ Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivit
 - **Lean.** Both counterexamples are checked, with nothing assumed. For Conjecture 31, Lean proves a more general statement, and the short step from it to the paper's construction uses the paper's Theorem 1.
 - **Earlier claims.** No answer to either conjecture found. The 12-event algebra was already known: Liu, Wang, Wang, He and Wang, [arXiv:2506.15071](https://arxiv.org/abs/2506.15071), use it as an example where the first principle fails, but do not discuss the conjectures.
 
+### 67. The output of a hysteresis model
+Folder: [preisach-output-distribution](preisach-output-distribution) · [Write-up](preisach-output-distribution/writeup.md)
+
+- **Question.** Schubert and Radons, *Preisach models of hysteresis driven by Markovian input processes*, Phys. Rev. E 96 (2017) 022117, [arXiv:1706.05182](https://arxiv.org/abs/1706.05182), Section III C. The Preisach model describes hysteresis, for example in magnets, as a large collection of two-state switches. The authors drive it with independent random inputs. From simulations they propose a formula for the long-run distribution of the output, and write that they are not able to prove it.
+- **Result.** The formula is correct for every value of its parameter, for all symmetric inputs without atoms, and for any starting state. This is a statement about a standard model, not a prediction about a particular material. Inputs with memory, non-symmetric switches and the speed of convergence are not covered.
+- **How it is proved.** By hand. Looking backwards in time turns the output into a random stick-breaking process, whose distribution is known. The full proof works with moments.
+- **Lean.** The full theorem is checked, with nothing assumed.
+- **Earlier claims.** None found. We searched most, but not all, of Schubert's doctoral thesis on the same subject, which treats the formula as an empirical fit.
+
+### 68. Bodies chasing each other on a figure-eight
+Folder: [lemniscate-choreographies](lemniscate-choreographies) · [Write-up](lemniscate-choreographies/writeup.md)
+
+- **Question.** Lopez Vieyra and Turbiner, *Superintegrability of (2n+1)-body choreographies, n = 1, 2, 3, …, ∞, on the algebraic lemniscate by Bernoulli*, Int. J. Mod. Phys. A 36 (2021) 2150116, [arXiv:2103.14642](https://arxiv.org/abs/2103.14642). An odd number N of equal bodies follow each other around a figure-eight curve, equally spaced in time. The authors checked numerically up to N = 21 that this solves Newton's equations for a certain force law, and that a list of quantities stays constant. They conjecture both for every odd N.
+- **Result.** Both are true for every odd N ≥ 3, and the strength of the repulsive force is given exactly. Most of it also holds for even N. The force law is a mathematical model, not gravity, and nothing is claimed about stability. The paper also expects 8n − 1 independent constants of the motion for N = 2n + 1 bodies. That is not settled here.
+- **How it is proved.** By hand, with Jacobi elliptic functions. The positions turn out to be the sides of a closed polygon inscribed in a circle.
+- **Lean.** The full result for odd N is checked, with nothing assumed, and so are the statements for even N. A numerical remark on one constant for even N and a remark on large N are not in Lean.
+- **Earlier claims.** None found for general N. The cases of three and five bodies are due to Fujiwara, Fukuda and Ozaki (2003) and to Lopez Vieyra ([arXiv:1808.07158](https://arxiv.org/abs/1808.07158)). We did not read the journal version of the 2021 paper.
+
+### 69. An identity in a quantum field theory
+Folder: [principal-chiral-identity](principal-chiral-identity) · [Write-up](principal-chiral-identity/writeup.md)
+
+- **Question.** Mariño and Reis, *Renormalons in integrable field theories*, JHEP 04 (2020) 160, [arXiv:1909.12134](https://arxiv.org/abs/1909.12134), Eq. (2.102). In the principal chiral field, a two-dimensional quantum field theory, the free energy can be computed in two independent ways. They agree only if a certain identity between a finite sum and the digamma function holds. The authors checked it for many values of N but had no proof.
+- **Result.** The identity holds for every N ≥ 2. This confirms that two published calculations agree. It does not derive either of them, and it makes no new prediction.
+- **How it is proved.** By hand. The double sum unfolds into a single sum, which is a case of Gauss' digamma theorem. The result is modest in depth.
+- **Lean.** The identity is checked for every N ≥ 2, with nothing assumed, including the case of Gauss' theorem that it needs. The physics that leads to the two calculations is not in Lean.
+- **Earlier claims.** None found. The limit of large N was known from Fateev, Kazakov and Wiegmann ([hep-th/9403099](https://arxiv.org/abs/hep-th/9403099)). We did not read the journal version.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -637,7 +717,7 @@ Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivit
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 

@@ -1,0 +1,22 @@
+# gcc -O2 -o rg inversion_graphs_rg.c; ./rg N > rN.txt (N=6,7,8)
+# python3 inversion_graphs_crosscheck.py
+n=6 all perms brute vs DP mismatches 0
+# python3 inversion_graphs_check.py r6.txt r7.txt r8.txt
+r6.txt 720 factor 366 mismatch 0 []
+r7.txt 5040 factor 1552 mismatch 0 []
+r8.txt 40320 factor 6664 mismatch 12 [('54876132', (1, 8, 33, 95, 215, 406, 662, 952, 1224, 1419, 1490, 1419, 1224, 952, 662, 406, 215, 95, 33, 8, 1), True, False), ('54876213', (1, 8, 33, 95, 215, 40
+# python3 inversion_graphs_detail.py (uses r8.txt)
+54876132 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+54876213 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+58762143 R= [6, 5, 5, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 21
+65487132 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+65487213 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+65871432 R= [6, 5, 5, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 21
+65873214 R= [6, 5, 5, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 21
+68721543 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+68732154 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+76582143 R= [6, 5, 5, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 21
+76821543 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+76832154 R= [6, 5, 4, 4, 3, 2, 2, 2] chordal False patterns ['3412'] edges 20
+# gcc -O2 -o bf inversion_graph_example_bruteforce.c; ./bf  (w = 54876132, all 2^20 orientations)
+1 8 33 95 215 406 662 952 1224 1419 1490 1419 1224 952 662 406 215 95 33 8 1 

@@ -1,0 +1,24 @@
+N= 3 m=1 k^2=0.933012701892  beta=0.07216878365  I1=2.5980762       largest error 4.7e-30
+N= 5 m=1 k^2=0.653660413955  beta=0.0153660414   I1=0.26362178      largest error 3.6e-30
+N= 5 m=2 k^2=0.997643736032  beta=0.0497643736   I1=30.760802       largest error 3.05e-29
+N= 7 m=1 k^2=0.574569280935  beta=0.00532637721  I1=0.0046635563    largest error 1.83e-30
+N= 7 m=2 k^2=0.830609000671  beta=0.02361492862  I1=2.6489374       largest error 7.89e-31
+N= 7 m=3 k^2=0.999930000538  beta=0.03570928575  I1=482.72504       largest error 1.03e-27
+N= 9 m=1 k^2=0.54407192332   beta=0.002448440184 I1=2.1230368e-5    largest error 3.2e-30
+N= 9 m=2 k^2=0.693454654544  beta=0.01074748081  I1=0.29976399      largest error 7.33e-31
+N= 9 m=3 k^2=0.933012701892  beta=0.02405626122  I1=17.537014       largest error 5.37e-30
+N= 9 m=4 k^2=0.999997938651  beta=0.02777766326  I1=7717.0627       largest error 2.65e-26
+N=11 m=1 k^2=0.529144126741  beta=0.001324733034 I1=3.5656477e-8    largest error 2.3e-30
+N=11 m=2 k^2=0.624914117913  beta=0.005677914451 I1=0.012633619     largest error 3.12e-30
+N=11 m=3 k^2=0.800696111133  beta=0.01366800505  I1=2.7289362       largest error 3.87e-30
+N=11 m=4 k^2=0.97681303409   beta=0.02167331973  I1=162.56329       largest error 1.51e-29
+N=11 m=5 k^2=0.999999939319  beta=0.02272726997  I1=123468.94       largest error 1.27e-24
+largest error overall 1.27e-24
+even N: Newton's equations hold, the product of v^2 is not constant
+N=4 m=1 newton error 8.89e-32, prod v^2 at two times 0.016342024 0.019774716
+N=6 m=1 newton error 5.51e-32, prod v^2 at two times 0.0082702077 0.0082793019
+N=8 m=3 newton error 3.33e-29, prod v^2 at two times 5.3902364e-9 5.8211925e-9
+beta/(k^2-1/2)^(3/2), m=1, against 1/(2K(1/sqrt 2)) = 0.2696763
+21 0.26872169
+101 0.26963479
+1001 0.26967588

@@ -1,0 +1,2 @@
+# python3 symmetry_bruteforce.py
+multisets tested: 37 asymmetric: 0 (all n <= 10 )
