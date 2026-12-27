@@ -80,7 +80,7 @@ That is 27,840 fat hooks, all passing ([check_output.txt](check_output.txt)).
 - Hemmer cites Saldanha–Tomei's cut-and-paste moves for quadriculated disks (LAA 2010). They may be related to the square-insertion invariance in Corollary 2; this was not checked.
 - **Partly claimed earlier.** Two records answer the same problem with other formulas, based on the rank of a matrix over the field with two elements: DannyExperiments, "A Fibonacci-polynomial formula for fat-hook billiards" ([Zenodo 24666139](https://doi.org/10.5281/zenodo.24666139), 30 November 2026), and Z. He, "Boundary formulas and hole surgery for diagonal grid billiards" ([Zenodo 24806674](https://zenodo.org/records/24806674), 4 December 2026, deleted by Zenodo as spam on 18 December, [abstract](https://api.datacite.org/dois/10.5281/zenodo.24806673) still available). Both include greatest-common-divisor formulas for special cases, which may overlap with the four families here. We read the abstracts, not the proofs. We found no earlier claim of the permutation used here.
 - A second check by Claude read the proof line by line, including the cut-and-unfold step and the halving argument, found no gap, and reran a smaller check (2,275 cases).
-- Proved: Theorem 1 and Corollaries 2–4. Computed: the checks above. Open: an elementary closed formula for the irreducible residues.
+- Proved: Theorem 1 and Corollaries 2–4. Computed: the checks above. Not given here: an elementary closed formula for the irreducible residues.
 
 ## Files
 
