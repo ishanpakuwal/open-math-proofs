@@ -64,13 +64,13 @@ In our tests, random operators a stay far below the bound even when it is violat
 
 where W_{v,t} is the d × d block of W. Because Π links each odd site to the next one,
 
-  N_n(a)_{s,t} = Σ_{u,v} a_{u,v} · Tr[ T(u_n,v_n,s_n,t_n) ⋯ T(u_1,v_1,s_1,t_1) ].
+  N\_n(a)\_{s,t} = Σ\_{u,v} a\_{u,v} · Tr[ T(u\_n,v\_n,s\_n,t\_n) ⋯ T(u\_1,v\_1,s\_1,t\_1) ].
 
 **Powers have the same form.** Applying N_n x times gives the same formula, with W replaced by a unitary V on C^χ ⊗ (C^d)^{⊗x}. This V is the product of x copies of W that share the χ-dimensional site and each act on their own d-dimensional site. The traces are now over a space of dimension d^x.
 
 **The bound.** Blocks of a unitary are contractions, and so are products of contractions. The trace of a contraction on a space of dimension d^x is at most d^x. So for every x ≥ 1
 
-  |N_n^x(a)_{s,t}| ≤ d^x Σ_{u,v} |a_{u,v}|.
+  |N\_n^x(a)\_{s,t}| ≤ d^x Σ\_{u,v} |a\_{u,v}|.
 
 If N_n(a) = μa with a ≠ 0, this says |μ|^x |a_{s,t}| ≤ C d^x for all x, with C independent of x. Hence |μ| ≤ d.
 
