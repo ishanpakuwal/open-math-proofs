@@ -9,6 +9,8 @@ set_option linter.all false
   of `𝒩_n` is exactly `d`.
 * `trace_inequality_false`: the trace inequality (B21) fails for the swap gate for all `n, d ≥ 2`.
 * `norm_gt`: the largest singular value of `𝒩_n` exceeds `d` as soon as `𝒩_n(1) ≠ d 1`.
+* `M_kron`, `M_eigenvalue_bound`, `M_eigenvalue_card`: `ℳ_n = 𝒩_n ⊗ 𝒩_n^*` (on operators on two
+  copies), and the largest modulus of an eigenvalue of `ℳ_n` is exactly `d²`.
 -/
 
 open Matrix Finset
@@ -673,8 +675,191 @@ theorem trace_inequality_false (n d : ℕ) (hn : 2 ≤ n) (hd : 2 ≤ d) :
 end Main
 end DualUnitary
 
+namespace DualUnitary
+
+section Doubled
+variable {X D : Type} [Fintype X] [DecidableEq X] [Fintype D] [DecidableEq D] {m : ℕ}
+
+/-- Matrix elements of the `x`-th power of `𝒩_n`: `Kx W x s t u v = (𝒩_n^x (|u⟩⟨v|))_{s t}`. -/
+def Kx (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) (s t u v : Fin (m + 1) → X) : ℂ :=
+  ((N W)^[x] (single u v 1)) s t
+
+lemma iter_lin (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) (a : Matrix (Fin (m + 1) → X) (Fin (m + 1) → X) ℂ) :
+    (N W)^[x] a = ((Nlin (m + 1) W) ^ x) a := by
+  rw [Module.End.pow_apply]; rfl
+
+/-- `𝒩_n^x` in matrix elements. -/
+lemma iter_expand (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) (a : Matrix (Fin (m + 1) → X) (Fin (m + 1) → X) ℂ)
+    (s t : Fin (m + 1) → X) :
+    (N W)^[x] a s t = ∑ u, ∑ v, a u v * Kx W x s t u v := by
+  conv_lhs => rw [iter_lin, matrix_eq_sum_single a]
+  simp only [map_sum, Matrix.sum_apply]
+  refine sum_congr rfl fun u _ => sum_congr rfl fun v _ => ?_
+  have : single u v (a u v) = a u v • single u v (1 : ℂ) := by rw [smul_single, smul_eq_mul, mul_one]
+  rw [this, map_smul, Matrix.smul_apply, smul_eq_mul, Kx, iter_lin]
+
+lemma Kx_succ (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) (s t u v : Fin (m + 1) → X) :
+    Kx W (x + 1) s t u v = ∑ p, ∑ q, Kx W x p q u v * Kx W 1 s t p q := by
+  rw [Kx, Function.iterate_succ_apply']
+  have := iter_expand W 1 ((N W)^[x] (single u v 1)) s t
+  simpa [Kx] using this
+
+lemma Kx_bound {W : Matrix (X × D) (X × D) ℂ} (h : Wᴴ * W = 1) (x : ℕ) (s t u v : Fin (m + 1) → X) :
+    ‖Kx W x s t u v‖ ≤ (Fintype.card D : ℝ) ^ x := by
+  rcases x with _ | x
+  · simp only [Kx, Function.iterate_zero, id, single_apply, pow_zero]; split_ifs <;> simp
+  · obtain ⟨K', i1, i2, V, hV, hc, hP⟩ := tower (n := m + 1) h x
+    have := P_bound hV (single u v 1) s t
+    rw [← hP, hc] at this
+    have e : ∑ u', ∑ v', ‖(single u v (1 : ℂ)) u' v'‖ = 1 := by
+      simp only [single_apply]
+      rw [sum_eq_single u (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
+      rw [sum_eq_single v (fun b _ hb => by simp [Ne.symm hb]) (by simp)]; simp
+    rw [e, one_mul] at this
+    simpa [Kx] using this
+
+/-- **`ℳ_n = 𝒩_n ⊗ 𝒩_n^*`**, acting on operators `b` on two copies of the `n` sites
+(entries `b ((s, s'), (t, t'))`). -/
+def M (W : Matrix (X × D) (X × D) ℂ)
+    (b : Matrix ((Fin (m + 1) → X) × (Fin (m + 1) → X)) ((Fin (m + 1) → X) × (Fin (m + 1) → X)) ℂ) :
+    Matrix ((Fin (m + 1) → X) × (Fin (m + 1) → X)) ((Fin (m + 1) → X) × (Fin (m + 1) → X)) ℂ :=
+  fun st st' => ∑ u, ∑ u', ∑ v, ∑ v', b (u, u') (v, v') * (Kx W 1 st.1 st'.1 u v * star (Kx W 1 st.2 st'.2 u' v'))
+
+/-- `ℳ_n (a ⊗ a'^*) = 𝒩_n(a) ⊗ 𝒩_n(a')^*`: `ℳ_n` is the tensor product of `𝒩_n` and its complex conjugate. -/
+theorem M_kron (W : Matrix (X × D) (X × D) ℂ) (a a' : Matrix (Fin (m + 1) → X) (Fin (m + 1) → X) ℂ) :
+    M W (a ⊗ₖ a'.map star) = N W a ⊗ₖ (N W a').map star := by
+  ext ⟨s, s'⟩ ⟨t, t'⟩
+  have e1 := iter_expand W 1 a s t
+  have e2 := iter_expand W 1 a' s' t'
+  simp only [Function.iterate_one] at e1 e2
+  simp only [M, kroneckerMap_apply, map_apply, e1, e2, star_sum, star_mul', sum_mul_sum]
+  refine sum_congr rfl fun u _ => sum_congr rfl fun u' _ => sum_congr rfl fun v _ =>
+    sum_congr rfl fun v' _ => by ring
+
+
+abbrev S2 (X : Type) (m : ℕ) := (Fin (m + 1) → X) × (Fin (m + 1) → X)
+
+/-- Vectorisation of an operator on two copies. -/
+def vec (b : Matrix (S2 X m) (S2 X m) ℂ) : S2 X m × S2 X m → ℂ := fun i => b (i.1.1, i.2.1) (i.1.2, i.2.2)
+
+/-- The matrix of `𝒩_n^x`. -/
+def Km (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) : Matrix (S2 X m) (S2 X m) ℂ :=
+  Matrix.of fun st uv => Kx W x st.1 st.2 uv.1 uv.2
+
+lemma Km_pow (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) : (Km (m := m) W 1) ^ x = Km W x := by
+  induction x with
+  | zero =>
+    ext ⟨s, t⟩ ⟨u, v⟩; rw [pow_zero, Matrix.one_apply]
+    simp only [Km, Kx, of_apply, Function.iterate_zero, id, single_apply, Prod.mk.injEq]
+    by_cases h1 : s = u <;> by_cases h2 : t = v <;> simp [h1, h2, eq_comm]
+  | succ x ih =>
+    rw [pow_succ', ih]; ext st uv
+    rw [Matrix.mul_apply, Fintype.sum_prod_type]; simp only [Km, of_apply]; rw [Kx_succ W x]
+    exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => mul_comm _ _
+
+lemma M_vec (W : Matrix (X × D) (X × D) ℂ) (b : Matrix (S2 X m) (S2 X m) ℂ) :
+    vec (M W b) = (Km W 1 ⊗ₖ (Km W 1).map star) *ᵥ vec b := by
+  funext ⟨⟨s, t⟩, ⟨s', t'⟩⟩
+  simp only [vec, M, mulVec, dotProduct, Fintype.sum_prod_type, kroneckerMap_apply, map_apply, Km, of_apply]
+  refine sum_congr rfl fun u _ => ?_
+  rw [sum_comm]
+  refine sum_congr rfl fun v _ => sum_congr rfl fun u' _ => sum_congr rfl fun v' _ => by ring
+
+lemma kron_pow {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) (x : ℕ) : (A ⊗ₖ B) ^ x = (A ^ x) ⊗ₖ (B ^ x) := by
+  induction x with
+  | zero => simp [one_kronecker_one]
+  | succ x ih => rw [pow_succ, ih, ← mul_kronecker_mul, pow_succ, pow_succ]
+
+lemma map_star_pow {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (x : ℕ) :
+    (A.map star) ^ x = (A ^ x).map star := by
+  induction x with
+  | zero => ext i j; by_cases h : i = j <;> simp [one_apply, h]
+  | succ x ih =>
+    rw [pow_succ, ih, pow_succ]; ext i j; simp [Matrix.mul_apply, star_sum]
+
+lemma M_iter_vec (W : Matrix (X × D) (X × D) ℂ) (x : ℕ) (b : Matrix (S2 X m) (S2 X m) ℂ) :
+    vec ((M W)^[x] b) = (Km W x ⊗ₖ (Km W x).map star) *ᵥ vec b := by
+  rw [← Km_pow, ← map_star_pow, ← kron_pow]
+  induction x with
+  | zero => simp
+  | succ x ih => rw [Function.iterate_succ_apply', M_vec, ih, mulVec_mulVec, ← pow_succ']
+
+/-- `ℳ_n` as a linear map. -/
+def Mlin (W : Matrix (X × D) (X × D) ℂ) : Module.End ℂ (Matrix (S2 X m) (S2 X m) ℂ) where
+  toFun := M W
+  map_add' a b := by ext i j; simp only [M, Matrix.add_apply, add_mul, sum_add_distrib]
+  map_smul' c a := by ext i j; simp only [M, Matrix.smul_apply, smul_eq_mul, mul_sum, mul_assoc, RingHom.id_apply]
+
+/-- **Every eigenvalue of `ℳ_n = 𝒩_n ⊗ 𝒩_n^*` has modulus at most `d²`.** -/
+theorem M_eigenvalue_bound {W : Matrix (X × D) (X × D) ℂ} (h : Wᴴ * W = 1) (μ : ℂ)
+    (hμ : Module.End.HasEigenvalue (Mlin (m := m) W) μ) : ‖μ‖ ≤ (Fintype.card D : ℝ) ^ 2 := by
+  obtain ⟨b, hb⟩ := hμ.exists_hasEigenvector
+  have hM : M W b = μ • b := hb.apply_eq_smul
+  have hs : ∀ (c : ℂ) b', M W (c • b') = c • M W b' := (Mlin (m := m) W).map_smul
+  have hit : ∀ x : ℕ, (M W)^[x] b = μ ^ x • b := by
+    intro x; induction x with
+    | zero => simp
+    | succ x ih => rw [Function.iterate_succ_apply', ih, hs, hM, smul_smul, pow_succ]
+  obtain ⟨i, hi⟩ : ∃ i, vec b i ≠ 0 := by
+    by_contra hc; push Not at hc
+    exact hb.2 (by ext ⟨s, s'⟩ ⟨t, t'⟩; simpa [vec] using hc ((s, t), (s', t')))
+  set C := ∑ j, ‖vec b j‖
+  set d : ℝ := (Fintype.card D : ℝ)
+  have key : ∀ x : ℕ, ‖μ‖ ^ x * ‖vec b i‖ ≤ C * (d ^ 2) ^ x := by
+    intro x
+    have e := congrFun (M_iter_vec W x b) i
+    rw [hit] at e
+    have : vec (μ ^ x • b) i = μ ^ x * vec b i := rfl
+    rw [this] at e
+    rw [← norm_pow, ← norm_mul, e, mulVec, dotProduct, Finset.sum_mul]
+    refine (norm_sum_le _ _).trans (sum_le_sum fun j _ => ?_)
+    rw [norm_mul, mul_comm]
+    refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+    simp only [kroneckerMap_apply, map_apply, Km, of_apply, norm_mul, norm_star]
+    rw [← pow_mul, mul_comm 2 x, pow_mul, sq]
+    exact mul_le_mul (Kx_bound h _ _ _ _ _) (Kx_bound h _ _ _ _ _) (norm_nonneg _) (by positivity)
+  by_contra hlt
+  push Not at hlt
+  have h0 : 0 < ‖vec b i‖ := norm_pos_iff.mpr hi
+  rcases (show (0:ℝ) ≤ d ^ 2 by positivity).eq_or_lt with hd0 | hd2
+  · have := key 1
+    rw [← hd0] at this hlt
+    simp at this
+    nlinarith [mul_pos hlt h0]
+  have h1 : 1 < ‖μ‖ / d ^ 2 := (one_lt_div hd2).mpr hlt
+  obtain ⟨x, hx⟩ := pow_unbounded_of_one_lt (C / ‖vec b i‖) h1
+  rw [div_pow, div_lt_div_iff₀ h0 (by positivity)] at hx
+  linarith [key x]
+
+/-- **`d²` is an eigenvalue of `ℳ_n`**, with eigenvector `a ⊗ a^*` for an eigenvector `a` of `𝒩_n`. -/
+theorem M_eigenvalue_card [Nonempty X] {W : Matrix (X × D) (X × D) ℂ} (h : Wᴴ * W = 1) :
+    Module.End.HasEigenvalue (Mlin (m := m) W) ((Fintype.card D : ℂ) ^ 2) := by
+  obtain ⟨a, ha⟩ := (eigenvalue_card (m := m) h).exists_hasEigenvector
+  have hN : N W a = (Fintype.card D : ℂ) • a := ha.apply_eq_smul
+  apply Module.End.hasEigenvalue_of_hasEigenvector (x := a ⊗ₖ a.map star)
+  refine ⟨?_, ?_⟩
+  · rw [Module.End.mem_eigenspace_iff]
+    change M W _ = _
+    rw [M_kron, hN]
+    ext i j
+    simp [kroneckerMap_apply, map_apply, Matrix.smul_apply, star_mul', sq]
+    ring
+  · obtain ⟨s, t, hst⟩ : ∃ s t, a s t ≠ 0 := by
+      by_contra hc; push Not at hc; exact ha.2 (by ext s t; simpa using hc s t)
+    intro h0
+    have := congrFun (congrFun h0 (s, s)) (t, t)
+    simp [kroneckerMap_apply, map_apply] at this
+    exact hst this
+
+end Doubled
+end DualUnitary
+
 #print axioms DualUnitary.eigenvalue_bound
 #print axioms DualUnitary.eigenvalue_card
 #print axioms DualUnitary.N_shift
 #print axioms DualUnitary.norm_gt
 #print axioms DualUnitary.trace_inequality_false
+#print axioms DualUnitary.M_kron
+#print axioms DualUnitary.M_eigenvalue_bound
+#print axioms DualUnitary.M_eigenvalue_card

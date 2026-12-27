@@ -104,8 +104,10 @@ For other χ the numerics show the same behaviour (for example χ = 3, d = 2), b
 - `norm_gt`: if N_n(1) ≠ d·1, the largest singular value of N_n is more than d.
 - `N_shift`: N_n(Π_χ) = d·Π_χ for every unitary W.
 - `N_swap`: N_n(a) = tr(a) Π for the swap gate.
+- `M_kron`: M_n, defined on operators on two copies of the n sites, satisfies M_n(a ⊗ a′\*) = N_n(a) ⊗ N_n(a′)\*, so it is N_n ⊗ N_n\*.
+- `M_eigenvalue_bound`, `M_eigenvalue_card`: every eigenvalue of M_n has modulus at most d², and d² is an eigenvalue (all unitary W, all χ, d, all n ≥ 1). This is result 2 for M_n.
 
-By hand only: the step from N_n to M_n, and the statements about almost every W.
+By hand only: the statements about almost every W (result 3, and the "almost every W" part of result 1).
 
 ## Numerical check
 
