@@ -97,15 +97,23 @@ Searched: GitHub code search (author names, "connector polynomial", title), Zeno
 
 ## Lean check
 
-PsiCoefficients.lean (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound). Nothing is assumed in the proofs, but the link from the Lean definition of Ψ_n to symmetric functions is by hand (see below). The main theorems are `MMW.conjecture6`, `MMW.conjecture7` and `MMW.conjecture7_strong`.
+PsiCoefficients.lean (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound). Nothing is assumed. The main theorems are `MMW.conjecture6`, `MMW.conjecture7` and `MMW.conjecture7_strong`, and `MMW.Link.xi_unique` ties the numbers ξ to the paper's definition of Ψ_n in symmetric functions.
 
 **Checked in Lean.** For every n, every partition µ of n and all i, j:
 - Conjecture 6: (−1)^{ε(µ)} ξ(µ, i, j) ≥ 0, where ε(µ) is the number of even parts of µ.
 - Conjecture 7: ξ(µ, i, j) z_µ is an integer.
 - The stronger form: ξ(µ, i, j) ∏_k m_k(µ)! is an integer.
 
-**How Ψ_n is written in Lean.** The h_i are independent variables, and p_r is defined from them by Newton's identities, written as Σ_r p_r u^{r−1} = H′(u)/H(u). Lean checks that r h_r = Σ_{i=1}^{r} p_i h_{r−i}. Then ψ(λ, a, b), z_λ and p_λ are written exactly as in the paper, with partitions taken from Mathlib. ξ(µ, i, j) is the coefficient of h_µ in Σ_λ ψ(λ, i, j) p_λ/z_λ when i ≥ 1, and 0 when i = 0. This is the h-expansion of Ψ_n because of two textbook facts about symmetric functions: the h_i are algebraically independent generators of Sym, and the power sums satisfy Newton's identities. These two facts are not formalized; they are only used to explain why the Lean definition is the same Ψ_n.
+**How Ψ_n is written in Lean.** The h_i are independent variables, and p_r is defined from them by Newton's identities, written as Σ_r p_r u^{r−1} = H′(u)/H(u). Lean checks that r h_r = Σ_{i=1}^{r} p_i h_{r−i}. Then ψ(λ, a, b), z_λ and p_λ are written exactly as in the paper, with partitions taken from Mathlib. ξ(µ, i, j) is the coefficient of h_µ in Σ_λ ψ(λ, i, j) p_λ/z_λ when i ≥ 1, and 0 when i = 0.
+
+**Link with the paper's definition (checked in Lean).** The last section of the file uses Mathlib's symmetric polynomials in N variables, with Mathlib's h_k (`hsymm`) and p_r (`psum`). Lean proves:
+- the generating function of the h_k is ∏_j 1/(1 − x_j t), and its logarithmic derivative is Σ_r p_r t^{r−1}, so the p_r defined above become Mathlib's power sums when h_i is replaced by Mathlib's h_i (`ev_p`);
+- hence Σ_λ ψ(λ, i, j) p_λ/z_λ = Σ_µ ξ(µ, i, j) h_µ in N variables, for every N (`psi_h_expansion`);
+- for N ≥ n the h_µ with µ ⊢ n are linearly independent (`hsymmPart_indep`). The proof uses Newton's identities for the e_k (Mathlib), the identity H(t)E(−t) = 1, the involution exchanging the h_i and e_i, and Mathlib's fundamental theorem of symmetric polynomials (the e_1, …, e_N are algebraically independent);
+- so ξ(µ, i, j) is the one and only coefficient of h_µ in Ψ_n (`xi_unique`).
+
+Since symmetric functions of degree n are determined by their images in N ≥ n variables, this is the h-expansion of Ψ_n as defined in the paper.
 
 **The proof** follows Steps 1–4 above. Step 1 compares a recursion over partitions (remove one part) with the derivative of G_a H L^d/d!. In Step 2, Λ = −log(1 − A) is defined by substitution into a power series. Step 3 expands Γ_a(1 − A) over tuples, averages over which entry is distinguished, and uses the binomial inequality. Step 4 uses the multinomial theorem for A^k/k! and shows that k! times the coefficient of x^k in (−log(1 − x))^d/d! is an integer. Lean found no error in the write-up.
 
-**By hand or by script.** Only the two facts about Sym named above, and the computer checks in "Checks (computation)".
+**By hand or by script.** Only the computer checks in "Checks (computation)", and the standard remark that a symmetric function of degree n is determined by its image in N ≥ n variables (the Lean link is stated in N variables).

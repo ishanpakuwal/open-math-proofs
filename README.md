@@ -68,7 +68,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 62 | [When greedy change-making stays optimal](#62-when-greedy-change-making-stays-optimal) | Conjecture false | Full result | None found (journal version not read) |
 | 63 | [Involutions avoiding 3412 and a layered pattern](#63-involutions-avoiding-3412-and-a-layered-pattern) | Conjecture proved | Full conjecture; the explicit formula by hand | **Claimed earlier by others** |
 | 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | All cases m, k ≥ 3; the easy cases k ≤ 2 by hand | None found |
-| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | **Not complete:** both conjectures; the link to symmetric functions by hand | None found (journal version not read) |
+| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Full result | None found (journal version not read) |
 | 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
 | 71 | [Up steps in lattice paths](#71-up-steps-in-lattice-paths) | Conjecture proved, with a more general formula | Full result | None found |
 
@@ -599,7 +599,7 @@ Folder: [tree-chromatic-connector-positivity](tree-chromatic-connector-positivit
 - **Question.** Martin, Morin and Wagner, *On distinguishing trees by their chromatic symmetric functions*, J. Combin. Theory Ser. A 115 (2008), [arXiv:math/0609339](https://arxiv.org/abs/math/0609339), Conjectures 6 and 7. The paper recovers a polynomial invariant of a tree from its chromatic symmetric function, by pairing it with a fixed symmetric function Ψ. Do the coefficients of Ψ in the complete homogeneous basis have the predicted signs, and do they become whole numbers after multiplying by a standard factor? The authors checked both for n up to 20.
 - **Result.** Yes to both, for every n. The second holds in a stronger form, with a smaller factor.
 - **How it is proved.** By hand, from a generating function for Ψ.
-- **Lean.** Not complete. Both conjectures and the stronger form are checked, but Lean writes Ψ in independent variables. That this is the same Ψ rests on two textbook facts about symmetric functions, which are by hand and not in Lean.
+- **Lean.** Both conjectures and the stronger form are checked, with nothing assumed. Lean also proves that the coefficients are those of the paper's Ψ, using Mathlib's symmetric polynomials in N ≥ n variables.
 - **Earlier claims.** None found. We did not read the journal version.
 
 ### 66. Factoring the region count of a graph
@@ -766,7 +766,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Eight results do not have a complete Lean proof yet: 2, 15, 31, 33, 56, 58, 65 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Seven results do not have a complete Lean proof yet: 2, 15, 31, 33, 56, 58 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

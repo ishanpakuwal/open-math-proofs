@@ -4,7 +4,8 @@
 
 AI-assisted proof (Claude). Lean 4.36.0, Mathlib v4.36.0.
 
-Main theorems: `MMW.conjecture6`, `MMW.conjecture7`, `MMW.conjecture7_strong`. Nothing is assumed.
+Main theorems: `MMW.conjecture6`, `MMW.conjecture7`, `MMW.conjecture7_strong`, and the link
+`MMW.Link.xi_unique`. Nothing is assumed.
 
 ## How Ψ_n is represented
 
@@ -17,9 +18,12 @@ The power sums are then the unique polynomials in the h_i satisfying Newton's id
 `Ψc n a b = Σ_{λ ⊢ n} ψ(λ, a, b) p_λ / z_λ` is the coefficient of `x^a y^b` in Ψ_n, with `ψ`,
 `z_λ` and `p_λ` written exactly as in the paper (`MMW.ψ`, `MMW.zz`, `MMW.pp`; partitions are
 Mathlib's `Nat.Partition`). `ξ n μ i j` is the coefficient of `h_μ = ∏_k h_{μ_k}` in it
-(zero when `i = 0`, since Ψ_n only has terms with `i > 0`). The two facts used in this
-translation (the h_i are free generators of Sym, and the power sums satisfy Newton's
-identities) are textbook facts about symmetric functions and are not formalized here.
+(zero when `i = 0`, since Ψ_n only has terms with `i > 0`). The link with the paper's
+definition in symmetric functions is proved in the last section (`MMW.Link`), with Mathlib's
+symmetric polynomials in `N` variables: the `p_r` evaluate to Mathlib's power sums `psum`
+(`ev_p`), so `Σ_λ ψ(λ,i,j) p_λ/z_λ = Σ_μ ξ n μ i j h_μ` there (`psi_h_expansion`), and for
+`N ≥ n` the `h_μ` (`μ ⊢ n`) are linearly independent (`hsymmPart_indep`), so `ξ` are exactly the
+h-coefficients of Ψ_n (`xi_unique`).
 
 ## Proof outline (as in the write-up)
 
@@ -1372,7 +1376,469 @@ theorem conjecture7 (n : ℕ) (μ : Nat.Partition n) (i j : ℕ) :
 end MMW
 end CC17
 
+
+/-! ## Link with Mathlib's symmetric polynomials
+
+In `N` variables (`MvPolynomial (Fin N) ℚ`), with Mathlib's `hsymm` and `psum`: the generating
+function of the `h_k` is `∏ 1/(1 - x_j t)`, its logarithmic derivative gives the `p_r`, so the `p_r`
+defined here from Newton's identities evaluate to Mathlib's `psum` (`ev_p`), and the paper's `Ψ_n`
+has h-coefficients `ξ` (`psi_h_expansion`). The `h_μ` with `μ ⊢ n` are linearly independent once
+`N ≥ n` (`hsymmPart_indep`, via `e`-Newton, the involution `h ↔ e` and Mathlib's fundamental
+theorem `esymmAlgHom_fin_injective`), so these coefficients are unique (`xi_unique`). -/
+
+section Link
+open Finset PowerSeries
+
+namespace MMW
+namespace Link
+
+variable (N : ℕ)
+
+/-- Symmetric polynomials in `N` variables. -/
+abbrev S := MvPolynomial (Fin N) ℚ
+
+/-- `1 / (1 - x_j t) = Σ_k x_j^k t^k`. -/
+noncomputable def Gj (j : Fin N) : (S N)⟦X⟧ := mk fun k => MvPolynomial.X j ^ k
+
+/-- `Π_j 1/(1 - x_j t)`. -/
+noncomputable def HN : (S N)⟦X⟧ := ∏ j, Gj N j
+
+lemma coeff_HN (k : ℕ) : coeff k (HN N) = MvPolynomial.hsymm (Fin N) ℚ k := by
+  classical
+  rw [HN, coeff_prod]
+  simp only [Gj, coeff_mk]
+  rw [MvPolynomial.hsymm]
+  symm
+  refine sum_bij' (fun s _ => Multiset.toFinsupp s.1) (fun l hl => ⟨Finsupp.toMultiset l, by
+      rw [mem_finsuppAntidiag] at hl; simp [Finsupp.card_toMultiset, Finsupp.sum_fintype, hl.1]⟩)
+    (fun s _ => ?_) (fun l _ => mem_univ _) (fun s _ => ?_) (fun l _ => ?_) (fun s _ => ?_)
+  · rw [mem_finsuppAntidiag]; refine ⟨?_, subset_univ _⟩
+    have h2 : Multiset.card s.1 = k := s.2
+    have h3 : ∀ i, (Multiset.toFinsupp s.1) i = s.1.count i := fun i => Multiset.toFinsupp_apply _ _
+    show univ.sum (fun i => (Multiset.toFinsupp s.1) i) = k
+    simp only [h3]; refine Eq.trans ?_ h2; rw [← Multiset.toFinset_sum_count_eq]
+    exact (sum_subset (subset_univ _) fun i _ hi => by simpa using hi).symm
+  · ext1; simp
+  · simp
+  · rw [Finset.prod_multiset_map_count]
+    refine (prod_subset (subset_univ _) fun i _ hi => ?_).trans (prod_congr rfl fun i _ => ?_)
+    · rw [Multiset.mem_toFinset, ← Multiset.count_eq_zero] at hi
+      rw [hi, pow_zero]
+    · simp
+
+/-- `Σ_r p_{r+1} t^r`. -/
+noncomputable def PN : (S N)⟦X⟧ := mk fun r => MvPolynomial.psum (Fin N) ℚ (r + 1)
+
+lemma dGj (j : Fin N) : d⁄dX (Gj N j) = C (MvPolynomial.X j) * Gj N j ^ 2 := by
+  ext k
+  rw [coeff_derivative, coeff_C_mul, sq, coeff_mul]
+  simp only [Gj, coeff_mk, ← pow_add]
+  rw [sum_congr rfl fun x hx => by rw [mem_antidiagonal.1 hx], sum_const, Nat.card_antidiagonal, nsmul_eq_mul]
+  push_cast; ring
+
+lemma d_prod (s : Finset (Fin N)) :
+    d⁄dX (∏ j ∈ s, Gj N j) = (∏ j ∈ s, Gj N j) * ∑ j ∈ s, C (MvPolynomial.X j) * Gj N j := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [prod_insert ha, sum_insert ha, Derivation.leibniz, ih, dGj, smul_eq_mul, smul_eq_mul]
+    ring
+
+lemma sum_eq_PN : ∑ j, C (MvPolynomial.X j) * Gj N j = PN N := by
+  ext r
+  simp [Gj, PN, map_sum, coeff_C_mul, MvPolynomial.psum, pow_succ]
+  exact sum_congr rfl fun j _ => by ring
+
+lemma dHN : d⁄dX (HN N) = HN N * PN N := by
+  rw [HN, d_prod, sum_eq_PN]
+
+lemma constantCoeff_HN : constantCoeff (HN N) = 1 := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_HN, MvPolynomial.hsymm_zero]
+
+/-- Evaluation `h_i ↦ h_i(x_1, …, x_N)`. -/
+noncomputable def ev : R →ₐ[ℚ] S N := MvPolynomial.aeval fun i => MvPolynomial.hsymm (Fin N) ℚ i
+
+lemma ev_hh (i : ℕ) : ev N (hh i) = MvPolynomial.hsymm (Fin N) ℚ i := by
+  unfold hh; split_ifs with h
+  · subst h; simp [MvPolynomial.hsymm_zero]
+  · simp [ev]
+
+lemma map_H : map (ev N).toRingHom H = HN N := by
+  ext1 k; rw [coeff_map, H, coeff_mk, coeff_HN]; exact ev_hh N k
+
+lemma d_map (f : R →+* S N) (F : R⟦X⟧) : d⁄dX (map f F) = map f (d⁄dX F) := by
+  ext n; simp [coeff_derivative, coeff_map, map_mul, map_natCast]
+
+lemma map_Pd : map (ev N).toRingHom Pd = PN N := by
+  have h1 := congrArg (map (ev N).toRingHom) dH
+  rw [← d_map, map_mul, map_H, dHN] at h1
+  have hu : IsUnit (HN N) := by
+    rw [isUnit_iff_constantCoeff, constantCoeff_HN]; exact isUnit_one
+  have : (PN N - map (ev N).toRingHom Pd) * HN N = 0 := by rw [sub_mul, ← h1]; ring
+  exact (sub_eq_zero.1 ((hu.mul_left_eq_zero).1 this)).symm
+
+/-- **Newton's identities, through Mathlib's symmetric polynomials.** The `p_r` of the main file evaluate
+to the power sums. -/
+theorem ev_p (r : ℕ) (hr : 1 ≤ r) : ev N (p r) = MvPolynomial.psum (Fin N) ℚ r := by
+  obtain ⟨r, rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
+  have := congrArg (coeff r) (map_Pd N)
+  rw [coeff_map, coeff_Pd] at this
+  simpa [PN] using this
+
+/-! ### `Ψ_n` is homogeneous: its monomials are the `h_μ` with `μ ⊢ n` -/
+
+/-- weight `i` for `h_i` -/
+def w1 : ℕ → ℕ := fun i => i
+/-- weight that detects `h_0` -/
+def w0 : ℕ → ℕ := fun i => if i = 0 then 1 else 0
+
+/-- homogeneous of weighted degree `r`, with no `X 0` -/
+def Hom (q : R) (r : ℕ) : Prop := MvPolynomial.IsWeightedHomogeneous w1 q r ∧ MvPolynomial.IsWeightedHomogeneous w0 q 0
+
+lemma Hom.mul {q q' : R} {r r' : ℕ} (h : Hom q r) (h' : Hom q' r') : Hom (q * q') (r + r') :=
+  ⟨h.1.mul h'.1, by simpa using h.2.mul h'.2⟩
+
+lemma Hom.add {q q' : R} {r : ℕ} (h : Hom q r) (h' : Hom q' r) : Hom (q + q') r := ⟨h.1.add h'.1, h.2.add h'.2⟩
+lemma Hom.sub {q q' : R} {r : ℕ} (h : Hom q r) (h' : Hom q' r) : Hom (q - q') r := ⟨h.1.sub h'.1, h.2.sub h'.2⟩
+lemma Hom.smul {q : R} {r : ℕ} (h : Hom q r) (c : ℚ) : Hom (c • q) r := by
+  rw [MvPolynomial.smul_eq_C_mul]; exact ⟨h.1.C_mul c, h.2.C_mul c⟩
+lemma Hom.sum {ι : Type*} (s : Finset ι) (f : ι → R) {r : ℕ} (h : ∀ i ∈ s, Hom (f i) r) : Hom (∑ i ∈ s, f i) r :=
+  ⟨MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i hi => (h i hi).1,
+    MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i hi => (h i hi).2⟩
+lemma hom_one : Hom (1 : R) 0 := ⟨MvPolynomial.isWeightedHomogeneous_one _ _, MvPolynomial.isWeightedHomogeneous_one _ _⟩
+
+lemma hom_hh {i : ℕ} (hi : 1 ≤ i) : Hom (hh i) i := by
+  unfold hh; rw [if_neg (by omega)]
+  refine ⟨?_, ?_⟩
+  · have := MvPolynomial.isWeightedHomogeneous_X ℚ w1 i; simpa [w1] using this
+  · have := MvPolynomial.isWeightedHomogeneous_X ℚ w0 i; simpa [w0, show i ≠ 0 by omega] using this
+
+lemma p_rec (r : ℕ) (hr : 1 ≤ r) : p r = (r : ℚ) • hh r - ∑ i ∈ Ico 1 r, p i * hh (r - i) := by
+  rw [newton r hr, Icc_eq_cons_Ico hr, Finset.sum_cons, Nat.sub_self, hh, if_pos rfl, mul_one]
+  ring
+
+lemma hom_p (r : ℕ) (hr : 1 ≤ r) : Hom (p r) r := by
+  induction r using Nat.strong_induction_on with
+  | _ r ih =>
+    rw [p_rec r hr]
+    refine (hom_hh hr).smul _ |>.sub (Hom.sum _ _ fun i hi => ?_)
+    rw [mem_Ico] at hi
+    have := (ih i hi.2 hi.1).mul (hom_hh (i := r - i) (by omega))
+    rwa [show i + (r - i) = r by omega] at this
+
+lemma hom_pp (m : Multiset ℕ) (hm : ∀ i ∈ m, 1 ≤ i) : Hom (pp p m) m.sum := by
+  induction m using Multiset.induction_on with
+  | empty => simpa [pp] using hom_one
+  | cons a m ih =>
+    simp only [pp, Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons] at ih ⊢
+    exact (hom_p a (hm a (Multiset.mem_cons_self _ _))).mul (ih fun i hi => hm i (Multiset.mem_cons_of_mem hi))
+
+lemma hom_Ψc (n a b : ℕ) : Hom (Ψc n a b) n := by
+  unfold Ψc
+  refine Hom.sum _ _ fun l _ => Hom.smul ?_ _
+  rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  refine Hom.smul ?_ _
+  have := hom_pp l.parts fun i hi => l.parts_pos hi
+  rwa [l.parts_sum] at this
+
+lemma weight_w0 (m : ℕ →₀ ℕ) : Finsupp.weight w0 m = m 0 := by
+  rw [Finsupp.weight_apply, Finsupp.sum]
+  simp only [w0, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  rw [sum_ite_eq']; split_ifs with h
+  · rfl
+  · exact (Finsupp.notMem_support_iff.1 h).symm
+
+lemma sum_toMultiset (m : ℕ →₀ ℕ) : (Finsupp.toMultiset m).sum = Finsupp.weight w1 m := by
+  induction m using Finsupp.induction_linear with
+  | zero => simp
+  | add f g hf hg => rw [map_add, map_add, Multiset.sum_add, hf, hg]
+  | single a b => simp [w1, Finsupp.weight_apply, Finsupp.sum_single_index, Multiset.sum_nsmul]
+
+lemma Ψc_eq (n a b : ℕ) : Ψc n a b = ∑ μ : Nat.Partition n,
+    MvPolynomial.monomial (Multiset.toFinsupp μ.parts) ((Ψc n a b).coeff (Multiset.toFinsupp μ.parts)) := by
+  classical
+  have hinj : Function.Injective fun μ : Nat.Partition n => Multiset.toFinsupp μ.parts := by
+    intro μ ν h; exact Nat.Partition.ext (Multiset.toFinsupp.injective h)
+  rw [← sum_image (f := fun m => MvPolynomial.monomial m ((Ψc n a b).coeff m)) (fun x _ y _ h => hinj h)]
+  conv_lhs => rw [(Ψc n a b).as_sum]
+  refine sum_subset (fun m hm => ?_) (fun m _ hm => ?_)
+  · have hc := MvPolynomial.mem_support_iff.1 hm
+    have h1 := (hom_Ψc n a b).1 hc
+    have h0 := (hom_Ψc n a b).2 hc
+    rw [weight_w0] at h0
+    refine mem_image.2 ⟨⟨Finsupp.toMultiset m, fun {i} hi => ?_, by rw [sum_toMultiset, h1]⟩, mem_univ _, ?_⟩
+    · rw [Finsupp.mem_toMultiset, Finsupp.mem_support_iff] at hi
+      exact Nat.pos_of_ne_zero fun h => hi (h ▸ h0)
+    · exact Finsupp.toMultiset_toFinsupp m |>.symm ▸ rfl
+  · rw [MvPolynomial.notMem_support_iff.1 hm, map_zero]
+
+lemma ev_monomial (μ : Nat.Partition n) (c : ℚ) :
+    ev N (MvPolynomial.monomial (Multiset.toFinsupp μ.parts) c) = c • MvPolynomial.hsymmPart (Fin N) ℚ μ := by
+  classical
+  rw [ev, MvPolynomial.aeval_monomial, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  congr 1
+  rw [MvPolynomial.hsymmPart, Finset.prod_multiset_map_count, Finsupp.prod]
+  rw [Multiset.toFinsupp_support]
+  exact prod_congr rfl fun i _ => by rw [Multiset.toFinsupp_apply]
+
+lemma ev_pp (m : Multiset ℕ) (hm : ∀ i ∈ m, 1 ≤ i) :
+    ev N (pp p m) = (m.map (MvPolynomial.psum (Fin N) ℚ)).prod := by
+  rw [pp, map_multiset_prod, Multiset.map_map]
+  congr 1
+  exact Multiset.map_congr rfl fun i hi => ev_p N i (hm i hi)
+
+/-- **`ξ(μ, i, j)` are the coefficients of `Ψ_n` in the basis `h_μ`** (existence). In `N` variables, for
+any `N`, `Σ_{λ ⊢ n} ψ(λ, i, j) p_λ / z_λ = Σ_{μ ⊢ n} ξ(μ, i, j) h_μ`, where `p_λ` and `h_μ` are Mathlib's
+power sums and complete homogeneous symmetric polynomials (`psumPart`, `hsymmPart`). -/
+theorem psi_h_expansion (n i j : ℕ) (hi : i ≠ 0) :
+    ∑ l : Nat.Partition n, ((zz l.parts : ℚ)⁻¹ * ψ n l.parts i j) • MvPolynomial.psumPart (Fin N) ℚ l =
+      ∑ μ : Nat.Partition n, ξ n μ i j • MvPolynomial.hsymmPart (Fin N) ℚ μ := by
+  have h1 := congrArg (ev N) (Ψc_eq n i j)
+  rw [map_sum] at h1
+  simp only [ev_monomial] at h1
+  have h2 : ev N (Ψc n i j) = ∑ l : Nat.Partition n,
+      ((zz l.parts : ℚ)⁻¹ * ψ n l.parts i j) • MvPolynomial.psumPart (Fin N) ℚ l := by
+    unfold Ψc
+    rw [map_sum]
+    refine sum_congr rfl fun l _ => ?_
+    rw [map_smul, map_mul, AlgHom.commutes, ev_pp N _ fun k hk => l.parts_pos hk, MvPolynomial.psumPart,
+      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_smul]
+  rw [← h2, h1]
+  exact sum_congr rfl fun μ _ => by simp [ξ, hi]
+
+/-! ### The `h_μ` with `μ ⊢ n` are linearly independent in `N ≥ n` variables -/
+
+/-- `Σ_k (-1)^k e_k t^k`. -/
+noncomputable def EN : (S N)⟦X⟧ := mk fun k => (-1) ^ k * MvPolynomial.esymm (Fin N) ℚ k
+
+lemma dEN : d⁄dX (EN N) = -(EN N * PN N) := by
+  ext1 n
+  rw [coeff_derivative, map_neg, coeff_mul]
+  simp only [EN, PN, coeff_mk]
+  have hN := MvPolynomial.mul_esymm_eq_sum (Fin N) ℚ (n + 1)
+  rw [sum_filter, Finset.Nat.sum_antidiagonal_succ'] at hN
+  simp only [lt_irrefl, if_false, zero_add] at hN
+  rw [sum_congr rfl fun x hx => if_pos (by have := (mem_antidiagonal.1 hx); omega)] at hN
+  have e1 : (-1 : S N) ^ (n + 1) * (-1) ^ (n + 1 + 1) = -1 := by
+    rw [← pow_add]; exact (show Odd (n + 1 + (n + 1 + 1)) by exact ⟨n + 1, by ring⟩).neg_one_pow
+  calc (-1) ^ (n + 1) * MvPolynomial.esymm (Fin N) ℚ (n + 1) * ((n : S N) + 1)
+      = (-1) ^ (n + 1) * (((n + 1 : ℕ) : S N) * MvPolynomial.esymm (Fin N) ℚ (n + 1)) := by push_cast; ring
+    _ = _ := by
+      rw [hN, ← mul_assoc, e1, neg_one_mul]
+
+lemma deriv_zero_const {F : (S N)⟦X⟧} (h : d⁄dX F = 0) : F = C (constantCoeff F) := by
+  ext1 n
+  rcases n with _ | n
+  · simp
+  · have := congrArg (coeff n) h
+    rw [coeff_derivative, map_zero] at this
+    have hne : ((n : S N) + 1) ≠ 0 := by
+      have : ((n + 1 : ℕ) : S N) ≠ 0 := by
+        rw [← map_natCast (MvPolynomial.C : ℚ →+* S N)]; exact (MvPolynomial.C_ne_zero).2 (by positivity)
+      simpa using this
+    rw [coeff_C, if_neg (by omega)]
+    exact (mul_eq_zero.1 this).resolve_right hne
+
+lemma HN_EN : HN N * EN N = 1 := by
+  have hd : d⁄dX (HN N * EN N) = 0 := by
+    rw [Derivation.leibniz, dHN, dEN, smul_eq_mul, smul_eq_mul]; ring
+  rw [deriv_zero_const N hd, map_mul, constantCoeff_HN]
+  simp [EN, ← coeff_zero_eq_constantCoeff_apply, MvPolynomial.esymm_zero]
+
+/-- `Σ_i (-1)^i Y_i t^i` with `Y_0 = 1`. -/
+noncomputable def AQ : R⟦X⟧ := mk fun i => if i = 0 then 1 else (-1 : R) ^ i * MvPolynomial.X i
+
+lemma constantCoeff_AQ : constantCoeff AQ = ((1 : Rˣ) : R) := by
+  simp [AQ, ← coeff_zero_eq_constantCoeff_apply]
+
+/-- `1 / AQ`. -/
+noncomputable def QS : R⟦X⟧ := invOfUnit AQ 1
+
+lemma QS_AQ : QS * AQ = 1 := by rw [mul_comm]; exact mul_invOfUnit AQ 1 constantCoeff_AQ
+
+/-- `Q_k`: `h_k` written in the `e_i`. -/
+noncomputable def Q (k : ℕ) : R := coeff k QS
+
+/-- Evaluation `Y_i ↦ e_i(x_1, …, x_N)`. -/
+noncomputable def evE : R →ₐ[ℚ] S N := MvPolynomial.aeval fun i => MvPolynomial.esymm (Fin N) ℚ i
+
+lemma map_AQ : map (evE N).toRingHom AQ = EN N := by
+  ext1 k; rw [coeff_map, AQ, EN, coeff_mk, coeff_mk]
+  split_ifs with h
+  · subst h; simp [MvPolynomial.esymm_zero]
+  · simp [evE]
+
+lemma evE_Q (k : ℕ) : evE N (Q k) = MvPolynomial.hsymm (Fin N) ℚ k := by
+  have h1 := congrArg (map (evE N).toRingHom) QS_AQ
+  rw [map_mul, map_AQ, map_one] at h1
+  have h2 : map (evE N).toRingHom QS = HN N := by
+    calc _ = map (evE N).toRingHom QS * (HN N * EN N) := by rw [HN_EN, mul_one]
+      _ = HN N * (map (evE N).toRingHom QS * EN N) := by ring
+      _ = HN N := by rw [h1, mul_one]
+  have := congrArg (coeff k) h2
+  rwa [coeff_map, coeff_HN] at this
+
+/-- The involution `Y_i ↦ Q_i` (keeping `Y_0`). -/
+noncomputable def φ : R →ₐ[ℚ] R := MvPolynomial.aeval fun i => if i = 0 then MvPolynomial.X 0 else Q i
+
+lemma Q_zero : Q 0 = 1 := by
+  rw [Q, QS, coeff_zero_eq_constantCoeff_apply, constantCoeff_invOfUnit]; simp
+
+/-- `Σ_i Y_i t^i` with `Y_0 = 1`. -/
+noncomputable def YS : R⟦X⟧ := mk fun i => if i = 0 then 1 else MvPolynomial.X i
+
+lemma rescale_AQ : rescale (-1 : R) AQ = YS := by
+  ext1 i; rw [coeff_rescale, AQ, YS, coeff_mk, coeff_mk]
+  split_ifs with h
+  · subst h; simp
+  · rw [← mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
+
+lemma map_φ_AQ : map φ.toRingHom AQ = rescale (-1 : R) QS := by
+  ext1 i; rw [coeff_map, coeff_rescale, AQ, coeff_mk]
+  split_ifs with h
+  · subst h; simp only [pow_zero, one_mul, map_one]; rw [← Q, Q_zero]
+  · simp [φ, h]; rfl
+
+lemma φ_Q (k : ℕ) (hk : k ≠ 0) : φ (Q k) = MvPolynomial.X k := by
+  have h1 := congrArg (map φ.toRingHom) QS_AQ
+  rw [map_mul, map_φ_AQ, map_one] at h1
+  have h2 := congrArg (rescale (-1 : R)) QS_AQ
+  rw [map_mul, rescale_AQ, map_one] at h2
+  have hu : IsUnit (rescale (-1 : R) QS) := by
+    rw [isUnit_iff_constantCoeff, ← coeff_zero_eq_constantCoeff_apply, coeff_rescale, ← Q, Q_zero]; simp
+  have h3 : map φ.toRingHom QS = YS := by
+    have : (map φ.toRingHom QS - YS) * rescale (-1 : R) QS = 0 := by
+      rw [sub_mul, h1, mul_comm YS, h2, sub_self]
+    exact sub_eq_zero.1 ((hu.mul_left_eq_zero).1 this)
+  have := congrArg (coeff k) h3
+  rw [coeff_map, YS, coeff_mk, if_neg hk] at this
+  exact this
+
+lemma φ_φ : φ.comp φ = AlgHom.id ℚ R := by
+  apply MvPolynomial.algHom_ext
+  intro i
+  by_cases hi : i = 0
+  · subst hi; simp [φ]
+  · simp only [AlgHom.comp_apply, AlgHom.id_apply]
+    rw [show φ (MvPolynomial.X i) = Q i by simp [φ, hi], φ_Q i hi]
+
+lemma hom_Q (k : ℕ) : Hom (Q k) k := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    rcases k with _ | n
+    · rw [Q_zero]; exact hom_one
+    · have h := congrArg (coeff (n + 1)) QS_AQ
+      rw [coeff_mul, Finset.Nat.sum_antidiagonal_succ', coeff_one, if_neg (by omega)] at h
+      simp only [AQ, coeff_mk, if_pos rfl, mul_one, Nat.succ_ne_zero, if_false, if_true] at h
+      change Q (n + 1) + ∑ x ∈ antidiagonal n, Q x.1 * ((-1) ^ (x.2 + 1) * MvPolynomial.X (x.2 + 1)) = 0 at h
+      rw [eq_neg_of_add_eq_zero_left h]
+      refine Hom.sub (by simpa using Hom.sum (r := n + 1) (∅ : Finset ℕ) (fun _ => (0 : R)) (by simp))
+        (Hom.sum _ _ fun x hx => ?_) |> fun h => by simpa using h
+      have hx' := mem_antidiagonal.1 hx
+      have h1 := ih x.1 (by omega)
+      have h2 : Hom ((-1 : R) ^ (x.2 + 1) * MvPolynomial.X (x.2 + 1)) (x.2 + 1) := by
+        have := (hom_hh (i := x.2 + 1) (by omega)).smul ((-1 : ℚ) ^ (x.2 + 1))
+        rw [hh, if_neg (by omega), MvPolynomial.smul_eq_C_mul] at this
+        simpa using this
+      have := h1.mul h2
+      rwa [show x.1 + (x.2 + 1) = n + 1 by omega] at this
+
+lemma vars_of_hom {q : R} {r : ℕ} (h : Hom q r) {x : ℕ} (hx : x ∈ q.vars) : 1 ≤ x ∧ x ≤ r := by
+  classical
+  obtain ⟨d, hd, hxd⟩ := (MvPolynomial.mem_vars_iff_mem_support x).1 hx
+  have hc := MvPolynomial.mem_support_iff.1 hd
+  have h1 := h.1 hc
+  have h0 := h.2 hc
+  rw [weight_w0] at h0
+  have hdx : d x ≠ 0 := Finsupp.mem_support_iff.1 hxd
+  refine ⟨Nat.pos_of_ne_zero fun h => hdx (h ▸ h0), ?_⟩
+  rw [← h1, Finsupp.weight_apply, Finsupp.sum]
+  calc x ≤ d x • w1 x := by simp [w1]; exact Nat.le_mul_of_pos_left x (Nat.pos_of_ne_zero hdx)
+    _ ≤ _ := single_le_sum (f := fun i => d i • w1 i) (fun i _ => Nat.zero_le _) hxd
+
+/-- `ev = evE ∘ φ`. -/
+lemma ev_eq : ev N = (evE N).comp φ := by
+  apply MvPolynomial.algHom_ext
+  intro i
+  by_cases hi : i = 0
+  · subst hi; simp [ev, evE, φ, MvPolynomial.hsymm_zero, MvPolynomial.esymm_zero]
+  · simp only [AlgHom.comp_apply]
+    rw [show φ (MvPolynomial.X i) = Q i by simp [φ, hi], evE_Q]; simp [ev]
+
+/-- **The `h_μ`, `μ ⊢ n`, are linearly independent in `N ≥ n` variables**, so the coefficients in
+`psi_h_expansion` are unique. -/
+theorem hsymmPart_indep (n : ℕ) (hn : n ≤ N) (c c' : Nat.Partition n → ℚ)
+    (h : ∑ μ, c μ • MvPolynomial.hsymmPart (Fin N) ℚ μ = ∑ μ, c' μ • MvPolynomial.hsymmPart (Fin N) ℚ μ) :
+    c = c' := by
+  classical
+  set d := c - c'
+  set F : R := ∑ μ : Nat.Partition n, MvPolynomial.monomial (Multiset.toFinsupp μ.parts) (d μ)
+  have hF : ev N F = 0 := by
+    simp only [F, map_sum, ev_monomial, d, Pi.sub_apply, sub_smul, sum_sub_distrib, h, sub_self]
+  rw [ev_eq, AlgHom.comp_apply] at hF
+  -- `φ F` only involves the variables `1, …, n`
+  have hvars : ∀ x ∈ (φ F).vars, 1 ≤ x ∧ x ≤ n := by
+    intro x hx
+    rw [φ, MvPolynomial.aeval_eq_bind₁] at hx
+    obtain ⟨i, hi, hxi⟩ := Finset.mem_biUnion.1 (MvPolynomial.vars_bind₁ _ _ hx)
+    have hiF : 1 ≤ i ∧ i ≤ n := by
+      obtain ⟨m, hm, him⟩ := (MvPolynomial.mem_vars_iff_mem_support i).1 hi
+      have hm' := MvPolynomial.mem_support_iff.1 hm
+      simp only [F, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at hm'
+      obtain ⟨μ, -, hμ⟩ := exists_ne_zero_of_sum_ne_zero hm'
+      rw [ite_ne_right_iff] at hμ
+      rw [← hμ.1, Multiset.toFinsupp_support, Multiset.mem_toFinset] at him
+      exact ⟨μ.parts_pos him, μ.parts_sum ▸ Multiset.le_sum_of_mem him⟩
+    have hi0 : i ≠ 0 := by omega
+    simp only [hi0, if_false] at hxi
+    have := vars_of_hom (hom_Q i) hxi
+    omega
+  obtain ⟨G, hG⟩ := MvPolynomial.exists_rename_eq_of_vars_subset_range (φ F) (fun j : Fin N => (j : ℕ) + 1)
+    (fun a b hab => Fin.ext (by simpa using hab)) (fun x hx => by
+      have := hvars x hx
+      exact ⟨⟨x - 1, by omega⟩, by simp; omega⟩)
+  have hG0 : G = 0 := by
+    apply MvPolynomial.esymmAlgHom_fin_injective (n := N) (m := N) ℚ le_rfl
+    rw [map_zero]
+    apply Subtype.ext
+    rw [MvPolynomial.esymmAlgHom_apply]
+    have : evE N (MvPolynomial.rename (fun j : Fin N => (j : ℕ) + 1) G) = 0 := by rw [hG]; exact hF
+    rw [evE, MvPolynomial.aeval_rename] at this
+    exact this
+  have hF0 : F = 0 := by
+    have := congrArg φ hG
+    rw [hG0, map_zero, map_zero] at this
+    have h2 : φ (φ F) = F := by rw [← AlgHom.comp_apply, φ_φ]; rfl
+    rw [h2] at this; exact this.symm
+  funext ν
+  have := congrArg (fun p : R => p.coeff (Multiset.toFinsupp ν.parts)) hF0
+  simp only [F, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at this
+  rw [sum_eq_single ν (fun μ _ hμ => if_neg fun h => hμ (Nat.Partition.ext
+    (by simpa using congrArg Finsupp.toMultiset h))) (by simp), if_pos rfl] at this
+  exact sub_eq_zero.1 this
+
+/-- **The link.** In `N ≥ n` variables, the numbers `ξ n μ i j` are the one and only coefficients
+of `Ψ_n` (the paper's power-sum formula, in Mathlib's `psum`) in the complete homogeneous basis
+(Mathlib's `hsymm`). -/
+theorem xi_unique (n i j : ℕ) (hi : i ≠ 0) (hn : n ≤ N) (c : Nat.Partition n → ℚ)
+    (h : ∑ l : Nat.Partition n, ((zz l.parts : ℚ)⁻¹ * ψ n l.parts i j) • MvPolynomial.psumPart (Fin N) ℚ l
+      = ∑ μ, c μ • MvPolynomial.hsymmPart (Fin N) ℚ μ) :
+    c = fun μ => ξ n μ i j :=
+  hsymmPart_indep N n hn _ _ (h.symm.trans (psi_h_expansion N n i j hi))
+
+end Link
+
+
+end MMW
+
+end Link
+
 #print axioms MMW.conjecture6
 #print axioms MMW.conjecture7
 #print axioms MMW.conjecture7_strong
 #print axioms MMW.newton
+#print axioms MMW.Link.ev_p
+#print axioms MMW.Link.psi_h_expansion
+#print axioms MMW.Link.hsymmPart_indep
+#print axioms MMW.Link.xi_unique
