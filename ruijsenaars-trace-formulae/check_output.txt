@@ -1,0 +1,8 @@
+N=1 family + k=1..4: [True, True, True, True]
+N=1 family - k=1..4: [True, True, True, True]
+N=2 family + k=1..5: [True, True, True, True, True]
+N=2 family - k=1..5: [True, True, True, True, True]
+N=3 family + k=1..4: [True, True, True, True]
+N=3 family - k=1..4: [True, True, True, True]
+N=4 family + k=1..3: [True, True, True]
+N=4 family - k=1..3: [True, True, True]

@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for sixty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for seventy results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -84,6 +84,7 @@ Physics results, described in their [own section](#physics):
 | 67 | [The output of a hysteresis model](#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
 | 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
 | 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
+| 70 | [Conserved quantities of relativistic particles](#70-conserved-quantities-of-relativistic-particles) | Conjectured formulas proved for every number of particles | Full result | None found (journal version not read) |
 
 ## The results
 
@@ -707,6 +708,15 @@ Folder: [principal-chiral-identity](principal-chiral-identity) · [Write-up](pri
 - **How it is proved.** By hand. The double sum unfolds into a single sum, which is a case of Gauss' digamma theorem. The result is modest in depth.
 - **Lean.** The identity is checked for every N ≥ 2, with nothing assumed, including the case of Gauss' theorem that it needs. The physics that leads to the two calculations is not in Lean.
 - **Earlier claims.** None found. The limit of large N was known from Fateev, Kazakov and Wiegmann ([hep-th/9403099](https://arxiv.org/abs/hep-th/9403099)). We did not read the journal version.
+
+### 70. Conserved quantities of relativistic particles
+Folder: [ruijsenaars-trace-formulae](ruijsenaars-trace-formulae) · [Write-up](ruijsenaars-trace-formulae/writeup.md)
+
+- **Question.** Arutyunov, Klabbers and Olivucci, *Quantum trace formulae for the integrals of the hyperbolic Ruijsenaars–Schneider model*, JHEP 05 (2019) 069, [arXiv:1902.06755](https://arxiv.org/abs/1902.06755), Eqs. (3.38) and (3.39). The model describes N relativistic particles on a line and can be solved exactly. Classically, its conserved quantities are the traces of powers of one matrix. In quantum theory the entries of that matrix do not commute, and the authors conjectured what replaces these traces: explicit determinant formulas linking two families of quantum traces to the Macdonald operators. They found the formulas by computing small cases.
+- **Result.** The formulas hold for every number of particles and every order, for both families. This confirms conjectured formulas for a model. It is not a new prediction about nature. The spin version of the model and the part of the paper with a spectral parameter are not covered.
+- **How it is proved.** By hand. The traces themselves are complicated, but certain alternating sums of them have a simple closed form, because all repeated shifts cancel. Partial fractions and induction then give a version of Newton's identities, and the determinant formulas follow because the Macdonald operators commute. That last fact is a known theorem of Ruijsenaars and Macdonald, not a new result.
+- **Lean.** The full result is checked, with nothing assumed. This includes our own Lean proof that the Macdonald operators commute.
+- **Earlier claims.** None found. We did not read the journal version. A July 2026 paper by two of the same authors and Hardi, [arXiv:2607.28043](https://arxiv.org/abs/2607.28043), uses the determinant formula again without a proof.
 
 ## Rerunning the checks
 
