@@ -1,0 +1,18 @@
+Gaussian V=0.05x^2: F(0)=67.4174 y0=10.0000 y1=9.1240
+  J numerical optimum 11.205105 | predicted 11.209261 | paper's compact candidate 11.209358 | single point 48.071733
+  mass near +y1: numerical 0.0001, predicted atom+density 0.0002; numerical mass outside |x|>y1+0.08: 4.84e-08; residual 2.4e-05
+Gaussian V=0.2x^2: F(0)=4.5458 y0=2.5000 y1=1.7737
+  J numerical optimum 5.682787 | predicted 5.683976 | paper's compact candidate 5.695810 | single point 6.487928
+  mass near +y1: numerical 0.0366, predicted atom+density 0.0489; numerical mass outside |x|>y1+0.08: 3.09e-03; residual 2.5e-05
+Gaussian V=0.5x^2: F(0)=1.7302 y0=1.0000 y1=0.3965
+  J numerical optimum 3.877035 | predicted 3.877385 | paper's compact candidate 3.915370 | single point 3.904535
+  mass near +y1: numerical 0.2281, predicted atom+density 0.2664; numerical mass outside |x|>y1+0.08: 4.29e-03; residual 2.7e-05
+Gaussian V=1.0x^2: F(0)=0.9820 y0=0.5000 y1=0.0000
+  J numerical optimum 3.134072 | predicted 3.133987 | paper's compact candidate 3.176258 | single point 3.133987
+  mass near +y1: numerical 0.9938, predicted atom+density 1.0000; numerical mass outside |x|>y1+0.08: 6.23e-03; residual 3.5e-05
+Gaussian V=2.0x^2: F(0)=0.6020 y0=0.2500 y1=0.0000
+  J numerical optimum 2.717319 | predicted 2.717192 | paper's compact candidate 2.741868 | single point 2.717192
+  mass near +y1: numerical 1.0000, predicted atom+density 1.0000; numerical mass outside |x|>y1+0.08: 1.08e-15; residual 4.8e-05
+Quartic V=x^4/10: F(0)=3.1649 y0=1.3572 y1=0.7737
+  J numerical optimum 4.431612 | predicted 4.431750 | paper's compact candidate 4.532813 | single point 4.669993
+  mass near +y1: numerical 0.2398, predicted atom+density 0.2631; numerical mass outside |x|>y1+0.08: 5.21e-03; residual 2.9e-05

@@ -1,0 +1,12 @@
+(2, 1) degrees agree: True (n < 12) | actual [1, 2, 4, 6, 9, 12, 16, 20, 25] | d_n [1, 2, 4, 6, 9, 12, 16, 20, 25] | conjecture 1: True (1 case)
+(3, 2) degrees agree: True (n < 13) | actual [1, 1, 2, 3, 4, 5, 7, 8] | d_n [1, 1, 2, 3, 4, 5, 7, 8] | conjecture 1: True (1 case)
+(4, 1) degrees agree: True (n < 12) | actual [1, 2, 3, 4, 6, 8, 10] | d_n [1, 2, 3, 4, 6, 8, 10] | conjecture 1: True (1 case)
+(4, 3) degrees agree: True (n < 16) | actual [1, 1, 1, 2, 3, 3, 4, 5, 6] | d_n [1, 1, 1, 2, 3, 3, 4, 5, 6] | conjecture 1: True (1 case)
+(5, 2) degrees agree: True (n < 15) | actual [1, 1, 2, 2, 3, 4, 5, 6] | d_n [1, 1, 2, 2, 3, 4, 5, 6] | conjecture 1: True (1 case)
+(5, 1) degrees agree: True (n < 13) | actual [1, 2, 3, 4, 5, 7, 9] | d_n [1, 2, 3, 4, 5, 7, 9] | conjecture 1: True (1 case)
+(3, 1) degrees agree: False (n < 11) | actual [1, 2, 3, 4, 5, 6, 7] | d_n [1, 2, 3, 5, 7, 9, 12] | conjecture 1: True (1 case)
+(2, 1) multiplicities [1, 1, 1, 3, 6, 12, 24, 48] as in conjecture_two: True | projective degrees [2, 4, 8, 13, 20, 28, 38, 49] as in projective_degree: True
+(3, 2) multiplicities [1, 2, 3, 5, 10, 21, 42, 84, 168] as in conjecture_two: True | projective degrees [2, 3, 5, 8, 12, 16, 22, 28, 35] as in projective_degree: True
+(4, 1) multiplicities [1, 1, 2, 4, 7, 15, 30, 60, 120] as in conjecture_two: True | projective degrees [2, 4, 7, 11, 17, 24, 32, 41, 52] as in projective_degree: True
+(5, 2) multiplicities [1, 2, 3, 6, 12, 23, 46, 93, 186] as in conjecture_two: True | projective degrees [2, 3, 5, 7, 10, 14, 19, 24, 30] as in projective_degree: True
+(3, 1) multiplicities [1, 1, 4, 6, 15, 27, 58, 112] as in conjecture_two: False | projective degrees [2, 4, 6, 8, 10, 12, 14, 16] as in projective_degree: False

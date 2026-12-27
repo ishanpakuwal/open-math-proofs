@@ -1,0 +1,27 @@
+n=8 t=1: pairs with |Phi(y)|>|Phi(x)|: 0 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=8 t=2: pairs with |Phi(y)|>|Phi(x)|: 138 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=8 t=3: pairs with |Phi(y)|>|Phi(x)|: 158 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=8 t=4: pairs with |Phi(y)|>|Phi(x)|: 160 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=8 t=5: pairs with |Phi(y)|>|Phi(x)|: 160 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=8 t=6: pairs with |Phi(y)|>|Phi(x)|: 160 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=1: pairs with |Phi(y)|>|Phi(x)|: 0 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=2: pairs with |Phi(y)|>|Phi(x)|: 884 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=3: pairs with |Phi(y)|>|Phi(x)|: 1122 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=4: pairs with |Phi(y)|>|Phi(x)|: 1142 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=5: pairs with |Phi(y)|>|Phi(x)|: 1144 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=10 t=6: pairs with |Phi(y)|>|Phi(x)|: 1144 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=1: pairs with |Phi(y)|>|Phi(x)|: 0 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=2: pairs with |Phi(y)|>|Phi(x)|: 5184 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=3: pairs with |Phi(y)|>|Phi(x)|: 7338 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=4: pairs with |Phi(y)|>|Phi(x)|: 7648 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=5: pairs with |Phi(y)|>|Phi(x)|: 7668 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=12 t=6: pairs with |Phi(y)|>|Phi(x)|: 7670 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=1: pairs with |Phi(y)|>|Phi(x)|: 0 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=2: pairs with |Phi(y)|>|Phi(x)|: 28608 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=3: pairs with |Phi(y)|>|Phi(x)|: 45244 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=4: pairs with |Phi(y)|>|Phi(x)|: 49088 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=5: pairs with |Phi(y)|>|Phi(x)|: 49520 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+n=14 t=6: pairs with |Phi(y)|>|Phi(x)|: 49540 ; min sum 1.000000 ; conj fails 0 avgineq fails 0
+injection ok, m 8 pairs 28642
+injection ok, m 11 pairs 1293962
+injection ok, m 13 pairs 16413466

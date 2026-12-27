@@ -1,0 +1,4 @@
+range of Re V: -2.025147928994083 -1.1520023150741762e-13
+bound state at E = -144/169, residual: 3.6202482127778214e-11
+spectral singularity at k = 5/13, residual outgoing, incoming: 1.4154047166854808e-05 1.4154427198545726e-05
+eigenvalues E = -s^2 with 0.02 < Re s < 2.5, |Im s| < 2.5: 1 (largest phase step 1.03 )

@@ -1,0 +1,11 @@
+ladder n=7: <k>=5.000 B=0.748343 bound=0.750000
+ladder n=8: <k>=5.000 B=0.748343 bound=0.750000
+ladder n=20: <k>=5.000 B=0.748343 bound=0.750000
+ladder n=50: <k>=5.000 B=0.748343 bound=0.750000
+degrees [4] weights [1] giant <k>=4.0000 B=0.66667 bound=0.66667
+degrees [3, 7] weights [1, 1] giant <k>=5.0000 B=0.75270 bound=0.75000
+degrees [2, 3] weights [1, 1] giant <k>=2.5000 B=0.34268 bound=0.33333
+degrees [1, 4] weights [1, 1] giant <k>=2.6725 B=0.46172 bound=0.40208
+degrees [1, 2, 8] weights [2, 2, 1] giant <k>=2.9744 B=0.55868 bound=0.49352
+degrees [2, 10] weights [3, 1] giant <k>=4.0000 B=0.68485 bound=0.66667
+distinct sites per step: 0.748363 +- 0.000053 (regular value 0.75)

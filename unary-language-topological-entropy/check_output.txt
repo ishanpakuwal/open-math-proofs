@@ -1,0 +1,6 @@
+h = 0  factors of length 1,2,3,4,6,8: [1, 1, 1, 1, 1, 1]
+h = 1/3  factors of length 1,2,3,4,6,8: [2, 3, 4, 6, 10, 18]
+h = 1/2  factors of length 1,2,3,4,6,8: [2, 3, 5, 7, 15, 31]
+h = 3/5  factors of length 1,2,3,4,6,8: [2, 4, 7, 12, 27, 45]
+h = 2/3  factors of length 1,2,3,4,6,8: [2, 4, 7, 13, 34, 58]
+h = 1  factors of length 1,2,3,4,6,8: [2, 4, 8, 16, 36, 57]

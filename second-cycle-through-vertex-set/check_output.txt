@@ -1,0 +1,1 @@
+parity theorem ok on 5053 graphs, 2781 with at least one cycle; conjecture ok on 5378 graphs

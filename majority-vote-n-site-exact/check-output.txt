@@ -1,0 +1,15 @@
+t=0.5 n=3 ring of 16, largest difference over all 8 strings: 1.3e-12
+t=0.5 n=4 ring of 16, largest difference over all 16 strings: 1.3e-12
+t=0.5 n=5 ring of 16, largest difference over all 32 strings: 1.2e-12
+t=2.0 n=3 ring of 16, largest difference over all 8 strings: 1.1e-12
+t=2.0 n=4 ring of 16, largest difference over all 16 strings: 2.1e-12
+t=2.0 n=5 ring of 16, largest difference over all 32 strings: 7.8e-12
+3-site estimate of p(1111) 0.04730030117557197 exact 0.0480308956602604
+p=0.3 n=3 simulation, largest difference: 1.3e-04
+p=0.3 n=4 simulation, largest difference: 1.0e-04
+p=0.3 n=5 simulation, largest difference: 1.0e-04
+  formulas 0.216 0.1521102968952772 0.08822059379055439  3-site equations 0.21600000000018857 0.15211029689591277 0.0882205937918463
+p=0.6 n=3 simulation, largest difference: 9.4e-04
+p=0.6 n=4 simulation, largest difference: 8.8e-04
+p=0.6 n=5 simulation, largest difference: 8.0e-04
+  formulas 0.648 0.5635698750002744 0.479139750000549  3-site equations 0.6479999999999436 0.5635698750011676 0.47913975000241954

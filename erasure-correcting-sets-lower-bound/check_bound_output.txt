@@ -1,0 +1,9 @@
+Lemma 0 agrees with Prop 3.2 on 20878 sets A of size 5..8 at r=4
+|B| = 8 every B has a good k: False
+|B| = 9 every B has a good k: True
+|B| = 10 every B has a good k: True
+|B| = 11 every B has a good k: True
+|B| = 12 every B has a good k: True
+|B| = 13 every B has a good k: True
+|B| = 14 every B has a good k: True
+|B| = 15 every B has a good k: True

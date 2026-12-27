@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for seventy-four results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for ninety-five results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -71,6 +71,11 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Full result | None found (journal version not read) |
 | 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
 | 71 | [Up steps in lattice paths](#71-up-steps-in-lattice-paths) | Conjecture proved, with a more general formula | Full result | None found |
+| 75 | [A variant of Wythoff's game](#75-a-variant-of-wythoffs-game) | Conjecture disproved, with the smallest counterexample | Full counterexample | None found |
+| 76 | [Interval colourings of K(1,m,n)](#76-interval-colourings-of-k1mn) | Conjecture proved | Full conjecture | None found |
+| 77 | [Nested colourings of a graph and its complement](#77-nested-colourings-of-a-graph-and-its-complement) | Conjecture proved | Full conjecture | None found |
+| 78 | [Counting K₄-subdivisions](#78-counting-k₄-subdivisions) | Conjecture disproved, with the smallest counterexample | Full counterexample; the exact minimum values by computer | None found |
+| 79 | [Sums of k and k + 1 distinct integers](#79-sums-of-k-and-k--1-distinct-integers) | No (a small counterexample) | Full counterexample | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -91,6 +96,27 @@ Physics results, described in their [own section](#physics):
 | 72 | [Eigenvectors of products of random matrices](#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | **Not complete:** main part; one known first step by hand | None found |
 | 73 | [Dimers with two empty boundary sites](#73-dimers-with-two-empty-boundary-sites) | Conjecture proved for every even square | Full conjecture | None found |
 | 74 | [Magnets where each spin feels half its neighbours](#74-magnets-where-each-spin-feels-half-its-neighbours) | Conjecture proved, with a full classification | Full result | None found |
+| 80 | [Low moments of a conserved tensor](#80-low-moments-of-a-conserved-tensor) | Conjecture proved in every dimension | Full result | None found |
+| 81 | [Fluctuations in ensembles of small heat machines](#81-fluctuations-in-ensembles-of-small-heat-machines) | Conjectured bound disproved | Full counterexamples, starting from the paper's model | None found |
+| 82 | [Time spent against the second law](#82-time-spent-against-the-second-law) | Conjecture disproved | Full counterexample | None found |
+| 83 | [Balanced gain and loss](#83-balanced-gain-and-loss) | Two conjectures disproved, the second only with point interactions | Full counterexamples | None found |
+| 84 | [Where a random search should restart](#84-where-a-random-search-should-restart) | Expectation confirmed, with the exact optimum for bell-shaped targets | Full result | **Claimed earlier by others** |
+| 85 | [The majority-vote model on a ring](#85-the-majority-vote-model-on-a-ring) | Conjecture proved for every n ≥ 3 | Full result | None found |
+| 86 | [Random walks on networks](#86-random-walks-on-networks) | True without degree correlations, false in general | Full result, starting from the paper's formula | None found |
+| 87 | [A list of conformal field theories](#87-a-list-of-conformal-field-theories) | The list is complete | Full result | None found |
+| 88 | [Degree growth of lattice KdV reductions](#88-degree-growth-of-lattice-kdv-reductions) | All four conjectures proved | Full result | None found |
+| 89 | [A repeating singularity in the DTKQ equation](#89-a-repeating-singularity-in-the-dtkq-equation) | Conjecture proved | Full conjecture | None found |
+
+Computer science results, described in their [own section](#computer-science):
+
+| # | Result | Answer | Lean coverage | Earlier claims |
+|---|---|---|---|---|
+| 90 | [Entropy of one-letter languages](#90-entropy-of-one-letter-languages) | Conjecture proved | Full conjecture | None found |
+| 91 | [A second cycle through given vertices](#91-a-second-cycle-through-given-vertices) | Two conjectures proved | Full conjectures; the use for an algorithm by hand | None found |
+| 92 | [Codes for magnetic recording](#92-codes-for-magnetic-recording) | Conjecture proved for any number of errors | Full conjecture | None found |
+| 93 | [Subtraction games with a score](#93-subtraction-games-with-a-score) | Conjecture proved | Full conjecture | None found |
+| 94 | [Shortest unique substrings](#94-shortest-unique-substrings) | Conjecture disproved | Full counterexamples | None found |
+| 95 | [Sets that correct erasures](#95-sets-that-correct-erasures) | Partial: a better lower bound, conjecture open | Full lower bound; the exact values up to r = 6 by computer | None found |
 
 ## The results
 
@@ -621,6 +647,51 @@ Folder: [dyck-up-steps-heights-mod-m](dyck-up-steps-heights-mod-m) · [Write-up]
 - **Lean.** Both parts and the general formula are checked from the definition of the paths, with nothing assumed.
 - **Earlier claims.** None found.
 
+### 75. A variant of Wythoff's game
+Folder: [e-wythoff-conjecture-24-counterexample](e-wythoff-conjecture-24-counterexample) · [Write-up](e-wythoff-conjecture-24-counterexample/writeup.md)
+
+- **Question.** Ho, *Two variants of Wythoff's game preserving its P-positions*, [arXiv:1202.3186](https://arxiv.org/abs/1202.3186) (2012), Conjecture 24. In the game E-Wythoff, players remove tokens from two piles, and every position has a number, its Sprague–Grundy value, that says how to play sums of games. Is the value of the position (a, 3a + r) always 4a + r − 1, for a ≥ 4 and 2 ≤ r ≤ a + 1?
+- **Result.** No. The position (35, 107) has value 56, while the formula gives 141. The formula does hold for every a from 4 to 34, so this is the smallest counterexample. The paper's other two conjectures on this game, 23 and 25, stay open.
+- **How it is proved.** By computer: the values follow directly from the rules of the game, and two independent programs agree.
+- **Lean.** The counterexample and its minimality are checked, from the rules of the game, with nothing assumed. The number of failures beyond a = 35 is a computer count only.
+- **Earlier claims.** None found.
+
+### 76. Interval colourings of K(1,m,n)
+Folder: [interval-colouring-k1mn-span](interval-colouring-k1mn-span) · [Write-up](interval-colouring-k1mn-span/writeup.md)
+
+- **Question.** Grzesik and Khachatrian, *Interval edge-colorings of K_{1,m,n}*, [arXiv:1308.4431](https://arxiv.org/abs/1308.4431), Discrete Appl. Math. 174 (2014), Conjecture 2. An interval colouring gives the edges of a graph colours 1, …, t so that the colours at each vertex are different and consecutive. For the complete tripartite graph with parts of size 1, m and n, is t = m + n the only possible number of colours?
+- **Result.** Yes. An interval colouring with t colours exists exactly when m + 1 and n + 1 have no common factor and t = m + n.
+- **How it is proved.** By hand. The authors had already left only one case, t = m + n + 1. Counting the colours modulo 2, as polynomials, shows that this case would force m + 1 and n + 1 both to be even.
+- **Lean.** The full conjecture is checked with nothing assumed, including the parts that the authors had proved.
+- **Earlier claims.** None found. Khachatrian's PhD thesis settles the case n = m + 1.
+
+### 77. Nested colourings of a graph and its complement
+Folder: [nested-chromatic-number-complement](nested-chromatic-number-complement) · [Write-up](nested-chromatic-number-complement/writeup.md)
+
+- **Question.** Cook, *Nested colourings of graphs*, [arXiv:1306.0140](https://arxiv.org/abs/1306.0140), Australas. J. Combin. 62 (2015), Conjecture 3.7 (3.9 on arXiv). In a nested colouring, the vertices of each colour can be ordered so that their neighbourhoods grow. For a graph with n vertices, do the least numbers of colours for the graph and for its complement always add up to at least n?
+- **Result.** Yes, for every finite graph. The bound is sharp.
+- **How it is proved.** By hand, in a few lines. Each vertex that can share a colour with a "larger" one in the graph cannot do so in the complement.
+- **Lean.** The full conjecture is checked with nothing assumed.
+- **Earlier claims.** None found.
+
+### 78. Counting K₄-subdivisions
+Folder: [k4-subdivisions-wheel-counterexample](k4-subdivisions-wheel-counterexample) · [Write-up](k4-subdivisions-wheel-counterexample/writeup.md)
+
+- **Question.** Miltzow, Schmidt and Xia, *Counting K₄-subdivisions*, Discrete Math. 338 (2015), [arXiv:1411.4819](https://arxiv.org/abs/1411.4819), Conjecture 7. Among all 3-connected graphs with n vertices, does the wheel always contain the fewest subdivided copies of K₄?
+- **Result.** No. The triangular prism, with 6 vertices, contains 6 of them, and the wheel with 6 vertices contains 10. There are counterexamples for every n from 6 to 10. Whether wheels are best for all large n is open, and our searches suggest that they may be.
+- **How it is proved.** By hand for the prism. The least numbers for n up to 9 come from a computer search.
+- **Lean.** The conjecture is shown to be false with nothing assumed. The table for n = 7 to 10 is not in Lean.
+- **Earlier claims.** None found.
+
+### 79. Sums of k and k + 1 distinct integers
+Folder: [k-sums-ratio-counterexample](k-sums-ratio-counterexample) · [Write-up](k-sums-ratio-counterexample/writeup.md)
+
+- **Question.** Griffiths, *(k+1)-sums versus k-sums*, INTEGERS 12 (2012), A55, [arXiv:1011.4495](https://arxiv.org/abs/1011.4495), Question 1.2. For a set A of n integers, compare the number of different sums of k + 1 distinct elements with the number of different sums of k distinct elements. Griffiths proved that the ratio is at most (n − k)/(k + 1) when n is large compared with k². Does this hold whenever n > 2k?
+- **Result.** No. The set {0, 1, 6, 7, 8, 10, 17, 18} has 30 different sums of three elements and 38 of four, and 38/30 is larger than 5/4. There is also a counterexample for k = 4 with 10 elements. From which n on the bound holds is open for each k.
+- **How it is proved.** By computer search. The example can be checked by hand.
+- **Lean.** The negative answer is checked with nothing assumed.
+- **Earlier claims.** None found.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -760,6 +831,152 @@ Folder: [directed-ising-gibbs](directed-ising-gibbs) · [Write-up](directed-isin
 - **Lean.** The full result is checked, including the classification, with nothing assumed.
 - **Earlier claims.** None found. The paper itself treats the cubic lattice and rates of exponential form.
 
+### 80. Low moments of a conserved tensor
+Folder: [conserved-tensor-moments](conserved-tensor-moments) · [Write-up](conserved-tensor-moments/writeup.md)
+
+- **Question.** Schwartz, *A conjecture about conserved symmetric tensors*, [arXiv:1206.2594](https://arxiv.org/abs/1206.2594) (2012). Take a symmetric tensor field with r indices that is conserved and vanishes quickly at infinity. Multiply it by fewer than r coordinates and integrate over all space. Is the result always zero? The question comes from the gravitational field of a static source.
+- **Result.** Yes, for every r and in every dimension. The paper proved special cases, for large enough dimension. This is a small result with a short proof.
+- **How it is proved.** By hand. Integration by parts gives linear equations between the integrals, and an induction shows that they have only the zero solution.
+- **Lean.** The full statement is checked for tensor fields on ℝⁿ, with nothing assumed.
+- **Earlier claims.** None found. The case of two indices is familiar in physics.
+
+### 81. Fluctuations in ensembles of small heat machines
+Folder: [ensemble-fluctuation-bound](ensemble-fluctuation-bound) · [Write-up](ensemble-fluctuation-bound/writeup.md)
+
+- **Question.** Gerry, Kalantar and Segal, *Bounds on fluctuations for ensembles of quantum thermal machines*, J. Phys. A 55 (2022) 104005, [arXiv:2109.03526](https://arxiv.org/abs/2109.03526). For several independent refrigerators or engines working between the same heat baths, is the square of the total efficiency always at most the ratio of the total output noise to the total input noise? Numerical simulations suggested so.
+- **Result.** No. The bound already fails for pairs of three-level refrigerators, three-level engines and thermoelectric refrigerators, at every operating point. The violations are small, which is why simulations did not show them. If all machines have the same couplings and differ only in their energy gaps, we found no violation, and that version stays open.
+- **How it is proved.** By hand. Two machines can be almost equally efficient while one is noisier per unit of current, and that breaks the bound.
+- **Lean.** All three cases are checked. The master equation of the machines, the paper's formula for the thermoelectric noise and the standard link between noise and the leading eigenvalue are taken from physics.
+- **Earlier claims.** None found. One author's PhD thesis could not be opened, so it was not checked.
+
+### 82. Time spent against the second law
+Folder: [violation-fraction-monotonicity](violation-fraction-monotonicity) · [Write-up](violation-fraction-monotonicity/writeup.md)
+
+- **Question.** García-García and Domínguez, *Symmetry for the duration of entropy-consuming intervals*, Phys. Rev. E 89, 052121 (2014), [arXiv:1403.2421](https://arxiv.org/abs/1403.2421). A small driven system can run against the second law for part of the time. The authors link the share of time υ spent this way to a function Φ(υ), and conjecture that Φ quite generally decreases, so that υ = 1/2 is its only zero.
+- **Result.** No. The conjecture fails in the paper's own example, a particle dragged by a trap, if the trap is moved quickly forward and then partly back. Whether it holds for steady dragging is open.
+- **How it is proved.** By hand. When the trap moves fast the particle hardly moves, and its starting point decides everything. The time spent against the second law and the total entropy then separate.
+- **Lean.** The whole argument is checked in continuous time, for any temperature. The formula for the entropy production rate is taken from the paper.
+- **Earlier claims.** None found. Lists of citing papers could not be opened.
+
+### 83. Balanced gain and loss
+Folder: [pt-symmetric-spectral-singularities](pt-symmetric-spectral-singularities) · [Write-up](pt-symmetric-spectral-singularities/writeup.md)
+
+- **Question.** Ahmed, Kumar and Ghosh, *Three types of discrete energy eigenvalues in complex PT-symmetric scattering potentials*, Phys. Rev. A 98, 042101 (2018), [arXiv:1806.06578](https://arxiv.org/abs/1806.06578). In a PT-symmetric potential, gain on one side is balanced by loss on the other. A spectral singularity is an energy at which such a system acts as a laser at threshold. The authors conjecture that real bound states and spectral singularities exclude each other, and that there is at most one spectral singularity.
+- **Result.** Both are false. An explicit smooth potential has a real bound state and a spectral singularity. A potential made of three point interactions has two spectral singularities. A smooth example with two singularities was not found, so the second conjecture stays open for smooth potentials.
+- **How it is proved.** By hand. The smooth potential is built backwards from the two solutions that it should have. For point interactions, everything reduces to the zeros of one explicit function.
+- **Lean.** All the counterexamples are checked with nothing assumed. That the smooth potential has no other bound state is numerical only.
+- **Earlier claims.** None found. Related constructions by Konotop, Zezyulin and others are described in the write-up. Lists of citing papers could not be searched completely.
+
+### 84. Where a random search should restart
+Folder: [optimal-resetting-distribution](optimal-resetting-distribution) · [Write-up](optimal-resetting-distribution/writeup.md)
+
+- **Question.** Evans and Majumdar, *Diffusion with optimal resetting*, J. Phys. A 44 (2011) 435001, [arXiv:1107.4225](https://arxiv.org/abs/1107.4225). A searcher diffuses on a line and is sent back at random times to a restart point. Which distribution of restart points finds the target fastest? The authors' formula can become negative. They expected that the true optimum then avoids some regions, but had no proof.
+- **Result.** Their expectation is right: the best distribution then leaves an interval empty. There is exactly one best distribution whenever some distribution has a finite search time. For smooth, symmetric, log-concave targets it is given exactly, and it can have point masses at the two ends of an interval.
+- **How it is proved.** By hand. The search time is a convex function of the restart distribution, so one inequality characterises the optimum.
+- **Lean.** All of this is checked, starting from the paper's formula for the mean search time.
+- **Earlier claims.** **The main part was claimed earlier** by Zixuan He, *Optimal physical resetting distributions for arbitrary target laws*, Zenodo [10.5281/zenodo.24701576](https://doi.org/10.5281/zenodo.24701576) (1 December 2026). Zenodo has since removed the record, but the paper is in the author's [GitHub archive](https://github.com/eli3360593302-hue/published-preprints). It has existence, uniqueness and the optimality condition for arbitrary targets, which is more general, and the exact optimum for a Gaussian target. We found it only after our proof was finished. We did not find there the exact optimum for every log-concave target, the general statement about the empty interval, or a Lean proof.
+
+### 85. The majority-vote model on a ring
+Folder: [majority-vote-n-site-exact](majority-vote-n-site-exact) · [Write-up](majority-vote-n-site-exact/writeup.md)
+
+- **Question.** Tilles and Fontanari, *Mean-field analysis of the majority-vote model broken-ergodicity steady state*, J. Stat. Mech. (2012), [arXiv:1203.0162](https://arxiv.org/abs/1203.0162). Agents on a ring hold one of two opinions, and change it when both neighbours disagree with them. Is the approximation that follows strings of n neighbouring agents exact for n ≥ 3, as numerical work suggested?
+- **Result.** Yes. In the limit of a long ring it gives the exact probabilities of all strings of n neighbours, in the final state and at every earlier time. The three explicit formulas that the paper conjectured are exact.
+- **How it is proved.** By hand. Two neighbours that disagree have never changed their opinion, so such a pair cuts the ring into two independent parts.
+- **Lean.** The full result is checked, from the master equation on a finite ring to both limits. The match with the paper's own equations is checked for n = 3, and for larger n the equations follow the paper's pattern.
+- **Earlier claims.** None found. De Smedt, Godrèche and Luck solved the evenly balanced start in 2002, and the main idea is a known tool for adsorption models. The list of citing papers could not be opened.
+
+### 86. Random walks on networks
+Folder: [distinct-sites-lower-bound](distinct-sites-lower-bound) · [Write-up](distinct-sites-lower-bound/writeup.md)
+
+- **Question.** De Bacco, Majumdar and Sollich, *The average number of distinct sites visited by a random walker on random graphs*, J. Phys. A 48, 205004 (2015), [arXiv:1501.01528](https://arxiv.org/abs/1501.01528). Among large random networks with the same average number of links per node, does a random walker find new nodes most slowly on the regular one?
+- **Result.** Yes, if the numbers of links of neighbouring nodes are uncorrelated. In general, no. In networks where half the nodes have 3 links and half have 7, and each node has exactly one link to the other kind, exploration is slower than on the regular network, by about 0.2 percent.
+- **How it is proved.** By hand. Without correlations the bound follows from Jensen's inequality. For the counterexample, four explicit fractions bound the speed from above.
+- **Lean.** Both parts are checked for the paper's formula for the speed. That this formula describes a real walk on a large network is the paper's result and is not proved in Lean. A simulation of 150 million steps agrees with it.
+- **Earlier claims.** None found. Lists of citing papers could not be opened.
+
+### 87. A list of conformal field theories
+Folder: [three-character-cft-list](three-character-cft-list) · [Write-up](three-character-cft-list/writeup.md)
+
+- **Question.** Hampapura and Mukhi, *Two-dimensional RCFT's without Kac-Moody symmetry*, JHEP 07 (2016) 138, [arXiv:1605.03314](https://arxiv.org/abs/1605.03314). The authors look for candidate theories with three characters and no Kac-Moody symmetry. Testing one integer up to 2,000,000, they found eleven candidates, and wrote: "We suspect (but cannot rigorously prove) that these are all the solutions."
+- **Result.** These are all the solutions. If the integer may be negative, there is exactly one more. This is a modest result about the list of candidates. Whether each candidate is a real theory is a separate question.
+- **How it is proved.** By hand down to a finite check. The integer condition limits the denominator of one exponent to divisors of 1680, and leaves about 3,200 cases.
+- **Lean.** The full classification is checked, starting from the paper's differential equation and rational exponents.
+- **Earlier claims.** None found. Later papers classify such theories much further under stronger assumptions.
+
+### 88. Degree growth of lattice KdV reductions
+Folder: [kdv-reductions-degree-growth](kdv-reductions-degree-growth) · [Write-up](kdv-reductions-degree-growth/writeup.md)
+
+- **Question.** Van der Kamp, *Growth of degrees of integrable mappings*, J. Difference Equ. Appl. 18 (2012), [arXiv:1005.2065](https://arxiv.org/abs/1005.2065). Periodic reductions of the lattice KdV equation, a standard integrable model, give rational recurrences. Their degrees should grow only quadratically, which is a sign of integrability. The paper conjectures the exact rate of growth, in two forms, and two statements about common factors.
+- **Result.** All four are true for every coprime pair of steps except (3, 1), which the paper itself excludes. The degrees are exact, not only upper bounds.
+- **How it is proved.** By hand. All the denominators are shown to be different prime polynomials. The degrees and the common factors then follow by counting.
+- **Lean.** All four conjectures are checked with nothing assumed, over any field. The paper words one of them informally, and the write-up says how it was read.
+- **Earlier claims.** None found, but Hamad's master's thesis (La Trobe, 2013), *Proving polynomial growth of degrees*, could not be read, and some overlap with it cannot be ruled out. Related results are listed in the write-up.
+
+### 89. A repeating singularity in the DTKQ equation
+Folder: [dtkq3-period-8-singularity](dtkq3-period-8-singularity) · [Write-up](dtkq3-period-8-singularity/writeup.md)
+
+- **Question.** Hamad and van der Kamp, *From integrable equations to Laurent recurrences*, J. Difference Equ. Appl. 22 (2016), [arXiv:1412.5712](https://arxiv.org/abs/1412.5712), Conjecture 9. In the third-order DTKQ equation, an integrable recurrence, does the order of the zero or pole along u₂ = 0 repeat with period 8?
+- **Result.** Yes, for every nonzero parameter and over any field of characteristic zero. The orders are 0, 1, 0, −1, −1, 2, −1, −1, repeated forever. This is a modest result.
+- **How it is proved.** By hand. Eight steps bring the recurrence back to the same shape, and a simple linear map shows that this never breaks down.
+- **Lean.** The conjecture is checked for the paper's own polynomials, after correcting a misprint in one of its equations.
+- **Earlier claims.** None found, but Hamad's PhD thesis, *Laurentification* (La Trobe, 2017), could not be read, and an overlap cannot be ruled out.
+
+## Computer science
+
+### 90. Entropy of one-letter languages
+Folder: [unary-language-topological-entropy](unary-language-topological-entropy) · [Write-up](unary-language-topological-entropy/writeup.md)
+
+- **Question.** Starke, *Exploring the topological entropy of formal languages*, Theoret. Comput. Sci. 849 (2021), [arXiv:1801.07321](https://arxiv.org/abs/1801.07321), Conjecture 3.11. The topological entropy of a formal language measures how fast its complexity grows. Over an alphabet with one letter it lies between 0 and 1. Does every value in between occur?
+- **Result.** Yes. For every number h from 0 to 1 there is a language over one letter with entropy exactly h.
+- **How it is proved.** By hand. Such a language is an infinite string of zeros and ones. Free letters are placed at a set of positions with density h, and all other letters are 0.
+- **Lean.** The full conjecture is checked with nothing assumed.
+- **Earlier claims.** None found. Specialists in symbolic dynamics may not find the statement surprising. The journal version of the paper was not read.
+
+### 91. A second cycle through given vertices
+Folder: [second-cycle-through-vertex-set](second-cycle-through-vertex-set) · [Write-up](second-cycle-through-vertex-set/writeup.md)
+
+- **Question.** Abu-Affash, Carmi and Parush Tzur, *Dual power assignment via second Hamiltonian cycle*, J. Comput. System Sci. 93 (2018), [arXiv:1402.5783](https://arxiv.org/abs/1402.5783), Conjectures 2.1 and 2.2. A graph has a cycle through exactly the vertices of a set Γ, and stays connected when the edges of the cycle are removed. Is there always a second cycle through all of Γ?
+- **Result.** Yes. Both conjectures are true. With the paper's Theorem 4.2, a simple known algorithm for the smallest strongly connected spanning subgraph of a symmetric directed graph is then within a factor 3/2 of the best possible. The factor itself was already known, from a more complicated algorithm.
+- **How it is proved.** By hand. A suitable subgraph is chosen, and a parity theorem of Cameron and Thomassen (2020) says that the number of such cycles in it is even. There is one, so there are at least two.
+- **Lean.** Both conjectures are checked with nothing assumed, including a proof of the parity theorem. The consequence for the algorithm is not in Lean.
+- **Earlier claims.** None found. The journal version of the paper was not available to read.
+
+### 92. Codes for magnetic recording
+Folder: [grain-correcting-codes-fractional-covering](grain-correcting-codes-fractional-covering) · [Write-up](grain-correcting-codes-fractional-covering/writeup.md)
+
+- **Question.** Kashyap and Zémor, *Upper bounds on the size of grain-correcting codes*, IEEE Trans. Inform. Theory 60 (2014), [arXiv:1302.6154](https://arxiv.org/abs/1302.6154), Conjecture 3.1. Grains on a magnetic track can overwrite a bit with the bit before it. For t such errors, the authors conjecture an inequality that bounds how many codewords a correcting code can have. They proved it for t = 1, 2 and 3.
+- **Result.** The inequality holds for every t and every length, and so does the bound on the size of codes. A stronger conjecture in the same paper, 4.1, is not addressed.
+- **How it is proved.** By hand. An explicit one-to-one map proves an average version of the inequality, which the authors had suggested. The Cauchy–Schwarz inequality does the rest.
+- **Lean.** The conjecture and the bound on codes are checked with nothing assumed.
+- **Earlier claims.** None found. The journal version still lists the conjecture as open. One later paper, by Sharov and Roth, was read only in its abstract.
+
+### 93. Subtraction games with a score
+Folder: [cumulative-subtraction-duality](cumulative-subtraction-duality) · [Write-up](cumulative-subtraction-duality/writeup.md)
+
+- **Question.** Cohensius, Larsson, Meir and Wahlstedt, *Cumulative subtraction games*, Electron. J. Combin. 26(4) (2019), P4.52, [arXiv:1805.09368](https://arxiv.org/abs/1805.09368), Conjecture 16. Two players take turns removing between a and m pebbles from a heap, and each scores the number they remove. For a fixed m, the point from which taking m is always best depends on a. The authors saw an unexplained duality in the values that occur: the gaps between them equal their multiplicities in reverse order.
+- **Result.** The duality is true for every m, and so is the conjectured number of different values, ⌊√(4m − 7)⌋. The best play is also given exactly for every heap.
+- **How it is proved.** By hand. An explicit formula for best play turns the question into a known pattern in the values of ⌊N/d⌋.
+- **Lean.** The full conjecture is checked with nothing assumed. The paper's formula for the duality has a slip in its indices. We prove the version that matches the paper's own example.
+- **Earlier claims.** None found. The journal PDF could not be opened.
+
+### 94. Shortest unique substrings
+Folder: [shortest-unique-substrings-counterexample](shortest-unique-substrings-counterexample) · [Write-up](shortest-unique-substrings-counterexample/writeup.md)
+
+- **Question.** Mieno, Inenaga, Bannai and Takeda, *Tight bounds on the maximum number of shortest unique substrings*, CPM 2017, [arXiv:1609.07220](https://arxiv.org/abs/1609.07220). For each position in a string, take the shortest substrings that contain it and occur only once. For strings of length n over an alphabet of σ letters, is the largest possible number of such substrings n + σ − 2?
+- **Result.** No. The string `abbbc` has 7, one more than the conjecture allows. For every σ ≥ 3 the conjecture fails at every length n ≥ 2σ + 5. For two letters it fails for `aabaaaabb`, and computer searches found failures at every length from 12 to 26. The true maximum is open.
+- **How it is proved.** By hand for the general family, starting from small examples found by computer.
+- **Lean.** The family for σ ≥ 3 and the two small examples are checked with nothing assumed. The other statements about two letters are by computer only.
+- **Earlier claims.** None found. One survey (Abedin, Külekci and Thankachan, 2020) was read only in part.
+
+### 95. Sets that correct erasures
+Folder: [erasure-correcting-sets-lower-bound](erasure-correcting-sets-lower-bound) · [Write-up](erasure-correcting-sets-lower-bound/writeup.md)
+
+- **Question.** Hollmann and Tolhuizen, *On parity check collections for iterative erasure decoding that correct all correctable erasure patterns of a given size*, IEEE Trans. Inform. Theory 53 (2007), [arXiv:cs/0507068](https://arxiv.org/abs/cs/0507068), Conjecture 5.5. For codes with r check equations, how many combinations of these equations does a simple decoder need to repair every repairable loss of r − 1 symbols? The authors conjecture 2^(r−1) − 1.
+- **Result.** Partial. At least 3·2^(r−3) are needed for every r ≥ 3. The best bound we found in the literature was 2^(r−2) + 1, so the bound rises from about half to about three quarters of the conjectured value. A computer search confirms the conjecture for r up to 6. It stays open for r ≥ 7.
+- **How it is proved.** The bound is proved by hand, by a counting argument with hyperplanes. The small cases use a SAT solver.
+- **Lean.** The lower bound is checked with nothing assumed. The cases r ≤ 6 are not in Lean.
+- **Earlier claims.** None found. The IEEE version of the paper with the previous bound (Ahlswede and Aydinian) could not be read.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -769,7 +986,7 @@ Folder: [directed-ising-gibbs](directed-ising-gibbs) · [Write-up](directed-isin
 
 In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `e-wythoff-conjecture-24-counterexample`, run `python3 check.py 200`. In `grain-correcting-codes-fractional-covering`, run `python3 check_injection.py 13`. In `erasure-correcting-sets-lower-bound`, run `python3 check_bound.py`, `python3 sat6.py 6` and `python3 sat7b.py 6`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees`, the scripts in `k4-subdivisions-wheel-counterexample` and `check_sum.py` in `nested-chromatic-number-complement` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
