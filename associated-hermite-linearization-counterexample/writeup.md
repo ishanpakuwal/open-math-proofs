@@ -29,7 +29,7 @@ They differ by 6c(c−1)(c+1)(c+2)(c+3). They agree at c = 1, where both give 17
 
 The left side can be checked by hand from the linearization formula (Markett; Drake's Theorem 2.1):
 
-H_4·H_4 = Σ_j f(4,4,j) H_{8−2j}, where f(N,M,j) = Σ_k C(N−j,k) C(M−j,k) (j−k+1)_k (N+M−2j+c)_{j−k}.
+H_4·H_4 = Σ_j f(4,4,j) H_{8−2j}, where f(N,M,j) = Σ_k C(N−j,k) C(M−j,k) (j−k+1)\_k (N+M−2j+c)\_{j−k}.
 
 By orthogonality, L_c(H_4³) = f(4,4,2)·L_c(H_4²) = f(4,4,2)·(c)_4. Here
 

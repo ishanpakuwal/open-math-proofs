@@ -52,7 +52,7 @@ Conversely, take any weak composition k of t into s parts. The x that have these
 
 which is an integer because s and t are not both even. So k comes from an (s,t)-core (by `exists_ptn_of_sset`) exactly when c ≡ 0 (mod s).
 
-Let ρ be the cyclic rotation (ρk)_j = k_{j+1}. A short computation shows that c(ρk) = c(k) + t − s k_0 ≡ c(k) + t (mod s). Since t is a unit mod s, every rotation orbit has exactly s elements, and exactly one of them satisfies c ≡ 0. So:
+Let ρ be the cyclic rotation (ρk)\_j = k\_{j+1}. A short computation shows that c(ρk) = c(k) + t − s k_0 ≡ c(k) + t (mod s). Since t is a unit mod s, every rotation orbit has exactly s elements, and exactly one of them satisfies c ≡ 0. So:
 
   **(s,t)-cores ↔ rotation orbits of weak compositions of t into s parts,**
 
