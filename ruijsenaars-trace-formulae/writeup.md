@@ -67,7 +67,7 @@ used at p = q, t = y and at p = ω, t = y, y/q, ωx/q. For d ∉ J the coefficie
 
     Σ_{m=1}^{k} (−1)^{m−1} S_{k−m} W^-_m = q^{-(k−1)} U_k ,
 
-because 1 + (1/q − 1)[k]_{1/q} = q^{-k}. Taking the trace and using q^{-(k−1)} [k]_q = [k]_{1/q} gives the second identity.
+because 1 + (1/q − 1)[k]_{1/q} = q^{-k}. Taking the trace and using q^{-(k−1)} [k]\_q = [k]\_{1/q} gives the second identity.
 
 **6. Determinants.** If the S_k commute, the recursion shows that every I_k is a polynomial in S_1, …, S_k, so all entries lie in one commutative algebra. Solving the triangular system by row and column operations gives (3.39) and (3.38).
 
