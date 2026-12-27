@@ -1,0 +1,12 @@
+1. count = 2^n g^2 with g the resultant, and 2^(n-1) g divides the count with two empty boundary sites
+   L=2: g=1, count ok True, all 6 boundary pairs divisible True, power of 2 sharp True
+   L=4: g=3, count ok True, all 66 boundary pairs divisible True, power of 2 sharp True
+   L=6: g=29, count ok True, all 190 boundary pairs divisible True, power of 2 sharp True
+   L=8: g=901, count ok True, all 378 boundary pairs divisible True, power of 2 sharp True
+   L=10: g=89893, count ok True, all 630 boundary pairs divisible True, power of 2 sharp True
+2. two empty sites anywhere, L=6: how many pairs with a covering are NOT divisible by g?
+   184 of 324
+3. the assumption used in Lean (Kasteleyn): count = |det| for sets of empty boundary sites
+   L=2: 16 sets, 6 with a covering, mismatches 0
+   L=4: 700 sets, 191 with a covering, mismatches 0
+   L=6: 60 sets, 21 with a covering, mismatches 0

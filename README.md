@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for seventy results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
+Write-ups, Lean files and check scripts for seventy-three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, and [physics](#physics).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -68,6 +68,7 @@ The prior-art searches were done from 25 to 27 December 2026. They can miss thin
 | 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | Full result (the easy cases k ≤ 2 by hand) | None found |
 | 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Full result, using two textbook facts to read the definition | None found (journal version not read) |
 | 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
+| 71 | [Up steps in lattice paths](#71-up-steps-in-lattice-paths) | Conjecture proved, with a more general formula | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -85,6 +86,8 @@ Physics results, described in their [own section](#physics):
 | 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
 | 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
 | 70 | [Conserved quantities of relativistic particles](#70-conserved-quantities-of-relativistic-particles) | Conjectured formulas proved for every number of particles | Full result | None found (journal version not read) |
+| 72 | [Eigenvectors of products of random matrices](#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | Main part; one known first step by hand | None found |
+| 73 | [Dimers with two empty boundary sites](#73-dimers-with-two-empty-boundary-sites) | Conjecture proved for every even square | Full conjecture | None found |
 
 ## The results
 
@@ -606,6 +609,15 @@ Folder: [graphical-arrangement-q-factorization-counterexample](graphical-arrange
 - **Lean.** Both 6-vertex counterexamples are checked in full, with nothing assumed. The exhaustive searches and the inversion graphs are by script only.
 - **Earlier claims.** None found. We did not read the journal version.
 
+### 71. Up steps in lattice paths
+Folder: [dyck-up-steps-heights-mod-m](dyck-up-steps-heights-mod-m) · [Write-up](dyck-up-steps-heights-mod-m/writeup.md)
+
+- **Question.** Eu and Fu, *Exterior pairs and up step statistics on Dyck paths*, Electron. J. Combin. 18 (2011) #P92, [arXiv:1010.5673](https://arxiv.org/abs/1010.5673), Conjecture 5.2. A Dyck path is made of up and down steps, starts and ends at height 0 and never goes below it. Count these paths by the number of up steps whose height leaves a given remainder on division by m. For two pairs of remainders, the authors conjectured a formula for the difference between the two generating functions.
+- **Result.** Both parts of the conjecture are true. They are the first two cases of one formula, proved here, that covers every such pair of remainders. The printed formulas contain a variable t that is not defined in the paper. It has to be read as y, since otherwise they are false.
+- **How it is proved.** By hand. Each generating function solves a quadratic equation that comes from a product of 2 × 2 matrices. The equations for the two remainders in a pair have solutions that differ by an explicit fraction.
+- **Lean.** Both parts and the general formula are checked from the definition of the paths, with nothing assumed.
+- **Earlier claims.** None found.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -717,6 +729,24 @@ Folder: [ruijsenaars-trace-formulae](ruijsenaars-trace-formulae) · [Write-up](r
 - **How it is proved.** By hand. The traces themselves are complicated, but certain alternating sums of them have a simple closed form, because all repeated shifts cancel. Partial fractions and induction then give a version of Newton's identities, and the determinant formulas follow because the Macdonald operators commute. That last fact is a known theorem of Ruijsenaars and Macdonald, not a new result.
 - **Lean.** The full result is checked, with nothing assumed. This includes our own Lean proof that the Macdonald operators commute.
 - **Earlier claims.** None found. We did not read the journal version. A July 2026 paper by two of the same authors and Hardi, [arXiv:2607.28043](https://arxiv.org/abs/2607.28043), uses the determinant formula again without a proof.
+
+### 72. Eigenvectors of products of random matrices
+Folder: [ginibre-product-overlap](ginibre-product-overlap) · [Write-up](ginibre-product-overlap/writeup.md)
+
+- **Question.** Burda, Spisak and Vivo, *Eigenvector statistics of the product of Ginibre matrices*, Phys. Rev. E 95, 022134 (2017), [arXiv:1610.09184](https://arxiv.org/abs/1610.09184), Eq. (59). Multiply m random N × N matrices whose entries are independent complex Gaussian numbers. Such products model transfer through many random layers. The eigenvectors of the product are not perpendicular, and a number called the overlap measures by how much. It also controls how strongly small disturbances can move an eigenvalue. From small cases and simulations, the authors conjectured that the mean overlap is 1 + (m/2)(N − 1).
+- **Result.** The formula is true for every m ≥ 1 and every N ≥ 1. This is an exact statement about a standard random matrix model, not a new prediction about a particular physical system.
+- **How it is proved.** By hand. The matrices are first brought to triangular form, a known step that the paper also starts from. Following all cyclic shifts of the product at once then turns the average into a determinant in a single operator, which has a closed form.
+- **Lean.** The formula is checked for all m and N, with the average written in the triangular form. The step from the original matrices to that form is a known theorem (Akemann and Burda, 2012) and is not in Lean.
+- **Earlier claims.** None found for the general formula. The case m = 1 is due to Chalker and Mehlig, and the paper itself proves N = 2 and the case N = 3, m = 2. We could not go through the full list of papers that cite it.
+
+### 73. Dimers with two empty boundary sites
+Folder: [dimer-boundary-monomers](dimer-boundary-monomers) · [Write-up](dimer-boundary-monomers/writeup.md)
+
+- **Question.** Allegra, *Exact solution of the 2d dimer model: Corner free energy, correlation functions and combinatorics*, Nuclear Physics B (2015), [arXiv:1410.4131](https://arxiv.org/abs/1410.4131), Section 5.2. The dimer model counts the ways to cover a lattice with two-site molecules, like dominoes on a board. For a square with even side 2n, the number of coverings is 2ⁿ g² for a whole number g. If two boundary sites are left empty, tables suggested that the new count is always divisible by g, up to powers of 2. Is that true for every even square and every two boundary sites?
+- **Result.** Yes. The count with two empty boundary sites is always divisible by 2ⁿ⁻¹ g. This is an exact counting statement about an idealised lattice model. It explains a pattern seen in tables and makes no new prediction about nature.
+- **How it is proved.** By hand. The counts are determinants of a signed matrix (Kasteleyn's theorem, a classical result). Writing g as a resultant of two polynomials shows that 2g times the inverse of that matrix has whole-number entries.
+- **Lean.** The full conjecture is checked from the definition of the coverings, with nothing assumed. This includes our own Lean proof of Kasteleyn's theorem for these boards, which is classical and not a new result. The extension to more than two empty sites is not in Lean.
+- **Earlier claims.** None found.
 
 ## Rerunning the checks
 

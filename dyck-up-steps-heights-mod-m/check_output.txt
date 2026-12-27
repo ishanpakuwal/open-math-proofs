@@ -1,0 +1,14 @@
+Y=3 m=4 (i) plain True y-ver False
+Y=3 m=5 (i) plain True y-ver False
+Y=3 m=6 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=3 m=7 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=3 m=8 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=3 m=9 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=-2/7 m=4 (i) plain True y-ver False
+Y=-2/7 m=5 (i) plain True y-ver False
+Y=-2/7 m=6 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=-2/7 m=7 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=-2/7 m=8 (i) plain True y-ver False | (ii) plain True y-ver False
+Y=-2/7 m=9 (i) plain True y-ver False | (ii) plain True y-ver False
+general k
+all ok
