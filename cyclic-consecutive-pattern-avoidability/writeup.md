@@ -13,7 +13,7 @@
 - **Theorem B (proved).** The answer to Question 7.3 is *yes, there are others*, for every k ≥ 4. The set S_k \ T_k is a maximum avoidable set that is not of the form S_k \ [π]. Here T_k is the set of the k cyclic *value* shifts of π_k = 1 3 4 ⋯ k 2.
 - **Computed (not proved).** For k = 3 every maximum avoidable set is S_k \ [π]. For k = 4 there are exactly 8 maximum avoidable sets and for k = 5 exactly 26, assuming the search over lengths up to 4k finds every case. In both cases these are the S_k \ [π] (6 and 24 of them) plus the two sets from value-shift orbits that are not rotation classes.
 
-Prior-art search (26 December 2026): we found no later paper, GitHub repository or Zenodo record that proves Conjecture 6.3 or answers Question 7.3. We read the published version, which still lists both as open. Papers citing Li that we checked: Laudone arXiv:2505.05651, Archer–Laudone arXiv:2603.04218, arXiv:2111.04211 and arXiv:2106.02534. The GitHub code search for "2107.12353" found only an unrelated report that cites the paper.
+**Partly claimed earlier.** Z. He, "Maximum cyclic avoidance beyond rotation classes" ([Zenodo 24668307](https://zenodo.org/records/24668307), 30 November 2026), states the same answer to Question 7.3 for every k ≥ 4. Its abstract does not mention Conjecture 6.3. Zenodo deleted the record as spam on 18 December. We read its [abstract](https://api.datacite.org/dois/10.5281/zenodo.24668306), not its proof, which is no longer available. The proofs here were found separately and are checked in Lean. We found no earlier claim of Conjecture 6.3. The published version of the paper lists both items as open.
 
 ## Setting (as in the paper)
 

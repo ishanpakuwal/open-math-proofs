@@ -66,6 +66,10 @@ Proved so far: r_M(C_5, C_t) = t + 1 for t ≥ 5, and r_M(C_6, C_t) = t + 1 for 
 
 Next case: s = 7, where the bound is t + 2. The single low-degree vertex is replaced by a pair, so the extremal colouring needs |A| = 2. A proof would need a new idea: B minus *two* vertices must be Hamiltonian, and that does not come out of this argument directly.
 
+## Earlier claims
+
+**Claimed earlier, by a few hours.** H. C. Jung, "Wild-Matching Ramsey Numbers: Conjecture 2.2 for K3, Exact C4 Values, and Long Cycles" ([Zenodo 25630507](https://zenodo.org/records/25630507), 25 December 2026), states both values given here, and the value for every pair of cycles in which one is long enough compared with the other. It was posted on the day this proof was found, some hours earlier. We read the abstract, not the proof. The proof here was found separately and is checked in Lean.
+
 ## Lean check
 
 File: [WildRamsey.lean](WildRamsey.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean WildRamsey.lean` inside a Mathlib v4.36.0 checkout.

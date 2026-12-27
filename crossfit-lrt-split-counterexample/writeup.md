@@ -69,7 +69,9 @@ d2.py (d = 2, boundary tracing, 40-node Gauss–Laguerre in W): at α = 0.01 it 
 
 Whether the equal split is optimal for moderate α (for example α ≥ 0.05, which covers the authors' α = 0.1) remains open. The numerics suggest a threshold α_0(d), and in d = 1 it lies between 0.02 and 0.05.
 
-Lean: see "Lean check" at the end. Earlier answers: searched GitHub (arXiv id, title) and the web on 2026-12-26 and found nothing beyond the catalog entry and paper listings. The published Biometrika version was not read; the arXiv v3 still states the conjecture.
+Lean: see "Lean check" at the end.
+
+**Claimed earlier.** DannyExperiments, "Unequal splits can shrink cross-fit Gaussian confidence sets" ([Zenodo 24571971](https://doi.org/10.5281/zenodo.24571971), 26 November 2026), states a counterexample to the conjecture with four observations, and a comparison of unequal splits for a fixed sample size as α tends to 0. We read the abstract, not the proof. The proof here was found separately, and the failure for small α is checked in Lean. Both leave moderate α open. The published Biometrika version of the original paper was not read; the arXiv v3 still states the conjecture.
 
 ## Lean check
 

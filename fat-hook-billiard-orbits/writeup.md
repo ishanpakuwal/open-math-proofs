@@ -30,7 +30,7 @@ Case 1 includes every fat hook with m = 1, where σ(a, bⁿ) = gcd(b, n+1). Case
 
 **Corollary 4.** σ(aᵐ, bⁿ) can be computed in O(m+n) steps, independent of a and b. Hemmer's formula needs the rank of a matrix with |λ| rows. Also, σ(aᵐ, bⁿ) = 1 exactly when T is a single (m+n)-cycle.
 
-What stays open: a closed formula in the remaining cases, where after the reductions n < b < m+n and a−b < m < a. In those cases T is a three-interval exchange on a circle, and the data show no single gcd expression. A search over gcd(ℓ₁, ℓ₂) and gcd(ℓ₁, ℓ₂) + ℓ₃ + c, with small linear forms ℓᵢ in a, b, m, n, found none that fits. So this is a partial answer to Problem 7.3: a complete reduction and an efficient formula-free evaluation, plus closed forms on four families.
+What is not covered here: a closed formula in the remaining cases, where after the reductions n < b < m+n and a−b < m < a. In those cases T is a three-interval exchange on a circle, and the data show no single gcd expression. A search over gcd(ℓ₁, ℓ₂) and gcd(ℓ₁, ℓ₂) + ℓ₃ + c, with small linear forms ℓᵢ in a, b, m, n, found none that fits. So this is a partial answer to Problem 7.3: a complete reduction and an efficient formula-free evaluation, plus closed forms on four families.
 
 ## Proof of Theorem 1
 
@@ -78,7 +78,7 @@ That is 27,840 fat hooks, all passing ([check_output.txt](check_output.txt)).
 
 - Hemmer obtains the rectangle formula through Fibonacci polynomials over F₂ and asks whether that algebra extends to fat hooks. The argument here is geometric instead: cut, unfold, and count cycles.
 - Hemmer cites Saldanha–Tomei's cut-and-paste moves for quadriculated disks (LAA 2010). They may be related to the square-insertion invariance in Corollary 2; this was not checked.
-- Searches on 26 December 2026 found no other answer to Problem 7.3: GitHub code search (paper title, arXiv id, "fat hook" billiard) and Zenodo. The catalog lists it as open as of 10 October 2026.
+- **Partly claimed earlier.** Two records answer the same problem with other formulas, based on the rank of a matrix over the field with two elements: DannyExperiments, "A Fibonacci-polynomial formula for fat-hook billiards" ([Zenodo 24666139](https://doi.org/10.5281/zenodo.24666139), 30 November 2026), and Z. He, "Boundary formulas and hole surgery for diagonal grid billiards" ([Zenodo 24806674](https://zenodo.org/records/24806674), 4 December 2026, deleted by Zenodo as spam on 18 December, [abstract](https://api.datacite.org/dois/10.5281/zenodo.24806673) still available). Both include greatest-common-divisor formulas for special cases, which may overlap with the four families here. We read the abstracts, not the proofs. We found no earlier claim of the permutation used here.
 - A second check by Claude read the proof line by line, including the cut-and-unfold step and the halving argument, found no gap, and reran a smaller check (2,275 cases).
 - Proved: Theorem 1 and Corollaries 2–4. Computed: the checks above. Open: an elementary closed formula for the irreducible residues.
 

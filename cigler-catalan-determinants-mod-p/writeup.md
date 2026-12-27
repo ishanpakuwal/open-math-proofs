@@ -98,7 +98,9 @@ Lemma 1 was also cross-checked: the recursion reproduces the determinants, and C
 
 ## Prior work
 
-We found no proof or disproof of these conjectures. We checked GitHub code search (arXiv id, title words, author name, plus the large solved-conjecture collections), Zenodo, and the 10m-u open-problems catalog (2026-12-26). Other Cigler conjectures, from arXiv:2204.09910, 2308.07642 and MathOverflow 328013, have been treated elsewhere (for example the lean4human and ProveIt repositories). Those are different statements. Cigler's homepage version of the paper (catdet.pdf) could not be read from here, so a later revision might already note some of this.
+**Partly claimed earlier.** Z. He, "Integer residue determinants and Catalan inverse columns" ([Zenodo 25120985](https://zenodo.org/records/25120985), 12 December 2026), states a proof of Conjecture 14, the same failure of (109) at k = 6 and n = 4, and a corrected sign. It says that the corrected formula and (110) follow from earlier work of Bacher. Its abstract does not mention Conjecture 12. Zenodo deleted the record as spam on 18 December. We read its [abstract](https://api.datacite.org/dois/10.5281/zenodo.25120984), not its proofs, which are no longer available, and have not checked the statement about Bacher. The proofs here were found separately and are checked in Lean.
+
+Other Cigler conjectures, from arXiv:2204.09910, 2308.07642 and MathOverflow 328013, have been treated elsewhere (for example the lean4human and ProveIt repositories). Those are different statements. Cigler's homepage version of the paper (catdet.pdf) could not be read from here, so a later revision might already note some of this.
 
 ## Files
 

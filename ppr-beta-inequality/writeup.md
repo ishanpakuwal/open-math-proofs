@@ -68,7 +68,7 @@ So G(f+1) > G(f) for all f ≥ 0, and by Step 0, G(f) ≥ G(0) = (K/(K−1)) · 
 
 - **Proved by hand:** the conjectured inequality for all integers K ≥ 3, a > b ≥ 1, f ≥ 0. The proof gives the stronger statement that the left side increases with f and never drops below its f = 0 value, which does not depend on K. By the authors' reduction, this completes their claim that PPR-1v1 stops no later than PPR-1vr. That reduction is theirs and was not re-checked here beyond reading it. The inequality is also proved in full in Lean; see the last section.
 - **Checked numerically** (`check.py`, 50-digit arithmetic, output in `check_output.txt`): 63,180 cases with 2 ≤ a ≤ 40, 1 ≤ b < a and 0 ≤ f ≤ 80. The script checks the location of θ*, the strict increase of G, the Step 3 lower bound, the original inequality for K = 3 and K → ∞, and F(t) > 0 at sampled t up to 10⁵.
-- **Earlier answers:** none found on 26 Dec 2026. GitHub code search found only the catalog entry. Web search found no follow-up proof, and the catalog says a September 2026 reuse of the paper proves a different property. No matching deleted Zenodo record was found by web search, but deleted Zenodo records cannot be searched directly.
+- **Claimed earlier.** DannyExperiments, "A sharp beta-density inequality for PAC mode estimation" ([Zenodo 24572898](https://doi.org/10.5281/zenodo.24572898), 27 November 2026), states a proof with a better constant than the conjecture asks for, and the same consequence for the stopping rules. We read the abstract, not the proof. The proof here was found separately, and the inequality is checked in Lean.
 
 ## Lean check
 

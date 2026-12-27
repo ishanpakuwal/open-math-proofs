@@ -7,7 +7,7 @@ Both theorems are fully checked in Lean 4 (`AlgebraicConnectivity.lean`), agains
 
 Theorem 1 is Conjecture 1 of Barrett, Evans, Hall and Kempton, *New conjectures on algebraic connectivity and the Laplacian spread of graphs*, [arXiv:2201.04225](https://arxiv.org/abs/2201.04225), listed as "research open" in formal-conjectures on 2026-12-25.
 
-**Possible earlier claim.** Zenodo record [25123330](https://zenodo.org/records/25123330), Z. He (2026), "Algebraic connectivity from eccentricity counts: a quadratic bound and balanced minimizers", version 1.0, has a title that matches both theorems. Zenodo deleted it on 2026-12-18, with the reason "spam" and the note "User was blocked". Its content is no longer available there, so we could not tell whether it had a proof, or a correct one. Searches of the web, GitHub and Zenodo on 2026-12-25 found no other proof. So priority is unsettled.
+**Claimed earlier.** Z. He, "Algebraic connectivity from eccentricity counts: a quadratic bound and balanced minimizers" ([Zenodo 25123330](https://zenodo.org/records/25123330), 12 December 2026), states the same bound, and also the exact minimum and the graphs attaining it when 2 to n − 2 vertices are far-apart ones. Zenodo deleted the record as spam on 18 December. We read its [abstract](https://api.datacite.org/dois/10.5281/zenodo.25123329), not its proof, which is no longer available. The proof here was found separately and is checked in Lean. [Gausz/behk-conjecture1](https://github.com/Gausz/behk-conjecture1) had earlier checked the bound by computer for n ≤ 12 and conjectured the equality case.
 
 ## Statement
 

@@ -79,9 +79,9 @@ Values of r_M(C_s, C_t) found by SAT:
 **Next step.** The method above (Chvátal–Erdős, plus the matching forcing short R-cycles) looks likely to extend to fixed s with t large.
 
 ## Prior art
-- The source paper is 2 days old and lists only the lower bound for s ≥ 5.
+- **Claimed earlier, by a few hours.** H. C. Jung, "Wild-Matching Ramsey Numbers: Conjecture 2.2 for K3, Exact C4 Values, and Long Cycles" ([Zenodo 25630507](https://zenodo.org/records/25630507), 25 December 2026), states both values given here, and the value for every pair of cycles in which one is long enough compared with the other. It was posted on the day this proof was found, some hours earlier. We read the abstract, not the proof. The proof here was found separately and is checked in Lean.
+- The source paper lists only the lower bound for s ≥ 5.
 - The earlier purple-edge paper (Lesgourgues–Liebenau–Taylor, arXiv:2505.01034) is about cliques.
-- A GitHub search of issues, including the open-math-agents repository, found no mention of this paper.
 
 ## Lean check
 

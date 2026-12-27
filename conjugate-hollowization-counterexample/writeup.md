@@ -44,7 +44,7 @@ So Conjecture 22 is false for every n ≥ 3. For n ≤ 2 it holds trivially: hol
 ## Prior-art check (2026-12-26)
 
 - Found arXiv:2508.00096, which claims a proof. The example above contradicts it in the real case.
-- No other claim found: one unrelated GitHub hit for 1910.08813, and no Zenodo record.
+- A public [GitHub issue](https://github.com/the-omega-institute/trureturing/issues/40360) of 5 December 2026 had already proposed the same pair of matrices, as a candidate counterexample for every n ≥ 3, with the same value 2/n. The issue says that its own attempt ended without a complete mathematical result. We read the issue text but could not open its three comments. The proof here was found separately and is checked in Lean.
 
 ## Lean check
 

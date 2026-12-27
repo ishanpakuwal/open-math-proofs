@@ -83,7 +83,7 @@ Substitute c = K/(1 − x²K) into c = 1 + I c² and clear denominators. This gi
 
 ## Earlier claims
 
-A Zenodo record by Z. He, "Marked bonds and exact enumeration of four classes of king permutations" (10.5281/zenodo.24700481), has a title suggesting the same method. Zenodo removed it as spam on 2026-12-18, and its content can't be read. So priority is unclear. No other solution was found: GitHub code search found nothing, the catalogue (checked 2026-10-06) lists both problems as open, and the published paper keeps them as open problems.
+**Claimed earlier.** Z. He, "Marked bonds and exact enumeration of four classes of king permutations" ([Zenodo 24700481](https://zenodo.org/records/24700481), 1 December 2026), states answers to both problems solved here and to two more from the same paper. Zenodo deleted the record as spam on 18 December. We read its [abstract](https://api.datacite.org/dois/10.5281/zenodo.24700480), not its proofs, which are no longer available. M. Turan, "On 321-avoiding king permutations" ([Zenodo 25497214](https://doi.org/10.5281/zenodo.25497214), 21 December 2026), also states a formula for the 321-avoiding case. We read its abstract only. The proofs here were found separately and are checked in Lean. The published paper lists both problems as open.
 
 ## Files
 

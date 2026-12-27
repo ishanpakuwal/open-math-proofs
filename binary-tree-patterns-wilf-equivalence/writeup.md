@@ -71,6 +71,5 @@ These are equal. So f_A(n+1) = f_B(n+1), and induction proves the theorem. ∎
 
 ## Prior work and status
 
-- A search of GitHub code (including the AI-proof repositories we usually check), Zenodo, and the web in extended mode found no proof.
-- One Zenodo record, "Two tree-to-path bijections for binary pattern avoidance" (Z. He, 2026, doi 10.5281/zenodo.24798695), may have addressed this pattern family. Zenodo removed it on 18 December 2026 as spam, and its content cannot be read. If it contained a proof, it would predate this one.
-- The authors' own v4 and the catalogue (checked 12 October 2026) still list the problem as open.
+- **Claimed earlier.** DannyExperiments, "A subtree bijection for two mixed binary tree patterns" ([Zenodo 24719327](https://zenodo.org/records/24719327), 1 December 2026), gives an explicit bijection between the two families, which is what the authors asked for and proves more than the equal counts shown here. We read the abstract, not the paper. We rebuilt the map from the abstract's description and it works: a short argument by hand shows that it is a bijection for every size, and a computer check agrees up to 11 vertices. The proof here is a separate counting argument, checked in Lean from the definition of pattern containment.
+- The authors' own v4 still lists the problem as open.

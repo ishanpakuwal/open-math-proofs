@@ -112,7 +112,7 @@ Lean: see "Lean check" at the end.
 
 ## Earlier answers
 
-Searched 2026-12-26: GitHub code search (title, author) and the swarm repos sparklesviii23/solved-conjectures and 1337isnot1337/solved-conjectures, plus a web search, including Rainio's later papers (arXiv 2404.01017, 2406.17387). Nothing found. The catalog listed it as open on 7 Oct 2026.
+**Claimed earlier.** C. Panorias, "Boundary-Distance Profiles and Sharp Extrema for Barrlund Metrics: A Proof of Rainio's Conjecture 5.5" ([Zenodo 23882705](https://doi.org/10.5281/zenodo.23882705), first posted 2 November 2026), and a second paper ([Zenodo 24270877](https://zenodo.org/records/24270877), 16 November 2026) state proofs of the complete conjecture in every dimension. We read the abstracts as they stand now, not the proofs. The proof here was found separately and is checked in Lean.
 
 ## Lean check
 
