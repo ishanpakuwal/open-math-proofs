@@ -74,7 +74,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 75 | [A variant of Wythoff's game](#75-a-variant-of-wythoffs-game) | Conjecture disproved, with the smallest counterexample | Full counterexample | None found |
 | 76 | [Interval colourings of K(1,m,n)](#76-interval-colourings-of-k1mn) | Conjecture proved | Full conjecture | None found |
 | 77 | [Nested colourings of a graph and its complement](#77-nested-colourings-of-a-graph-and-its-complement) | Conjecture proved | Full conjecture | None found |
-| 78 | [Counting K₄-subdivisions](#78-counting-k₄-subdivisions) | Conjecture disproved, with the smallest counterexample | Full counterexample; the exact minimum values by computer | None found |
+| 78 | [Counting subdivisions of K4](#78-counting-subdivisions-of-k4) | Conjecture disproved, with the smallest counterexample | Full counterexample; the exact minimum values by computer | None found |
 | 79 | [Sums of k and k + 1 distinct integers](#79-sums-of-k-and-k--1-distinct-integers) | No (a small counterexample) | Full counterexample | None found |
 
 Physics results, described in their [own section](#physics):
@@ -674,7 +674,7 @@ Folder: [nested-chromatic-number-complement](nested-chromatic-number-complement)
 - **Lean.** The full conjecture is checked with nothing assumed.
 - **Earlier claims.** None found.
 
-### 78. Counting K₄-subdivisions
+### 78. Counting subdivisions of K4
 Folder: [k4-subdivisions-wheel-counterexample](k4-subdivisions-wheel-counterexample) · [Write-up](k4-subdivisions-wheel-counterexample/writeup.md)
 
 - **Question.** Miltzow, Schmidt and Xia, *Counting K₄-subdivisions*, Discrete Math. 338 (2015), [arXiv:1411.4819](https://arxiv.org/abs/1411.4819), Conjecture 7. Among all 3-connected graphs with n vertices, does the wheel always contain the fewest subdivided copies of K₄?
