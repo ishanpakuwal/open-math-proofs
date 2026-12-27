@@ -1,0 +1,8 @@
+chain 2 {np.int64(1): 1} [[(1,)]]
+square 4 {np.int64(1): 2} [[(1, 0), (0, 1)]]
+triangular 6 {np.int64(1): 3, np.int64(0): 1} [[(1, 0), (0, 1), (1, 1)]]
+triangular bad half 6 {np.int64(0): 1, np.int64(1): 3} [[(1, 0), (0, 1), (1, 1)]]
+cubic 6 {np.int64(0): 4} []
+bcc 8 {np.int64(0): 8} []
+hex layers z=8 8 {np.int64(0): 8} []
+z=10 10 {np.int64(0): 16} []
