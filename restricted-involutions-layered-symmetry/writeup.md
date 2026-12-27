@@ -70,7 +70,7 @@ Let E_l(x) be the generating function of Motzkin excursions all of whose compone
 
 Let e_l = x E_l. Let c_1 = x + x², and c_l = x²(E_l − E_{l−2}) for l ≥ 2.
 
-**Lemma 3.** Q(l)_{h,h′} = c_l E_l Σ_{g=0}^{min(h,h′)} e_l^{(h−g)+(h′−g)}.
+**Lemma 3.** Q(l)\_{h,h′} = c\_l E\_l Σ\_{g=0}^{min(h,h′)} e\_l^{(h−g)+(h′−g)}.
 
 *Proof.* Look at the stretch up to the moment t_0 when the completing arc opens, or the completing flat step occurs if l = 1. Let g be the lowest level reached before t_0.
 
