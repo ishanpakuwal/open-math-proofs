@@ -987,7 +987,7 @@ Folder: [mds-stopping-redundancy](mds-stopping-redundancy) · [Write-up](mds-sto
 - **Result.** Yes, for every linear MDS code over every finite field. Han, Siegel and Roth had proved this for d ≤ 5, and in an asymptotic sense when d or the dimension is small compared with the square root of the length.
 - **How it is proved.** By hand. Only the positions of the nonzero entries of the checks matter. Unless the field is as small as it can be, every set of positions that is large enough occurs in a check, so the question is purely about sets. The remaining small fields are treated separately.
 - **Lean.** The full conjecture is checked with nothing assumed.
-- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry C01, repository created 18 December 2026). That proof is of the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), which implies this one.
+- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry IC-01-C01, repository created 18 December 2026). Our proof was found separately and adds a full Lean proof. Yang's proof is of the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), which implies this one.
 
 ### 97. Stopping redundancy and single-exclusion numbers (Han–Siegel)
 Folder: [han-siegel-stopping-redundancy-conjecture](han-siegel-stopping-redundancy-conjecture) · [Write-up](han-siegel-stopping-redundancy-conjecture/writeup.md)
@@ -996,7 +996,7 @@ Folder: [han-siegel-stopping-redundancy-conjecture](han-siegel-stopping-redundan
 - **Result.** Yes, for every linear MDS code with 2 ≤ d ≤ n. This implies the Schwartz–Vardy conjecture of [result 96](#96-stopping-redundancy-of-mds-codes-schwartzvardy). The value of S(n, d − 2) itself is a separate problem, and result 98 treats one range of it.
 - **How it is proved.** By hand. Result 96 turns the question into one about families of sets of different sizes. A short exchange argument then shows that larger sets never help.
 - **Lean.** The full conjecture is checked with nothing assumed, including everything that it uses from result 96.
-- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry C01, repository created 18 December 2026).
+- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry IC-01-C01, repository created 18 December 2026). Our proof was found separately and adds a full Lean proof.
 
 ### 98. Growth of the single-exclusion number
 Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fixed-k-asymptotics) · [Write-up](single-exclusion-number-fixed-k-asymptotics/writeup.md)
@@ -1005,7 +1005,7 @@ Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fi
 - **Result.** No, for every k ≥ 2. It is asymptotic to 2·C(n, k)/(2k + 1), and it is never smaller than that for n ≥ k + 2. By [result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel), this is also the growth of the stopping redundancy of MDS codes of dimension k. The paper's second question, a comparison with Turán numbers, is settled only for fixed k.
 - **How it is proved.** By hand. The lower bound is a counting argument. The upper bound is a random construction, which uses a published theorem of Kang, Kühn, Methuku and Osthus on nearly perfect matchings in hypergraphs.
 - **Lean.** Only the lower bound is checked, for the single-exclusion number and for the stopping redundancy of MDS codes. The upper bound, and so the exact constant, is proved by hand only.
-- **Earlier claims.** None found for the growth question. The link to stopping redundancy, which is the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), was claimed earlier by Yang-Guang Yang.
+- **Earlier claims.** None found for the growth question. The link to stopping redundancy, which is the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), was claimed earlier by Yang-Guang Yang. [Destopirow/open-math-notes](https://github.com/Destopirow/open-math-notes) claims a related comparison with Turán numbers when k grows with n, not for fixed k. We have not checked it.
 
 ## Rerunning the checks
 

@@ -45,7 +45,7 @@ theorem SV.stopRed_eq_SE {F : Type*} [Field F] [Fintype F] [DecidableEq F] {n : 
 
 ## Earlier claims
 
-No proof was found. Searches covered the web, arXiv, GitHub, Zenodo and the papers citing Han–Siegel–Roth that we could reach (listed in the companion write-up), with the terms "single-exclusion number", "stopping redundancy" and "Han Siegel conjecture". Han–Siegel–Roth (2009) and Han's thesis (2008) treat the conjecture as open beyond d ≤ 5.
+Yang-Guang Yang claimed and proved ρ(C) = S(n, d − 2) for every linear MDS code with 1 ≤ k < n earlier, in the GitHub repository [yangyangguang1991-tech/information-and-coding-01](https://github.com/yangyangguang1991-tech/information-and-coding-01), entry IC-01-C01, "Stopping redundancy of every linear MDS code" (repository created 18 December 2026). That is the same full statement, and it implies the Schwartz–Vardy conjecture. Its hand proof uses the same block-enlarging idea: undersized blocks are enlarged through their private targets. The proof here was found separately and adds a complete Lean proof. Before that, Han–Siegel–Roth (2009) had proved the cases d ≤ 5, and Han's thesis (2008) treats the conjecture as open beyond them.
 
 ## Status
 

@@ -73,14 +73,16 @@ It also proves `stopRed_eq_sigma : stopRed C = sigma n k`. `#print axioms schwar
 
 ## Earlier claims
 
-No claim of a proof was found. Searches covered the web, arXiv, GitHub code search, Zenodo, DataCite and open-problem catalogs. We read these papers that cite Han–Siegel–Roth or work on stopping redundancy:
+Yang-Guang Yang claimed and proved ρ(C) = S(n, d − 2) for every linear MDS code with 1 ≤ k < n earlier, in the GitHub repository [yangyangguang1991-tech/information-and-coding-01](https://github.com/yangyangguang1991-tech/information-and-coding-01), entry IC-01-C01, "Stopping redundancy of every linear MDS code" (repository created 18 December 2026). That is the same full statement, and it implies the Schwartz–Vardy conjecture. Its hand proof uses the same block-enlarging idea: undersized blocks are enlarged through their private targets. The proof here was found separately and adds a complete Lean proof.
+
+We also read these papers that cite Han–Siegel–Roth or work on stopping redundancy:
 - Tsunoda–Fujiwara–Ando–Vandendriessche, arXiv 1609.03547 (separating redundancy);
 - Yakimenka–Skachek, arXiv 1804.06770 (binary codes);
 - Qi–Tang–Liu–Ma, IEICE Trans. Fundamentals E108-A(5) (2025) (binary cycle codes);
 - Eid, Mathematics 12 (2024) 3522 (stopping sets of AG codes);
 - Han's 2008 thesis.
 
-None of them settles the conjecture or uses the supports argument. Not every paper citing Han–Siegel–Roth was read. Earlier work used here: the weight results of Ezerman–Grassl–Solé (arXiv 0908.1669) and Alderson (arXiv 1910.05634), which motivated Step 5 (the proof avoids them), and the nonexistence results of Bruen–Silverman (1983) and Casse (1979), which Step 6 reproves for this case.
+None of them settles the conjecture. Not every paper citing Han–Siegel–Roth was read. Earlier work used here: the weight results of Ezerman–Grassl–Solé (arXiv 0908.1669) and Alderson (arXiv 1910.05634), which motivated Step 5 (the proof avoids them), and the nonexistence results of Bruen–Silverman (1983) and Casse (1979), which Step 6 reproves for this case.
 
 ## Status
 

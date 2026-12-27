@@ -10,7 +10,7 @@ Han, Siegel and Roth, "Single-exclusion number and the stopping redundancy of MD
 
 S(n, t) is the single-exclusion number: the fewest t-subsets B of an n-set such that every i-subset T, 1 ≤ i ≤ t + 1, has |T ∖ B| = 1 for one of them. T(n, t + 1, t) is the Turán number.
 
-This is the third part of one story with the companion write-ups [mds-stopping-redundancy](../mds-stopping-redundancy/writeup.md) (Schwartz–Vardy) and [han-siegel-stopping-redundancy-conjecture](../han-siegel-stopping-redundancy-conjecture/writeup.md). By the second (Lean-checked), S(n, n − k − 1) is exactly the stopping redundancy of every [n, k] MDS code with 1 ≤ k < n.
+This is the third part of one story with the companion write-ups [mds-stopping-redundancy](../mds-stopping-redundancy/writeup.md) (Schwartz–Vardy) and [han-siegel-stopping-redundancy-conjecture](../han-siegel-stopping-redundancy-conjecture/writeup.md). By the second (Lean-checked; the same statement was proved earlier by hand by Yang-Guang Yang, GitHub [information-and-coding-01](https://github.com/yangyangguang1991-tech/information-and-coding-01), entry IC-01-C01, repository created 18 December 2026), S(n, n − k − 1) is exactly the stopping redundancy of every [n, k] MDS code with 1 ≤ k < n.
 
 What was known before:
 - S(n, n − 2) = n − 1, the case k = 1.
@@ -131,11 +131,11 @@ The reformulation and the exact lower bound are checked in Lean 4 (Mathlib v4.36
 
 ## Earlier claims
 
-Searches of the web and arXiv for "single-exclusion number", "S(n, n−k−1)", "stopping redundancy MDS asymptotic" and "Han Siegel Roth fixed k" found nothing beyond Han–Siegel (2007) and Han–Siegel–Roth (2009). Both leave the fixed-k asymptotics open.
+Searches of the web and arXiv for "single-exclusion number", "S(n, n−k−1)", "stopping redundancy MDS asymptotic" and "Han Siegel Roth fixed k" found nothing beyond Han–Siegel (2007) and Han–Siegel–Roth (2009). Both leave the fixed-k asymptotics open. A later search (GitHub, Zenodo and DataCite, deleted records included) found no claim of the fixed-k result. Related claims: Yang-Guang Yang (GitHub [information-and-coding-01](https://github.com/yangyangguang1991-tech/information-and-coding-01), entry IC-01-C01, 18 December 2026) proved ρ(C) = S(n, d − 2) by hand before our Lean proof, and [Destopirow/open-math-notes](https://github.com/Destopirow/open-math-notes) (folder mds-stopping-redundancy-turan-repair) claims S(n, t) ∼ T(n, t + 1, t) as n − t → ∞, explicitly not for bounded k. We have not checked that proof.
 
 ## Status
 
 - **Proved by hand, not in Lean:** S(n, n − k − 1) ∼ 2·C(n, k)/(2k + 1) for every fixed k ≥ 2. This answers Han–Siegel–Roth's fixed-k question (their guess of 1/k is wrong for k ≥ 2) and gives S/T → (2k + 2)/(2k + 1).
 - **Proved and checked in Lean:** the exact lower bound 2·C(n, k)/(2k + 1) for n ≥ k + 2, for S and for the stopping redundancy of MDS codes.
 - **Computed:** for k = 2, equality with ⌈n(n − 1)/5⌉ at n = 6, 7, 8, 11, 21.
-- **Open:** exact values in general, and how S(n, t) compares with T(n, t + 1, t) when n − t is not fixed.
+- **Open:** exact values in general, and how S(n, t) compares with T(n, t + 1, t) when n − t is not fixed. [Destopirow/open-math-notes](https://github.com/Destopirow/open-math-notes) claims S ∼ T when n − t → ∞; we have not checked that claim.
