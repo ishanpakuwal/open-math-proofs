@@ -1,0 +1,2 @@
+exact rational cases: 150  of which U^+ != C^+AR^+ : 72
+complex float cases: 2000  of which U^+ != C^+AR^+ : 1107

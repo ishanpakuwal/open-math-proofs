@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for ninety-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -76,6 +76,14 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 77 | [Nested colourings of a graph and its complement](#77-nested-colourings-of-a-graph-and-its-complement) | Conjecture proved | Full conjecture | None found |
 | 78 | [Counting subdivisions of K4](#78-counting-subdivisions-of-k4) | Conjecture disproved, with the smallest counterexample | Full counterexample; the exact minimum values by computer | None found |
 | 79 | [Sums of k and k + 1 distinct integers](#79-sums-of-k-and-k--1-distinct-integers) | No (a small counterexample) | Full counterexample | None found |
+| 99 | [Average size of simultaneous core bipartitions](#99-average-size-of-simultaneous-core-bipartitions) | Two conjectures proved | Both conjectures | None found |
+| 100 | [Average size for two coprime core conditions](#100-average-size-for-two-coprime-core-conditions) | Conjecture proved | Full conjecture | None found |
+| 101 | [A divisibility conjecture for core partitions](#101-a-divisibility-conjecture-for-core-partitions) | Conjecture proved | Full conjecture, and the count it rests on | None found |
+| 102 | [Independent sets in token graphs](#102-independent-sets-in-token-graphs) | Conjecture proved | Full conjecture | None found |
+| 103 | [The middle matrix in CUR decompositions](#103-the-middle-matrix-in-cur-decompositions) | Yes, always | Full answer | None found |
+| 104 | [Uniqueness of cyclic descent maps](#104-uniqueness-of-cyclic-descent-maps) | No (a small counterexample) | Full counterexample | None found |
+| 105 | [Roots of the polynomials F_r of Alabdulmohsin](#105-roots-of-the-polynomials-f_r-of-alabdulmohsin) | Conjecture disproved | Full counterexample; the counts for other r by computer | None found |
+| 106 | [Products of associated Hermite polynomials](#106-products-of-associated-hermite-polynomials) | Conjecture disproved | Full counterexample | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -695,6 +703,78 @@ Folder: [k-sums-ratio-counterexample](k-sums-ratio-counterexample) · [Write-up]
 - **Lean.** The negative answer is checked with nothing assumed.
 - **Earlier claims.** None found.
 
+### 99. Average size of simultaneous core bipartitions
+Folder: [simultaneous-core-bipartitions-average-size](simultaneous-core-bipartitions-average-size) · [Write-up](simultaneous-core-bipartitions-average-size/writeup.md)
+
+- **Question.** Fayers, *Simultaneous core multipartitions*, European J. Combin. 76 (2019), [arXiv:1709.00079](https://arxiv.org/abs/1709.00079), Conjectures 4.6 and 4.7. A bipartition is a pair of partitions, and an s-core bipartition is one that is determined by the residues mod s of its boxes, shifted by a different charge in each part. Fayers counts the bipartitions that are cores in two ways at once. Is their average size given by his two formulas? They extend Armstrong's conjecture on ordinary partitions, which Johnson and Wang proved.
+- **Result.** Yes, for every choice of parameters that the conjectures allow. One formula covers both. Together with [result 100](#100-average-size-for-two-coprime-core-conditions), this settles Conjectures 4.6, 4.7 and 4.8 of the paper.
+- **How it is proved.** By hand. Fayers' own parametrisation lists every such bipartition the same number of times, by pairs of independent random vectors. The average then follows from the variance of their partial sums.
+- **Lean.** Both conjectures are checked with nothing assumed, from Fayers' own definition of cores.
+- **Earlier claims.** None found. We read the arXiv version, not the published one. The case a = 0 is Armstrong's conjecture and was known.
+
+### 100. Average size for two coprime core conditions
+Folder: [simultaneous-core-bipartitions-coprime](simultaneous-core-bipartitions-coprime) · [Write-up](simultaneous-core-bipartitions-coprime/writeup.md)
+
+- **Question.** The same paper, Conjecture 4.8. Take coprime s ≤ t and 0 ≤ a < s. Is the average size of the bipartitions that are both s-cores and t-cores, for the charges (0, a), equal to ((s − 1)(t − 1)(s + t − 2a + 1) − 2a² + 2a)/12?
+- **Result.** Yes. For a = 0 this is Armstrong's conjecture again. The number of these bipartitions is Fayers' own Theorem 4.5 and is not new.
+- **How it is proved.** By hand. The bipartitions correspond to ways of writing t as an ordered sum of s numbers with a of the nonzero terms marked, up to rotation. The size does not change under rotation, so the average can be taken over all such sums.
+- **Lean.** The full conjecture is checked with nothing assumed, from Fayers' own definition of cores.
+- **Earlier claims.** None found. We read the arXiv version, not the published one.
+
+### 101. A divisibility conjecture for core partitions
+Folder: [fayers-core-polynomial-divisibility](fayers-core-polynomial-divisibility) · [Write-up](fayers-core-polynomial-divisibility/writeup.md)
+
+- **Question.** Keith, Nath and Sellers, *On simultaneous (s, s+t, s+2t, …)-core partitions*, [arXiv:2508.00074](https://arxiv.org/abs/2508.00074), Conjecture 1.14, due to Fayers. For s coprime to t, the number of partitions with no hook length s, s + t, s + 2t, … is a power of 2 times a polynomial f in s, divided by t!. For t ≥ 2, is f always divisible by s + t + (−1)^t?
+- **Result.** Yes, for every t ≥ 2. The write-up also proves the count itself, which is Theorem 1.8 of the paper, without computer algebra.
+- **How it is proved.** By hand. At the claimed root, f is an alternating sum whose terms cancel in pairs. The count uses an abacus and a rotation argument.
+- **Lean.** The conjecture and the count are checked with nothing assumed, starting from hook lengths.
+- **Earlier claims.** None found. We did not read Fayers' original note. The count was already proved by Keith, Nath and Sellers with computer algebra.
+
+### 102. Independent sets in token graphs
+Folder: [token-graph-complete-bipartite-independence](token-graph-complete-bipartite-independence) · [Write-up](token-graph-complete-bipartite-independence/writeup.md)
+
+- **Question.** De Alba, Carballosa, Leaños and Rivera, *Independence and matching numbers of some token graphs*, Australas. J. Combin. 76(3) (2020), [arXiv:1606.06370](https://arxiv.org/abs/1606.06370), Conjecture 3.11 (3.12 in the arXiv version). Place k tokens on different vertices of a complete bipartite graph, and join two placements when moving one token along an edge turns one into the other. Is the largest independent set of this new graph simply the larger of its two colour classes?
+- **Result.** Yes, for every k. The authors had proved it for k = 2.
+- **How it is proved.** By hand. The placements are sorted by the number of tokens on one side. Double counting between neighbouring levels reduces the problem to a path with weights that rise and then fall.
+- **Lean.** The full conjecture is checked with nothing assumed.
+- **Earlier claims.** None found. Related 2026 work treats a different version of these graphs, in which several tokens may share a vertex.
+
+### 103. The middle matrix in CUR decompositions
+Folder: [cur-middle-matrix-equivalence](cur-middle-matrix-equivalence) · [Write-up](cur-middle-matrix-equivalence/writeup.md)
+
+- **Question.** Hamm and Huang, *Perspectives on CUR decompositions*, Appl. Comput. Harmon. Anal. (2020), [arXiv:1907.12668](https://arxiv.org/abs/1907.12668), end of Section 5. Let C be some columns of a matrix A, let R be some rows, and let U be the block where they cross. If the two approximations CU†R and CC†AR†R are equal, must U† = C†AR†? Here † is the pseudoinverse.
+- **Result.** Yes, with no condition on the rank. The argument is elementary.
+- **How it is proved.** By hand, in a few lines, from the fact that U† = C†C U† RR† always holds.
+- **Lean.** The full answer is checked for real and complex matrices, for any matrices that satisfy the four equations defining the pseudoinverse. That every matrix has a pseudoinverse is a standard fact and is not part of the file.
+- **Earlier claims.** None found. We read the arXiv version, not the typeset one.
+
+### 104. Uniqueness of cyclic descent maps
+Folder: [cyclic-descent-uniqueness](cyclic-descent-uniqueness) · [Write-up](cyclic-descent-uniqueness/writeup.md)
+
+- **Question.** Adin, Elizalde and Roichman, *Cyclic descents for near-hook and two-row shapes*, European J. Combin. 79 (2019), [arXiv:1801.00044](https://arxiv.org/abs/1801.00044), Problem 7.4. If the standard tableaux of a shape have only two different numbers of descents, k − 1 and k, then the shape has just one cyclic descent map. Is this condition also necessary?
+- **Result.** No. The tableaux of the 2 × 3 rectangle have 1, 2 or 3 descents, and there is still exactly one cyclic descent map. A computer search suggests that the only other exceptions are 3 × 2, 2 × 4 and 4 × 2. That classification is a guess and is not proved.
+- **How it is proved.** By hand, by going through the five tableaux.
+- **Lean.** The counterexample is checked with nothing assumed. The other shapes were checked by computer only.
+- **Earlier claims.** None found. We did not see the problem list of the journal version.
+
+### 105. Roots of the polynomials F_r of Alabdulmohsin
+Folder: [degenerate-bernoulli-nonreal-roots](degenerate-bernoulli-nonreal-roots) · [Write-up](degenerate-bernoulli-nonreal-roots/writeup.md)
+
+- **Question.** Alabdulmohsin, *A generalization of classical formulas in numerical integration and series convergence acceleration*, [arXiv:2106.07621](https://arxiv.org/abs/2106.07621), Section 3.2. The polynomials F_r(x) are defined by z/((1 + xz)^(1/x) − 1) = Σ F_r(x) z^r/r!, and F_r(0) is the Bernoulli number B_r. Are all roots of F_r real and between −1 and 1 for r ≥ 2?
+- **Result.** No. F_18 has four roots that are not real, near ±0.346 ± 0.015i. Exact computation shows that all roots are real for r from 2 to 17 and that some are not for every r from 18 to 40.
+- **How it is proved.** By exact computation. In Lean, F_18 breaks an inequality of Laguerre that every polynomial with only real roots satisfies.
+- **Lean.** The counterexample is checked with nothing assumed, starting from the generating function. The exact number of real roots and the other values of r were checked by computer only.
+- **Earlier claims.** None found.
+
+### 106. Products of associated Hermite polynomials
+Folder: [associated-hermite-linearization-counterexample](associated-hermite-linearization-counterexample) · [Write-up](associated-hermite-linearization-counterexample/writeup.md)
+
+- **Question.** Drake, *The combinatorics of associated Hermite polynomials*, European J. Combin. 30 (2009), [arXiv:0709.0987](https://arxiv.org/abs/0709.0987), Conjecture 2.2. For ordinary Hermite polynomials, the integral of a product counts perfect matchings between blocks of points with no edge inside a block. Does the same hold for the associated Hermite polynomials, which have an extra parameter c, when the matchings get a certain weight and the blocks are ordered by size?
+- **Result.** No. For blocks of sizes 1, 3, 3, 3 and c = 2, the integral is 1872 and the matchings give 1800. The conjecture holds whenever the block sizes add up to at most 8, and the first failures are at 10.
+- **How it is proved.** By exact computation.
+- **Lean.** The counterexample is checked with nothing assumed. The search for the smallest failures was done by computer only.
+- **Earlier claims.** None found. We read the arXiv version, not the published one.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -1014,9 +1094,11 @@ Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fi
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
+Results 99 to 101 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101).
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `e-wythoff-conjecture-24-counterexample`, run `python3 check.py 200`. In `grain-correcting-codes-fractional-covering`, run `python3 check_injection.py 13`. In `erasure-correcting-sets-lower-bound`, run `python3 check_bound.py`, `python3 sat6.py 6` and `python3 sat7b.py 6`. In `han-siegel-stopping-redundancy-conjecture`, run `python3 hsr.py 8,6 8,7 9,8` and `python3 swap.py 5,3 6,3 7,3 5,4 6,4 7,4`. In `single-exclusion-number-fixed-k-asymptotics`, run `python3 check.py`, `python3 cyc.py 11 21` and `python3 s.py 5 6 7 8`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees`, the scripts in `k4-subdivisions-wheel-counterexample` and `check_sum.py` in `nested-chromatic-number-complement` read graphs produced by nauty's `geng`.
+For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
+
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `e-wythoff-conjecture-24-counterexample`, run `python3 check.py 200`. In `grain-correcting-codes-fractional-covering`, run `python3 check_injection.py 13`. In `erasure-correcting-sets-lower-bound`, run `python3 check_bound.py`, `python3 sat6.py 6` and `python3 sat7b.py 6`. In `han-siegel-stopping-redundancy-conjecture`, run `python3 hsr.py 8,6 8,7 9,8` and `python3 swap.py 5,3 6,3 7,3 5,4 6,4 7,4`. In `single-exclusion-number-fixed-k-asymptotics`, run `python3 check.py`, `python3 cyc.py 11 21` and `python3 s.py 5 6 7 8`. In `cyclic-descent-uniqueness`, run `python3 brute_force_maps.py 3,3 0,0` and `python3 survey.py 5 5 10`. In `simultaneous-core-bipartitions-average-size/checks`, run `python3 d.py 16 46`, `python3 d.py 16 47` and `python3 gen.py 14`; the other scripts there need no arguments. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees`, the scripts in `k4-subdivisions-wheel-counterexample` and `check_sum.py` in `nested-chromatic-number-complement` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
