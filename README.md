@@ -42,7 +42,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 28 | [Non-extendable crucial permutations](#28-non-extendable-crucial-permutations) | No others exist | Full result | None found |
 | 29 | [Equal splits in cross-fit likelihood ratio tests](#29-equal-splits-in-cross-fit-likelihood-ratio-tests) | Partial: conjecture false for small error levels | Main statement; a sharper condition in dimension 1 by hand | **Claimed earlier by others** |
 | 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | **Claimed earlier by others** |
-| 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked | None found |
+| 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | **Not complete:** starts from the equations for the takeover probabilities | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
 | 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | **Not complete:** counting formulas only, assuming one cited theorem | **Claimed earlier by others** |
 | 34 | [Partition models are not always optimal](#34-partition-models-are-not-always-optimal) | Conjecture false | Counterexample for tiny prior parameters; the uniform prior by script | None found |
@@ -68,7 +68,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 62 | [When greedy change-making stays optimal](#62-when-greedy-change-making-stays-optimal) | Conjecture false | Full result | None found (journal version not read) |
 | 63 | [Involutions avoiding 3412 and a layered pattern](#63-involutions-avoiding-3412-and-a-layered-pattern) | Conjecture proved | Full conjecture; the explicit formula by hand | **Claimed earlier by others** |
 | 64 | [Two patterns in Schröder-type permutations](#64-two-patterns-in-schröder-type-permutations) | Conjecture proved | All cases m, k ≥ 3; the easy cases k ≤ 2 by hand | None found |
-| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | Both conjectures; two textbook facts behind the definition are not in Lean | None found (journal version not read) |
+| 65 | [Signs in a tree invariant](#65-signs-in-a-tree-invariant) | Both conjectures proved | **Not complete:** both conjectures; the link to symmetric functions by hand | None found (journal version not read) |
 | 66 | [Factoring the region count of a graph](#66-factoring-the-region-count-of-a-graph) | Conjecture false | Both 6-vertex counterexamples; the searches by script | None found (journal version not read) |
 | 71 | [Up steps in lattice paths](#71-up-steps-in-lattice-paths) | Conjecture proved, with a more general formula | Full result | None found |
 
@@ -83,7 +83,7 @@ Physics results, described in their [own section](#physics):
 | 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
 | 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | **Not complete:** key steps only | None found |
 | 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Counterexample in full; that there are infinitely many is by hand | None found (journal version not read) |
-| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | **Not complete:** both counterexamples; one short step for the second uses a theorem of the paper | None found |
+| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
 | 67 | [The output of a hysteresis model](#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
 | 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
 | 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
@@ -365,7 +365,7 @@ Folder: [replacer-fixation-baseline-counterexample](replacer-fixation-baseline-c
 - **Question.** Pecho, Svoboda, Kopfová, Tkadlec and Chatterjee, *Replacers and their evolutionary stability in the Moran process on graphs*, [arXiv:2608.06552](https://arxiv.org/abs/2608.06552) (2026), Discussion. In this model of evolution, invaders of fitness r always replace a neighbour of the other type. The authors prove that their chance of taking over is below a standard baseline when r = 1 and when r ≥ 2, and ask whether this holds for every r.
 - **Result.** A partial answer: no, not for small r. On the triangular prism, a graph with 6 vertices, the invaders beat the baseline for every r up to 1/150. The range 1 < r < 2 is still open.
 - **How it is proved.** By an exact computation on the prism, with a hand argument for the limit of small r. The paper already notes a related failure on a graph that is not regular.
-- **Lean.** The prism counterexample is fully checked, with the exact range of r. The remarks on other graphs are computations.
+- **Lean.** Not complete. The prism counterexample is checked, with the exact range of r, starting from the linear equations for the takeover probabilities. That these equations describe the random process is a textbook fact, which is by hand and not in Lean. The remarks on other graphs are computations.
 - **Earlier claims.** None found.
 
 ### 32. Irreducible bicrucial permutations
@@ -599,7 +599,7 @@ Folder: [tree-chromatic-connector-positivity](tree-chromatic-connector-positivit
 - **Question.** Martin, Morin and Wagner, *On distinguishing trees by their chromatic symmetric functions*, J. Combin. Theory Ser. A 115 (2008), [arXiv:math/0609339](https://arxiv.org/abs/math/0609339), Conjectures 6 and 7. The paper recovers a polynomial invariant of a tree from its chromatic symmetric function, by pairing it with a fixed symmetric function Ψ. Do the coefficients of Ψ in the complete homogeneous basis have the predicted signs, and do they become whole numbers after multiplying by a standard factor? The authors checked both for n up to 20.
 - **Result.** Yes to both, for every n. The second holds in a stronger form, with a smaller factor.
 - **How it is proved.** By hand, from a generating function for Ψ.
-- **Lean.** Both conjectures and the stronger form are checked, with nothing assumed in the proofs. Lean writes Ψ in independent variables. That this is the same Ψ rests on two textbook facts about symmetric functions, which are not in the Lean file.
+- **Lean.** Not complete. Both conjectures and the stronger form are checked, but Lean writes Ψ in independent variables. That this is the same Ψ rests on two textbook facts about symmetric functions, which are by hand and not in Lean.
 - **Earlier claims.** None found. We did not read the journal version.
 
 ### 66. Factoring the region count of a graph
@@ -693,7 +693,7 @@ Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivit
 - **Question.** Abramsky and Barbosa, *The logic of contextuality*, CSL 2021, [arXiv:2011.03064](https://arxiv.org/abs/2011.03064), Conjectures 30 and 31. Partial Boolean algebras describe yes/no events that cannot all be measured together. One principle says that events which exclude each other can be measured together. Another says only that the probabilities of such events add up to at most 1. The first implies the second. The authors conjecture that the second also implies the first (30), and a similar converse for single states (31).
 - **Result.** Both conjectures are false. The counterexamples have 12 and 30 events. This is about the logical framework, not about nature, since quantum theory satisfies both principles.
 - **How it is proved.** By hand, with explicit examples: two three-outcome measurements that refine each other, and five measurements arranged in a cycle.
-- **Lean.** Not complete. Both counterexamples are checked, with nothing assumed. For Conjecture 31, Lean proves a more general statement, and the short step from it to the paper's construction uses the paper's Theorem 1.
+- **Lean.** Both counterexamples are checked, with nothing assumed. For Conjecture 31, the paper's extended algebra is described by its defining property rather than constructed, and the disproof holds for every algebra with that property.
 - **Earlier claims.** No answer to either conjecture found. The 12-event algebra was already known: Liu, Wang, Wang, He and Wang, [arXiv:2506.15071](https://arxiv.org/abs/2506.15071), use it as an example where the first principle fails, but do not discuss the conjectures.
 
 ### 67. The output of a hysteresis model
@@ -766,7 +766,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Eight results do not have a complete Lean proof yet: 2, 15, 33, 54, 56, 58, 60 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Nine results do not have a complete Lean proof yet: 2, 15, 31, 33, 54, 56, 58, 65 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

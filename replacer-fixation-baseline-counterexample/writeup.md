@@ -67,4 +67,4 @@ File: [PrismReplacers.lean](PrismReplacers.lean). Compiled with Lean 4.36.0 and 
 
 - **Checked by Lean:** the triangular prism counterexample, starting from the equations for the fixation probabilities. `rho_formula` gives the exact formula, `beats_baseline_iff` gives the exact range of r in which the prism beats the baseline, `counterexample` covers all 0 < r ≤ 1/150, and `exists_fixation` shows that the equations have a solution.
 - **Assumed:** Nothing beyond Mathlib.
-- **By hand only:** the remarks on the complement of the 7-cycle and on larger prisms.
+- **By hand only:** that the linear equations for the fixation probabilities describe the random process (a textbook fact), and the remarks on the complement of the 7-cycle and on larger prisms.

@@ -97,7 +97,7 @@ Searched: GitHub code search (author names, "connector polynomial", title), Zeno
 
 ## Lean check
 
-PsiCoefficients.lean (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound). Nothing is assumed in the proofs. The main theorems are `MMW.conjecture6`, `MMW.conjecture7` and `MMW.conjecture7_strong`.
+PsiCoefficients.lean (Lean 4.36.0, Mathlib v4.36.0) compiles with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound). Nothing is assumed in the proofs, but the link from the Lean definition of Ψ_n to symmetric functions is by hand (see below). The main theorems are `MMW.conjecture6`, `MMW.conjecture7` and `MMW.conjecture7_strong`.
 
 **Checked in Lean.** For every n, every partition µ of n and all i, j:
 - Conjecture 6: (−1)^{ε(µ)} ξ(µ, i, j) ≥ 0, where ε(µ) is the number of even parts of µ.

@@ -69,7 +69,9 @@ So the states of A that come from A[⊥] satisfy strictly more than PEP.
 
 It compiles without `sorry` and uses only the standard axioms (propext, Classical.choice, Quot.sound).
 
-The Lean file does not construct A[⊥]. The step from the second theorem to Conjecture 31 only uses that η: A → A[⊥] is a morphism that makes exclusive events commeasurable, which is part of the paper's Theorem 1. The remark about the measurements A, B, C is not in the Lean file.
+- `conjecture31_false_literal`: Conjecture 31 as stated, with A[⊥] given by the universal property of the paper's Theorem 1 (`IsExclExt`: η is a morphism that makes exclusive events commeasurable, and every other such morphism factors through it uniquely). For every such η : A → A[⊥], the state above is not ν̂∘η for any state ν̂ of A[⊥]. No result of the paper is assumed. The proof uses only the first two clauses of the universal property.
+
+The Lean file does not construct A[⊥]. The paper's Theorem 1 says it exists, and the conjecture is only meaningful because it does; the disproof holds for every object with that property. The remark about the measurements A, B, C is not in the Lean file.
 
 `check.py` builds the algebras independently and tests the axioms, the state and the largest sum over exclusive sets with exact fractions. The output is in `check_output.txt`.
 

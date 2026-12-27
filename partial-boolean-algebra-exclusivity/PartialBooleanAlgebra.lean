@@ -674,6 +674,25 @@ theorem conjecture31_false :
     simp [ea, eb, ind]
   linarith
 
+/-- `(R, η)` is an extension of `P` by the relation `⊥`, as in Theorem 1 of the paper (with `} = ⊥`): `η` is a
+morphism that makes exclusive elements commeasurable, and every other such morphism factors uniquely through
+it. `A[⊥]` with its map `η` is such an extension. -/
+def IsExclExt (P : PartialBA A) (R : PartialBA E) (η : A → E) : Prop :=
+  P.IsHom R η ∧ (∀ a b, P.excl a b → R.com (η a) (η b)) ∧
+    ∀ (B : Type) (Q : PartialBA B) (h : A → B), P.IsHom Q h → (∀ a b, P.excl a b → Q.com (h a) (h b)) →
+      ∃! g : E → B, R.IsHom Q g ∧ ∀ x, h x = g (η x)
+
+/-- **Conjecture 31 is false**, stated literally: for every extension `η : A → A[⊥]` of `A` by `⊥` in the
+sense of Theorem 1 of the paper, the state `ν` (which satisfies PEP) is not `ν̂ ∘ η` for any state `ν̂` of
+`A[⊥]`. Only the first two clauses of the universal property are used. -/
+theorem conjecture31_false_literal :
+    ∃ (A : Type) (P : PartialBA A) (ν : A → ℝ), P.IsState ν ∧ P.PEPState ν ∧
+      ∀ (E : Type) (R : PartialBA E) (η : A → E), IsExclExt P R η →
+        ¬ ∃ ν' : E → ℝ, R.IsState ν' ∧ ∀ x, ν x = ν' (η x) := by
+  obtain ⟨A, P, ν, h1, h2, h3⟩ := conjecture31_false
+  exact ⟨A, P, ν, h1, h2, fun E R η hη => h3 E R η hη.1 hη.2.1⟩
+
 end PBA
 #print axioms PBA.conjecture30_false
 #print axioms PBA.conjecture31_false
+#print axioms PBA.conjecture31_false_literal
