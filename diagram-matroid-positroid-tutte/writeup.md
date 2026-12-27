@@ -72,7 +72,7 @@ Since a shift does not change the size of a collection, |C(E)| = |C(E')| for all
 
 ## Lemma 2 (E_[n] and DM'_w are the same matroid)
 
-E_[n] puts U_k in column w(k) and SE_k in column n+k. DM'_w (the matroid of [A | I_n], the paper's [I_n | A] with the two blocks of labels swapped) puts U_k in column w(k) and {k} in column n+k; in this labelling the pair of point k is ({k}, U_k) as before. The U-columns agree, and {k} ⊆ SE_k, so every set independent in DM'_w is independent in E_[n].
+E_[n] puts U_k in column w(k) and SE_k in column n+k. DM'_w (the matroid of [A | I_n], the paper's [I_n | A] with the two blocks of labels swapped) puts U_k in column w(k) and {k} in column n+k; in this labelling the pair of point k is ({k}, U_k) as before. The U-columns agree, and {k} ⊆ SE_k, so every set independent in DM'\_w is independent in E\_[n].
 
 For the converse, let A_q be the set of columns of E_[n] containing row q. If q ∈ SE_k \ {k}, then A_k ⊆ A_q:
 - If k ∉ NW_m but q ∈ NW_m, then k < q < m and w(k) > w(q) > w(m), so k ∈ NW_m, a contradiction.
