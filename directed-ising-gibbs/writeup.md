@@ -56,7 +56,7 @@ The tool is the difference operator D_x: the value of a function minus its value
 
 - Rates that differ from site to site, or that depend on other spins.
 - Subsets of neighbours that are not one from each opposite pair.
-- Structures that are not lattices in the strict sense, such as the hexagonal (honeycomb) lattice, which the paper lists as a separate question.
+- Structures with more than one site per cell, such as the honeycomb lattice. Godrèche settled that case in 2013 ([arXiv:1302.5279](https://arxiv.org/abs/1302.5279), Section 4.5), for rates that are the same in every cell and unchanged when all spins are reversed: there, a stationary Gibbs measure forces detailed balance.
 - Very small periodic systems (n ≤ 4).
 
 ## Numerical check
@@ -65,7 +65,7 @@ The tool is the difference operator D_x: the value of a function minus its value
 
 ## Earlier work
 
-The paper gives the cubic case and the exponential case for z ≥ 8 (the latter as "some more work can convince the reader"). Godrèche, *Rates for irreversible Gibbsian Ising models*, arXiv:1302.5279, returns to the cubic lattice by linear algebra, calls the answer in higher dimensions "presumably negative", and says it "would be desirable to answer the same question by other means" that generalise the z ≥ 8 argument. It also shows that infinite temperature is different, which is why K ≠ 0 is needed here. A search of GitHub, DataCite (Zenodo) and the web on 27 December 2026 found no earlier proof or claim of the conjecture.
+The paper gives the cubic case and the exponential case for z ≥ 8 (the latter as "some more work can convince the reader"). Godrèche, *Rates for irreversible Gibbsian Ising models*, arXiv:1302.5279, returns to the cubic lattice and treats the honeycomb lattice by linear algebra, calls the answer in higher dimensions "presumably negative", and says it "would be desirable to answer the same question by other means" that generalise the z ≥ 8 argument. It also shows that infinite temperature is different, which is why K ≠ 0 is needed here. A search of GitHub, DataCite (Zenodo) and the web on 27 December 2026 found no earlier proof or claim of the conjecture.
 
 ## Rerunning
 
