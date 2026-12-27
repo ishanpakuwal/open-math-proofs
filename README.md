@@ -42,7 +42,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 28 | [Non-extendable crucial permutations](#28-non-extendable-crucial-permutations) | No others exist | Full result | None found |
 | 29 | [Equal splits in cross-fit likelihood ratio tests](#29-equal-splits-in-cross-fit-likelihood-ratio-tests) | Partial: conjecture false for small error levels | Main statement; a sharper condition in dimension 1 by hand | **Claimed earlier by others** |
 | 30 | [Symmetries of the Gauss–Kuzmin measure](#30-symmetries-of-the-gausskuzmin-measure) | Partial: three of four conjectures proved | Everything claimed | **Claimed earlier by others** |
-| 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | **Not complete:** starts from the equations for the takeover probabilities | None found |
+| 31 | [Replacer invaders on regular graphs](#31-replacer-invaders-on-regular-graphs) | Partial: false for small fitness | Counterexample checked in full | None found |
 | 32 | [Irreducible bicrucial permutations](#32-irreducible-bicrucial-permutations) | Partial: another length exists | Example checked | None found |
 | 33 | [Type B noncrossing partitions](#33-type-b-noncrossing-partitions) | Two conjectures proved | **Not complete:** counting formulas only, assuming one cited theorem | **Claimed earlier by others** |
 | 34 | [Partition models are not always optimal](#34-partition-models-are-not-always-optimal) | Conjecture false | Counterexample for tiny prior parameters; the uniform prior by script | None found |
@@ -365,7 +365,7 @@ Folder: [replacer-fixation-baseline-counterexample](replacer-fixation-baseline-c
 - **Question.** Pecho, Svoboda, Kopfová, Tkadlec and Chatterjee, *Replacers and their evolutionary stability in the Moran process on graphs*, [arXiv:2608.06552](https://arxiv.org/abs/2608.06552) (2026), Discussion. In this model of evolution, invaders of fitness r always replace a neighbour of the other type. The authors prove that their chance of taking over is below a standard baseline when r = 1 and when r ≥ 2, and ask whether this holds for every r.
 - **Result.** A partial answer: no, not for small r. On the triangular prism, a graph with 6 vertices, the invaders beat the baseline for every r up to 1/150. The range 1 < r < 2 is still open.
 - **How it is proved.** By an exact computation on the prism, with a hand argument for the limit of small r. The paper already notes a related failure on a graph that is not regular.
-- **Lean.** Not complete. The prism counterexample is checked, with the exact range of r, starting from the linear equations for the takeover probabilities. That these equations describe the random process is a textbook fact, which is by hand and not in Lean. The remarks on other graphs are computations.
+- **Lean.** The prism counterexample is fully checked, with the exact range of r, starting from the random process itself and with nothing assumed. The remarks on other graphs are computations.
 - **Earlier claims.** None found.
 
 ### 32. Irreducible bicrucial permutations
@@ -766,7 +766,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Seven results do not have a complete Lean proof yet: 2, 15, 31, 33, 56, 58 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Six results do not have a complete Lean proof yet: 2, 15, 33, 56, 58 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

@@ -65,6 +65,10 @@ Lean: see "Lean check" at the end. Earlier answers: none found. Searched GitHub 
 
 File: [PrismReplacers.lean](PrismReplacers.lean). Compiled with Lean 4.36.0 and Mathlib v4.36.0, with no `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). To rerun: `lake env lean PrismReplacers.lean` inside a Mathlib v4.36.0 checkout.
 
-- **Checked by Lean:** the triangular prism counterexample, starting from the equations for the fixation probabilities. `rho_formula` gives the exact formula, `beats_baseline_iff` gives the exact range of r in which the prism beats the baseline, `counterexample` covers all 0 < r ≤ 1/150, and `exists_fixation` shows that the equations have a solution.
+- **Checked by Lean:** the triangular prism counterexample, for the process itself.
+  - The process is defined as a Markov chain on the 64 states (sets of invaders): `P r s t` is the one-step probability (parent chosen with probability proportional to fitness, offspring replaces a uniformly chosen neighbour of the opposite type, no change if there is none), and `Pn r n s t` the n-step probability.
+  - The fixation probability `fixProb r s` is the probability of absorption in the all-invader state: the limit (equal to the supremum, since that state is absorbing) of the probability of being there at time n.
+  - `isFixation_fixProb` derives the first-step equations from this definition: fixation probability 0 with no invaders, 1 with six, and the one-step average otherwise.
+  - Hence `rho_formula_process` gives the exact formula for ρ (the average over a uniformly random starting node), `beats_baseline_iff_process` the exact range of r in which the prism beats the baseline, and `counterexample_process` covers all 0 < r ≤ 1/150. The same results stated from the equations alone (`rho_formula`, `beats_baseline_iff`, `counterexample`, and `exists_fixation`, an explicit solution) are kept.
 - **Assumed:** Nothing beyond Mathlib.
-- **By hand only:** that the linear equations for the fixation probabilities describe the random process (a textbook fact), and the remarks on the complement of the 7-cycle and on larger prisms.
+- **By hand only:** the remarks on the complement of the 7-cycle and on larger prisms.

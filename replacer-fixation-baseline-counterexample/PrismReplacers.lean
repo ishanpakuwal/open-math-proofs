@@ -3,7 +3,14 @@ import Mathlib
 /-! Pecho–Svoboda–Kopfová–Tkadlec–Chatterjee (arXiv 2608.06552), question on replacers in the Moran
 process: on the triangular prism C₃ □ K₂ replacers fix with probability ABOVE the regular-graph
 baseline (1 - 1/r)/(1 - r^(-6)) for small r. The exact fixation probability is computed for every
-r > 0, and so is the exact range of r where this happens. -/
+r > 0, and so is the exact range of r where this happens.
+
+The process itself is defined at the end: the Markov chain `P` on the 64 states, its n-step
+probabilities `Pn`, and the fixation probability `fixProb` = probability of absorption in the
+all-invader state (limit of the probability of being there at time n). `isFixation_fixProb`
+derives the first-step equations `IsFixation` from this definition, so `counterexample_process`,
+`rho_formula_process` and `beats_baseline_iff_process` are about the process, with nothing
+assumed. -/
 
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
@@ -1154,6 +1161,198 @@ theorem exists_fixation {r : ℝ} (hr : 0 < r) : IsFixation r (sol r) := by
 
 end Replacers
 
+/-! ## The Markov chain and fixation as absorption -/
+
+namespace Replacers
+open Finset Filter Topology
+
+/-- The resident/invader neighbours of opposite type: for parent `u` in state `s`, the list of
+neighbours `v` of `u` whose type differs from that of `u`. -/
+def opp (s u : ℕ) : List ℕ :=
+  (List.range 6).filter fun v => adj u v && (s.testBit v != s.testBit u)
+
+/-- Total fitness in state `s`. -/
+noncomputable def W (r : ℝ) (s : ℕ) : ℝ := ((List.range 6).map fun u => fit r (s.testBit u)).sum
+
+/-- **The Markov chain.** One step from state `s` to state `t`: a parent `u` is chosen with
+probability `fit(u) / W(s)`; its offspring replaces a uniformly chosen neighbour `v` of the
+opposite type (state `s` becomes `s xor 2^v`, i.e. `v` changes type); if there is no such
+neighbour, the state does not change. -/
+noncomputable def P (r : ℝ) (s t : ℕ) : ℝ :=
+  ((List.range 6).map fun u => fit r (s.testBit u) / W r s *
+    (if opp s u = [] then (if t = s then 1 else 0)
+     else ((opp s u).map fun v => if t = s ^^^ 2 ^ v then (1 : ℝ) else 0).sum / (opp s u).length)).sum
+
+/-- `Pn r n s t`: probability that the chain started in `s` is in `t` after `n` steps
+(the `n`-step transition probabilities, by first-step decomposition). -/
+noncomputable def Pn (r : ℝ) : ℕ → ℕ → ℕ → ℝ
+  | 0, s, t => if s = t then 1 else 0
+  | n + 1, s, t => ∑ u ∈ range 64, P r s u * Pn r n u t
+
+/-- **Fixation probability**: the probability that the chain started in `s` is absorbed in the
+all-invader state 63, i.e. the limit (= supremum) over `n` of the probability of being in state 63
+at time `n` (state 63 is absorbing, see `tendsto_fixProb`). -/
+noncomputable def fixProb (r : ℝ) (s : ℕ) : ℝ := ⨆ n, Pn r n s 63
+
+lemma fit_pos {r : ℝ} (hr : 0 < r) (b : Bool) : 0 < fit r b := by
+  unfold fit; split_ifs <;> linarith
+
+lemma W_pos {r : ℝ} (hr : 0 < r) (s : ℕ) : 0 < W r s := by
+  unfold W; simp only [List.range_succ, List.range_zero, List.nil_append, List.map_append,
+    List.map_cons, List.map_nil, List.sum_append, List.sum_cons, List.sum_nil]
+  have := fun b => fit_pos hr b
+  linarith [this (s.testBit 0), this (s.testBit 1), this (s.testBit 2), this (s.testBit 3),
+    this (s.testBit 4), this (s.testBit 5)]
+
+lemma xor_lt {s v : ℕ} (hs : s < 64) (hv : v < 6) : s ^^^ 2 ^ v < 64 := by
+  have h2 : 2 ^ v < 2 ^ 6 := Nat.pow_lt_pow_right (by norm_num) hv
+  exact Nat.xor_lt_two_pow (n := 6) hs h2
+
+lemma mem_opp {s u v : ℕ} (h : v ∈ opp s u) : v < 6 := by
+  unfold opp at h; exact List.mem_range.1 (List.mem_filter.1 h).1
+
+/-- Summing an indicator list against `x` over all 64 states. -/
+lemma sum_ind (l : List ℕ) (hl : ∀ a ∈ l, a < 64) (x : ℕ → ℝ) :
+    ∑ t ∈ range 64, (l.map fun a => if t = a then (1 : ℝ) else 0).sum * x t = (l.map x).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.map_cons, List.sum_cons, add_mul, sum_add_distrib, ite_mul, one_mul, zero_mul]
+    rw [ih fun b hb => hl b (List.mem_cons_of_mem _ hb), sum_ite_eq' (range 64) a x,
+      if_pos (mem_range.2 (hl a (List.mem_cons_self ..)))]
+
+lemma lsum (f : ℕ → ℝ) : ((List.range 6).map f).sum = ∑ i ∈ range 6, f i := rfl
+
+/-- The expected value of `x` after one step. -/
+lemma sum_P_mul (r : ℝ) {s : ℕ} (hs : s < 64) (x : ℕ → ℝ) :
+    ∑ t ∈ range 64, P r s t * x t =
+      ((List.range 6).map fun u => fit r (s.testBit u) / W r s *
+        (if opp s u = [] then x s else (((opp s u).map fun v => s ^^^ 2 ^ v).map x).sum / (opp s u).length)).sum := by
+  simp only [P, lsum, sum_mul]
+  rw [sum_comm]
+  refine sum_congr rfl fun u _ => ?_
+  simp_rw [mul_assoc, ← mul_sum]
+  congr 1
+  split_ifs with h
+  · simp only [ite_mul, one_mul, zero_mul]; rw [sum_ite_eq' (range 64) s x, if_pos (mem_range.2 hs)]
+  · simp_rw [div_mul_eq_mul_div, ← sum_div]
+    congr 1
+    have := sum_ind ((opp s u).map fun v => s ^^^ 2 ^ v) ?_ x
+    · simpa [List.map_map, Function.comp_def] using this
+    · intro a ha; obtain ⟨v, hv, rfl⟩ := List.mem_map.1 ha; exact xor_lt hs (mem_opp hv)
+
+lemma sum_P (r : ℝ) (hr : 0 < r) {s : ℕ} (hs : s < 64) : ∑ t ∈ range 64, P r s t = 1 := by
+  have := sum_P_mul r hs (fun _ => 1)
+  simp only [mul_one, List.map_map] at this
+  rw [this]
+  have h1 : ∀ u, (if opp s u = [] then (1 : ℝ) else ((opp s u).map fun _ => (1 : ℝ)).sum / (opp s u).length) = 1 := by
+    intro u; split_ifs with h
+    · rfl
+    · rw [List.map_const', List.sum_replicate, nsmul_eq_mul, mul_one, div_self]
+      exact_mod_cast (List.length_pos_iff.2 h).ne'
+  simp only [Function.comp_def, h1, mul_one, lsum, ← sum_div]
+  rw [div_eq_one_iff_eq (W_pos hr s).ne']; rfl
+
+lemma P_nonneg {r : ℝ} (hr : 0 < r) (s t : ℕ) : 0 ≤ P r s t := by
+  unfold P; rw [lsum]
+  refine sum_nonneg fun u _ => mul_nonneg (div_nonneg (fit_pos hr _).le (W_pos hr s).le) ?_
+  split_ifs
+  · norm_num
+  · norm_num
+  · exact div_nonneg (List.sum_nonneg fun a ha => by
+      obtain ⟨v, -, rfl⟩ := List.mem_map.1 ha; split_ifs <;> norm_num) (Nat.cast_nonneg _)
+
+lemma Pn_nonneg {r : ℝ} (hr : 0 < r) : ∀ n s t, 0 ≤ Pn r n s t
+  | 0, s, t => by simp only [Pn]; split_ifs <;> norm_num
+  | n + 1, s, t => sum_nonneg fun u _ => mul_nonneg (P_nonneg hr s u) (Pn_nonneg hr n u t)
+
+lemma Pn_le_one {r : ℝ} (hr : 0 < r) : ∀ n s t, s < 64 → Pn r n s t ≤ 1
+  | 0, s, t, _ => by simp only [Pn]; split_ifs <;> norm_num
+  | n + 1, s, t, hs => by
+    calc Pn r (n + 1) s t = ∑ u ∈ range 64, P r s u * Pn r n u t := rfl
+      _ ≤ ∑ u ∈ range 64, P r s u * 1 := sum_le_sum fun u hu =>
+          mul_le_mul_of_nonneg_left (Pn_le_one hr n u t (mem_range.1 hu)) (P_nonneg hr s u)
+      _ = 1 := by simp only [mul_one]; exact sum_P r hr hs
+
+/-- No move is possible in the two absorbing states. -/
+lemma opp_0 (u : ℕ) (hu : u < 6) : opp 0 u = [] := by
+  interval_cases u <;> decide
+lemma opp_63 (u : ℕ) (hu : u < 6) : opp 63 u = [] := by
+  interval_cases u <;> decide
+
+lemma P_absorb (r : ℝ) (hr : 0 < r) {s : ℕ} (hs : ∀ u < 6, opp s u = []) (t : ℕ) :
+    P r s t = if t = s then 1 else 0 := by
+  unfold P; rw [lsum]
+  rw [sum_congr rfl fun u hu => by rw [if_pos (hs u (mem_range.1 hu))]]
+  rw [← sum_mul, ← sum_div]
+  have : ∑ i ∈ range 6, fit r (s.testBit i) = W r s := rfl
+  rw [this, div_self (W_pos hr s).ne', one_mul]
+
+lemma Pn_absorb (r : ℝ) (hr : 0 < r) {s : ℕ} (hs64 : s < 64) (hs : ∀ u < 6, opp s u = []) :
+    ∀ n, Pn r n s 63 = if s = 63 then 1 else 0
+  | 0 => rfl
+  | n + 1 => by
+    simp only [Pn, P_absorb r hr hs, ite_mul, one_mul, zero_mul]
+    rw [sum_ite_eq' (range 64) s, if_pos (mem_range.2 hs64), Pn_absorb r hr hs64 hs n]
+
+lemma Pn_mono (r : ℝ) (hr : 0 < r) : ∀ n s, s < 64 → Pn r n s 63 ≤ Pn r (n + 1) s 63
+  | 0, s, hs => by
+    by_cases h : s = 63
+    · subst h; rw [Pn_absorb r hr (by norm_num) opp_63, Pn_absorb r hr (by norm_num) opp_63]
+    · simp only [Pn, if_neg h]; exact sum_nonneg fun u _ => mul_nonneg (P_nonneg hr _ _) (by split_ifs <;> norm_num)
+  | n + 1, s, hs => sum_le_sum fun u hu =>
+      mul_le_mul_of_nonneg_left (Pn_mono r hr n u (mem_range.1 hu)) (P_nonneg hr s u)
+
+/-- The probability of being in state 63 at time `n` increases to the fixation probability. -/
+lemma tendsto_fixProb {r : ℝ} (hr : 0 < r) {s : ℕ} (hs : s < 64) :
+    Tendsto (fun n => Pn r n s 63) atTop (𝓝 (fixProb r s)) :=
+  tendsto_atTop_ciSup (monotone_nat_of_le_succ fun n => Pn_mono r hr n s hs)
+    ⟨1, by rintro _ ⟨n, rfl⟩; exact Pn_le_one hr n s 63 hs⟩
+
+/-- First-step equation for the fixation probability. -/
+lemma fixProb_step {r : ℝ} (hr : 0 < r) {s : ℕ} (hs : s < 64) :
+    fixProb r s = ∑ t ∈ range 64, P r s t * fixProb r t := by
+  have h1 := (tendsto_fixProb hr hs).comp (tendsto_add_atTop_nat 1)
+  have h2 : Tendsto (fun n => ∑ t ∈ range 64, P r s t * Pn r n t 63) atTop
+      (𝓝 (∑ t ∈ range 64, P r s t * fixProb r t)) :=
+    tendsto_finsetSum _ fun t ht => (tendsto_fixProb hr (mem_range.1 ht)).const_mul _
+  exact tendsto_nhds_unique h1 h2
+
+lemma moves_eq (s : ℕ) : moves s = (List.range 6).map fun u => (s.testBit u, (opp s u).map fun v => s ^^^ 2 ^ v) := rfl
+
+/-- **The fixation probabilities of the chain satisfy the equations used above.** -/
+theorem isFixation_fixProb {r : ℝ} (hr : 0 < r) : IsFixation r (fixProb r) := by
+  refine ⟨?_, ?_, fun s hs0 hs63 => ?_⟩
+  · have := tendsto_fixProb hr (s := 0) (by norm_num)
+    simp_rw [Pn_absorb r hr (by norm_num) opp_0] at this
+    exact tendsto_nhds_unique this tendsto_const_nhds
+  · have := tendsto_fixProb hr (s := 63) (by norm_num)
+    simp_rw [Pn_absorb r hr (by norm_num) opp_63] at this
+    exact tendsto_nhds_unique this tendsto_const_nhds
+  · refine (fixProb_step hr (by omega)).trans ?_
+    rw [sum_P_mul r (by omega), moves_eq]
+    simp only [List.map_map, Function.comp_def, List.map_eq_nil_iff, List.length_map]
+    rfl
+
+/-- The answer, for the fixation probability of the process itself. -/
+theorem counterexample_process {r : ℝ} (hr : 0 < r) (h150 : r ≤ 1/150) :
+    baseline r < rho (fixProb r) :=
+  counterexample hr h150 (isFixation_fixProb hr)
+
+theorem rho_formula_process {r : ℝ} (hr : 0 < r) : rho (fixProb r) = num r / den r :=
+  rho_formula hr (isFixation_fixProb hr)
+
+theorem beats_baseline_iff_process {r : ℝ} (hr : 0 < r) (hr1 : r ≠ 1) :
+    baseline r < rho (fixProb r) ↔
+      3888*r^7 + 20628*r^6 + 46050*r^5 + 58562*r^4 + 46050*r^3 + 20601*r^2 + 3824*r < 27 :=
+  beats_baseline_iff hr hr1 (isFixation_fixProb hr)
+
+end Replacers
+
 #print axioms Replacers.beats_baseline_iff
 #print axioms Replacers.counterexample
 #print axioms Replacers.exists_fixation
+#print axioms Replacers.isFixation_fixProb
+#print axioms Replacers.counterexample_process
+#print axioms Replacers.rho_formula_process
+#print axioms Replacers.beats_baseline_iff_process
