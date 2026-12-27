@@ -54,7 +54,7 @@ This r × r relation matrix has determinant 2r·3^{r−1}, so |G| = 6r·3^{r−2
 
 ## Prior art
 
-**Claimed earlier, twice.** DannyExperiments, "Critical groups of necklaces of complete graphs" ([Zenodo 24719281](https://doi.org/10.5281/zenodo.24719281), 1 December 2026), and Z. He, "Critical groups of complete-graph tiles on a cyclic spine" ([Zenodo 25040136](https://zenodo.org/records/25040136), 10 December 2026), both state the same formula for all r, n ≥ 3. The second also covers more general graphs. Zenodo deleted it as spam on 18 December, but its [abstract](https://api.datacite.org/dois/10.5281/zenodo.25040135) is still available. We read the abstracts, not the proofs. The proof here was found separately and is checked in Lean.
+**Claimed earlier, twice.** DannyExperiments, "Critical groups of necklaces of complete graphs" ([Zenodo 24719281](https://doi.org/10.5281/zenodo.24719281), 1 December 2026), and Z. He, "Critical groups of complete-graph tiles on a cyclic spine" ([Zenodo 25040136](https://zenodo.org/records/25040136), 10 December 2026), both state the same formula for all r, n ≥ 3. The second also covers more general graphs. Zenodo deleted it as spam on 18 December. We read the statements in the second [paper](https://github.com/eli3360593302-hue/published-preprints/blob/main/papers/n1207e-p-33490/v1.0/Critical%20groups%20of%20complete-graph%20tiles%20on%20a%20cyclic%20spine.pdf) and the abstract of the first, not the proofs. The proof here was found separately and is checked in Lean.
 
 The thesis itself couldn't be read from here, so its partial results (for example, small r or n) were not checked.
 

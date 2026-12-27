@@ -105,7 +105,9 @@ W_0 = M(x) is the Motzkin generating function, and E_l is a ratio of Chebyshev-t
 
 ## Earlier claims
 
-Searched: GitHub code search, Zenodo, the 10m-u open-problems catalog, the kolinhuang0427 README, and web searches. The follow-ups by Egge–Mansour (arXiv:math/0401217), Mansour (math/0401218) and Barnabei–Bonetti–Silimbani (arXiv:0812.0463) do not settle it. We found no proof or other claim.
+**Claimed earlier, twice.** [AIOvernight/egge-mansour-summand-symmetry](https://github.com/AIOvernight/egge-mansour-summand-symmetry) (20 October 2026) states a complete Lean proof of a more general theorem: the number of 3412-avoiding involutions of each length and number of 2-cycles that avoid a direct sum does not change when the summands are reordered, for any indecomposable summands, not only decreasing ones. Its README names this conjecture as a consequence. It also mentions a conference abstract of March 2026 by Burstein and Egge announcing a proof for ordinary permutations. [MathNotSlop](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/combinatorics/egge-mansour-layered-symmetry) (22 December 2026) gives a written proof of this conjecture and of the version refined by 2-cycles, by polynomial interpolation. We read the README of the first and the written proof of the second. We did not check either proof in detail. The proof here was found separately and is checked in Lean.
+
+Searched: GitHub code search, Zenodo, the 10m-u open-problems catalog, the kolinhuang0427 README, and web searches. The follow-ups by Egge–Mansour (arXiv:math/0401217), Mansour (math/0401218) and Barnabei–Bonetti–Silimbani (arXiv:0812.0463) do not settle it. These searches missed the two write-ups above.
 
 ## Lean check
 

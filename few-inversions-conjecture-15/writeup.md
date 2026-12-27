@@ -93,7 +93,7 @@ The formula reproduces the paper's P_1, …, P_4 exactly, for example P_2 = −1
 
 ## Prior work and status
 
-- **Claimed earlier, twice.** V. Jandhyala, "The superdiagonals of the Mahonian triangle" ([Zenodo 24536366](https://doi.org/10.5281/zenodo.24536366), 25 November 2026), states a proof of the full conjecture with an explicit formula for the polynomial, partly checked in Lean. DannyExperiments, "Exact generating functions for Mahonian superdiagonals" ([Zenodo 24721904](https://doi.org/10.5281/zenodo.24721904), 1 December 2026), states another. We read the abstracts, not the proofs. The proof here was found separately, and the full conjecture is checked in Lean.
+- **Claimed earlier, twice.** V. Jandhyala, "The superdiagonals of the Mahonian triangle" ([Zenodo 24536366](https://doi.org/10.5281/zenodo.24536366), 25 November 2026), states a proof of the full conjecture with an explicit formula for the polynomial, partly checked in Lean at first. Version 2 (17 December 2026) says that it is fully checked in Lean ([README](https://github.com/jvvk/mathematics)). DannyExperiments, "Exact generating functions for Mahonian superdiagonals" ([Zenodo 24721904](https://doi.org/10.5281/zenodo.24721904), 1 December 2026), states another. We read the abstracts, not the proofs. The proof here was found separately, and the full conjecture is checked in Lean.
 - google-deepmind/formal-papers-2023 has no entry for this paper.
 - The method here (Euler's product plus Lagrange inversion) is close to how such diagonal generating functions are usually handled. The paper itself derives S_0 differently. So this argument may be known to experts without having been written down for Conjecture 15.
 

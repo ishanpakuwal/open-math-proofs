@@ -73,7 +73,7 @@ Reading off the period 6: |det E_k| = 2 if k ≡ 1 (mod 3), and |det E_k| = 1 ot
 
 ## Earlier claims
 
-**Claimed earlier.** Z. He, "Singer orders of two lattice-path transfer matrices" ([Zenodo 24806670](https://zenodo.org/records/24806670), 4 December 2026), states the same two results for n ≥ 2: that Conjecture 4.1 holds, and the same direction of Conjecture 4.2. It reports checking the other direction up to n = 1024, further than here. Zenodo deleted the record as spam on 18 December. We read its [abstract](https://api.datacite.org/dois/10.5281/zenodo.24806669), not its proofs, which are no longer available. The proofs here were found separately and are checked in Lean.
+**Claimed earlier.** Z. He, "Singer orders of two lattice-path transfer matrices" ([Zenodo 24806670](https://zenodo.org/records/24806670), 4 December 2026), states the same two results for n ≥ 2: that Conjecture 4.1 holds, and the same direction of Conjecture 4.2. It reports checking the other direction up to n = 1024, further than here. Zenodo deleted the record as spam on 18 December. We read the [paper](https://github.com/eli3360593302-hue/published-preprints/blob/main/papers/s6-b2-rp-27703/v1.0/Singer%20orders%20of%20two%20lattice-path%20transfer%20matrices.pdf) but did not check its proofs. The proofs here were found separately and are checked in Lean.
 
 The author's later published paper in this series (Yaqubi–Farrokhi–Ghasemian Zoeram, *Lattice paths inside a table I*, Math. Commun. 28 (2023)) does not contain these conjectures.
 

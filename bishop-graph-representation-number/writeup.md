@@ -48,6 +48,8 @@ The base case is the first four columns, written as P_s, where every gap is real
 
 ## Prior art
 
+**Claimed earlier.** [muhammadsqlan/math-with-ai](https://github.com/muhammadsqlan/math-with-ai/tree/main/results/1503) (6 December 2026) gives the same result, representation number 3 for every 4 × n board with n ≥ 4, with an explicit word. Its text is marked as a private review draft. We read the proof and found no gap, and our own computer check of its word agrees for 4 ≤ n ≤ 30. It mentions a Lean proof, which is not in the folder. The construction here was found separately and is checked in Lean.
+
 Checked 2026-12-26:
 - The catalogue lists the question as open.
 - RyGuy108/conjecture-lab has only the bounds quoted above for bishop graphs. It settles the rook graphs, and bounds the knight graphs.

@@ -52,7 +52,9 @@ Computed (not proved): among unweighted trees with A = φ(d) for φ ∈ {1/d, 1/
 
 ## Prior art
 
-Searched (2026-12-26): extended web searches on the conjectures and on the paper; papers citing arXiv:1411.0210 (Deshpande–Lather arXiv:2609.04768; Gupta–Lather–Balaji, Arch. Math. 2026, which proves only sign-connectivity for the distance case); GitHub code and issue search; Zenodo API. No counterexample or disproof found.
+**Claimed earlier.** [vmoney12/math-conjecture-hunts](https://github.com/vmoney12/math-conjecture-hunts/tree/main/spectral/bapat-tree-eigenvectors) (27 November 2026) states that both conjectures are false, also with a counterexample on the 4-vertex star, and with another on 7 vertices whose weights depend only on distance. It has exact computer algebra checks and no Lean. We read its README and did not run its scripts. The counterexamples here were found separately, and the 4-vertex one is checked in Lean.
+
+Searched (2026-12-26): extended web searches on the conjectures and on the paper; papers citing arXiv:1411.0210 (Deshpande–Lather arXiv:2609.04768; Gupta–Lather–Balaji, Arch. Math. 2026, which proves only sign-connectivity for the distance case); GitHub code and issue search; Zenodo API. These searches missed the write-up above.
 
 ## Files
 - `BapatCounterexample.lean` — Lean 4 (v4.36.0) + Mathlib proof for the 4-vertex example.

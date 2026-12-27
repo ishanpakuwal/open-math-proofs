@@ -58,7 +58,9 @@ They are cross equivalent. For both, i⁺ for i = 1, …, 5 is {1,1,2,2,3}, {1,2
 
 ## Earlier claims
 
-No answer to Problem 1 was found. Searches covered: the authors' follow-up paper (Michos–Savvidou, arXiv:1803.08818, DMTCS 21(2) 2019, which enumerates super-strong classes and does not address Problem 1); web searches; GitHub code search ("super-strong Wilf", author names), including the kolinhuang0427/open-math-results and the-omega-institute repositories; Zenodo; and the 10m-u open-problems catalog (not listed).
+**Claimed earlier, by about three days.** [MathNotSlop](https://github.com/alexlegeartis/MathNotSlop/tree/main/results/combinatorics/hadjiloucas-michos-savvidou-cross-wilf) (23 December 2026) states the same negative answer, with the pair 215364 and 214536. It also states that length six is the smallest possible and that examples exist in every larger length. It does not treat the converse, and has no Lean. We read the statements, not the proof. The example here was found separately and is checked in Lean.
+
+Our first searches missed it. They covered: the authors' follow-up paper (Michos–Savvidou, arXiv:1803.08818, DMTCS 21(2) 2019, which enumerates super-strong classes and does not address Problem 1); web searches; GitHub code search ("super-strong Wilf", author names), including the kolinhuang0427/open-math-results and the-omega-institute repositories; Zenodo; and the 10m-u open-problems catalog (not listed).
 
 ## Lean check
 

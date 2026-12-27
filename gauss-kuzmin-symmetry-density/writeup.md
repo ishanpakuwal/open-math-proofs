@@ -114,7 +114,9 @@ Lean: see "Lean check" at the end.
   So the question becomes counting integer points of height $`\le N`$ on these threefolds. Their known one-parameter families give about $`1.8N`$ points, but a uniform $`N^{1+o(1)}`$ bound would require ruling out all other solutions. That needs genuinely Diophantine input, and the argument above does not provide it.
 - The growth exponents $`\alpha_n`$ in the paper's (6.2) are likewise untouched. The argument gives only $`\alpha_n\le n-1`$.
 
-## Earlier claims checked (2026-12-26)
+## Earlier claims checked (2026-12-26 and 27)
+
+**Claimed earlier.** [mohammedalmuqaimi/Gauss-Kuzmin-formal-proof](https://github.com/mohammedalmuqaimi/Gauss-Kuzmin-formal-proof) (23 December 2026) states proofs of the same three conjectures, 4, 5(i) and 6, with an explicit bound of the same order, (n! − 2)(2n − 1)N^(n−1) exceptional strings for each fixed n ≥ 4. It includes a Lean file that starts from the paper's explicit formula. Like this one, it leaves Conjecture 5(ii) open. We read its README and the statements in its Lean file, not the proof, and did not compile it. The proof here was found separately and is checked in Lean.
 
 - google-deepmind/formal-papers-2025 (`arxiv/2511.01992`) formalises the paper and states Conjectures 4–6 only as `Prop`s, with the lower bounds proved. It does not prove them.
 - lefttosolve2/open-math-agents and oneski/left-to-solve-dossiers cover only the paper's Theorem 1.
