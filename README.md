@@ -77,7 +77,7 @@ Physics results, described in their [own section](#physics):
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
 | 53 | [Telling noisy quantum states apart](#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
-| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | **Not complete:** starts from the paper's equations; a theorem of the paper leads to them | Underlying geometry known since 1990 |
+| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result | Underlying geometry known since 1990 |
 | 55 | [Correlations in time and Tsirelson's bound](#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
 | 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | **Not complete:** assumes one published theorem | None found |
 | 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
@@ -639,7 +639,7 @@ Folder: [qubit-optimal-probe-states](qubit-optimal-probe-states) · [Write-up](q
 - **Question.** Xiao, Wang, Dong and Zhang, *Optimal and two-step adaptive quantum detector tomography*, Automatica 141 (2022) 110296, [arXiv:2106.09255](https://arxiv.org/abs/2106.09255), Appendix B. A quantum detector is calibrated by sending it known probe states. The authors conjecture that optimal sets of M one-qubit probe states exist only for M = 4, 6, 8, 12 and 20, the numbers of corners of the five Platonic solids.
 - **Result.** The conjecture is false. Optimal sets exist exactly for M = 4 and every M ≥ 6. The smallest number that the conjecture misses is 7.
 - **How it is proved.** By hand. Two parallel rings of states on the Bloch sphere give an explicit optimal set, and a short argument rules out M ≤ 3 and M = 5.
-- **Lean.** Not complete. The result is checked starting from the paper's equations (B.3) to (B.6). The step from optimality to those equations is a theorem in the paper and is not in Lean.
+- **Lean.** The full result is checked from the paper's definition of optimal probe states, with nothing assumed. This includes the paper's own Theorem 1 for one qubit, which gives the smallest possible values.
 - **Earlier claims.** The underlying geometry was known. Optimal sets are the same as spherical 2-designs on the sphere, and Y. Mimura (Graphs and Combinatorics 6 (1990) 369–372) proved that these exist exactly for 4 points and for 6 or more. What is added here is the link that settles the conjecture, a short proof with explicit states, and the Lean check. We found no earlier note that the conjecture fails.
 
 ### 55. Correlations in time and Tsirelson's bound
@@ -766,7 +766,7 @@ In a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake 
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Nine results do not have a complete Lean proof yet: 2, 15, 31, 33, 54, 56, 58, 65 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Eight results do not have a complete Lean proof yet: 2, 15, 31, 33, 56, 58, 65 and 72. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

@@ -49,12 +49,14 @@ The paper also asks for which M optimal sets exist in dimension d, beyond M = d�
 
 ## What Lean checks
 
-`ProbeStates.lean` (Lean 4.36.0, Mathlib v4.36.0) checks the qubit result starting from equations (B.3) to (B.6). It has no `sorry` and uses only the standard axioms.
+`ProbeStates.lean` (Lean 4.36.0, Mathlib v4.36.0) proves the full qubit result from the paper's definition of optimal probe states. It has no `sorry` and uses only the standard axioms.
 
-- `ops_iff`: for M ≥ 1, M distinct optimal states exist if and only if M = 4 or M ≥ 6.
-- `conjecture_false`: the conjecture as printed is false.
-
-The step from optimality to equations (B.3) to (B.6) is the paper's Theorem 1 and is not in Lean.
+- Definitions: a qubit state is a positive semidefinite 2 × 2 complex matrix of trace 1 (`IsState`). X is the parameterization matrix, with entries Tr(ρ_j Ω_b) in the basis Ω = I/√2, σ_x/√2, σ_y/√2, σ_z/√2 (`Xm`). The UMSE index is M Tr(XᵀX)⁻¹ (`umse`). The condition number is σ_max(X)/σ_min(X), where σ_max and σ_min are the supremum and infimum of |Xx| over unit vectors x (`cond`). A set of M states is optimal (`IsOptimal`) if XᵀX is invertible and both indices take the minimum values of the paper's Theorem 1 for d = 2: M Tr(XᵀX)⁻¹ = 20 and cond(X) = √3.
+- `umse_ge` and `cond_ge`: these values are lower bounds for every set of states. This is Theorem 1 of the paper for d = 2, proved here by the Cauchy–Schwarz inequality.
+- `isOptimal_iff`: a set of states is optimal if and only if equations (B.3) to (B.6) hold.
+- `optimal_iff`: for M ≥ 1, M distinct optimal states exist if and only if M = 4 or M ≥ 6.
+- `conjecture_false_from_definition`: the conjecture as printed is false.
+- `ops_iff` and `conjecture_false` are the same statements for solutions of (B.3) to (B.6), as before.
 
 ## Numerical check
 
