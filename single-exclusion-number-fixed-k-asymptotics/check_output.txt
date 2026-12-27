@@ -1,0 +1,9 @@
+n=11 22 brute True
+STS13 blocks 26 D alone spans? False
+E 10 total 36 4/9 C(n,2)= 34.666666666666664 spans True brute True
+11 22 = n(n-1)/5: True every pair spans: True
+21 84 = n(n-1)/5: True every pair spans: True
+5 5 C(n,2)/2= 5.0 HSR ub 5 0 [[0, 1, 3], [0, 2, 3], [0, 2, 4
+6 6 C(n,2)/2= 7.5 HSR ub 8 0 [[0, 1, 3], [0, 2, 5], [0, 3, 4
+7 9 C(n,2)/2= 10.5 HSR ub 11 0 [[0, 1, 3], [0, 1, 4], [0, 1,
+8 12 C(n,2)/2= 14.0 HSR ub 15 8 [[0, 1, 5], [0, 2, 6], [0, 3
