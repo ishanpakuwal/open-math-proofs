@@ -67,7 +67,7 @@ Fix w_0 of type λ. Counting the pairs (Y, w) in two ways gives Σ_{Y∈𝒴} c(
 - For λ = (N): c_i = 1 for all i, and z = N.
 - For λ = (N−1, 1): c_0 = 1 and c_{N−1} = −1, z = N−1, and |𝒴|/|K_λ| = (N−1)/N.
 
-Write f_m(q) = (q+m)_N. The sum over i in the first case runs over m = N−1−i from 0 to N−1, and the second case contributes −f_{N−1} + f_0. Combining:
+Write f_m(q) = (q+m)\_N. The sum over i in the first case runs over m = N−1−i from 0 to N−1, and the second case contributes −f\_{N−1} + f_0. Combining:
  E = (1/N) [ Σ_{m=1}^{N−2} f_m'(1) + 2 f_0'(1) ].
 
 For 0 ≤ m ≤ N−2, exactly one factor of f_m vanishes at q = 1, so f_m'(1) is the product of the other factors:
