@@ -117,8 +117,8 @@ Computer science results, described in their [own section](#computer-science):
 | 93 | [Subtraction games with a score](#93-subtraction-games-with-a-score) | Conjecture proved | Full conjecture | None found |
 | 94 | [Shortest unique substrings](#94-shortest-unique-substrings) | Conjecture disproved | Full counterexamples | None found |
 | 95 | [Sets that correct erasures](#95-sets-that-correct-erasures) | Partial: a better lower bound, conjecture open | Full lower bound; the exact values up to r = 6 by computer | None found |
-| 96 | [Stopping redundancy of MDS codes (Schwartz–Vardy)](#96-stopping-redundancy-of-mds-codes-schwartzvardy) | Conjecture proved for all linear MDS codes | Full conjecture | None found |
-| 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | None found |
+| 96 | [Stopping redundancy of MDS codes (Schwartz–Vardy)](#96-stopping-redundancy-of-mds-codes-schwartzvardy) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
+| 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
 | 98 | [Growth of the single-exclusion number](#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found |
 
 ## The results
@@ -987,7 +987,7 @@ Folder: [mds-stopping-redundancy](mds-stopping-redundancy) · [Write-up](mds-sto
 - **Result.** Yes, for every linear MDS code over every finite field. Han, Siegel and Roth had proved this for d ≤ 5, and in an asymptotic sense when d or the dimension is small compared with the square root of the length.
 - **How it is proved.** By hand. Only the positions of the nonzero entries of the checks matter. Unless the field is as small as it can be, every set of positions that is large enough occurs in a check, so the question is purely about sets. The remaining small fields are treated separately.
 - **Lean.** The full conjecture is checked with nothing assumed.
-- **Earlier claims.** None found. We could not read every paper that cites this work.
+- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry C01, repository created 18 December 2026). That proof is of the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), which implies this one.
 
 ### 97. Stopping redundancy and single-exclusion numbers (Han–Siegel)
 Folder: [han-siegel-stopping-redundancy-conjecture](han-siegel-stopping-redundancy-conjecture) · [Write-up](han-siegel-stopping-redundancy-conjecture/writeup.md)
@@ -996,7 +996,7 @@ Folder: [han-siegel-stopping-redundancy-conjecture](han-siegel-stopping-redundan
 - **Result.** Yes, for every linear MDS code with 2 ≤ d ≤ n. This implies the Schwartz–Vardy conjecture of [result 96](#96-stopping-redundancy-of-mds-codes-schwartzvardy). The value of S(n, d − 2) itself is a separate problem, and result 98 treats one range of it.
 - **How it is proved.** By hand. Result 96 turns the question into one about families of sets of different sizes. A short exchange argument then shows that larger sets never help.
 - **Lean.** The full conjecture is checked with nothing assumed, including everything that it uses from result 96.
-- **Earlier claims.** None found. We could not read every paper that cites this work.
+- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry C01, repository created 18 December 2026).
 
 ### 98. Growth of the single-exclusion number
 Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fixed-k-asymptotics) · [Write-up](single-exclusion-number-fixed-k-asymptotics/writeup.md)
