@@ -99,7 +99,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 144 | [Local minima of the commutator norm](#144-local-minima-of-the-commutator-norm) | Conjecture disproved | Full counterexample (size 4); the families for all n are by hand | None found |
 | 145 | [Spaces of matrices over the field with two elements](#145-spaces-of-matrices-over-the-field-with-two-elements) | Open question answered: no | Full counterexample over F₂ for every n; larger small fields stay open | None found |
 | 146 | [Locally linearly dependent spaces over the field with two elements](#146-locally-linearly-dependent-spaces-over-the-field-with-two-elements) | Open question answered: no | Full counterexample over F₂ for every n; larger small fields stay open | n = 2 follows from the author's own classification |
-| 147 | [Coefficients of Eisenstein polynomials in the Carlitz tower](#147-coefficients-of-eisenstein-polynomials-in-the-carlitz-tower) | Conjecture settled: true for prime q, false otherwise; corrected form proved | Full result; one standard valuation step by hand | None found |
+| 147 | [Coefficients of Eisenstein polynomials in the Carlitz tower](#147-coefficients-of-eisenstein-polynomials-in-the-carlitz-tower) | Conjecture settled: true for prime q, false otherwise; corrected form proved | **Not complete:** proved for the Y-adic order; the step to the paper's valuation by hand | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -959,7 +959,7 @@ Folder: [kunzer-wirsing-eisenstein-coefficients](kunzer-wirsing-eisenstein-coeff
 - **Question.** Künzer and Wirsing, *On coefficient valuations of Eisenstein polynomials*, Journal de Théorie des Nombres de Bordeaux 17 (2005), 801–823, [arXiv:math/0307219](https://arxiv.org/abs/math/0307219), Conjecture 6.11. Over the field with q elements, q a power of an odd prime p, the Carlitz module builds a tower of fields. The minimal polynomial of each step over an earlier one has coefficients a(i, j). The authors predicted, from the base-q digits of q^i − j, exactly which coefficients vanish and the valuation of every other one.
 - **Result.** The conjecture is true when q is prime and false for every higher power of p. The smallest failure is q = 9, where a(2, 43) is zero although the conjecture predicts a nonzero value. The corrected statement is proved for every q: a coefficient vanishes exactly when some binomial coefficient of consecutive digits is divisible by p, and otherwise its valuation is as conjectured. There is also an exact formula for every coefficient.
 - **How it is proved.** By hand. All the minimal polynomials are iterates of one polynomial X(X − Y)^(q−1), and a closed form for these iterates gives each coefficient as a single multinomial term. Lucas's theorem then decides when it vanishes.
-- **Lean.** All three statements are checked, together with the link to the paper's tower of fields. Two standard facts stay by hand: the conversion from the Y-adic order to the valuation used in the paper, and the description of the paper's fields by one generator.
+- **Lean.** Not complete. All three statements are checked for the Y-adic order of the coefficients, together with the link to the paper's tower of fields. The conjecture is about the valuation at ϖ\_m, and the conversion between the two is by hand, though standard. The description of the paper's fields by one generator is also by hand.
 - **Earlier claims.** None found.
 
 ## Physics
@@ -1518,7 +1518,7 @@ For the single files, in a Mathlib checkout at the matching tag, run `lake exe c
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Seven results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72 and 98. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Eight results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72, 98 and 147. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.

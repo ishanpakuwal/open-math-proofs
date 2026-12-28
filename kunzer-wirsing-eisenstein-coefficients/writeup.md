@@ -9,7 +9,7 @@ M. Künzer and E. Wirsing, *On coefficient valuations of Eisenstein polynomials*
 - **Theorem 1.** The conjecture is **true when q = p is prime**.
 - **Theorem 1′.** The conjecture is **false whenever q = p^ρ with ρ ≥ 2** (p odd, as in the paper), for every m ≥ 1 and every i ≥ 2. The smallest case is q = 9, i = 2, j = 43. There the coefficient a\_{2,43} is 0, but the conjecture predicts valuation 6·9^{m−1}.
 - **Theorem 2** (the corrected statement, proved for every prime power q). a\_{i,j} = 0 exactly when binom(d\_{k+1}, d\_k) ≡ 0 (mod p) for some k. Otherwise v\_{ϖ\_m}(a\_{i,j}) = q^{m−1}·Σ\_k d\_k, as conjectured. There is also an explicit closed formula for every a\_{i,j} (formula (3) below).
-- **Lean.** All three theorems are proved in Lean, together with the link to the paper's tower (minimal polynomials over E\_m). Only the conversion v\_{ϖ\_m} = q^{m−1}·v\_Y stays by hand; see the Lean section.
+- **Lean: not complete.** All three theorems are proved in Lean for the Y-adic order v\_Y, together with the link to the paper's tower (minimal polynomials over E\_m). The conjecture is about v\_{ϖ\_m}, and the conversion v\_{ϖ\_m} = q^{m−1}·v\_Y stays by hand; see the Lean section.
 
 The printed condition "(i) or (ii)" always forces binom(d\_{k+1}, d\_k) ≡ 0 (mod p). So the printed vanishing criterion is sufficient but, once ρ ≥ 2, not necessary. That gap is the only way the conjecture fails.
 
