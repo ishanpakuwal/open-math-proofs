@@ -897,7 +897,7 @@ Folder: [hadamard-index-two-conjectures](hadamard-index-two-conjectures) · [Wri
 - **Result.** Both are false for 3×3 matrices. For the first, A with rows (11, −1, 2), (−1, 11, 2), (2, 2, 8) has both indices equal to 4. For the second, take the sum of the two largest singular values as the norm, and A with 1 on the diagonal and −½ elsewhere. Every rank one projection gives ratio 1, but B = A gives ¾. In place of the first conjecture there is an exact criterion for the two indices to be equal. The second conjecture does hold for all Schatten norms.
 - **How it is proved.** By hand. The criterion adds one condition to a vector equation that the authors had already derived from equal indices. The Schatten case is a short extension of their proof for the Frobenius norm, using McCarthy's inequality.
 - **Lean.** Both counterexamples, the criterion and the Schatten case are checked with nothing assumed, McCarthy's inequality included.
-- **Earlier claims.** None found. Two later papers that restate the theory, one of them with Massey and Ruiz ([arXiv:0811.3159](https://arxiv.org/abs/0811.3159)), don't treat the conjectures. One 2003 paper that cites the source was not read.
+- **Earlier claims.** None found. Two later papers that restate the theory, one of them with Massey and Ruiz ([arXiv:0811.3159](https://arxiv.org/abs/0811.3159)), don't treat the conjectures. One paper that cites the source, by Massey and Stojanoff, was not read.
 
 ## Physics
 

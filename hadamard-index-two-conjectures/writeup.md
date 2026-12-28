@@ -91,7 +91,7 @@ No earlier answer to either conjecture was found. We searched GitHub, Zenodo rec
 
 - C. Cano, I. Mosconi and D. Stojanoff, *Some operator inequalities for unitarily invariant norms* (Rev. Un. Mat. Argentina 46 (2005)), restates the index theory in Section 5 for the spectral and minimal indexes, with the equality criterion for matrices with nonnegative entries. It does not treat either conjecture.
 - P. G. Massey, M. A. Ruiz and D. Stojanoff, *The structure of minimizers of the frame potential on fusion frames* (arXiv [0811.3159](https://arxiv.org/abs/0811.3159)), restates the theory in its appendix. It gives attainment at rank one projections for the spectral and Frobenius norms, and the equality criterion for matrices with nonnegative entries.
-- G. Corach, A. Maestripieri and D. Stojanoff, *Generalized Schur complements and P-complementable operators* (Linear Algebra Appl., 2003), was not read. The remaining citing works were judged by title.
+- P. Massey and D. Stojanoff, *Generalized Schur complements and P-complementable operators* (Linear Algebra Appl. 393, 299–318), was not read. The remaining citing works were judged by title.
 
 ## Left open
 
