@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-seven results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and thirty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -92,6 +92,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 135 | [A strictly convex set with a non-open projection](#135-a-strictly-convex-set-with-a-non-open-projection) | No, from dimension 2 on (a counterexample) | Full counterexample; also the positive answer in dimension 1 | None found (two related papers could not be opened) |
 | 136 | [Line intersections that reach every rational point](#136-line-intersections-that-reach-every-rational-point) | Conjecture proved | Full conjecture | None found |
 | 137 | [Words in two positive definite 2×2 matrices](#137-words-in-two-positive-definite-22-matrices) | Question answered: no | Full answer | None found |
+| 138 | [Deep holes that see their lattice differently](#138-deep-holes-that-see-their-lattice-differently) | No (a small counterexample) | Full counterexample | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -878,6 +879,15 @@ Folder: [positive-definite-words-sign-patterns](positive-definite-words-sign-pat
 - **How it is proved.** By hand. The good word is a product of two positive definite matrices. For the bad words, follow the angle by which the word turns a vector. If the total turn exceeds half a circle for some A and B, then by continuity it equals half a circle for others, and there the word has a negative eigenvalue. For strongly stretching A and B each factor turns the vector by about an eighth of a circle, in a direction given by the signs.
 - **Lean.** All three theorems are checked with nothing assumed, for complex positive definite matrices and arbitrary real powers. The numerical example was checked separately in exact arithmetic.
 - **Earlier claims.** None found. The paper's Theorem 6 already covers part of the winding condition; the new part is the reduced classes divisible by 4. Garbe and Wei ([arXiv:2605.02314](https://arxiv.org/abs/2605.02314)) characterize the ordinary words that are good for matrices of every size, and Leo Gao ([GitHub](https://github.com/Leo66Gao/solved-conjectures/tree/main/16-positive-matrix-words), November 2026) claims the same for real exponents. Neither decides the 2×2 case. One work that cites the question, Hillar's doctoral thesis, was not read.
+
+### 138. Deep holes that see their lattice differently
+Folder: [lattice-deep-holes-symmetries](lattice-deep-holes-symmetries) · [Write-up](lattice-deep-holes-symmetries/writeup.md)
+
+- **Question.** Bétermin and Petrache, *Dimension reduction techniques for the minimization of theta functions on lattices*, J. Math. Phys. 58 (2017), [arXiv:1607.08716](https://arxiv.org/abs/1607.08716), Question 2.11. The deep holes of a lattice are the points farthest from it. Take one deep hole from each class modulo the lattice. Does the difference of any two of them always see the lattice in the same way, meaning with the same list of distances to the lattice points?
+- **Result.** No. This is a small result. The lattice E₈ already fails, by a short computation, while A₂ and D₄ have the property. The addition here is a counterexample in dimension 3, the body-centred cubic lattice, with a complete Lean proof.
+- **How it is proved.** By hand. For the body-centred cubic lattice, take the deep holes (½, ¼, 0), (½, −¼, 0) and (0, ½, ¼). The difference of the first and third is at distance √(1/8) from a lattice point. The difference of the first and second is at distance at least ½ from all of them.
+- **Lean.** The body-centred cubic counterexample is checked with nothing assumed, for every choice of representatives. The E₈ computation was done in exact arithmetic and is not part of the Lean proof.
+- **Earlier claims.** None found. Most of the papers citing the question were judged by title only.
 
 ## Physics
 
