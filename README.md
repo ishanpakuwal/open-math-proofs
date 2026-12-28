@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and thirty-seven results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -91,6 +91,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 129 | [Saturated matrices without a triangle pattern](#129-saturated-matrices-without-a-triangle-pattern) | Conjecture proved (same paper as 128) | Full conjecture | None found (one citing survey read only in part) |
 | 135 | [A strictly convex set with a non-open projection](#135-a-strictly-convex-set-with-a-non-open-projection) | No, from dimension 2 on (a counterexample) | Full counterexample; also the positive answer in dimension 1 | None found (two related papers could not be opened) |
 | 136 | [Line intersections that reach every rational point](#136-line-intersections-that-reach-every-rational-point) | Conjecture proved | Full conjecture | None found |
+| 137 | [Words in two positive definite 2×2 matrices](#137-words-in-two-positive-definite-22-matrices) | Question answered: no | Full answer | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -868,6 +869,15 @@ Folder: [iterated-line-intersections-rational-points](iterated-line-intersection
 - **How it is proved.** By hand. If no two of the lines were ever parallel, the classical construction of all rational points in the projective plane would also reach points at infinity, which is impossible. So two parallel lines appear, and with them a trapezoid. If it is not a parallelogram, projecting between its two parallel sides gives all rational points. A parallelogram with a further point leads back to that case.
 - **Lean.** The full conjecture is checked with nothing assumed, for points in the real plane. The list of sets that settle down is the paper's own result and is not part of the Lean proof.
 - **Earlier claims.** None found. In the projective plane, points at infinity included, the corresponding statement for four points in general position is classical. The part proved here is the one for the ordinary plane, where parallel lines give no point. Most of the papers citing the question were judged by title only.
+
+### 137. Words in two positive definite 2×2 matrices
+Folder: [positive-definite-words-sign-patterns](positive-definite-words-sign-patterns) · [Write-up](positive-definite-words-sign-patterns/writeup.md)
+
+- **Question.** Hillar, Johnson and Spitkovsky, *Positive eigenvalues and two-letter generalized words*, Electron. J. Linear Algebra 9 (2002), 21–26, [arXiv:math/0504573](https://arxiv.org/abs/math/0504573), after Theorem 6. Take two positive definite 2×2 matrices A and B and multiply real powers of them in turn: a power of A, a power of B, a power of A, and so on. For some lists of exponents the product has only positive eigenvalues whatever A and B are. Does this depend only on the signs of the exponents? The paper shows that it does for words with two powers of each matrix.
+- **Result.** No, already with three powers of each matrix. The word A B⁻¹ A B A⁻¹ B always has positive eigenvalues, for matrices of every size. The word A B⁻³ A B A⁻² B² has the same signs, but its eigenvalues are not real for A = diag(4, 3) and B = [[5, 1], [1, 5]]. Every choice of sizes for a given sign pattern is good exactly when all the exponents of A, or all those of B, have the same sign. There is also a sign condition, a nonzero winding number, under which no choice of sizes is good.
+- **How it is proved.** By hand. The good word is a product of two positive definite matrices. For the bad words, follow the angle by which the word turns a vector. If the total turn exceeds half a circle for some A and B, then by continuity it equals half a circle for others, and there the word has a negative eigenvalue. For strongly stretching A and B each factor turns the vector by about an eighth of a circle, in a direction given by the signs.
+- **Lean.** All three theorems are checked with nothing assumed, for complex positive definite matrices and arbitrary real powers. The numerical example was checked separately in exact arithmetic.
+- **Earlier claims.** None found. The paper's Theorem 6 already covers part of the winding condition; the new part is the reduced classes divisible by 4. Garbe and Wei ([arXiv:2605.02314](https://arxiv.org/abs/2605.02314)) characterize the ordinary words that are good for matrices of every size, and Leo Gao ([GitHub](https://github.com/Leo66Gao/solved-conjectures/tree/main/16-positive-matrix-words), November 2026) claims the same for real exponents. Neither decides the 2×2 case. One work that cites the question, Hillar's doctoral thesis, was not read.
 
 ## Physics
 
