@@ -58,7 +58,7 @@ Corollary: among the Σ\_{i≤n} φ(i) different factor sets of length n, two si
 
 ## Lean
 
-[lean/OBryant.lean](lean/OBryant.lean) (574 lines, Lean 4.36.0, Mathlib v4.36.0; `lake build` in `lean/`, about 45 s on a built Mathlib) proves the theorem with only the axioms propext, Classical.choice and Quot.sound:
+[lean/OBryant.lean](lean/OBryant.lean) (677 lines, Lean 4.36.0, Mathlib v4.36.0; a single file, about 30 s on a built Mathlib) proves the theorem with only the axioms propext, Classical.choice and Quot.sound:
 
 ```lean
 theorem OB.obryant_conjecture (n : ℕ) {α β : ℝ} (hα : Irrational α) (ha0 : 0 < α) (ha1 : α < 1)
@@ -67,9 +67,12 @@ theorem OB.obryant_conjecture (n : ℕ) {α β : ℝ} (hα : Irrational α) (ha0
 
 theorem OB.factorSet_intercept {α : ℝ} (hα : Irrational α) (ρ : ℝ) (n : ℕ) :
     factorSet α ρ n = Fn α n
+
+theorem OB.ufactorSet_eq {α : ℝ} (hα : Irrational α) (ρ : ℝ) (n : ℕ) :
+    ufactorSet α ρ n = Fn α n
 ```
 
-Here `E n` is `EuclideanSpace ℝ (Fin n)`, `factorSet α ρ n` is the set of length-n factors (as points of ℝⁿ) of the one-sided mechanical word s(i) = ⌊(i+1)α + ρ⌋ − ⌊iα + ρ⌋, i ≥ 0, and `Fn α n` is the case ρ = 0. The second theorem shows the factor set does not depend on the intercept, so the result covers every mechanical word of slope α. Every Sturmian word of slope α has the same factors as these (Lothaire, Ch. 2). That standard fact is not formalized. The Lean proof follows the hand proof with one change: it never names Farey intervals. For α ≤ β < 1/2, every column count c\_k is nondecreasing in the slope and 2c\_k ≤ n + 1. So equal invariants force ⌊mα⌋ = ⌊mβ⌋ for all |m| ≤ n, and then the factor sets are equal. It also proves that the n + 1 cut-point words are distinct, and that each is read on the one-sided orbit (via Dirichlet's approximation theorem).
+Here `E n` is `EuclideanSpace ℝ (Fin n)`, `factorSet α ρ n` is the set of length-n factors (as points of ℝⁿ) of the one-sided mechanical word s(i) = ⌊(i+1)α + ρ⌋ − ⌊iα + ρ⌋, i ≥ 0, and `Fn α n` is the case ρ = 0. The second theorem shows the factor set does not depend on the intercept, so the result covers every mechanical word of slope α. The third shows that the upper mechanical words ⌈(i+1)α + ρ⌉ − ⌈iα + ρ⌉ have the same factor set, for every intercept. These are all the Sturmian words of slope α (Lothaire, Ch. 2, as the paper quotes), so the definition of F\_n(α) is covered in full. The Lean proof follows the hand proof with one change: it never names Farey intervals. For α ≤ β < 1/2, every column count c\_k is nondecreasing in the slope and 2c\_k ≤ n + 1. So equal invariants force ⌊mα⌋ = ⌊mβ⌋ for all |m| ≤ n, and then the factor sets are equal. It also proves that the n + 1 cut-point words are distinct, and that each is read on the one-sided orbit (via Dirichlet's approximation theorem).
 
 ## Checks
 
@@ -79,10 +82,6 @@ Here `E n` is `EuclideanSpace ℝ (Fin n)`, `factorSet α ρ n` is the set of le
 - (b) For n ≤ 150, G\_n is strictly increasing over the Farey intervals in (0, 1/2), and every c\_k ≤ ⌊(n+1)/2⌋.
 
 A separate direct comparison of the full distance matrices (rows sorted) also found every congruence class to be exactly {F, 𝟏 − F} for n ≤ 30, matching O'Bryant's check for n ≤ 20.
-
-## Lean
-
-`lean/OBryant.lean` (574 lines, Mathlib) proves the conjecture in both directions, with nothing assumed, and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. F\_n(α) is the set of length-n factors of the lower mechanical word ⌊(i+1)α⌋ − ⌊iα⌋, as points of ℝⁿ (Euclidean space), and `OB.factorSet_intercept` shows that every intercept ρ gives the same set, as the paper uses. The headline theorem `OB.obryant_conjecture` says: for irrational α, β ∈ (0, 1) and every n, some isometry of ℝⁿ maps F\_n(α) onto F\_n(β) if and only if F\_n(α) = F\_n(β) or F\_n(α) = F\_n(1 − β). The paper defines F\_n(α) as the factor set of any Sturmian word of slope α; that the upper mechanical words give the same set is the standard fact the paper quotes from Lothaire (Prop. 2.1.18), and it is not re-proved in Lean.
 
 ## Earlier work
 

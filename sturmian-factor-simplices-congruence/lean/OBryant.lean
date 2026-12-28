@@ -362,7 +362,7 @@ lemma colc_bound {α : ℝ} (_h0 : 0 < α) (h1 : α < 1 / 2) (n k : ℕ) (hk : k
     exact_mod_cast this
   omega
 
-lemma colc_floors_mono {α β : ℝ} (h0 : 0 ≤ α) (hab : α ≤ β) (n k : ℕ) (hk : k ≤ n) :
+lemma colc_floors_mono {α β : ℝ} (_h0 : 0 ≤ α) (hab : α ≤ β) (n k : ℕ) (hk : k ≤ n) :
     ⌊((k : ℝ) + 1) * α⌋ ≤ ⌊((k : ℝ) + 1) * β⌋ ∧ ⌊((k : ℝ) - n) * β⌋ ≤ ⌊((k : ℝ) - n) * α⌋ := by
   have hkn : ((k : ℝ) - n) ≤ 0 := by
     have : (k : ℝ) ≤ n := by exact_mod_cast hk
@@ -566,9 +566,112 @@ theorem obryant_conjecture (n : ℕ) {α β : ℝ} (hα : Irrational α) (ha0 : 
       rw [h, Fn_one_sub hβ, Set.image_image]
       simp only [cmp_cmp, Set.image_id']
 
+/-! ### Upper mechanical words -/
+
+/-- the upper mechanical word of slope `α` and intercept `ρ` -/
+def umech (α ρ : ℝ) (i : ℕ) : ℤ := ⌈((i : ℝ) + 1) * α + ρ⌉ - ⌈(i : ℝ) * α + ρ⌉
+
+/-- its factors of length `n` -/
+def ufactorSet (α ρ : ℝ) (n : ℕ) : Set (E n) :=
+  Set.range fun i : ℕ => WithLp.toLp 2 (fun k : Fin n => (umech α ρ (i + k) : ℝ))
+
+lemma ceil_eq_floor_sub {x ε δ : ℝ} (hε : 0 < ε) (hεδ : ε < δ) (hε1 : ε < 1)
+    (h : Int.fract x ≤ 0 ∨ δ ≤ Int.fract x) : ⌈x⌉ = ⌊x - ε⌋ + 1 := by
+  have f0 := Int.fract_nonneg x
+  rcases h with h | h
+  · have hf : Int.fract x = 0 := le_antisymm h f0
+    have hx : x = ⌊x⌋ := by have := Int.self_sub_floor x; rw [Int.fract] at hf; linarith
+    rw [hx, Int.ceil_intCast]
+    have : ⌊(⌊x⌋ : ℝ) - ε⌋ = ⌊x⌋ - 1 := by
+      rw [Int.floor_eq_iff]; push_cast; constructor <;> linarith
+    rw [this]; ring
+  · have hpos : 0 < Int.fract x := by linarith
+    have c : ⌈x⌉ = ⌊x⌋ + 1 := by
+      rw [Int.ceil_eq_iff]; push_cast
+      have := Int.floor_le x
+      have := Int.lt_floor_add_one x
+      constructor
+      · rw [Int.fract] at hpos; linarith
+      · linarith
+    have : ⌊x - ε⌋ = ⌊x⌋ := by
+      rw [Int.floor_eq_iff]
+      have := Int.floor_le x; have := Int.lt_floor_add_one x
+      rw [Int.fract] at h
+      constructor <;> linarith
+    rw [c, this]
+
+/-- the upper mechanical words have the same factors as the lower ones -/
+theorem ufactorSet_eq {α : ℝ} (hα : Irrational α) (ρ : ℝ) (n : ℕ) :
+    ufactorSet α ρ n = Fn α n := by
+  ext w
+  constructor
+  · rintro ⟨i, rfl⟩
+    obtain ⟨δ, hδ, hgap⟩ := exists_gap ((range (i + n + 2)).image
+      (fun j : ℕ => Int.fract ((j : ℝ) * α + ρ))) 0
+    set ε := min δ 1 / 2
+    have hε : 0 < ε := by positivity
+    have hεδ : ε < δ := by simp only [ε]; linarith [min_le_left δ 1]
+    have hε1 : ε < 1 := by simp only [ε]; linarith [min_le_right δ 1]
+    have key : ∀ j : ℕ, j < i + n + 2 →
+        ⌈(j : ℝ) * α + ρ⌉ = ⌊(j : ℝ) * α + ρ - ε⌋ + 1 := by
+      intro j hj
+      apply ceil_eq_floor_sub hε hεδ hε1
+      rcases hgap _ (mem_image.2 ⟨j, mem_range.2 hj, rfl⟩) with h | h
+      · exact Or.inl h
+      · exact Or.inr (by linarith)
+    rw [← factorSet_intercept hα (ρ - ε)]
+    refine ⟨i, ?_⟩
+    ext k
+    simp only [PiLp.toLp_apply]
+    congr 1
+    have hk := k.isLt
+    have e1 := key (i + k + 1) (by omega)
+    have e2 := key (i + k) (by omega)
+    push_cast at e1 e2
+    unfold umech mech
+    push_cast
+    rw [e1, e2]
+    ring_nf
+  · intro hw
+    -- a start `M` after which no `jα + ρ` is an integer
+    obtain ⟨M, hM⟩ : ∃ M : ℕ, ∀ j : ℕ, M ≤ j → ∀ z : ℤ, (j : ℝ) * α + ρ ≠ z := by
+      by_cases h : ∃ j0 : ℕ, ∃ z0 : ℤ, (j0 : ℝ) * α + ρ = z0
+      · obtain ⟨j0, z0, h0⟩ := h
+        refine ⟨j0 + 1, fun j hj z hz => ?_⟩
+        apply hα
+        refine ⟨((z : ℚ) - z0) / ((j : ℚ) - j0), ?_⟩
+        have hne : (j : ℝ) - j0 ≠ 0 := by
+          have : (j0 : ℝ) + 1 ≤ j := by exact_mod_cast hj
+          linarith
+        push_cast
+        field_simp
+        linarith
+      · push Not at h
+        exact ⟨0, fun j _ z => h j z⟩
+    rw [← factorSet_intercept hα (ρ + M * α)] at hw
+    obtain ⟨i, rfl⟩ := hw
+    refine ⟨M + i, ?_⟩
+    ext k
+    simp only [PiLp.toLp_apply]
+    congr 1
+    have ce : ∀ j : ℕ, M ≤ j → ⌈(j : ℝ) * α + ρ⌉ = ⌊(j : ℝ) * α + ρ⌋ + 1 := by
+      intro j hj
+      rw [Int.ceil_eq_iff]; push_cast
+      refine ⟨lt_of_le_of_ne (by linarith [Int.floor_le ((j : ℝ) * α + ρ)]) ?_,
+        by linarith [Int.lt_floor_add_one ((j : ℝ) * α + ρ)]⟩
+      intro h; exact hM j hj ⌊(j : ℝ) * α + ρ⌋ (by linarith)
+    have e1 := ce (M + i + k + 1) (by omega)
+    have e2 := ce (M + i + k) (by omega)
+    push_cast at e1 e2
+    unfold umech mech
+    push_cast
+    rw [e1, e2]
+    ring_nf
+
 end
 
 end OB
 
 #print axioms OB.obryant_conjecture
 #print axioms OB.factorSet_intercept
+#print axioms OB.ufactorSet_eq
