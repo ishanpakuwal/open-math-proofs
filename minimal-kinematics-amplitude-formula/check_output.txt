@@ -1,0 +1,19 @@
+k n  (5.1)  (2.4)
+2 4 True True
+2 5 True True
+2 6 True True
+3 5 True True
+3 6 True True
+3 7 True True
+4 6 True True
+4 7 True True
+5 7 True True
+k=2, sum over planar cubic diagrams = R^2/C (no extra sign):
+4 True
+5 True
+6 True
+7 True
+uniqueness by Groebner basis (first k points and the last fixed):
+2 5 True
+2 6 True
+3 6 True

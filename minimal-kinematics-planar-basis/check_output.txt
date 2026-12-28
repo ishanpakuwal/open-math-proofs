@@ -1,0 +1,20 @@
+the paper's worked examples agree
+(2, 4) all 2 nonfrozen J agree, frozen J give 0
+(2, 5) all 5 nonfrozen J agree, frozen J give 0
+(2, 6) all 9 nonfrozen J agree, frozen J give 0
+(2, 7) all 14 nonfrozen J agree, frozen J give 0
+(2, 8) all 20 nonfrozen J agree, frozen J give 0
+(3, 5) all 5 nonfrozen J agree, frozen J give 0
+(3, 6) all 14 nonfrozen J agree, frozen J give 0
+(3, 7) all 28 nonfrozen J agree, frozen J give 0
+(3, 8) all 48 nonfrozen J agree, frozen J give 0
+(3, 9) all 75 nonfrozen J agree, frozen J give 0
+(4, 6) all 9 nonfrozen J agree, frozen J give 0
+(4, 7) all 28 nonfrozen J agree, frozen J give 0
+(4, 8) all 62 nonfrozen J agree, frozen J give 0
+(4, 9) all 117 nonfrozen J agree, frozen J give 0
+(5, 7) all 14 nonfrozen J agree, frozen J give 0
+(5, 8) all 48 nonfrozen J agree, frozen J give 0
+(5, 9) all 117 nonfrozen J agree, frozen J give 0
+(6, 8) all 20 nonfrozen J agree, frozen J give 0
+(6, 9) all 75 nonfrozen J agree, frozen J give 0
