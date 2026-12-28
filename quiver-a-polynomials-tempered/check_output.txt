@@ -1,0 +1,15 @@
+first entry -4: 121 matrices so far, 560 face polynomials, exceptions []  [0 s]
+first entry -3: 231 matrices so far, 1058 face polynomials, exceptions []  [0 s]
+first entry -2: 330 matrices so far, 1506 face polynomials, exceptions []  [0 s]
+first entry -1: 418 matrices so far, 1903 face polynomials, exceptions []  [0 s]
+first entry 0: 495 matrices so far, 2250 face polynomials, exceptions []  [0 s]
+first entry 1: 561 matrices so far, 2546 face polynomials, exceptions []  [1 s]
+first entry 2: 616 matrices so far, 2792 face polynomials, exceptions []  [1 s]
+first entry 3: 660 matrices so far, 2987 face polynomials, exceptions []  [1 s]
+first entry 4: 693 matrices so far, 3132 face polynomials, exceptions []  [1 s]
+first entry 5: 715 matrices so far, 3226 face polynomials, exceptions []  [1 s]
+first entry 6: 726 matrices so far, 3268 face polynomials, exceptions []  [1 s]
+largest A(x,y): 69 monomials
+three vertices: 12 matrices, 56 face polynomials, exceptions [], largest 18 monomials  [1 s]
+one-vertex quivers -6..7: tempered
+lambda = (3,1) breaks it, as expected: [[1, 6, 9], [1, 9]]

@@ -1,0 +1,7 @@
+t = 0.7653789266657889  H(inf) = 5.2423187452510005
+Schwarzschild: critical integral, formation time / M = (0.9999997273871148, 4.536807250788055)  R_max/M = 3.17160980276815
+d=0.9: horizon 1.4043, R_max 2.2269, critical integral 1.000000, formation time 3.3578
+d=0.5: horizon 0.6408, R_max 1.0162, critical integral 1.000000, formation time 2.0557
+d=0.1: horizon 0.4151, R_max 0.6583, critical integral 1.000000, formation time 2.9777
+d=0.01: horizon 0.3846, R_max 0.6099, critical integral 1.000000, formation time 8.7248
+d=0.0001: horizon 0.3815, R_max 0.6051, critical integral 1.000000, formation time 86.5490

@@ -1,0 +1,15 @@
+n=11 c=0: special triples 15, conjectured dimension 14, cone spans 26, independent minors 25, relations tested 36960, violations 0, smallest |det| 2.4e-02
+n=11 c=1: special triples 15, conjectured dimension 14, cone spans 26, independent minors 25, relations tested 36960, violations 0, smallest |det| 2.4e-02
+n=11: all residues tested pass
+n=12 c=0: special triples 19, conjectured dimension 16, cone spans 31, independent minors 28, relations tested 63360, violations 0, smallest |det| 1.7e-02
+n=12 c=1: special triples 18, conjectured dimension 16, cone spans 30, independent minors 28, relations tested 63360, violations 0, smallest |det| 4.8e-02
+n=12: all residues tested pass
+n=13 c=0: special triples 22, conjectured dimension 18, cone spans 35, independent minors 31, relations tested 102960, violations 0, smallest |det| 1.3e-02
+n=13 c=1: special triples 22, conjectured dimension 18, cone spans 35, independent minors 31, relations tested 102960, violations 0, smallest |det| 1.3e-02
+n=13: all residues tested pass
+n=14 c=0: special triples 26, conjectured dimension 20, cone spans 40, independent minors 34, relations tested 160160, violations 0, smallest |det| 9.6e-03
+n=14 c=1: special triples 26, conjectured dimension 20, cone spans 40, independent minors 34, relations tested 160160, violations 0, smallest |det| 9.6e-03
+n=14: all residues tested pass (c = 0, 1 only)
+n=15 c=0: special triples 31, conjectured dimension 22, cone spans 46, independent minors 37, relations tested 240240, violations 0, smallest |det| 7.4e-03
+n=15 c=1: special triples 30, conjectured dimension 22, cone spans 45, independent minors 37, relations tested 240240, violations 0, smallest |det| 2.1e-02
+n=15: all residues tested pass (c = 0, 1 only)

@@ -1,0 +1,4 @@
+D = 0.005 photonspheres 1 r=3.01489 M=1.005840 below 5.015e-03 above 8.251e-04 above/below 0.1645 {'mu': True, 'wec': True, 'T': True, 'Tmax': -7.499886864748127e-18, 'dec': True}
+D = 0.002 photonspheres 1 r=3.00598 M=1.002134 below 2.001e-03 above 1.328e-04 above/below 0.0664 {'mu': True, 'wec': True, 'T': True, 'Tmax': -1.1999819650622612e-18, 'dec': True}
+D = 0.001 photonspheres 1 r=3.00299 M=1.001034 below 1.000e-03 above 3.327e-05 above/below 0.0333 {'mu': True, 'wec': True, 'T': True, 'Tmax': -2.999954962188479e-19, 'dec': True}
+D = 0.0001 photonspheres 1 r=3.00030 M=1.000100 below 1.000e-04 above 3.333e-07 above/below 0.0033 {'mu': True, 'wec': True, 'T': True, 'Tmax': -2.9999550041846848e-21, 'dec': True}

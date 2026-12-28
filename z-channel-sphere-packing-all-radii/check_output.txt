@@ -1,0 +1,10 @@
+r = 1 optimal for n = 2 to 30
+r = 2 optimal for n = 3 to 30
+r = 3 optimal for n = 4 to 30
+r = 4 optimal for n = 5 to 30
+r = 5 optimal for n = 6 to 30
+r = 6 optimal for n = 7 to 30
+r = 7 optimal for n = 8 to 30
+r = 8 optimal for n = 9 to 30
+r = 9 optimal for n = 10 to 30
+r = 10 optimal for n = 11 to 30
