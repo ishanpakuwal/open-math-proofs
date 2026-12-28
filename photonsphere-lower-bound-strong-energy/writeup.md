@@ -6,7 +6,7 @@
 
 Take a static, spherically symmetric black hole in Einstein gravity,
 $$ds^2=-e^{-2\delta(r)}\mu(r)\,dt^2+\mu(r)^{-1}dr^2+r^2d\Omega^2_{n-2},$$
-with anisotropic matter $T^\mu{}_\nu=\mathrm{diag}(-\rho,p,p_T,\dots,p_T)$ and outer horizon $r_H$. How close can a photon sphere be to the horizon? For Schwarzschild, $r_{ph}=\tfrac32 r_H$.
+with anisotropic matter $`T^\mu{}_\nu=\mathrm{diag}(-\rho,p,p_T,\dots,p_T)`$ and outer horizon $r_H$. How close can a photon sphere be to the horizon? For Schwarzschild, $r_{ph}=\tfrac32 r_H$.
 
 * Lü and Lyu ([arXiv:1911.02019](https://arxiv.org/abs/1911.02019), eq. (1.3)) conjectured $r_{ph}\ge\tfrac32 r_H$. Yang and Lü ([arXiv:2001.00027](https://arxiv.org/abs/2001.00027)) conjectured the area form $\tfrac94A_H\le A_{ph,out}$, including for general static black holes (their (3.10)–(3.11)), always assuming the weak and strong energy conditions. They proved the spherical case only under an extra pressure condition (2.15): a function $\Xi$ with $-\rho\le\Xi\le p$ and $(r^2\Xi)'\ge0$. They also showed that the weak energy condition alone is not enough, and wrote that it was not clear how to go beyond (2.15).
 * Hod ([arXiv:2012.03962](https://arxiv.org/abs/2012.03962)) proved $r_{ph}\ge\tfrac32r_H$ under the dominant energy condition, $T\le0$, and monotonic decrease of $|r^3p|$. Song, Fu and Cen ([arXiv:2601.01451](https://arxiv.org/abs/2601.01451); also [arXiv:2601.07289](https://arxiv.org/abs/2601.07289)) proved $r_{ph}\ge\left(\tfrac{n-1}{2}\right)^{1/(n-3)}r_H$ in $n$ dimensions under the same kind of monotonicity assumption, and wrote that the assumption "could be relaxed in future work". Fu and Song ([arXiv:2606.27795](https://arxiv.org/abs/2606.27795)) proved the $n$-dimensional bound under the $\Xi$ condition.
@@ -18,7 +18,7 @@ with anisotropic matter $T^\mu{}_\nu=\mathrm{diag}(-\rho,p,p_T,\dots,p_T)$ and o
 
 **Theorem.** Assume the following outside a regular horizon at $r_H$:
 
-* the Einstein equations and $\nabla_\mu T^{\mu}{}_r=0$;
+* the Einstein equations and $`\nabla_\mu T^{\mu}{}_r=0`$;
 * horizon conditions: $\mu(r_H)=0$, $\mu>0$ for $r>r_H$, $\mu'(r_H)\ge0$, and $\delta$ and $p$ finite at $r_H$;
 * the radial null energy condition $\rho+p\ge0$;
 * the strong energy condition $(n-3)\rho+p+(n-2)p_T\ge0$ (that is, $R_{\hat t\hat t}\ge0$).
@@ -59,7 +59,7 @@ There are two Lean files (Lean 4.36.0 with Mathlib). Neither contains `sorry`. T
 
 * `lean/PhotonSphereSEC.lean` (four dimensions, about 300 lines). The structure `SecBlackHole μ δ ρ p pT rH` contains the assumptions:
   * the Einstein equations $\mu'=-8\pi r\rho+(1-\mu)/r$ (for $r\ge r_H$) and $\delta'=-4\pi r(\rho+p)/\mu$ (for $r>r_H$);
-  * conservation in the form $p'=[N(\rho+p)+2\mu T-8\mu p]/(2\mu r)$ with $N=3\mu-1-8\pi r^2p$ (as in our earlier note; check.py checks that this is $\nabla_\mu T^\mu{}_r=0$);
+  * conservation in the form $p'=[N(\rho+p)+2\mu T-8\mu p]/(2\mu r)$ with $N=3\mu-1-8\pi r^2p$ (as in our earlier note; check.py checks that this is $`\nabla_\mu T^\mu{}_r=0`$);
   * continuity of $\delta$ and $p$ at $r_H$, $\mu(r_H)=0$, $\mu>0$ outside and $\mu'(r_H)\ge0$;
   * $\rho+p\ge0$ on $[r_H,\infty)$ and $\rho+p+2p_T\ge0$ for $r>r_H$.
 

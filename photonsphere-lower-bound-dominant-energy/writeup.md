@@ -62,7 +62,7 @@ theorem not_three_halves :
       ∀ r, IsPhotonsphere μ δ rH r → 3 / 2 * rH ≤ r
 ```
 
-Nothing is assumed: all derivatives, the existence of the root (intermediate value theorem) and its uniqueness (the quintic is strictly increasing on $[1,\infty)$) are proved. The numerical sharpness remarks above are not in Lean.
+Nothing is assumed: all derivatives, the existence of the root (intermediate value theorem) and its uniqueness (the quintic is strictly increasing on $`[1,\infty)`$) are proved. The numerical sharpness remarks above are not in Lean.
 
 `check.py` recomputes the stress tensor from the Einstein tensor of the metric with sympy, checks conservation, the energy conditions, the horizon data, and counts the photon spheres by Sturm's theorem (output in `check_output.txt`).
 
