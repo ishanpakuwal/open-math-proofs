@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-four results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and thirty-five results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -89,6 +89,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 109 | [An operator inequality conjecture of Conde, Moslehian and Seddik](#109-an-operator-inequality-conjecture-of-conde-moslehian-and-seddik) | Conjecture settled: true for k = 0, false for every other k up to 2 | Full result; a consequence for a theorem of the paper is by hand | None found |
 | 128 | [The smallest saturated matrices for a three-row pattern](#128-the-smallest-saturated-matrices-for-a-three-row-pattern) | Conjecture proved | Full conjecture | None found (one citing survey read only in part) |
 | 129 | [Saturated matrices without a triangle pattern](#129-saturated-matrices-without-a-triangle-pattern) | Conjecture proved (same paper as 128) | Full conjecture | None found (one citing survey read only in part) |
+| 135 | [A strictly convex set with a non-open projection](#135-a-strictly-convex-set-with-a-non-open-projection) | No, from dimension 2 on (a counterexample) | Full counterexample; also the positive answer in dimension 1 | None found (two related papers could not be opened) |
 
 Physics results, described in their [own section](#physics):
 
@@ -848,6 +849,15 @@ Folder: [dpt-saturation-conjecture-4-16](dpt-saturation-conjecture-4-16) · [Wri
 - **How it is proved.** By hand. Read the columns as sets. In a saturated family the intersection of two members is again a member. Each pair of rows is then turned into a vector, as for the bars of a rigid framework in the plane, and each member with at least two elements adds at most one new dimension. The whole space has dimension 2n − 3, so there are at least that many such members, besides the empty set and the n single elements.
 - **Lean.** Both halves of the conjecture are checked with nothing assumed, from the paper's definitions, for every n ≥ 2.
 - **Earlier claims.** We found no earlier proof. The text of five of the six papers listed as citing this one was searched. The sixth, a survey of saturated graphs, was read only in part.
+
+### 135. A strictly convex set with a non-open projection
+Folder: [strictly-convex-sets-non-open-maps](strictly-convex-sets-non-open-maps) · [Write-up](strictly-convex-sets-non-open-maps/writeup.md)
+
+- **Question.** Akemann, Shell and Weaver, *Locally nonconical convexity*, J. Convex Anal. 8 (2001), 87–107, [arXiv:math/0005194](https://arxiv.org/abs/math/0005194), open problem at the end of Section 4. Take a closed, bounded, strictly convex set Q in a Hilbert space, which means that its boundary contains no line segments, and a bounded linear map T to n-dimensional space. Is T, restricted to Q, always an open map onto its image? Roughly: if a point of the image moves a little, can a point of Q above it follow by moving only a little?
+- **Result.** No, for every n ≥ 2. There is one such set in the sequence space ℓ² for which the map to the first n coordinates is not open. There is not even a continuous way to choose a point of the set above each point of the image. For n = 1 the answer is yes, for every convex set.
+- **How it is proved.** By hand, with an explicit set. It lies above a parabola in the first two coordinates. Near a sequence of points on the parabola that tends to the origin, small penalty terms force a further coordinate to be close to 1, a different coordinate each time. At the origin itself all other coordinates must be 0.
+- **Lean.** The counterexample for every n ≥ 2, the failure of a continuous choice and the case n = 1 are checked with nothing assumed.
+- **Earlier claims.** None found. Repovš and Semenov, [arXiv:0803.4254](https://arxiv.org/abs/0803.4254), have a counterexample with an infinite-dimensional image and a set that is not strictly convex. Shell's follow-up paper of 2003 and a 2007 paper of Grząślewicz and Seredyński could not be opened, so an earlier answer there cannot be excluded.
 
 ## Physics
 
