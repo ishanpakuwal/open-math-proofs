@@ -1,0 +1,4 @@
+seed 0 initial values [7, 7, 1, 5, 9, 8, 7, 5, 8] checked n = 0..23
+seed 1 initial values [3, 2, 5, 2, 8, 8, 8, 7, 4] checked n = 0..23
+seed 2 initial values [1, 2, 2, 6, 3, 5, 5, 4, 1] checked n = 0..23
+ALL CHECKS PASSED

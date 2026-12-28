@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and ten results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and twenty-three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -117,6 +117,10 @@ Physics results, described in their [own section](#physics):
 | 87 | [A list of conformal field theories](#87-a-list-of-conformal-field-theories) | The list is complete | Full result | None found |
 | 88 | [Degree growth of lattice KdV reductions](#88-degree-growth-of-lattice-kdv-reductions) | All four conjectures proved | Full result | None found |
 | 89 | [A repeating singularity in the DTKQ equation](#89-a-repeating-singularity-in-the-dtkq-equation) | Conjecture proved | Full conjecture | None found |
+| 111 | [The affine E8 frieze has a quantity of period 2](#111-the-affine-e8-frieze-has-a-quantity-of-period-2) | Conjecture proved | Full conjecture | None found |
+| 112 | [A formula for the affine E7 frieze](#112-a-formula-for-the-affine-e7-frieze) | Conjectured formula proved | Full conjecture | None found; the period-2 property was already known |
+| 113 | [Linear relations in a family of discrete Painlevé type](#113-linear-relations-in-a-family-of-discrete-painlevé-type) | Conjecture proved for every N ≥ 3 | Full conjecture | None found |
+| 114 | [Where a recut polygon collapses](#114-where-a-recut-polygon-collapses) | True for odd m; false as printed for even m, and corrected | Full result | None found |
 
 Computer science results, described in their [own section](#computer-science):
 
@@ -132,6 +136,15 @@ Computer science results, described in their [own section](#computer-science):
 | 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
 | 98 | [Growth of the single-exclusion number](#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found; **the link to codes was claimed earlier by others** |
 | 110 | [A pivot rule that cannot visit every corner of a cube](#110-a-pivot-rule-that-cannot-visit-every-corner-of-a-cube) | Conjecture proved for the one rule left open | Full result | None found |
+| 115 | [Fair division with a priority order](#115-fair-division-with-a-priority-order) | Yes for up to two agents, no for three or more | Full result | None found |
+| 116 | [Boolean patterns in tables and their lattices](#116-boolean-patterns-in-tables-and-their-lattices) | Conjecture true for k ≥ 3, false for k = 1 and 2 | Full result | None found (a related thesis could not be opened) |
+| 117 | [Codes whose trace code is as large as possible](#117-codes-whose-trace-code-is-as-large-as-possible) | Conjecture proved | Full result | None found |
+| 118 | [Small graphs where every flip makes a cycle](#118-small-graphs-where-every-flip-makes-a-cycle) | Both questions answered with 15 vertices | Full result; that 15 is the minimum is by computer | None found; the flip conjecture was already refuted by others |
+| 119 | [Best responses that go round in circles](#119-best-responses-that-go-round-in-circles) | Termination claim false | Full counterexample | None found |
+| 120 | [A chocolate-bar game with even slope](#120-a-chocolate-bar-game-with-even-slope) | Conjecture proved | Full conjecture | None found for the full statement; special cases by others |
+| 121 | [Shortening words by removing a repeat](#121-shortening-words-by-removing-a-repeat) | Conjecture proved, with a slightly better bound | Full result | None found |
+| 122 | [Pure LCD codes over fields of even size](#122-pure-lcd-codes-over-fields-of-even-size) | Conjecture proved for codes with minimum distance at least 2 and k < n | Full result for these codes | None found; conditional results by others |
+| 123 | [A linear program for dots in a triangle](#123-a-linear-program-for-dots-in-a-triangle) | Conjecture proved for every n | Full conjecture | None found; upper bound and one third of the cases are the authors' |
 
 ## The results
 
@@ -1036,6 +1049,42 @@ Folder: [dtkq3-period-8-singularity](dtkq3-period-8-singularity) · [Write-up](d
 - **Lean.** The conjecture is checked for the paper's own polynomials, after correcting a misprint in one of its equations.
 - **Earlier claims.** None found, but Hamad's PhD thesis, *Laurentification* (La Trobe, 2017), could not be read, and an overlap cannot be ruled out.
 
+### 111. The affine E8 frieze has a quantity of period 2
+Folder: [pallister-e8-period-two](pallister-e8-period-two) · [Write-up](pallister-e8-period-two/writeup.md)
+
+- **Question.** Pallister, *Linear relations and integrability for cluster algebras from affine quivers*, Glasgow Math. J. (2021), [arXiv:1909.10306](https://arxiv.org/abs/1909.10306), Conjecture 4.30. The frieze of the affine E8 diagram is a system of nine linked recurrences, studied as a discrete integrable system. Pallister found combinations of its terms that repeat with periods 5 and 3. Does (a(n+30) + a(n)) / a(n+15) repeat with period 2?
+- **Result.** Yes, for every solution whose terms are never zero, and as an identity between rational functions of the nine starting values.
+- **How it is proved.** By hand from a chain of short identities that a computer search found. The combination a(n) a(n+17) − a(n+2) a(n+15) is written in terms of the quantities of periods 5 and 3, so it has period 15. That is the conjecture in another form.
+- **Lean.** The full conjecture is checked with nothing assumed, starting from the paper's recurrences.
+- **Earlier claims.** None found. Pallister's PhD thesis (Kent, 2020) also states it as a conjecture. Result 112 is the companion for E7.
+
+### 112. A formula for the affine E7 frieze
+Folder: [pallister-e7-conjecture](pallister-e7-conjecture) · [Write-up](pallister-e7-conjecture/writeup.md)
+
+- **Question.** The same paper by Pallister, [arXiv:1909.10306](https://arxiv.org/abs/1909.10306), Conjecture 4.22. In the frieze of the affine E7 diagram, the quantity a(n) h(n+7) − h(n+3) a(n+4) repeats with period 2. Is it always equal to (a(n+12) + a(n)) / h(n+6)?
+- **Result.** Yes, for every solution whose terms are never zero, and as an identity between rational functions of the eight starting values.
+- **How it is proved.** By hand, with some of the smaller identities found by computer search. A standard relation between three vectors in the plane reduces the formula to one product identity and the known linear relation between terms four steps apart.
+- **Lean.** The full conjecture is checked with nothing assumed, together with the period-2 property.
+- **Earlier claims.** None found for the formula. The period-2 property is not new: Pallister's PhD thesis (Kent, 2020) proves it. The formula is still a conjecture there.
+
+### 113. Linear relations in a family of discrete Painlevé type
+Folder: [hone-inoue-tz-linear-relations](hone-inoue-tz-linear-relations) · [Write-up](hone-inoue-tz-linear-relations/writeup.md)
+
+- **Question.** Hone and Inoue, *Discrete Painlevé equations from Y-systems*, J. Phys. A 47 (2014), [arXiv:1405.5379](https://arxiv.org/abs/1405.5379), Conjecture 5.2. A family of nonlinear recurrences, one for each N ≥ 3, has coefficients that change periodically. Numerical experiments suggested that every solution also satisfies a linear recurrence of order 4(N−1)(N−2) with constant coefficients. The authors verified N = 4 by computer algebra.
+- **Result.** True for every N ≥ 3, in exactly the form conjectured for odd and for even N. The constants depend on the solution but not on n. That they are Laurent polynomials in the starting values is not claimed.
+- **How it is proved.** By hand. Neighbouring terms satisfy a three-term relation whose coefficient returns to itself after N−1 steps, up to a known factor. After enough steps the factors cancel, and the Cayley–Hamilton theorem gives the linear recurrence.
+- **Lean.** The full conjecture is checked with nothing assumed, for every solution that is never zero and for the general solution as rational functions.
+- **Earlier claims.** None found.
+
+### 114. Where a recut polygon collapses
+Folder: [polygon-recutting-singularity](polygon-recutting-singularity) · [Write-up](polygon-recutting-singularity/writeup.md)
+
+- **Question.** Affolter, de Tilière and Melotti, *The Schwarzian octahedron recurrence (dSKP equation) II: geometric systems*, Discrete Comput. Geom. (2024), [arXiv:2208.00244](https://arxiv.org/abs/2208.00244), Conjecture 7.8. Polygon recutting is an integrable move that reflects each vertex in the perpendicular bisector of its neighbours. If every second vertex starts at one point, the polygon collapses to a point again after a fixed number of steps, as Glick proved. The conjecture gives an explicit formula for that point when the polygon closes after m steps.
+- **Result.** For odd m the formula is true as printed. For even m it fails as printed, already for m = 2, where the point is 3 and the formula gives 6/7. Changing one index set and dropping one sign makes it true for every even m, so this may be a misprint.
+- **How it is proved.** By hand. Each step is written with 2 × 2 matrices whose product does not depend on the path taken. This gives linear equations for the final point. Cramer's rule solves them, and expanding the determinants gives the sums in the paper.
+- **Lean.** The full result is checked with nothing assumed: the paper's sums for odd m, the corrected sums for even m, and the counterexample. Each formula is stated as a product, and as a quotient when the denominator is not zero.
+- **Earlier claims.** None found.
+
 ## Computer science
 
 ### 90. Entropy of one-letter languages
@@ -1128,6 +1177,87 @@ Folder: [least-used-direction-no-hamiltonian-path](least-used-direction-no-hamil
 - **Lean.** The full result is checked with nothing assumed, from the definitions of the orientation and the rule.
 - **Earlier claims.** None found. Deering's thesis (McGill, 2010) reports that there are no such paths in dimensions 6 to 8, without a general proof.
 
+### 115. Fair division with a priority order
+Folder: [priority-envy-fair-division-counterexample](priority-envy-fair-division-counterexample) · [Write-up](priority-envy-fair-division-counterexample/writeup.md)
+
+- **Question.** Freeman, Shah and Vaish, *Best of both worlds: ex-ante and ex-post fairness in resource allocation*, EC 2020, [arXiv:2005.14122](https://arxiv.org/abs/2005.14122). Goods that cannot be split are shared among agents. An allocation is wanted that is efficient (Pareto optimal), envy-free up to one good, and in which no agent envies an agent of lower priority. Does one always exist?
+- **Result.** Yes for one or two agents, and no for every larger number. The smallest example here has three agents and five goods, with all values between 1 and 4. The other open questions in the paper stay open.
+- **How it is proved.** By hand. In the example, a short case analysis shows that a fair allocation respecting the priorities can always be improved. Each further agent brings one good that only they want.
+- **Lean.** The full result is checked with nothing assumed, for all finite sets of agents and goods.
+- **Earlier claims.** None found. For two agents, Aziz et al. ([arXiv:2608.08966](https://arxiv.org/abs/2608.08966)) prove stronger statements with a similar method.
+
+### 116. Boolean patterns in tables and their lattices
+Folder: [boolean-suborders-concept-lattices](boolean-suborders-concept-lattices) · [Write-up](boolean-suborders-concept-lattices/writeup.md)
+
+- **Question.** Koyda and Stumme, *Boolean substructures in formal concept analysis*, ICFCA 2021, [arXiv:2104.07159](https://arxiv.org/abs/2104.07159), Conjecture 1. Formal concept analysis turns a table of objects and attributes into a lattice. If no two rows and no two columns are equal, does the lattice contain at least as many Boolean patterns of dimension k as the table does?
+- **Result.** Yes for every k ≥ 3, and trivially for k = 0. No for k = 1 and k = 2, with tables of four objects and four attributes.
+- **How it is proved.** By hand. Each pattern in the table is sent to a pattern in the lattice, using the objects at the bottom and the attributes at the top. For k ≥ 3 both can be read off again, so different patterns stay different.
+- **Lean.** The full result is checked with nothing assumed.
+- **Earlier claims.** None found. Koyda's PhD thesis (Kassel, 2023) covers the same topic and could not be opened, so an overlap cannot be ruled out.
+
+### 117. Codes whose trace code is as large as possible
+Folder: [maximum-trace-dimension-multipliers](maximum-trace-dimension-multipliers) · [Write-up](maximum-trace-dimension-multipliers/writeup.md)
+
+- **Question.** Erdélyi, Hegedüs, Kiss and Nagy, *On linear codes with random multiplier vectors and the maximum trace dimension property*, J. Math. Cryptology 18 (2024), [arXiv:2309.00687](https://arxiv.org/abs/2309.00687). Codes used in cryptography are often made by rescaling the coordinates of a code over a large field and taking traces down to a smaller one. If the result has the largest possible dimension, then every subcode of the first code must use enough coordinates. Is that condition also sufficient for some rescaling to work?
+- **Result.** Yes. A rescaling that works exists exactly when every subcode of dimension i uses at least i·m coordinates, where m is the degree of the field extension.
+- **How it is proved.** By hand. The question becomes one of choosing one vector from each of several subspaces so that they span the whole space, which a classical theorem of Rado answers.
+- **Lean.** The full result is checked with nothing assumed, including the version of Rado's theorem that is used.
+- **Earlier claims.** None found. The journal version still states it as a conjecture.
+
+### 118. Small graphs where every flip makes a cycle
+Folder: [small-fully-blocked-digraphs](small-fully-blocked-digraphs) · [Write-up](small-fully-blocked-digraphs/writeup.md)
+
+- **Question.** Bom, Unger and Vogtenhuber, [arXiv:2510.22862](https://arxiv.org/abs/2510.22862) (2025), Section 5. In a fully blocked digraph there is no directed 3-cycle, but reversing any edge creates one. The authors built one with 12,276 vertices, and used it to refute a conjecture of Unger and Krebs on removing 3-cycles one flip at a time. Are there smaller ones? Can every edge lie in at most three triangles, the lowest possible limit?
+- **Result.** Yes to both. A graph with 15 vertices works, and each of its edges lies in exactly three triangles. A separate graph with 25 vertices is a direct and much smaller counterexample to the Unger–Krebs conjecture: every flip increases the number of directed 3-cycles.
+- **How it is proved.** By hand. Both graphs are circular, so only a few edges need checking. A computer search found no fully blocked digraph with 14 or fewer vertices.
+- **Lean.** Both graphs and their properties are checked from the definitions. That 15 is the minimum rests on the computer search only.
+- **Earlier claims.** None found for these graphs. The Unger–Krebs conjecture was already refuted in the paper above.
+
+### 119. Best responses that go round in circles
+Folder: [alternating-best-response-cycling](alternating-best-response-cycling) · [Write-up](alternating-best-response-cycling/writeup.md)
+
+- **Question.** Bakshi and Sinha, *On zero-sum two person perfect information stochastic games*, [arXiv:2302.07151](https://arxiv.org/abs/2302.07151) (2023), Section 4. Their algorithm lets the two players answer each other in turn with a best strategy. They say that it stops after finitely many steps, citing a conjecture of Raghavan and Syed. Google DeepMind's Lean library states this termination claim as an open conjecture. Is it true?
+- **Result.** No. In a game with four states and two actions in each, the algorithm repeats the same two pairs of strategies forever, although every best response is unique. The paper's theorem that optimal strategies exist is not affected.
+- **How it is proved.** By hand, with explicit formulas for the values of the four pairs of strategies involved.
+- **Lean.** The counterexample is checked with nothing assumed, against the statement in DeepMind's library.
+- **Earlier claims.** None found. That simple schemes of this kind can cycle is well known. The paper of Raghavan and Syed could not be read, so this is not a claim about their own conjecture. Its abstract describes a different algorithm, for discounted games.
+
+### 120. A chocolate-bar game with even slope
+Folder: [chocolate-bar-even-slope](chocolate-bar-even-slope) · [Write-up](chocolate-bar-even-slope/writeup.md)
+
+- **Question.** Miyadera, Manabe and Nakamura, *Previous player's positions of impartial three-dimensional chocolate-bar games*, [arXiv:2205.11884](https://arxiv.org/abs/2205.11884) (2022), Conjecture 1. Two players take turns cutting a three-dimensional chocolate bar whose height is limited by ⌊(x+z)/k⌋. For certain even k and bars that are not too large, are the losing positions exactly those where the Nim sum of the three sizes is zero?
+- **Result.** Yes, for every k and every size covered by the conjecture.
+- **How it is proved.** By hand. Each size is split into a high and a low part. The size limit keeps the height below the splitting point, and following the carries shows how the players can answer each other.
+- **Lean.** The full conjecture is checked with nothing assumed, as stated in Google DeepMind's library.
+- **Earlier claims.** None found for the full statement. DeepMind's library proves the case a = 0. Result 932 of [muhammadsqlan/math-with-ai](https://github.com/muhammadsqlan/math-with-ai) covers the losing positions of height two for every even k. [LuminaBench/solved-conjectures](https://github.com/LuminaBench/solved-conjectures) proves a corrected form of the paper's other conjecture.
+
+### 121. Shortening words by removing a repeat
+Folder: [square-reduction-out-degree](square-reduction-out-degree) · [Write-up](square-reduction-out-degree/writeup.md)
+
+- **Question.** Grytczuk and Stankiewicz, *Square-free reducts of words*, [arXiv:2011.12822](https://arxiv.org/abs/2011.12822) (2020), Conjecture 3. If a word contains the same block twice in a row, one copy may be deleted. Can a word of length n be turned into at most n different words by one such deletion?
+- **Result.** Yes, and at most n − 1, over every alphabet. This is not the exact maximum: for binary words of length 22 it is 16.
+- **How it is proved.** By hand, following the proof of the runs theorem of Bannai et al. (2017). Each different result is given its own position in the word.
+- **Lean.** The full result is checked with nothing assumed. A remark in the write-up on Conjecture 4 of the paper is by hand.
+- **Earlier claims.** None found for this conjecture. Problem 1 and Conjecture 1 of the same paper were answered by P. Graham ([6/clank-lab](https://github.com/6/clank-lab)).
+
+### 122. Pure LCD codes over fields of even size
+Folder: [pure-lcd-even-characteristic](pure-lcd-even-characteristic) · [Write-up](pure-lcd-even-characteristic/writeup.md)
+
+- **Question.** Maouche, *Pure LCD codes*, Finite Fields Appl. 89 (2023), [arXiv:2306.00285](https://arxiv.org/abs/2306.00285), Conjecture 4.1. A linear code is LCD if it meets its dual code only in zero, and pure LCD if this survives every rescaling of the coordinates. Are there no pure LCD codes over fields with 4, 8, 16, ... elements?
+- **Result.** There are none among codes with minimum distance at least 2 and dimension k with 1 ≤ k < n. Without these conditions the printed conjecture is false for degenerate codes, as Google DeepMind's library already notes.
+- **How it is proved.** By hand. A rescaling that breaks the property exists if a certain determinant is zero for some nonzero weights. The determinant is linear in each weight, and four field elements leave enough room to make it zero.
+- **Lean.** The full result is checked with nothing assumed, as stated in DeepMind's library.
+- **Earlier claims.** None found for the general statement. DeepMind's library proves the case k = 1. Chen ([arXiv:2206.14516](https://arxiv.org/abs/2206.14516), Theorem 4.1) and Bhowmick, Dalai and Mesnager ([arXiv:2511.18779](https://arxiv.org/abs/2511.18779), Theorem 3.3) proved related results under extra conditions.
+
+### 123. A linear program for dots in a triangle
+Folder: [dots-in-triangles-lp](dots-in-triangles-lp) · [Write-up](dots-in-triangles-lp/writeup.md)
+
+- **Question.** Blackburn, Paterson and Stinson, *Putting dots in triangles*, J. Combin. Math. Combin. Comput. 78 (2011), [arXiv:0910.4325](https://arxiv.org/abs/0910.4325), Conjecture 3.1. Dots are placed in a triangle of cells with at most one in each row, column and diagonal. If fractions of dots are allowed, this becomes a linear program. Is its optimum given by the three formulas the authors guessed?
+- **Result.** Yes, for every n. The upper bound for all n and the case n = 3t+1 are already in the paper. The new part is a best fractional placement for n = 3t and n = 3t+2. This is a modest result about the linear program only.
+- **How it is proved.** By hand. The weight of a cell is a sum of three terms, one for its row, one for its column and one for its diagonal, and every line can then be added up exactly.
+- **Lean.** The full conjecture is checked with nothing assumed, including the authors' upper bound.
+- **Earlier claims.** None found for the two remaining cases.
+
 ## Rerunning the checks
 
 **Lean.** Each `.lean` file sits in its result's folder. All of them use Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) v4.36.0, with two exceptions:
@@ -1137,9 +1267,9 @@ Folder: [least-used-direction-no-hamiltonian-path](least-used-direction-no-hamil
 
 Results 99 to 101 and 108 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build.
 
-For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` takes about five. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
+For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` and `FullyBlocked.lean` take about five. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
-**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `e-wythoff-conjecture-24-counterexample`, run `python3 check.py 200`. In `grain-correcting-codes-fractional-covering`, run `python3 check_injection.py 13`. In `erasure-correcting-sets-lower-bound`, run `python3 check_bound.py`, `python3 sat6.py 6` and `python3 sat7b.py 6`. In `han-siegel-stopping-redundancy-conjecture`, run `python3 hsr.py 8,6 8,7 9,8` and `python3 swap.py 5,3 6,3 7,3 5,4 6,4 7,4`. In `single-exclusion-number-fixed-k-asymptotics`, run `python3 check.py`, `python3 cyc.py 11 21` and `python3 s.py 5 6 7 8`. In `cyclic-descent-uniqueness`, run `python3 brute_force_maps.py 3,3 0,0` and `python3 survey.py 5 5 10`. In `simultaneous-core-bipartitions-average-size/checks`, run `python3 d.py 16 46`, `python3 d.py 16 47` and `python3 gen.py 14`; the other scripts there need no arguments. In `diagram-matroid-positroid-tutte/checks`, run `python3 s.py 5`, `python3 s2.py 5` and `python3 t.py 5 all`, and compile `c.c` and run it with n as its argument. In `least-used-direction-no-hamiltonian-path`, compile `lud_search.c` and run it with the dimension (up to 10) as its argument. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees`, the scripts in `k4-subdivisions-wheel-counterexample` and `check_sum.py` in `nested-chromatic-number-complement` read graphs produced by nauty's `geng`.
+**Python.** Install the packages with `pip install numpy scipy networkx sympy mpmath python-sat cvxpy healpy`, then run each script from inside its own folder. To reproduce the saved outputs, use `python3 check.py 10` in `binary-tree-patterns-wilf-equivalence` and `python3 check.py 15 80` in `few-inversions-conjecture-15`. In `distance-critical-nonhamiltonian-complement`, the search is `python3 sat_search_diam2_clique.py 13 14`. In `king-graph-representation-number`, `python3 check_certificate.py cert_m*.json` checks the certificates, and `python3 verify.py 5 cert_m14.json` builds the words for one of them up to 5 columns. In `toroidal-grid-representation-number`, run `python3 check_words.py word_*.txt` and `python3 family.py 7 60`. In `fat-hook-billiard-orbits`, run `python3 check.py 8 30`. In `bishop-graph-representation-number`, run `python3 verify.py 10 cert_m4.json`. In `king-permutations-321-baxter`, run `python3 check_formulas.py` and `python3 count_321_king.py 17`. In `crucial-permutations-non-extendable`, run `python3 check_nonextendable.py 4 3`. In `cyclic-consecutive-pattern-avoidability`, run `python3 check_family.py`, or `python3 enumerate_max_avoidable.py 4 8,9,10,11,12,13,14,15,16` for the lists of sets. In `irreducible-bicrucial-lengths`, run `python3 verify_example.py` and `python3 count_irreducible.py 5 4`. In `partition-model-optimality-counterexample`, run `python3 certify_uniform.py` and `python3 certify_small_a.py`. In `centered-fd-advection-counterexample`, run `python3 verify.py` and `python3 exact_m8.py`. In `wilf-vs-cross-equivalence`, run `python3 independent_count.py`, `python3 small_n.py` and `python3 classes.py 6 20`. In `perfect-matching-3-designs-smallest`, run `python3 verify.py d12_c6.json`, and the same for the other two `.json` files. In `riemann-l4-norm-log-half`, run `python3 verify.py`. In `conjugate-hollowization-counterexample`, run `python3 verify.py`. In `commutator-discrepancy-counterexample`, run `python3 verify.py` and `python3 verify_def31.py`. In `healpix-cap-pixel-count-counterexample`, run `python3 verify.py`. In `cigler-catalan-determinants-mod-p`, run `python3 prove_all.py` and `python3 direct_check.py`. In `iga-stiffness-smallest-eigenvalues`, run `python3 verify.py`. In `directed-ising-gibbs`, run `python3 null.py`. In `e-wythoff-conjecture-24-counterexample`, run `python3 check.py 200`. In `grain-correcting-codes-fractional-covering`, run `python3 check_injection.py 13`. In `erasure-correcting-sets-lower-bound`, run `python3 check_bound.py`, `python3 sat6.py 6` and `python3 sat7b.py 6`. In `han-siegel-stopping-redundancy-conjecture`, run `python3 hsr.py 8,6 8,7 9,8` and `python3 swap.py 5,3 6,3 7,3 5,4 6,4 7,4`. In `single-exclusion-number-fixed-k-asymptotics`, run `python3 check.py`, `python3 cyc.py 11 21` and `python3 s.py 5 6 7 8`. In `cyclic-descent-uniqueness`, run `python3 brute_force_maps.py 3,3 0,0` and `python3 survey.py 5 5 10`. In `simultaneous-core-bipartitions-average-size/checks`, run `python3 d.py 16 46`, `python3 d.py 16 47` and `python3 gen.py 14`; the other scripts there need no arguments. In `diagram-matroid-positroid-tutte/checks`, run `python3 s.py 5`, `python3 s2.py 5` and `python3 t.py 5 all`, and compile `c.c` and run it with n as its argument. In `least-used-direction-no-hamiltonian-path`, compile `lud_search.c` and run it with the dimension (up to 10) as its argument. In `boolean-suborders-concept-lattices`, run `python3 small_contexts.py`. In `maximum-trace-dimension-multipliers`, run `python3 small_codes_check.py 2 2 5 2`, where the numbers are q, m, n and k. In `small-fully-blocked-digraphs`, run `python3 check.py`, `python3 fbd_sat.py 12`, where the number is the number of vertices (14 takes over half an hour), and `python3 cayley_counterexample_search.py`. In `square-reduction-out-degree`, compile `outdeg_check.c` and run it with the alphabet size and the largest length, such as `2 18`. In `pure-lcd-even-characteristic`, run `python3 random_check_gf4.py`. In `dots-in-triangles-lp`, run `python3 lp_check.py` and `python3 exact_check.py`. In `tree-euler-number-path-minimum`, run `python3 all_trees_check.py 14`. In `restricted-involutions-layered-symmetry`, run `python3 formula_vs_bruteforce.py 12` and `python3 symmetry_bruteforce.py`. In `schroder-permutations-wilf-equivalence`, run `python3 check_bijection.py 4 4 7`, where the numbers are m, k and the largest n. In `tree-chromatic-connector-positivity`, run `python3 formula_check.py 6` and `python3 positivity_integrality_check.py 10`. In `graphical-arrangement-q-factorization-counterexample`, run `python3 verify_examples.py`. `nath-paul-distance-laplacian/check.py` also needs `nauty-gentreeg` from [nauty](https://pallini.di.uniroma1.it/), `sandpile-cycle-of-cliques/check.gp` runs in [PARI/GP](https://pari.math.u-bordeaux.fr/), and the two C++ programs in `ore-subcubic-trees`, the scripts in `k4-subdivisions-wheel-counterexample` and `check_sum.py` in `nested-chromatic-number-complement` read graphs produced by nauty's `geng`.
 
 ## Open to collaborating
 
@@ -1153,4 +1283,4 @@ To get in touch, open an issue in this repository and say which result or proble
 
 ## Credit
 
-The definitions and the statement of result 3 in `AlgebraicConnectivity.lean` come from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), which is released under the Apache License 2.0. The questions and conjectures belong to the authors cited above, who have not been involved in or endorsed this work.
+The definitions and the statement of result 3 in `AlgebraicConnectivity.lean` come from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), which is released under the Apache License 2.0. The definitions and statements of results 119 to 122 are copied from PaperLib in [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), and some of those of result 122 from [TauCeti](https://github.com/TauCetiProject/TauCeti), both under the same license. The questions and conjectures belong to the authors cited above, who have not been involved in or endorsed this work.
