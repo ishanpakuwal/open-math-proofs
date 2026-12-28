@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-five results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and thirty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -90,6 +90,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 128 | [The smallest saturated matrices for a three-row pattern](#128-the-smallest-saturated-matrices-for-a-three-row-pattern) | Conjecture proved | Full conjecture | None found (one citing survey read only in part) |
 | 129 | [Saturated matrices without a triangle pattern](#129-saturated-matrices-without-a-triangle-pattern) | Conjecture proved (same paper as 128) | Full conjecture | None found (one citing survey read only in part) |
 | 135 | [A strictly convex set with a non-open projection](#135-a-strictly-convex-set-with-a-non-open-projection) | No, from dimension 2 on (a counterexample) | Full counterexample; also the positive answer in dimension 1 | None found (two related papers could not be opened) |
+| 136 | [Line intersections that reach every rational point](#136-line-intersections-that-reach-every-rational-point) | Conjecture proved | Full conjecture | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -858,6 +859,15 @@ Folder: [strictly-convex-sets-non-open-maps](strictly-convex-sets-non-open-maps)
 - **How it is proved.** By hand, with an explicit set. It lies above a parabola in the first two coordinates. Near a sequence of points on the parabola that tends to the origin, small penalty terms force a further coordinate to be close to 1, a different coordinate each time. At the origin itself all other coordinates must be 0.
 - **Lean.** The counterexample for every n ≥ 2, the failure of a continuous choice and the case n = 1 are checked with nothing assumed.
 - **Earlier claims.** None found. Repovš and Semenov, [arXiv:0803.4254](https://arxiv.org/abs/0803.4254), have a counterexample with an infinite-dimensional image and a set that is not strictly convex. Shell's follow-up paper of 2003 and a 2007 paper of Grząślewicz and Seredyński could not be opened, so an earlier answer there cannot be excluded.
+
+### 136. Line intersections that reach every rational point
+Folder: [iterated-line-intersections-rational-points](iterated-line-intersections-rational-points) · [Write-up](iterated-line-intersections-rational-points/writeup.md)
+
+- **Question.** Hillar and Rhea, *A result about the density of iterated line intersections in the plane*, Comput. Geom. 33 (2006), 106–114, [arXiv:math/0507472](https://arxiv.org/abs/math/0507472), Conjecture 1.5. Start with finitely many points in the plane, draw every line through two of them, and keep the points where these lines cross. Repeat with the new points. If the starting points have rational coordinates and the process never settles down, is every rational point of the plane reached at some step?
+- **Result.** Yes. The process settles down only for a few simple starting sets, listed in the paper: the empty set, points on a line, points on a line with one extra point, a parallelogram, and a parallelogram with its centre. Every other finite set of rational points reaches all rational points.
+- **How it is proved.** By hand. If no two of the lines were ever parallel, the classical construction of all rational points in the projective plane would also reach points at infinity, which is impossible. So two parallel lines appear, and with them a trapezoid. If it is not a parallelogram, projecting between its two parallel sides gives all rational points. A parallelogram with a further point leads back to that case.
+- **Lean.** The full conjecture is checked with nothing assumed, for points in the real plane. The list of sets that settle down is the paper's own result and is not part of the Lean proof.
+- **Earlier claims.** None found. In the projective plane, points at infinity included, the corresponding statement for four points in general position is classical. The part proved here is the one for the ordinary plane, where parallel lines give no point. Most of the papers citing the question were judged by title only.
 
 ## Physics
 
