@@ -1,0 +1,8 @@
+T32 construction saturated with 3n - 2 members for n = 2..9
+T32 n = 3 minimum 7
+T32 n = 4 minimum 10
+T32 n = 5 minimum 13
+T32T33 construction saturated with 3n - 2 members for n = 2..9
+T32T33 n = 3 minimum 7
+T32T33 n = 4 minimum 10
+T32T33 n = 5 minimum 13

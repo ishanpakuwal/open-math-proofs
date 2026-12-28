@@ -117,7 +117,7 @@ The search is a computable Lean function (`Dpt/Check.lean`). Its soundness is pr
 - **Proved by hand:** the upper-bound duplication lemma, the row-deletion lemma, the case n′ ≤ 2, and the empty-column case of Step 3.
 - **Computed:** saturation of M₇ (and of M_n for n ≤ 12), and Step 3 for 3 to 6 columns by SAT solver, with an independent brute force for 3 to 5 columns.
 - **Lean (complete):** all of the above. The upper bound is proved directly for the matrices M_n (M₇ with row 0 copied), using three kernel-checked facts about M₇: it is F-free, it is saturated, and no two of its columns differ only in row 0. The lower bound is proved for every n ≥ 3, by passing from M to the set of codes of its non-constant rows; this replaces the row-deletion argument.
-- **Same paper, not attempted here:** Conjecture 4.14 (sat(n, T₃^{≤2}) = 10 for n ≥ 7). The row-deletion lemma applies there too, but sat(3, T₃^{≤2}) = 7 < 10, so the reduction needs an extra lifting argument.
+- **Same paper, not attempted here:** Conjecture 4.14 (sat(n, T₃^{≤2}) = 10 for n ≥ 7). The row-deletion lemma applies there too, but sat(3, T₃^{≤2}) = 7 < 10, so the reduction needs an extra lifting argument. Conjecture 4.16 is proved in [a separate folder](../dpt-saturation-conjecture-4-16/writeup.md).
 
 ## Earlier claims
 
