@@ -1,0 +1,19 @@
+3 ['flip', 'empty'] False 
+4 ['flip', 'empty'] False 
+5 ['flip', 'empty'] False 
+6 ['flip', 'empty'] False 
+m=3 sets=64 survivors=0
+m=4 sets=16384 survivors=0
+row 0 pair differing only there: False
+row 1 pair differing only there: False
+row 2 pair differing only there: False
+row 3 pair differing only there: False
+row 4 pair differing only there: False
+row 5 pair differing only there: False
+row 6 pair differing only there: False
+7 True
+8 True
+9 True
+10 True
+11 True
+12 True

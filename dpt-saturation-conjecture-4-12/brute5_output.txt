@@ -1,0 +1,1 @@
+m=5 sets=265289728 survivors=0
