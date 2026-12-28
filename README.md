@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and forty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -135,6 +135,8 @@ Physics results, described in their [own section](#physics):
 | 131 | [Quiver A-polynomials are tempered](#131-quiver-a-polynomials-are-tempered) | Conjecture proved | Full conjecture | None found; the main mechanism was already known |
 | 132 | [How long a black hole horizon takes to form](#132-how-long-a-black-hole-horizon-takes-to-form) | Conjecture disproved in the closed case | Full counterexample | None found for the closed case |
 | 133 | [Hair outside a black hole's light ring](#133-hair-outside-a-black-holes-light-ring) | Conjecture disproved for the paper's general assumptions | Full counterexample | **The idea that it is false was already public**, without a proof |
+| 140 | [Light can circle closer to a black hole than expected](#140-light-can-circle-closer-to-a-black-hole-than-expected) | Bound fails without the extra assumption (a counterexample) | Full counterexample | None found |
+| 141 | [How close light can circle a black hole](#141-how-close-light-can-circle-a-black-hole) | Bound proved in spherical symmetry, in every dimension from 4 on | Full theorem; that it is sharp is in Lean for dimension 4 only | None found |
 
 Computer science results, described in their [own section](#computer-science):
 
@@ -1226,6 +1228,25 @@ Folder: [hairy-black-hole-mass-photonsphere](hairy-black-hole-mass-photonsphere)
 - **How it is proved.** By hand. A thin shell of mass D just inside the light orbit creates a pressure of order D² only, so matter with a mass of order D² is enough outside it.
 - **Lean.** The whole statement is checked with nothing assumed, from the paper's equations and conditions. The field equations are taken in the form printed in the paper.
 - **Earlier claims.** The idea that the conjecture is false is not ours. The public idea list [andrew-scorchsoft/physics, entry T06-27](https://github.com/andrew-scorchsoft/physics/blob/main/explorations/thousand-directions/territories/T06.md#t06-27) already names it as a claim to test, without a proof and with matter that breaks one of the paper's conditions. Peng, [arXiv:1808.07988](https://arxiv.org/abs/1808.07988), found numerical violations in a model outside the paper's assumptions. We found no earlier proof.
+
+### 140. Light can circle closer to a black hole than expected
+Folder: [photonsphere-lower-bound-dominant-energy](photonsphere-lower-bound-dominant-energy) · [Write-up](photonsphere-lower-bound-dominant-energy/writeup.md)
+
+- **Question.** Around a round black hole without charge or matter, light can circle at 3/2 times the radius of the horizon. Lü and Lyu, [arXiv:1911.02019](https://arxiv.org/abs/1911.02019), proposed that with matter present it can never circle closer than that. Hod, [arXiv:2012.03962](https://arxiv.org/abs/2012.03962), proved this under the dominant energy condition and a condition on the trace of the matter, with one extra assumption: a certain pressure function decreases steadily outwards. Is that assumption needed?
+- **Result.** Yes. There is an explicit black hole that meets the two energy conditions everywhere outside the horizon, and its only circular orbit of light lies at about 1.33 times the horizon radius. The matter is given by its density and pressures, not by a named field theory.
+- **How it is proved.** By hand, with an explicit formula for the metric. The matter is almost constant near the horizon and thins out like a charge further away.
+- **Lean.** The counterexample is checked with nothing assumed, from the paper's equations and conditions, including that there is exactly one light orbit. The remark that the orbit can lie even closer is numerical and is not in Lean.
+- **Earlier claims.** None found. Yang and Lü, [arXiv:2001.00027](https://arxiv.org/abs/2001.00027), had an example under the weak energy condition, which breaks the conditions used here. For matter with zero trace, Hod, [arXiv:2311.17462](https://arxiv.org/abs/2311.17462), proved a weaker bound of 6/5.
+- **See also.** [Result 141](#141-how-close-light-can-circle-a-black-hole) shows that the bound does hold under a different energy condition.
+
+### 141. How close light can circle a black hole
+Folder: [photonsphere-lower-bound-strong-energy](photonsphere-lower-bound-strong-energy) · [Write-up](photonsphere-lower-bound-strong-energy/writeup.md)
+
+- **Question.** The same bound of 3/2 as in [result 140](#140-light-can-circle-closer-to-a-black-hole-than-expected), now under the null, weak and strong energy conditions. Yang and Lü, [arXiv:2001.00027](https://arxiv.org/abs/2001.00027), conjectured it and proved it for round black holes under an extra condition on the pressure, their (2.15). Is that condition needed?
+- **Result.** No. This removes the extra condition for round (spherically symmetric) black holes. Every circular orbit of light lies at 3/2 times the horizon radius or further out, and the black hole without matter shows that 3/2 is the exact limit. Only the null energy condition in the radial direction and the strong energy condition are used. The same proof gives the corresponding bound in every dimension from 4 on. Yang and Lü's conjecture for black holes that are not round stays open.
+- **How it is proved.** By hand, from known ingredients. Under the strong energy condition a quantity called the Komar mass can only grow outwards. Together with the null energy condition this controls how fast the gravitational potential changes, and one integration gives the bound.
+- **Lean.** The bound is checked with nothing assumed in dimension 4 and in every higher dimension. That it is sharp is checked in Lean in dimension 4, and by computer algebra in dimensions 4 to 7.
+- **Earlier claims.** None found. Earlier proofs need an extra condition on the pressure, and Hod, [arXiv:2603.03421](https://arxiv.org/abs/2603.03421), still lists such a condition in March 2026. For matter with zero trace and nonnegative density the bound improves Hod's 6/5 ([arXiv:2311.17462](https://arxiv.org/abs/2311.17462)) to 3/2.
 
 ## Computer science
 

@@ -1,0 +1,11 @@
+K' = 8pi/(n-2) e^-delta r^(n-2) S : True
+(e^-2delta mu)' = 2G/r^(n-2)      : True
+S = T + (n-2) rho                  : True
+4D conservation form agrees         : True
+ n=4 Tangherlini photon sphere / rH = [3/2]  bound: 3/2
+ n=5 Tangherlini photon sphere / rH = [sqrt(2)]  bound: sqrt(2)
+ n=6 Tangherlini photon sphere / rH = [2**(2/3)*5**(1/3)/2]  bound: 2**(2/3)*5**(1/3)/2
+ n=7 Tangherlini photon sphere / rH = [3**(1/4)]  bound: 3**(1/4)
+result-175 example (rho=-p): rho+p+2pT at r=rH: -9/(128*pi) < 0
+Yang-Lu WEC example (rho=-p): rho+p+2pT at r=rH: -0.0120665440787567 < 0
+RN: min r_ph/r_H over Q/M in [0,1) = 1.5
