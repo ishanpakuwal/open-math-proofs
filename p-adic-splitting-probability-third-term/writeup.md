@@ -7,7 +7,7 @@
 * **Open question 3 = their Conjecture 9.4 (true).** For every integer q > 2, log\_q r\_n = −n²/(2(q−1)) − ½ n log\_q n + (½ + W̄\_q(log\_q n)) n + O(1), with W̄\_q continuous and of period 1. They proved this for q = 2 only (their Theorem 7.1).
 * **Open question 2 (yes).** For every integer q ≥ 2, all zeros of G(t) = Σ\_n r\_n q^{−C(n+1,2)} t^n are real and negative.
 
-The proof is short. The key fact is that G is a limit of polynomials with only real negative zeros. Newton's inequalities then make the sequence s\_n strongly log-concave, and this gives the recursion (41) that BGMR showed implies Conjecture 9.4.
+The proof is short. The key fact is that G is a limit of polynomials with only real negative zeros. Newton's inequalities then make the sequence s\_n strongly log-concave, and this gives the recursion (41) that BGMR showed implies Conjecture 9.4. Both answers are proved in Lean in full (Section 6).
 
 ## 1. Setting and notation (BGMR)
 
@@ -141,7 +141,7 @@ The proof also covers q = 2, and gives a shorter proof of BGMR's Theorem 7.1.
 
 ## 6. Lean
 
-[lean/BGMR.lean](lean/BGMR.lean) is about 1,360 lines and compiles as a single file against Mathlib v4.36.0 in about 35 s. It uses only the standard axioms (propext, Classical.choice, Quot.sound).
+[lean/BGMR.lean](lean/BGMR.lean) is about 2,210 lines and compiles as a single file against Mathlib v4.36.0 in about 35 s. It uses only the standard axioms (propext, Classical.choice, Quot.sound). Both answers are in Lean in full.
 
 **The sequence.** BGMR, Section 5: "we regard q as a variable, and define the sequence of rational functions (r\_n)" by r\_0 = r\_1 = 1 and F = G^q, where F = Σ r\_n t^n and G = Σ r\_n t^n / q^{C(n+1,2)} (their (12)–(14)). From there on, r\_n means this sequence, and Conjecture 9.4 is a statement about it for every integer q > 2. **Lean proves Conjecture 9.4 for this sequence in full, for every integer q ≥ 2.**
 
@@ -159,7 +159,12 @@ The proof also covers q = 2, and gives a shorter proof of BGMR's Theorem 7.1.
 
 **Probability.** For prime powers q, r\_n is the probability that a random monic polynomial splits. That is BGMR's Theorem 1.1. It is cited as background and is not used in the proof.
 
-**Open Question 2** (real zeros of G) is proved by hand above (Sections 2–3). It is not in Lean.
+**Open Question 2 in Lean.** `BQ.open_question_2_BGMR`: for every integer q ≥ 2 and every z ∈ ℂ, the series G(z) = Σ\_n s\_n z^n with s\_n = r\_n/q^{C(n+1,2)} (r = `BG.rBGMR q`) converges, and G(z) = 0 implies Im z = 0 and Re z < 0. `BQ.open_question_2` gives the same for any r satisfying the hypotheses above. The Lean proof follows Sections 2–3 with two changes that avoid Rolle's theorem, root multiplicities and Hurwitz's theorem:
+
+* The multiplier (1 + γk) keeps "positive coefficients and no zeros off the real axis": factor p over ℂ, and the imaginary part of Σ z/(z − r) has the sign of Im z when every root r is real and negative.
+* Instead of a limit theorem for zeros, a uniform lower bound: if p has positive coefficients and only real zeros, then |p(z)|² ≥ p\_0² exp(−M(z) p\_1/p\_0) for every nonreal z, with M(z) depending only on z. Write p(z) = p\_0 ∏(1 + t\_i z), t\_i > 0, Σ t\_i = p\_1/p\_0. For BGMR's iterates G\_k one has p\_0 = 1 and p\_1 = 1/q for every k, so |G\_k(z)| is bounded below uniformly in k and the limit G(z) is not 0.
+
+The Gaussian factor e^{−ck²} is the limit of the multipliers (1 − ck²/m)^m = ∏ (1 ± √(c/m) k), and BGMR's Λ is that factor times a scaling, since q^{−C(k+1,2)} = q^{−k/2} e^{−(ln q/2)k²}. The coefficients of G\_k converge to s\_n (strong induction, a contraction with factor q^{1−C(n+1,2)} < 1), they are at most q^{−n}/n! (because convolution powers of q^{−n}/n! give 1/n!), and Tannery's theorem gives G\_k(z) → G(z). For real z ≥ 0, G\_k(z) ≥ 1.
 
 ## 7. Checks
 

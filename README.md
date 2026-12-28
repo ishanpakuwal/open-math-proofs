@@ -110,7 +110,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 155 | [Congruent Sturmian factor simplices](#155-congruent-sturmian-factor-simplices) | Conjecture proved | Full answer | None found |
 | 156 | [UPGMA is within a factor n/2 of the minimum NEME score](#156-upgma-is-within-a-factor-n2-of-the-minimum-neme-score) | Conjecture proved | Full answer | None found |
 | 157 | [2n − 4 persistent characters determine a rooted binary tree](#157-2n--4-persistent-characters-determine-a-rooted-binary-tree) | Conjecture proved | Full answer | None found |
-| 158 | [The third term of the p-adic splitting probability](#158-the-third-term-of-the-p-adic-splitting-probability) | Conjecture proved | Full answer | None found |
+| 158 | [The third term of the p-adic splitting probability](#158-the-third-term-of-the-p-adic-splitting-probability) | Conjecture proved; question answered (yes) | Full answer | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1067,9 +1067,9 @@ Folder: [persistent-characters-determine-tree](persistent-characters-determine-t
 Folder: [p-adic-splitting-probability-third-term](p-adic-splitting-probability-third-term) · [Write-up](p-adic-splitting-probability-third-term/writeup.md)
 
 - **Question.** J. Buhler, D. Goldstein, D. Moews and J. Rosenberg, *The probability that a random monic p-adic polynomial splits*, Experimental Math. 15 (2006), [arXiv:math/0404057](https://arxiv.org/abs/math/0404057). For a prime power q, r\_n is the probability that a random monic polynomial of degree n over a local ring with residue field of size q splits into linear factors; their Section 5 defines r\_n(q) for every q by r\_0 = r\_1 = 1 and F = G^q. Conjecture 9.4 gives the third term of log\_q r\_n for every integer q > 2: −n²/(2(q−1)) − ½ n log\_q n + (½ + W̄\_q(log\_q n)) n + O(1), with W̄\_q continuous of period 1. They proved it for q = 2. Their open question 2 asks whether all zeros of G are real and negative.
-- **Result.** Conjecture 9.4 is true for every integer q ≥ 2. Further result, by hand: the answer to open question 2 is yes for every integer q ≥ 2. Open question 1 is not addressed.
+- **Result.** Conjecture 9.4 is true for every integer q ≥ 2, and the answer to open question 2 is yes for every integer q ≥ 2. Open question 1 stays open.
 - **How it is proved.** G is a limit of polynomials with only real negative zeros, because the map t^n ↦ q^{−C(n+1,2)} t^n is a multiplier sequence (Laguerre, Pólya–Schur). Newton's inequalities then make s\_n = r\_n/q^{C(n+1,2)} strongly log-concave, which gives BGMR's recursion (41) for every q; BGMR had shown that (41) implies Conjecture 9.4.
-- **Lean.** Complete for Conjecture 9.4: `BG.conjecture_9_4_BGMR`, for the sequence of BGMR's Section 5, with the log-concavity, (41) and BGMR's Theorem 8.1 all proved in the file. Open question 2 is not in Lean.
+- **Lean.** Complete for both: `BG.conjecture_9_4_BGMR`, for the sequence of BGMR's Section 5, with the log-concavity, (41) and BGMR's Theorem 8.1 all proved in the file; and `BQ.open_question_2_BGMR`, which shows that G converges everywhere and that each of its zeros is real and negative.
 - **Earlier claims.** None found. The reduction of Conjecture 9.4 to (41) is BGMR's.
 
 ## Physics

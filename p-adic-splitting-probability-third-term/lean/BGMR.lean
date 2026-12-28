@@ -1,10 +1,7 @@
 import Mathlib
 
-/-! Buhler–Goldstein–Moews–Rosenberg, Conjecture 9.4 (arXiv math/0404057), for every integer q ≥ 2.
-  AI-assisted proof (Claude).
-  Main results: `BG.conjecture_9_4_BGMR` (for the sequence r_n of BGMR Section 5: r_0 = r_1 = 1, F = G^q),
-  `BG.conjecture_9_4'` (any r with r 0 = r 1 = 1 and identity (21) as a sum over compositions),
-  `BG.exists_hyp` and `BG.hyp_unique` (the hypotheses have exactly one solution). -/
+/-! ## Module BG1 -/
+section
 
 open Finset
 
@@ -145,6 +142,10 @@ lemma cpow_split (c : ℕ → ℝ) {n : ℕ} (hn : 1 ≤ n) (j : ℕ) :
 
 end BG
 
+end
+
+/-! ## Module BG2 -/
+section
 
 open Finset
 
@@ -306,6 +307,10 @@ lemma TP_of {c : ℕ → ℝ} (L : ℕ) (hpos : ∀ k ≤ L, 0 < c k) (hz : ∀ 
 
 end BG
 
+end
+
+/-! ## Module BG3 -/
+section
 
 open Finset
 
@@ -486,6 +491,10 @@ lemma lc (k : ℕ) : sOf q r k * sOf q r (k+2) ≤ sOf q r (k+1) ^ 2 / q :=
 end Hyp
 end BG
 
+end
+
+/-! ## Module BG4 -/
+section
 
 open Finset Real
 
@@ -663,6 +672,10 @@ lemma Kc_pos : 0 < Kc q := by
 end Hyp
 end BG
 
+end
+
+/-! ## Module BG5 -/
+section
 
 open Finset Real Filter Topology
 
@@ -807,6 +820,10 @@ lemma rel (hq : 2 ≤ q)
 end Thm81
 end BG
 
+end
+
+/-! ## Module BG6 -/
+section
 
 open Finset Real Filter Topology
 
@@ -1006,6 +1023,10 @@ theorem thm81 : ∃ W : ℝ → ℝ, Continuous W ∧ Function.Periodic W 1 ∧
 end W
 end BG
 
+end
+
+/-! ## Module BG7 -/
+section
 
 open Finset Real
 
@@ -1163,6 +1184,10 @@ theorem conjecture_9_4 {q : ℕ} {r : ℕ → ℝ} (H : Hyp q r) :
 
 end BG
 
+end
+
+/-! ## Module BG8 -/
+section
 
 open Finset
 
@@ -1216,6 +1241,10 @@ theorem conjecture_9_4' {q : ℕ} (hq : 2 ≤ q) {r : ℕ → ℝ} (h0 : r 0 = 1
 
 end BG
 
+end
+
+/-! ## Module BG9 -/
+section
 
 open Finset
 
@@ -1357,6 +1386,824 @@ theorem conjecture_9_4_BGMR {q : ℕ} (hq : 2 ≤ q) :
 
 end BG
 
-#print axioms BG.conjecture_9_4_BGMR
-#print axioms BG.conjecture_9_4'
-#print axioms BG.hyp_unique
+end
+
+/-! ## Module BQ1 -/
+section
+
+open Polynomial Complex
+
+namespace BQ
+
+/-- positive coefficients up to the degree, and no zeros off the real axis -/
+def Good (p : ℝ[X]) : Prop :=
+  (∀ k ≤ p.natDegree, 0 < p.coeff k) ∧ ∀ z : ℂ, z.im ≠ 0 → aeval z p ≠ 0
+
+lemma aeval_ofReal (p : ℝ[X]) (x : ℝ) : aeval (x : ℂ) p = ((Polynomial.eval x p : ℝ) : ℂ) := by
+  rw [aeval_def, eval₂_eq_sum_range, eval_eq_sum_range]; push_cast; rfl
+
+lemma eval_pos_of_nonneg {p : ℝ[X]} (hp : ∀ k ≤ p.natDegree, 0 < p.coeff k) {x : ℝ}
+    (hx : 0 ≤ x) : 0 < p.eval x := by
+  rw [eval_eq_sum_range, Finset.sum_range_succ']
+  have h0 := hp 0 (Nat.zero_le _)
+  have : 0 ≤ ∑ i ∈ Finset.range p.natDegree, p.coeff (i + 1) * x ^ (i + 1) :=
+    Finset.sum_nonneg fun i hi => mul_nonneg (hp _ (by
+      have := Finset.mem_range.mp hi; omega)).le (pow_nonneg hx _)
+  simpa using add_pos_of_nonneg_of_pos this h0
+
+lemma roots_neg {p : ℝ[X]} (hp : Good p) {r : ℂ} (hr : r ∈ (p.map Complex.ofRealHom).roots) :
+    r.im = 0 ∧ r.re < 0 := by
+  have hp0 : p ≠ 0 := by
+    intro h; have := hp.1 0 (Nat.zero_le _); simp [h] at this
+  have hroot : aeval r p = 0 := by
+    have := (mem_roots (Polynomial.map_ne_zero hp0)).mp hr
+    rw [IsRoot, eval_map] at this; rw [aeval_def]; exact this
+  have him : r.im = 0 := by
+    by_contra h; exact hp.2 r h hroot
+  refine ⟨him, ?_⟩
+  by_contra hre; push Not at hre
+  have hr' : r = (r.re : ℂ) := by apply Complex.ext <;> simp [him]
+  rw [hr', aeval_ofReal] at hroot
+  have := eval_pos_of_nonneg hp.1 hre
+  have : ((Polynomial.eval r.re p : ℝ) : ℂ) ≠ 0 := by exact_mod_cast this.ne'
+  exact this hroot
+
+/-- logarithmic derivative of a product of linear factors -/
+lemma eval_deriv_prod (s : Multiset ℂ) (z : ℂ) (hz : ∀ r ∈ s, z ≠ r) :
+    eval z (derivative (s.map (fun r => X - C r)).prod)
+      = eval z (s.map (fun r => X - C r)).prod * (s.map (fun r => 1 / (z - r))).sum := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons a s ih =>
+    have hza : z - a ≠ 0 := sub_ne_zero.mpr (hz a (Multiset.mem_cons_self _ _))
+    rw [Multiset.map_cons, Multiset.prod_cons, derivative_mul, Multiset.map_cons,
+      Multiset.sum_cons, eval_add, eval_mul, eval_mul, ih (fun r hr => hz r
+        (Multiset.mem_cons_of_mem hr))]
+    simp only [derivative_sub, derivative_X, derivative_C, sub_zero, eval_one, eval_sub, eval_X,
+      eval_C, eval_mul]
+    field_simp
+
+/-- the imaginary parts of `z/(z - r)` all have the sign of `Im z` -/
+lemma im_sum_ne (s : Multiset ℂ) (hs : ∀ r ∈ s, r.im = 0 ∧ r.re < 0) (hs0 : s ≠ 0)
+    (z : ℂ) (hz : z.im ≠ 0) : (s.map (fun r => z / (z - r))).sum.im ≠ 0 := by
+  have key : ∀ r ∈ s, 0 < z.im * (z / (z - r)).im := by
+    intro r hr
+    obtain ⟨h1, h2⟩ := hs r hr
+    have hne : z - r ≠ 0 := by
+      intro h; have := congrArg Complex.im h; simp [h1] at this; exact hz this
+    have hn : 0 < Complex.normSq (z - r) := Complex.normSq_pos.mpr hne
+    rw [Complex.div_im]
+    have e1 : (z - r).re = z.re - r.re := by simp
+    have e2 : (z - r).im = z.im := by simp [h1]
+    rw [e1, e2]
+    have : z.im * (z.im * (z.re - r.re) / Complex.normSq (z - r) - z.re * z.im / Complex.normSq (z - r))
+        = z.im ^ 2 * (-r.re) / Complex.normSq (z - r) := by
+      field_simp; ring
+    rw [this]
+    apply div_pos _ hn
+    exact mul_pos (by positivity) (by linarith)
+  have hsum : 0 < z.im * (s.map (fun r => z / (z - r))).sum.im := by
+    have him : ∀ t : Multiset ℂ, t.sum.im = (t.map Complex.im).sum := fun t => by
+      induction t using Multiset.induction_on with
+      | empty => simp
+      | cons a t ih => simp [ih]
+    rw [him, Multiset.map_map, ← Multiset.sum_map_mul_left]
+    obtain ⟨a, ha⟩ := Multiset.exists_mem_of_ne_zero hs0
+    rw [← Multiset.cons_erase ha, Multiset.map_cons, Multiset.sum_cons]
+    apply add_pos_of_pos_of_nonneg (key a ha)
+    apply Multiset.sum_nonneg
+    intro x hx
+    rw [Multiset.mem_map] at hx
+    obtain ⟨b, hb, rfl⟩ := hx
+    exact (key b (Multiset.mem_of_mem_erase hb)).le
+  intro h; rw [h, mul_zero] at hsum; exact lt_irrefl _ hsum
+
+end BQ
+
+end
+
+/-! ## Module BQ2 -/
+section
+
+open Polynomial Complex
+
+namespace BQ
+
+lemma coeff_mult (p : ℝ[X]) (γ : ℝ) (k : ℕ) :
+    (p + C γ * X * derivative p).coeff k = (1 + γ * k) * p.coeff k := by
+  rw [coeff_add, mul_assoc, coeff_C_mul]
+  rcases k with _ | k
+  · simp
+  · rw [coeff_X_mul, coeff_derivative]; push_cast; ring
+
+lemma natDegree_mult {p : ℝ[X]} (γ : ℝ) (hγ : 1 + γ * p.natDegree ≠ 0) (hp : p ≠ 0) :
+    (p + C γ * X * derivative p).natDegree = p.natDegree := by
+  apply natDegree_eq_of_le_of_coeff_ne_zero
+  · rw [natDegree_le_iff_coeff_eq_zero]
+    intro k hk
+    rw [coeff_mult, coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hk), mul_zero]
+  · rw [coeff_mult]
+    exact mul_ne_zero hγ (leadingCoeff_ne_zero.mpr hp)
+
+lemma factor (p : ℝ[X]) (hp : p ≠ 0) :
+    p.map Complex.ofRealHom = C ((p.map Complex.ofRealHom).leadingCoeff) *
+      ((p.map Complex.ofRealHom).roots.map (fun r => X - C r)).prod :=
+  (C_leadingCoeff_mul_prod_multiset_X_sub_C IsAlgClosed.card_roots_eq_natDegree).symm
+
+theorem mult_good {p : ℝ[X]} (hp : Good p) (γ : ℝ) (hγ : ∀ k ≤ p.natDegree, 0 < 1 + γ * k) :
+    Good (p + C γ * X * derivative p) := by
+  have hp0 : p ≠ 0 := by
+    intro h; have := hp.1 0 (Nat.zero_le _); simp [h] at this
+  have hdeg := natDegree_mult γ (hγ _ le_rfl).ne' hp0
+  refine ⟨fun k hk => ?_, fun z hz => ?_⟩
+  · rw [hdeg] at hk
+    rw [coeff_mult]; exact mul_pos (hγ k hk) (hp.1 k hk)
+  · set P := p.map Complex.ofRealHom
+    set s := P.roots
+    set E := (s.map (fun r => X - C r)).prod
+    have hP : P = C P.leadingCoeff * E := factor p hp0
+    have hzs : ∀ r ∈ s, z ≠ r := by
+      intro r hr h; have := (roots_neg hp hr).1; rw [← h] at this; exact hz this
+    have hev : aeval z p = P.leadingCoeff * eval z E := by
+      rw [aeval_def, ← eval_map]
+      change eval z P = _
+      conv_lhs => rw [hP]
+      rw [eval_mul, eval_C]
+    have hevd : aeval z (derivative p) = P.leadingCoeff * (eval z E *
+        (s.map (fun r => 1 / (z - r))).sum) := by
+      rw [aeval_def, ← eval_map]
+      change eval z (map Complex.ofRealHom (derivative p)) = _
+      rw [← derivative_map]
+      change eval z (derivative P) = _
+      conv_lhs => rw [hP]
+      rw [derivative_C_mul, eval_mul, eval_C, eval_deriv_prod s z hzs]
+    have hE : P.leadingCoeff * eval z E ≠ 0 := by rw [← hev]; exact hp.2 z hz
+    have hg : aeval z (p + C γ * X * derivative p) = P.leadingCoeff * eval z E *
+        (1 + γ * (s.map (fun r => z / (z - r))).sum) := by
+      rw [map_add, map_mul, map_mul, aeval_C, aeval_X, hev, hevd]
+      have : (s.map (fun r => z / (z - r))).sum = z * (s.map (fun r => 1 / (z - r))).sum := by
+        rw [← Multiset.sum_map_mul_left]; congr 1; apply Multiset.map_congr rfl
+        intro r _; ring
+      rw [this]; simp only [Complex.coe_algebraMap]; ring
+    rw [hg]
+    refine mul_ne_zero hE ?_
+    by_cases hs0 : s = 0
+    · simp [hs0]
+    · intro h
+      have him := congrArg Complex.im h
+      simp only [Complex.add_im, Complex.one_im, Complex.mul_im, Complex.ofReal_re,
+        Complex.ofReal_im, zero_mul, add_zero, zero_add, Complex.zero_im] at him
+      have hne := im_sum_ne s (fun r hr => roots_neg hp hr) hs0 z hz
+      have hγ0 : γ = 0 := by
+        rcases mul_eq_zero.mp him with h1 | h1
+        · exact h1
+        · exact absurd h1 hne
+      rw [hγ0] at h; simp at h
+
+end BQ
+
+end
+
+/-! ## Module BQ3 -/
+section
+
+open Polynomial Complex
+
+namespace BQ
+
+/-- the constant in the lower bound -/
+noncomputable def Mz (z : ℂ) : ℝ := 4 * |z.re| * (1 + Real.log (Complex.normSq z / z.im ^ 2))
+
+lemma ns_lb (z : ℂ) (hz : z.im ≠ 0) (t : ℝ) (ht : 0 ≤ t) :
+    Real.exp (-(Mz z * t)) ≤ Complex.normSq (1 + Complex.ofReal t * z) := by
+  set x := z.re; set y := z.im
+  have hns : Complex.normSq z = x ^ 2 + y ^ 2 := by rw [Complex.normSq_apply]; ring
+  have hy2 : 0 < y ^ 2 := by positivity
+  have hL : 0 ≤ Real.log (Complex.normSq z / y ^ 2) := by
+    apply Real.log_nonneg; rw [hns, le_div_iff₀ hy2]; nlinarith [sq_nonneg x]
+  set L := Real.log (Complex.normSq z / y ^ 2)
+  have hval : Complex.normSq (1 + Complex.ofReal t * z) = (1 + t * x) ^ 2 + (t * y) ^ 2 := by
+    rw [Complex.normSq_apply]; simp; ring
+  rw [hval]
+  have hax := abs_nonneg x
+  rcases le_or_gt (4 * t * |x|) 1 with h | h
+  · set u := t * |x|
+    have hu0 : 0 ≤ u := mul_nonneg ht hax
+    have h1 : 1 - 2 * u ≤ (1 + t * x) ^ 2 + (t * y) ^ 2 := by
+      have : -u ≤ t * x := by
+        have := neg_abs_le x; have := mul_le_mul_of_nonneg_left this ht; linarith
+      nlinarith [sq_nonneg (t*y), sq_nonneg u]
+    have h2 : Real.exp (-(4 * u)) ≤ 1 - 2 * u := by
+      have e := Real.add_one_le_exp (4 * u)
+      rw [Real.exp_neg]
+      have hp : 0 < Real.exp (4 * u) := Real.exp_pos _
+      rw [inv_le_iff_one_le_mul₀ hp]
+      nlinarith
+    have h3 : -(Mz z * t) ≤ -(4 * u) := by
+      unfold Mz; simp only [neg_le_neg_iff]
+      change 4 * u ≤ 4 * |x| * (1 + L) * t
+      nlinarith [mul_nonneg (mul_nonneg hax ht) hL]
+    exact (Real.exp_le_exp.mpr h3).trans (h2.trans h1)
+  · have hkey : y ^ 2 ≤ ((1 + t * x) ^ 2 + (t * y) ^ 2) * (x ^ 2 + y ^ 2) := by
+      have : ((1 + t * x) ^ 2 + (t * y) ^ 2) * (x ^ 2 + y ^ 2) = (x + t * (x^2+y^2)) ^ 2 + y ^ 2 := by
+        ring
+      rw [this]; nlinarith [sq_nonneg (x + t * (x^2+y^2))]
+    have hpos : 0 < x ^ 2 + y ^ 2 := by positivity
+    have h1 : Real.exp (-L) = y ^ 2 / (x ^ 2 + y ^ 2) := by
+      rw [Real.exp_neg, Real.exp_log (by rw [hns]; positivity), hns, inv_div]
+    have h3 : -(Mz z * t) ≤ -L := by
+      unfold Mz; simp only [neg_le_neg_iff]
+      change L ≤ 4 * |x| * (1 + L) * t
+      nlinarith [mul_nonneg hL (by linarith : (0:ℝ) ≤ 4 * t * |x| - 1)]
+    refine (Real.exp_le_exp.mpr h3).trans ?_
+    rw [h1, div_le_iff₀ hpos]; exact hkey
+
+lemma prod_lb (z : ℂ) (hz : z.im ≠ 0) (T : Multiset ℝ) (hT : ∀ t ∈ T, 0 ≤ t) :
+    Real.exp (-(Mz z * T.sum)) ≤ (T.map (fun t => Complex.normSq (1 + Complex.ofReal t * z))).prod := by
+  induction T using Multiset.induction_on with
+  | empty => simp
+  | cons a T ih =>
+    rw [Multiset.sum_cons, Multiset.map_cons, Multiset.prod_cons, mul_add, neg_add, Real.exp_add]
+    exact mul_le_mul (ns_lb z hz a (hT a (Multiset.mem_cons_self _ _)))
+      (ih fun t ht => hT t (Multiset.mem_cons_of_mem ht)) (Real.exp_pos _).le
+      (Complex.normSq_nonneg _)
+
+/-- product form `p(z) = p₀ ∏ (1 + t z)` with `t > 0`, `∑ t = p₁/p₀` -/
+lemma prod_form {p : ℝ[X]} (hp : Good p) : ∃ T : Multiset ℝ, (∀ t ∈ T, 0 < t) ∧
+    p.coeff 1 = p.coeff 0 * T.sum ∧
+    ∀ z : ℂ, aeval z p = (p.coeff 0 : ℂ) * (T.map (fun t => 1 + Complex.ofReal t * z)).prod := by
+  have hp0 : p ≠ 0 := by
+    intro h; have := hp.1 0 (Nat.zero_le _); simp [h] at this
+  set P := p.map Complex.ofRealHom
+  set s := P.roots
+  set E := (s.map (fun r => X - C r)).prod
+  have hP : P = C P.leadingCoeff * E := factor p hp0
+  have hr := fun r (h : r ∈ s) => roots_neg hp h
+  have hreal : ∀ r ∈ s, r = ((r.re : ℝ) : ℂ) := fun r h => by
+    apply Complex.ext <;> simp [(hr r h).1]
+  refine ⟨s.map (fun r => -(r.re)⁻¹), ?_, ?_, ?_⟩
+  · intro t ht; rw [Multiset.mem_map] at ht; obtain ⟨r, hrs, rfl⟩ := ht
+    have := (hr r hrs).2; simp only [neg_pos, inv_lt_zero]; exact this
+  · have hev : ∀ w : ℂ, aeval w p = P.leadingCoeff * eval w E := fun w => by
+      rw [aeval_def, ← eval_map]; change eval w P = _; conv_lhs => rw [hP]
+      rw [eval_mul, eval_C]
+    have h0 : ((p.coeff 0 : ℝ) : ℂ) = P.leadingCoeff * eval 0 E := by
+      rw [← hev, coeff_zero_eq_eval_zero, ← aeval_ofReal]; simp
+    have hz0 : ∀ r ∈ s, (0:ℂ) ≠ r := by
+      intro r h e; have := (hr r h).2; rw [← e] at this; simp at this
+    have h1 : ((p.coeff 1 : ℝ) : ℂ) = P.leadingCoeff * (eval 0 E *
+        (s.map (fun r => 1 / (0 - r))).sum) := by
+      have : p.coeff 1 = (derivative p).coeff 0 := by rw [coeff_derivative]; simp
+      rw [this, coeff_zero_eq_eval_zero]
+      have := aeval_ofReal (derivative p) 0
+      push_cast at this; rw [← this, aeval_def, ← eval_map]
+      change eval 0 (map Complex.ofRealHom (derivative p)) = _
+      rw [← derivative_map]; change eval 0 (derivative P) = _
+      conv_lhs => rw [hP]
+      rw [derivative_C_mul, eval_mul, eval_C, eval_deriv_prod s 0 hz0]
+    have hsum : (s.map (fun r => 1 / (0 - r))).sum = (((s.map (fun r => -(r.re)⁻¹)).sum : ℝ) : ℂ) := by
+      have hc : ∀ T : Multiset ℝ, ((T.sum : ℝ) : ℂ) = (T.map Complex.ofReal).sum := fun T => by
+        induction T using Multiset.induction_on with
+        | empty => simp
+        | cons a T ih => simp [ih]
+      rw [hc, Multiset.map_map]
+      congr 1; apply Multiset.map_congr rfl; intro r h
+      conv_lhs => rw [hreal r h]
+      simp
+    rw [hsum, ← mul_assoc, ← h0] at h1
+    exact_mod_cast h1
+  · intro z
+    have hev : ∀ w : ℂ, aeval w p = P.leadingCoeff * eval w E := fun w => by
+      rw [aeval_def, ← eval_map]; change eval w P = _; conv_lhs => rw [hP]
+      rw [eval_mul, eval_C]
+    have h0 : ((p.coeff 0 : ℝ) : ℂ) = P.leadingCoeff * eval 0 E := by
+      rw [← hev, coeff_zero_eq_eval_zero, ← aeval_ofReal]; simp
+    have hE : ∀ w, eval w E = (s.map (fun r => w - r)).prod := fun w => by
+      simp only [E, eval_multiset_prod, Multiset.map_map]; congr 1
+      apply Multiset.map_congr rfl; intro r _; simp
+    have hrn : ∀ r ∈ s, r ≠ 0 := by
+      intro r h e; have := (hr r h).2; rw [e] at this; simp at this
+    have hfac : (s.map (fun r => z - r)).prod = (s.map (fun r => 0 - r)).prod *
+        ((s.map (fun r => -(r.re)⁻¹)).map (fun t => 1 + Complex.ofReal t * z)).prod := by
+      rw [Multiset.map_map, ← Multiset.prod_map_mul]; congr 1
+      apply Multiset.map_congr rfl; intro r h
+      have hne := hrn r h
+      obtain ⟨a, rfl⟩ : ∃ a : ℝ, r = a := ⟨r.re, hreal r h⟩
+      simp only [Function.comp, Complex.ofReal_re, Complex.ofReal_neg, Complex.ofReal_inv]
+      field_simp; ring
+    rw [hev, h0, hE, hE, hfac]; ring
+
+/-- uniform lower bound off the real axis -/
+theorem lower_bound {p : ℝ[X]} (hp : Good p) (z : ℂ) (hz : z.im ≠ 0) :
+    p.coeff 0 ^ 2 * Real.exp (-(Mz z * (p.coeff 1 / p.coeff 0))) ≤ Complex.normSq (aeval z p) := by
+  obtain ⟨T, hT, h1, hz'⟩ := prod_form hp
+  have hc0 : 0 < p.coeff 0 := hp.1 0 (Nat.zero_le _)
+  rw [hz', map_mul, Complex.normSq_ofReal, map_multiset_prod, Multiset.map_map, h1,
+    mul_div_cancel_left₀ _ hc0.ne', ← pow_two]
+  exact mul_le_mul_of_nonneg_left (prod_lb z hz T fun t ht => (hT t ht).le) (by positivity)
+
+end BQ
+
+end
+
+/-! ## Module BQ4 -/
+section
+
+open Polynomial Complex Filter Topology
+
+namespace BQ
+
+/-- coefficientwise multiplier -/
+noncomputable def diag (f : ℕ → ℝ) (p : ℝ[X]) : ℝ[X] :=
+  ∑ k ∈ Finset.range (p.natDegree + 1), C (f k * p.coeff k) * X ^ k
+
+lemma coeff_diag (f : ℕ → ℝ) (p : ℝ[X]) (n : ℕ) : (diag f p).coeff n = f n * p.coeff n := by
+  rw [diag, finsetSum_coeff]
+  simp only [coeff_C_mul_X_pow]
+  rw [Finset.sum_ite_eq]
+  split_ifs with h
+  · rfl
+  · rw [Finset.mem_range, not_lt] at h
+    rw [coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
+
+lemma diag_ext {f : ℕ → ℝ} {p r : ℝ[X]} (h : ∀ n, r.coeff n = f n * p.coeff n) : r = diag f p :=
+  Polynomial.ext fun n => by rw [h, coeff_diag]
+
+lemma diag_diag (f g : ℕ → ℝ) (p : ℝ[X]) : diag f (diag g p) = diag (fun k => f k * g k) p :=
+  diag_ext fun n => by rw [coeff_diag, coeff_diag]; ring
+
+lemma natDegree_diag {f : ℕ → ℝ} {p : ℝ[X]} (hp : p ≠ 0) (hf : f p.natDegree ≠ 0) :
+    (diag f p).natDegree = p.natDegree := by
+  apply natDegree_eq_of_le_of_coeff_ne_zero
+  · rw [natDegree_le_iff_coeff_eq_zero]
+    intro k hk
+    rw [coeff_diag, coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hk), mul_zero]
+  · rw [coeff_diag]; exact mul_ne_zero hf (leadingCoeff_ne_zero.mpr hp)
+
+lemma aeval_diag (f : ℕ → ℝ) (p : ℝ[X]) (z : ℂ) :
+    aeval z (diag f p) = ∑ k ∈ Finset.range (p.natDegree + 1), ((f k * p.coeff k : ℝ) : ℂ) * z ^ k := by
+  simp [diag, map_sum]
+
+lemma Good.ne_zero {p : ℝ[X]} (hp : Good p) : p ≠ 0 := by
+  intro h; have := hp.1 0 (Nat.zero_le _); simp [h] at this
+
+lemma Good.diag_of {p : ℝ[X]} (hp : Good p) {f : ℕ → ℝ} (hf : ∀ k ≤ p.natDegree, 0 < f k)
+    (hz : ∀ z : ℂ, z.im ≠ 0 → aeval z (diag f p) ≠ 0) : Good (diag f p) := by
+  have hd := natDegree_diag hp.ne_zero (hf _ le_rfl).ne'
+  refine ⟨fun k hk => ?_, hz⟩
+  rw [hd] at hk; rw [coeff_diag]; exact mul_pos (hf k hk) (hp.1 k hk)
+
+lemma mult_eq_diag (p : ℝ[X]) (γ : ℝ) : p + C γ * X * derivative p = diag (fun k => 1 + γ * k) p :=
+  diag_ext fun n => coeff_mult p γ n
+
+/-- scaling the variable -/
+lemma good_scale {p : ℝ[X]} (hp : Good p) {a : ℝ} (ha : 0 < a) : Good (diag (fun k => a ^ k) p) := by
+  refine hp.diag_of (fun k _ => pow_pos ha k) fun z hz => ?_
+  have : aeval z (diag (fun k => a ^ k) p) = aeval ((a : ℂ) * z) p := by
+    rw [aeval_diag, aeval_eq_sum_range]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [Polynomial.smul_eq_C_mul, Complex.real_smul]; push_cast; ring
+  rw [this]; apply hp.2
+  simp [ha.ne', hz]
+
+lemma good_mult2 {p : ℝ[X]} (hp : Good p) {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ : γ * p.natDegree < 1) :
+    Good (diag (fun k => (1 + γ * k) * (1 - γ * k)) p) ∧
+      (diag (fun k => (1 + γ * k) * (1 - γ * k)) p).natDegree = p.natDegree := by
+  have hk : ∀ k ≤ p.natDegree, γ * k < 1 := fun k hk =>
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left (by exact_mod_cast hk) hγ0) hγ
+  have h1 := mult_good hp γ (fun k hk' => by have := hk k hk'; positivity)
+  rw [mult_eq_diag] at h1
+  have hd1 : (diag (fun k => 1 + γ * k) p).natDegree = p.natDegree :=
+    natDegree_diag hp.ne_zero (by positivity)
+  have h2 := mult_good h1 (-γ) (fun k hk' => by rw [hd1] at hk'; have := hk k hk'; linarith)
+  rw [mult_eq_diag, diag_diag] at h2
+  refine ⟨by convert h2 using 2; ext k; ring, ?_⟩
+  apply natDegree_diag hp.ne_zero
+  have := hk _ le_rfl
+  have : 0 < (1 + γ * p.natDegree) * (1 - γ * p.natDegree) := by
+    apply mul_pos <;> nlinarith
+  exact this.ne'
+
+lemma good_iter {p : ℝ[X]} (hp : Good p) {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ : γ * p.natDegree < 1) (m : ℕ) :
+    Good (diag (fun k => ((1 + γ * k) * (1 - γ * k)) ^ m) p) ∧
+      (diag (fun k => ((1 + γ * k) * (1 - γ * k)) ^ m) p).natDegree = p.natDegree := by
+  induction m with
+  | zero =>
+    have : diag (fun k => ((1 + γ * k) * (1 - γ * k)) ^ 0) p = p :=
+      (diag_ext fun n => by simp).symm
+    rw [this]; exact ⟨hp, rfl⟩
+  | succ m ih =>
+    obtain ⟨g, d⟩ := ih
+    have := good_mult2 g hγ0 (by rw [d]; exact hγ)
+    rw [diag_diag, d] at this
+    convert this using 3 <;> (ext k; ring)
+
+/-- the Gaussian multiplier `e^{-c k²}` keeps `Good` -/
+theorem good_gauss {p : ℝ[X]} (hp : Good p) {c : ℝ} (hc : 0 < c) :
+    Good (diag (fun k => Real.exp (-(c * k ^ 2))) p) := by
+  refine hp.diag_of (fun k _ => Real.exp_pos _) fun z hz => ?_
+  set N := p.natDegree
+  -- the approximants
+  let γ : ℕ → ℝ := fun m => Real.sqrt (c / m)
+  let F : ℕ → ℕ → ℝ := fun m k => ((1 + γ m * k) * (1 - γ m * k)) ^ m
+  have hF : ∀ m k, 1 ≤ m → F m k = (1 + (-(c * k ^ 2)) / m) ^ m := by
+    intro m k hm
+    have hm' : (0:ℝ) < m := by exact_mod_cast hm
+    have hs : γ m ^ 2 = c / m := Real.sq_sqrt (by positivity)
+    simp only [F]; congr 1
+    have : (1 + γ m * k) * (1 - γ m * k) = 1 - γ m ^ 2 * k ^ 2 := by ring
+    rw [this, hs]; field_simp; ring
+  have hlim : ∀ k, Tendsto (fun m => F m k) atTop (𝓝 (Real.exp (-(c * k ^ 2)))) := by
+    intro k
+    have := Real.tendsto_one_add_div_pow_exp (-(c * k ^ 2))
+    refine this.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with m hm using (hF m k hm).symm
+  -- eventually the approximants are Good
+  have hγlim : Tendsto γ atTop (𝓝 0) := by
+    have h1 : Tendsto (fun m : ℕ => c / (m : ℝ)) atTop (𝓝 0) :=
+      tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+    have := (Real.continuous_sqrt.tendsto 0).comp h1
+    simpa [Real.sqrt_zero, Function.comp_def, γ] using this
+  have hev : ∀ᶠ m in atTop, γ m * N < 1 := by
+    have : Tendsto (fun m => γ m * N) atTop (𝓝 (0 * N)) := hγlim.mul_const _
+    rw [zero_mul] at this
+    exact this.eventually (gt_mem_nhds one_pos)
+  -- convergence of the values
+  have hval : Tendsto (fun m => aeval z (diag (F m) p)) atTop
+      (𝓝 (aeval z (diag (fun k => Real.exp (-(c * k ^ 2))) p))) := by
+    simp only [aeval_diag]
+    apply tendsto_finsetSum
+    intro k _
+    apply Tendsto.mul_const
+    apply (Complex.continuous_ofReal.tendsto _).comp
+    exact (hlim k).mul_const _
+  have hns := (Complex.continuous_normSq.tendsto _).comp hval
+  -- lower bounds
+  have hc0 : 0 < p.coeff 0 := hp.1 0 (Nat.zero_le _)
+  set M := Mz z
+  have hlb : Tendsto (fun m => p.coeff 0 ^ 2 * Real.exp (-(M * (F m 1 * p.coeff 1 / p.coeff 0))))
+      atTop (𝓝 (p.coeff 0 ^ 2 * Real.exp (-(M * (Real.exp (-(c * (1:ℕ) ^ 2)) * p.coeff 1 / p.coeff 0))))) := by
+    apply Tendsto.const_mul
+    apply (Real.continuous_exp.tendsto _).comp
+    apply Tendsto.neg; apply Tendsto.const_mul
+    exact ((hlim 1).mul_const _).div_const _
+  have hle : ∀ᶠ m in atTop, p.coeff 0 ^ 2 * Real.exp (-(M * (F m 1 * p.coeff 1 / p.coeff 0)))
+      ≤ Complex.normSq (aeval z (diag (F m) p)) := by
+    filter_upwards [hev] with m hm
+    have hγ0 : 0 ≤ γ m := Real.sqrt_nonneg _
+    obtain ⟨g, _⟩ := good_iter hp hγ0 hm m
+    have := lower_bound g z hz
+    simp only [coeff_diag] at this
+    have e0 : F m 0 = 1 := by simp [F]
+    change _ ≤ Complex.normSq (aeval z (diag (fun k => ((1 + γ m * k) * (1 - γ m * k)) ^ m) p))
+    convert this using 3
+    · simp [e0]
+    · simp only [F]; rw [Nat.cast_zero]; simp; left; rfl
+  have hfin := le_of_tendsto_of_tendsto hlb hns hle
+  intro h0
+  rw [h0, Complex.normSq_zero] at hfin
+  have : 0 < p.coeff 0 ^ 2 * Real.exp (-(M * (Real.exp (-(c * (1:ℕ) ^ 2)) * p.coeff 1 / p.coeff 0))) := by
+    positivity
+  linarith
+
+end BQ
+
+end
+
+/-! ## Module BQ5 -/
+section
+
+open Polynomial Complex Filter Topology
+
+namespace BQ
+
+lemma Good.coeff_nonneg {p : ℝ[X]} (hp : Good p) (k : ℕ) : 0 ≤ p.coeff k := by
+  rcases le_or_gt k p.natDegree with h | h
+  · exact (hp.1 k h).le
+  · rw [coeff_eq_zero_of_natDegree_lt h]
+
+lemma good_one : Good (1 : ℝ[X]) := by
+  refine ⟨fun k hk => ?_, fun z _ => by simp⟩
+  simp at hk; subst hk; simp
+
+lemma Good.mul {p r : ℝ[X]} (hp : Good p) (hr : Good r) : Good (p * r) := by
+  refine ⟨fun k hk => ?_, fun z hz => ?_⟩
+  · rw [natDegree_mul hp.ne_zero hr.ne_zero] at hk
+    rw [coeff_mul]
+    apply Finset.sum_pos'
+    · intro x _; exact mul_nonneg (hp.coeff_nonneg _) (hr.coeff_nonneg _)
+    · refine ⟨(min k p.natDegree, k - min k p.natDegree), ?_, ?_⟩
+      · rw [Finset.HasAntidiagonal.mem_antidiagonal]; simp only; omega
+      · exact mul_pos (hp.1 _ (min_le_right _ _)) (hr.1 _ (by omega))
+  · rw [map_mul]; exact mul_ne_zero (hp.2 z hz) (hr.2 z hz)
+
+lemma Good.pow {p : ℝ[X]} (hp : Good p) (n : ℕ) : Good (p ^ n) := by
+  induction n with
+  | zero => rw [pow_zero]; exact good_one
+  | succ n ih => rw [pow_succ]; exact ih.mul hp
+
+/-- the BGMR multiplier -/
+noncomputable def lam (q : ℕ) (n : ℕ) : ℝ := 1 / (q : ℝ) ^ ((n + 1).choose 2)
+
+lemma lam_pos {q : ℕ} (hq : 2 ≤ q) (n : ℕ) : 0 < lam q n := by
+  unfold lam; have : (0:ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  positivity
+
+lemma lam_split {q : ℕ} (hq : 2 ≤ q) (k : ℕ) :
+    lam q k = Real.exp (-(Real.log q / 2)) ^ k * Real.exp (-(Real.log q / 2 * k ^ 2)) := by
+  have hq0 : (0:ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  unfold lam
+  rw [← Real.rpow_natCast, Real.rpow_def_of_pos hq0, ← Real.exp_nat_mul, ← Real.exp_add, one_div,
+    ← Real.exp_neg]
+  congr 1
+  rw [Nat.cast_choose_two]; push_cast; ring
+
+theorem good_lam {q : ℕ} (hq : 2 ≤ q) {p : ℝ[X]} (hp : Good p) : Good (diag (lam q) p) := by
+  have hq1 : (1:ℝ) < q := by exact_mod_cast (by omega : 1 < q)
+  have hc : 0 < Real.log q / 2 := by have := Real.log_pos hq1; positivity
+  have h1 := good_scale (good_gauss hp hc) (Real.exp_pos (-(Real.log q / 2)))
+  rw [diag_diag] at h1
+  convert h1 using 2
+  ext k; rw [lam_split hq]
+
+lemma good_start {q : ℕ} (hq : 2 ≤ q) : Good (1 + C (1 / (q:ℝ)) * X) := by
+  have hq0 : (0:ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  have hd : (1 + C (1 / (q:ℝ)) * X).natDegree = 1 := by
+    rw [add_comm]; apply natDegree_linear; positivity
+  refine ⟨fun k hk => ?_, fun z hz => ?_⟩
+  · rw [hd] at hk
+    interval_cases k <;> simp [coeff_one, coeff_X] <;> positivity
+  · intro h
+    simp only [map_add, map_one, map_mul, aeval_C, aeval_X, Complex.coe_algebraMap] at h
+    have := congrArg Complex.im h
+    simp at this
+    rcases this with h1 | h1
+    · exact absurd h1 (by positivity)
+    · exact hz h1
+
+end BQ
+
+end
+
+/-! ## Module BQ6 -/
+section
+
+open Polynomial Complex Filter Topology BG
+
+namespace BQ
+
+/-- BGMR's iterates `G₀ = 1 + t/q`, `G_{k+1} = Λ(G_k^q)` -/
+noncomputable def Pk (q : ℕ) : ℕ → ℝ[X]
+  | 0 => 1 + C (1 / (q:ℝ)) * X
+  | k + 1 => diag (lam q) (Pk q k ^ q)
+
+lemma good_Pk {q : ℕ} (hq : 2 ≤ q) (k : ℕ) : Good (Pk q k) := by
+  induction k with
+  | zero => exact good_start hq
+  | succ k ih => exact good_lam hq (ih.pow q)
+
+lemma coeff_mul_conv (p r : ℝ[X]) (n : ℕ) : (p * r).coeff n = conv p.coeff r.coeff n := by
+  rw [mul_comm, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => r.coeff i * p.coeff j),
+    conv]
+  exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+
+lemma coeff_pow_cpow (p : ℝ[X]) (j n : ℕ) : (p ^ j).coeff n = cpow p.coeff j n := by
+  induction j generalizing n with
+  | zero => simp [BG.cpow_zero, coeff_one, eq_comm]
+  | succ j ih =>
+    rw [pow_succ', coeff_mul_conv, cpow_succ]
+    exact conv_congr (fun _ _ => rfl) (fun k _ => ih k)
+
+lemma coeff_Pk_succ (q k n : ℕ) : (Pk q (k+1)).coeff n = lam q n * cpow (Pk q k).coeff q n := by
+  rw [Pk, coeff_diag, coeff_pow_cpow]
+
+lemma coeff_Pk_0 {q : ℕ} (hq : 2 ≤ q) (k : ℕ) : (Pk q k).coeff 0 = 1 := by
+  induction k with
+  | zero => simp [Pk]
+  | succ k ih => rw [coeff_Pk_succ, BG.cpow_zero_index, ih]; simp [lam]
+
+lemma coeff_Pk_1 {q : ℕ} (hq : 2 ≤ q) (k : ℕ) : (Pk q k).coeff 1 = 1 / q := by
+  have hq0 : (q:ℝ) ≠ 0 := by exact_mod_cast (by omega : q ≠ 0)
+  induction k with
+  | zero => simp [Pk, coeff_one]
+  | succ k ih =>
+    rw [coeff_Pk_succ, cpow_one_index, ih, coeff_Pk_0 hq]; simp [lam]; field_simp
+
+/-- the exponential sequence is a fixed point of convolution powers -/
+lemma cpow_exp (l : ℝ) (j n : ℕ) :
+    cpow (fun i => l ^ i / i.factorial) j n = (j * l) ^ n / n.factorial := by
+  induction j generalizing n with
+  | zero => rcases n with _ | n <;> simp [BG.cpow_zero]
+  | succ j ih =>
+    rw [cpow_succ, conv]
+    simp only [ih]
+    rw [Nat.cast_succ, add_mul, one_mul, add_pow, Finset.sum_div]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have hk' : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    rw [Nat.cast_choose ℝ hk']
+    have h1 : (n.factorial : ℝ) ≠ 0 := by positivity
+    have h2 : (k.factorial : ℝ) ≠ 0 := by positivity
+    have h3 : ((n-k).factorial : ℝ) ≠ 0 := by positivity
+    field_simp
+
+/-- a contraction with a vanishing forcing term tends to zero -/
+lemma contr {x δ : ℕ → ℝ} {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (hrec : ∀ k, x (k+1) = ρ * x k + δ k)
+    (hδ : Tendsto δ atTop (𝓝 0)) : Tendsto x atTop (𝓝 0) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have hε' : 0 < ε * (1 - ρ) / 2 := div_pos (mul_pos hε (by linarith)) two_pos
+  obtain ⟨N1, hN1⟩ := Metric.tendsto_atTop.mp hδ _ hε'
+  have hstep : ∀ j, |x (N1 + j)| ≤ ρ ^ j * |x N1| + ε / 2 := by
+    intro j
+    induction j with
+    | zero => simp; linarith
+    | succ j ih =>
+      have hd := hN1 (N1 + j) (by omega)
+      rw [Real.dist_eq, sub_zero] at hd
+      rw [← add_assoc, hrec, pow_succ]
+      calc |ρ * x (N1 + j) + δ (N1 + j)| ≤ |ρ * x (N1+j)| + |δ (N1+j)| := abs_add_le _ _
+        _ ≤ ρ * (ρ ^ j * |x N1| + ε / 2) + ε * (1 - ρ) / 2 := by
+          rw [abs_mul, abs_of_nonneg h0]
+          exact add_le_add (mul_le_mul_of_nonneg_left ih h0) hd.le
+        _ = ρ ^ j * ρ * |x N1| + ε / 2 := by ring
+  have hpow : Tendsto (fun j => ρ ^ j * |x N1|) atTop (𝓝 (0 * |x N1|)) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1).mul_const _
+  rw [zero_mul] at hpow
+  obtain ⟨J, hJ⟩ := (hpow.eventually (gt_mem_nhds (half_pos hε))).exists_forall_of_atTop
+  refine ⟨N1 + J, fun n hn => ?_⟩
+  obtain ⟨j, rfl⟩ : ∃ j, n = N1 + j := ⟨n - N1, by omega⟩
+  rw [Real.dist_eq, sub_zero]
+  have := hJ j (by omega)
+  have := hstep j
+  linarith
+
+lemma cpow_tendsto {b : ℕ → ℕ → ℝ} {c : ℕ → ℝ} {n : ℕ}
+    (h : ∀ i ≤ n, Tendsto (fun k => b k i) atTop (𝓝 (c i))) (j : ℕ) :
+    ∀ m ≤ n, Tendsto (fun k => cpow (b k) j m) atTop (𝓝 (cpow c j m)) := by
+  induction j with
+  | zero => intro m _; simp only [BG.cpow_zero]; exact tendsto_const_nhds
+  | succ j ih =>
+    intro m hm
+    simp only [cpow_succ, conv]
+    apply tendsto_finsetSum
+    intro i hi
+    have hi' := Finset.mem_range.mp hi
+    exact (h (m - i) (by omega)).mul (ih i (by omega))
+
+lemma coeff0_le_eval {p : ℝ[X]} (hp : Good p) {x : ℝ} (hx : 0 ≤ x) : p.coeff 0 ≤ p.eval x := by
+  rw [eval_eq_sum_range, Finset.sum_range_succ']
+  have : 0 ≤ ∑ i ∈ Finset.range p.natDegree, p.coeff (i + 1) * x ^ (i + 1) :=
+    Finset.sum_nonneg fun i _ => mul_nonneg (hp.coeff_nonneg _) (pow_nonneg hx _)
+  simp; linarith
+
+section
+variable {q : ℕ} {r : ℕ → ℝ} (H : Hyp q r)
+include H
+
+theorem coeff_tendsto (n : ℕ) :
+    Tendsto (fun k => (Pk q k).coeff n) atTop (𝓝 (sOf q r n)) := by
+  have hq := H.hq
+  have hq0 : (0:ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  rcases n with _ | _ | n
+  · simp only [coeff_Pk_0 hq, H.s0]; exact tendsto_const_nhds
+  · simp only [coeff_Pk_1 hq, H.s1]; exact tendsto_const_nhds
+  set m := n + 2 with hm
+  set a := fun k => (Pk q k).coeff
+  set s := sOf q r
+  have hsplit : ∀ c : ℕ → ℝ, c 0 = 1 → cpow c q m = q * c m + cpow (Function.update c m 0) q m := by
+    intro c hc; rw [cpow_split c (by omega) q, hc, one_pow, mul_one]
+  set T := fun k => cpow (Function.update (a k) m 0) q m
+  set T0 := cpow (Function.update s m 0) q m
+  have hT : Tendsto T atTop (𝓝 T0) := by
+    apply cpow_tendsto (n := m) _ q m le_rfl
+    intro i hi
+    rcases eq_or_lt_of_le hi with h | h
+    · subst h; simp only [Function.update_self]; exact tendsto_const_nhds
+    · simp only [Function.update_of_ne h.ne]; exact ih i h
+  have hsm : s m = lam q m * (q * s m + T0) := by
+    simp only [s]; rw [← hsplit _ H.s0, H.cpow_eq, lam]; field_simp
+  have hρ1 : lam q m * q < 1 := by
+    unfold lam
+    rw [one_div, inv_mul_lt_iff₀ (by positivity), mul_one]
+    calc (q:ℝ) = (q:ℝ) ^ 1 := (pow_one _).symm
+      _ < (q:ℝ) ^ ((m + 1).choose 2) := by
+        apply pow_lt_pow_right₀ (by exact_mod_cast (by omega : 1 < q))
+        calc 1 < (3:ℕ).choose 2 := by decide
+          _ ≤ (m + 1).choose 2 := Nat.choose_le_choose 2 (by omega)
+  have hx := contr (x := fun k => a k m - s m) (δ := fun k => lam q m * (T k - T0))
+    (ρ := lam q m * q) (by have := lam_pos hq m; positivity) hρ1
+    (fun k => by
+      show a (k+1) m - s m = _
+      simp only [a]; rw [coeff_Pk_succ, hsplit _ (coeff_Pk_0 hq k)]
+      conv_lhs => rw [hsm]
+      ring)
+    (by
+      have := (hT.sub_const T0).const_mul (lam q m)
+      simpa using this)
+  have := hx.add_const (s m)
+  simpa using this
+
+lemma coeff_nonneg_Pk (k n : ℕ) : 0 ≤ (Pk q k).coeff n := (good_Pk H.hq k).coeff_nonneg n
+
+lemma coeff_le_Pk (k n : ℕ) : (Pk q k).coeff n ≤ (1 / (q:ℝ)) ^ n / n.factorial := by
+  have hq := H.hq
+  have hq0 : (0:ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  induction k generalizing n with
+  | zero =>
+    rcases n with _ | _ | n
+    · simp [Pk]
+    · simp [Pk, coeff_one]
+    · have : (Pk q 0).coeff (n+2) = 0 := by
+        simp [Pk, coeff_one, coeff_X]
+      rw [this]; positivity
+  | succ k ih =>
+    rw [coeff_Pk_succ]
+    have h1 := cpow_mono (coeff_nonneg_Pk H k) ih q n
+    rw [cpow_exp] at h1
+    have h2 : ((q:ℝ) * (1 / q)) = 1 := by field_simp
+    rw [h2, one_pow] at h1
+    calc lam q n * cpow (Pk q k).coeff q n ≤ lam q n * (1 / n.factorial) :=
+          mul_le_mul_of_nonneg_left h1 (lam_pos hq n).le
+      _ ≤ (1 / (q:ℝ)) ^ n / n.factorial := by
+          rw [lam, mul_one_div, div_le_div_iff_of_pos_right (by positivity), one_div_pow]
+          apply one_div_le_one_div_of_le (by positivity)
+          apply pow_le_pow_right₀ (by exact_mod_cast (by omega : 1 ≤ q))
+          rw [Nat.choose_two_right]
+          rcases n with _ | n
+          · simp
+          · have : (n+1) * 2 ≤ (n + 1 + 1) * (n + 1) := by nlinarith
+            rw [Nat.le_div_iff_mul_le (by norm_num), show n + 1 + 1 - 1 = n + 1 by omega]; linarith
+
+lemma s_le (n : ℕ) : sOf q r n ≤ (1 / (q:ℝ)) ^ n / n.factorial :=
+  le_of_tendsto' (coeff_tendsto H n) fun k => coeff_le_Pk H k n
+
+lemma aeval_Pk_tsum (k : ℕ) (z : ℂ) :
+    aeval z (Pk q k) = ∑' n, (((Pk q k).coeff n : ℝ) : ℂ) * z ^ n := by
+  rw [aeval_eq_sum_range, tsum_eq_sum (s := Finset.range ((Pk q k).natDegree + 1))]
+  · exact Finset.sum_congr rfl fun n _ => by rw [Complex.real_smul]
+  · intro n hn
+    rw [Finset.mem_range, not_lt] at hn
+    rw [coeff_eq_zero_of_natDegree_lt (by omega)]; simp
+
+lemma summable_bound (z : ℂ) : Summable (fun n => (1 / (q:ℝ)) ^ n / n.factorial * ‖z‖ ^ n) := by
+  have := Real.summable_pow_div_factorial (‖z‖ / q)
+  refine this.congr fun n => ?_
+  rw [div_pow]; ring
+
+lemma G_tendsto (z : ℂ) : Tendsto (fun k => aeval z (Pk q k)) atTop
+    (𝓝 (∑' n, ((sOf q r n : ℝ) : ℂ) * z ^ n)) := by
+  simp only [aeval_Pk_tsum H]
+  apply tendsto_tsum_of_dominated_convergence (summable_bound H z)
+  · intro n
+    exact ((Complex.continuous_ofReal.tendsto _).comp (coeff_tendsto H n)).mul_const _
+  · refine Eventually.of_forall fun k n => ?_
+    rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg (coeff_nonneg_Pk H k n)]
+    exact mul_le_mul_of_nonneg_right (coeff_le_Pk H k n) (by positivity)
+
+lemma G_summable (z : ℂ) : Summable (fun n => ((sOf q r n : ℝ) : ℂ) * z ^ n) := by
+  apply Summable.of_norm_bounded (summable_bound H z)
+  intro n
+  rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg (H.pos n).le]
+  exact mul_le_mul_of_nonneg_right (s_le H n) (by positivity)
+
+/-- BGMR open question 2: every zero of `G(t) = ∑ s_n t^n` is real and negative -/
+theorem open_question_2 (z : ℂ) (h : ∑' n, ((sOf q r n : ℝ) : ℂ) * z ^ n = 0) :
+    z.im = 0 ∧ z.re < 0 := by
+  have hq := H.hq
+  have hlim := G_tendsto H z
+  rw [h] at hlim
+  by_cases hz : z.im = 0
+  · refine ⟨hz, ?_⟩
+    by_contra hre; push Not at hre
+    have hzx : z = ((z.re : ℝ) : ℂ) := by apply Complex.ext <;> simp [hz]
+    have hre' := (Complex.continuous_re.tendsto _).comp hlim
+    have hle : ∀ k, (1:ℝ) ≤ (aeval z (Pk q k)).re := by
+      intro k
+      rw [hzx, aeval_ofReal, Complex.ofReal_re, ← coeff_Pk_0 hq k]
+      exact coeff0_le_eval (good_Pk hq k) hre
+    have := ge_of_tendsto' hre' hle
+    simp at this; linarith
+  · exfalso
+    have hns := (Complex.continuous_normSq.tendsto _).comp hlim
+    have hle : ∀ k, Real.exp (-(Mz z * (1 / (q:ℝ)))) ≤ Complex.normSq (aeval z (Pk q k)) := by
+      intro k
+      have := lower_bound (good_Pk hq k) z hz
+      rwa [coeff_Pk_0 hq, coeff_Pk_1 hq, one_pow, one_mul, div_one] at this
+    have := ge_of_tendsto' hns hle
+    simp only [Function.comp, map_zero] at this
+    have := Real.exp_pos (-(Mz z * (1 / (q:ℝ))))
+    linarith
+
+end
+
+/-- the same for BGMR's sequence itself -/
+theorem open_question_2_BGMR {q : ℕ} (hq : 2 ≤ q) (z : ℂ) :
+    Summable (fun n => ((sOf q (rBGMR q) n : ℝ) : ℂ) * z ^ n) ∧
+    (∑' n, ((sOf q (rBGMR q) n : ℝ) : ℂ) * z ^ n = 0 → z.im = 0 ∧ z.re < 0) :=
+  ⟨G_summable (exists_hyp hq) z, open_question_2 (exists_hyp hq) z⟩
+
+end BQ
+
+end
