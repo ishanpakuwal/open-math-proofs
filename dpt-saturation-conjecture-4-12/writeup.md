@@ -127,7 +127,7 @@ We found no earlier proof. Searched on 28 December 2026:
 - GitHub repository READMEs and code (`"minimum saturated matrices"`, `"saturated matrices"`).
 - Z. He's catalogue, AccelerateHumanity CANDIDATES.md, MathNotSlop README.
 - DataCite.
-- The six papers that OpenAlex lists as citing the source. The text of five was searched: Saturating Sperner families, Fulek–Keszegh, Geneson (permutation-matrix saturation), ordered-graph saturation and continuous Turán numbers. They cite the paper as background and say nothing on this conjecture. The sixth, the survey of saturated graphs by Faudree, Faudree and Schmitt ([doi 10.37236/41](https://doi.org/10.37236/41)), could not be opened.
+- The six papers that OpenAlex lists as citing the source. The text of five was searched: Saturating Sperner families, Fulek–Keszegh, Geneson (permutation-matrix saturation), ordered-graph saturation and continuous Turán numbers. They cite the paper as background and say nothing on this conjecture. The sixth, the survey of saturated graphs by Faudree, Faudree and Schmitt ([DS19](https://doi.org/10.37236/41)), was read only in part. The part read names the paper once, for the definition of saturated matrices, and refers the reader to it.
 
 ## Lean files
 

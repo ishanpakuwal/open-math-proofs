@@ -87,7 +87,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 107 | [Diagram matroids and positroids](#107-diagram-matroids-and-positroids) | Two conjectures proved | Both conjectures | None found |
 | 108 | [Counting permutations sortable by block swaps](#108-counting-permutations-sortable-by-block-swaps) | Conjecture proved, and a formula for the other half of the cases | Full result | None found |
 | 109 | [An operator inequality conjecture of Conde, Moslehian and Seddik](#109-an-operator-inequality-conjecture-of-conde-moslehian-and-seddik) | Conjecture settled: true for k = 0, false for every other k up to 2 | Full result; a consequence for a theorem of the paper is by hand | None found |
-| 128 | [The smallest saturated matrices for a three-row pattern](#128-the-smallest-saturated-matrices-for-a-three-row-pattern) | Conjecture proved | Full conjecture | None found (one citing survey not read) |
+| 128 | [The smallest saturated matrices for a three-row pattern](#128-the-smallest-saturated-matrices-for-a-three-row-pattern) | Conjecture proved | Full conjecture | None found (one citing survey read only in part) |
 
 Physics results, described in their [own section](#physics):
 
@@ -832,7 +832,7 @@ Folder: [dpt-saturation-conjecture-4-12](dpt-saturation-conjecture-4-12) · [Wri
 - **Result.** Yes. The authors had shown that 7 columns are enough, and had the exact values for n = 3 to 7.
 - **How it is proved.** Constant and repeated rows can be removed, so a saturated table with at most 6 columns would reduce to one of finitely many small cases. A search rules them all out.
 - **Lean.** The full conjecture is checked with nothing assumed, from the paper's definitions, and also for n = 7. The search runs inside Lean and is proved correct there.
-- **Earlier claims.** We found no earlier proof. The text of five of the six papers listed as citing this one was searched. The sixth, a survey of saturated graphs, could not be opened.
+- **Earlier claims.** We found no earlier proof. The text of five of the six papers listed as citing this one was searched. The sixth, a survey of saturated graphs, was read only in part.
 
 ## Physics
 
