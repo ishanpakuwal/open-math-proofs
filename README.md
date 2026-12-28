@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and thirty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and thirty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -93,6 +93,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 136 | [Line intersections that reach every rational point](#136-line-intersections-that-reach-every-rational-point) | Conjecture proved | Full conjecture | None found |
 | 137 | [Words in two positive definite 2×2 matrices](#137-words-in-two-positive-definite-22-matrices) | Question answered: no | Full answer | None found |
 | 138 | [Deep holes that see their lattice differently](#138-deep-holes-that-see-their-lattice-differently) | No (a small counterexample) | Full counterexample | None found |
+| 139 | [Two conjectures on entrywise products of matrices](#139-two-conjectures-on-entrywise-products-of-matrices) | Two conjectures disproved (3×3 counterexamples) | Full counterexamples; also the replacement theorems | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -888,6 +889,15 @@ Folder: [lattice-deep-holes-symmetries](lattice-deep-holes-symmetries) · [Write
 - **How it is proved.** By hand. For the body-centred cubic lattice, take the deep holes (½, ¼, 0), (½, −¼, 0) and (0, ½, ¼). The difference of the first and third is at distance √(1/8) from a lattice point. The difference of the first and second is at distance at least ½ from all of them.
 - **Lean.** The body-centred cubic counterexample is checked with nothing assumed, for every choice of representatives. The E₈ computation was done in exact arithmetic and is not part of the Lean proof.
 - **Earlier claims.** None found. Most of the papers citing the question were judged by title only.
+
+### 139. Two conjectures on entrywise products of matrices
+Folder: [hadamard-index-two-conjectures](hadamard-index-two-conjectures) · [Write-up](hadamard-index-two-conjectures/writeup.md)
+
+- **Question.** Corach and Stojanoff, *Index of Hadamard multiplication by positive matrices II*, Linear Algebra Appl. 332–334 (2001), [arXiv:math/9911152](https://arxiv.org/abs/math/9911152). Fix a positive semidefinite matrix A and multiply other positive semidefinite matrices B by it entry by entry. An index of A measures how much this can shrink B: I(A) compares the matrices themselves, and I(N, A) compares their sizes in a norm N. The authors conjecture that if I(A) equals the index for the spectral norm and is not 0, then A has no negative entries. They also conjecture that, for every unitarily invariant norm, the worst case is a rank one projection.
+- **Result.** Both are false for 3×3 matrices. For the first, A with rows (11, −1, 2), (−1, 11, 2), (2, 2, 8) has both indices equal to 4. For the second, take the sum of the two largest singular values as the norm, and A with 1 on the diagonal and −½ elsewhere. Every rank one projection gives ratio 1, but B = A gives ¾. In place of the first conjecture there is an exact criterion for the two indices to be equal. The second conjecture does hold for all Schatten norms.
+- **How it is proved.** By hand. The criterion adds one condition to a vector equation that the authors had already derived from equal indices. The Schatten case is a short extension of their proof for the Frobenius norm, using McCarthy's inequality.
+- **Lean.** Both counterexamples, the criterion and the Schatten case are checked with nothing assumed, McCarthy's inequality included.
+- **Earlier claims.** None found. Two later papers that restate the theory, one of them with Massey and Ruiz ([arXiv:0811.3159](https://arxiv.org/abs/0811.3159)), don't treat the conjectures. One 2003 paper that cites the source was not read.
 
 ## Physics
 
