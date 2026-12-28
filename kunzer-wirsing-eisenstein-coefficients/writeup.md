@@ -9,7 +9,7 @@ M. Künzer and E. Wirsing, *On coefficient valuations of Eisenstein polynomials*
 - **Theorem 1.** The conjecture is **true when q = p is prime**.
 - **Theorem 1′.** The conjecture is **false whenever q = p^ρ with ρ ≥ 2** (p odd, as in the paper), for every m ≥ 1 and every i ≥ 2. The smallest case is q = 9, i = 2, j = 43. There the coefficient a\_{2,43} is 0, but the conjecture predicts valuation 6·9^{m−1}.
 - **Theorem 2** (the corrected statement, proved for every prime power q). a\_{i,j} = 0 exactly when binom(d\_{k+1}, d\_k) ≡ 0 (mod p) for some k. Otherwise v\_{ϖ\_m}(a\_{i,j}) = q^{m−1}·Σ\_k d\_k, as conjectured. There is also an explicit closed formula for every a\_{i,j} (formula (3) below).
-- **Lean: not complete.** All three theorems are proved in Lean for the Y-adic order v\_Y, together with the link to the paper's tower (minimal polynomials over E\_m). The conjecture is about v\_{ϖ\_m}, and the conversion v\_{ϖ\_m} = q^{m−1}·v\_Y stays by hand; see the Lean section.
+- **Lean.** All three theorems are proved in Lean for the paper's own objects: the Carlitz tower, E\_m as the paper's fixed field, the minimal polynomials over E\_m and the valuation v\_{ϖ\_m}. Nothing is left by hand; see the Lean section.
 
 The printed condition "(i) or (ii)" always forces binom(d\_{k+1}, d\_k) ≡ 0 (mod p). So the printed vanishing criterion is sufficient but, once ρ ≥ 2, not necessary. That gap is the only way the conjecture fails.
 
@@ -86,30 +86,29 @@ This proves Theorem 2.
 
 In every failure the conjecture predicts a nonzero coefficient and the coefficient is 0.
 
-The hand proof uses the paper's Lemma 6.8 (with its proof in the paper) and the degree [E\_{m+i} : E\_m] = q^i from the paper's Proposition 6.3 and Section 6.2. The Lean proof below derives both from Eisenstein's criterion instead. Everything after Step 0 is a statement about one explicit polynomial over F\_p[Y].
+The hand proof uses the paper's Lemma 6.8 (with its proof in the paper) and the degree [E\_{m+i} : E\_m] = q^i from the paper's Proposition 6.3 and Section 6.2. The Lean proof derives both from Eisenstein's criterion instead, and proves the ramification statement and E\_m = F\_q(Y)(ϖ\_m) as well. Everything after Step 0 is a statement about one explicit polynomial over F\_p[Y].
 
 ## Lean
 
-The folder `lean/` is a Lake project (Lean 4.36.0, Mathlib v4.36.0, 1,105 lines, no `sorry`). Run `lake exe cache get` and `lake build` in `lean/`; a clean build takes one to two minutes. Every theorem below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound` (`KunzerWirsing/Axioms.lean` prints them). The field F\_q is replaced by any field K of characteristic p, with p odd and q = p^ρ.
+The folder `lean/` is a Lake project (Lean 4.36.0, Mathlib v4.36.0, 1,661 lines, no `sorry`). A clean build in a fresh directory passes in under two minutes. Every theorem below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound` (`KunzerWirsing/Axioms.lean` prints them). F\_q is replaced by any field K of characteristic p (finite with q elements where the fixed field is concerned), p odd, q = p^ρ. Nothing is left by hand.
 
-The polynomial statement over K[Y]:
+**The paper's objects.**
 
-- `KW.h_closed`: h\_i = X·S\_i^{q−1} (Step 1).
-- `KW.corrected_conjecture` (Theorem 2): for 1 ≤ j ≤ q^i, [X^j] h\_i = 0 iff some binom(d\_{s+1}, d\_s) is 0 in K, and otherwise its Y-adic order is Σ d\_s.
-- `KW.Conj611` is the printed Conjecture 6.11, stated for the coefficients of h\_i. `KW.conj611_prime` proves it for q = p (Theorem 1). `KW.not_conj611` refutes it for every ρ ≥ 2 (Theorem 1′).
+- `KW.IsCarlitz θ`: θ\_1 ≠ 0, θ\_1^q + Yθ\_1 = 0 and θ\_{n+1}^q + Yθ\_{n+1} = θ\_n (Section 6.4). `KW.carlitz_isTower`: ϖ\_n = −θ\_n^{q−1} satisfies ϖ\_1 = Y and g(ϖ\_{n+1}) = ϖ\_n (`KW.IsTower`). `KW.exists_tower`: such towers exist.
+- `KW.finrank_θ`: [F\_q(Y)(θ\_m) : F\_q(Y)] = (q−1)q^{m−1}. The reason is that −(h\_{m−1}(−X^{q−1}) − Y) is Eisenstein at Y.
+- `KW.exists_σ_of_ne_zero`: for every c ∈ F\_q^\* there is an automorphism of F\_m = F\_q(Y)(θ\_m) with θ\_m ↦ cθ\_m. This is the paper's group C\_{q−1}. `KW.fixedField_eq`: an element of F\_m is fixed by all of them iff it lies in F\_q(Y)(ϖ\_m). So the paper's E\_m (the fixed field of C\_{q−1}) equals F\_q(Y)(ϖ\_m). The proof is Artin's theorem plus the degree count.
+- `KW.minpoly_rel`: for m ≥ 1, the minimal polynomial of ϖ\_{m+i} over E\_m is h\_i(X) − ϖ\_m (Lemma 6.8 iterated), with Eisenstein at Y and the tower law. `KW.coeff_minpoly_L`: in L, a\_{i,j} = [X^j] h\_i for j ≥ 1.
 
-The link to the paper's tower:
+**Valuations.** `KW.IsYadic v`: v is a valuation of L, trivial on K, with v(Y) < 1 (in Mathlib's multiplicative convention). `KW.IsYadic.val_ϖ`: v(Y) = v(ϖ\_n)^{q^{n−1}} for every n ≥ 1 (total ramification). `KW.IsYadic.val_poly`: v(a) = v(Y)^{v\_Y(a)} for 0 ≠ a ∈ K[Y]. Together, v(a) = v(ϖ\_m)^{q^{m−1}·v\_Y(a)}, which is v\_{ϖ\_m}(a) = q^{m−1}·v\_Y(a) once v is normalised by v\_{ϖ\_m}(ϖ\_m) = 1. `KW.exists_isYadic`: every extension L of K(Y) carries such a valuation (Chevalley's extension theorem applied to K[Y]\_(Y)), so none of the statements is vacuous.
 
-- `KW.μ0_irreducible`, `KW.μ0_irreducible_ratFunc`: h\_i(X) − Y is irreducible over K[Y] (Eisenstein at Y, since h\_i ≡ X^{q^i} mod Y) and so over K(Y) (Gauss).
-- `KW.IsTower`: elements ϖ\_n of an extension L of K(Y) with ϖ\_1 = Y and g(ϖ\_{n+1}) = ϖ\_n. `KW.carlitz_isTower`: the paper's ϖ\_n = −θ\_n^{q−1} form such a tower, for any θ\_n with θ\_1 ≠ 0, θ\_1^q + Yθ\_1 = 0 and θ\_{n+1}^q + Yθ\_{n+1} = θ\_n (Section 6.4). `KW.exists_tower`: such towers exist in an algebraic closure of K(Y).
-- `KW.minpoly_base`, `KW.finrank_base`: the minimal polynomial of ϖ\_{1+i} over K(Y) is h\_i(X) − Y, so [K(Y)(ϖ\_{1+i}) : K(Y)] = q^i.
-- `KW.minpoly_rel`: for m ≥ 1, the minimal polynomial of ϖ\_{m+i} over E\_m = K(Y)(ϖ\_m) is h\_i(X) − ϖ\_m. This is the paper's Lemma 6.8 iterated, proved from the tower law and needing neither Proposition 6.3 nor the Galois theory of the Carlitz module.
-- `KW.coeff_minpoly_carlitz`: for the paper's tower, the coefficient a\_{i,j} (j ≥ 1) of μ\_{ϖ\_{m+i},E\_m} is the polynomial [X^j] h\_i ∈ K[Y].
+**The conjecture as printed.** `KW.Conj611V v ϖ m` states Conjecture 6.11 for the coefficients of μ\_{ϖ\_{m+i},E\_m}, with v\_{ϖ\_m}(a\_{i,j}) = q^{m−1}·Σ d\_k written as v(a\_{i,j}) = v(ϖ\_m)^{q^{m−1}·Σ d\_k}. For every tower, every m ≥ 1 and every such v:
 
-What stays by hand:
+- `KW.conj611V_prime` (Theorem 1): it holds for q = p.
+- `KW.not_conj611V` (Theorem 1′): it fails for every q = p^ρ with ρ ≥ 2.
+- `KW.corrected_conjectureV` (Theorem 2): a\_{i,j} = 0 iff some binom(d\_{s+1}, d\_s) vanishes in K, and otherwise v(a\_{i,j}) = v(ϖ\_m)^{q^{m−1}·Σ d\_s}.
+- `KW.conj611V_iff`: the statement is equivalent to `KW.Conj611`, the same conjecture for the coefficients of h\_i with Y-adic orders.
 
-1. The passage from the Y-adic order to v\_{ϖ\_m}. For 0 ≠ a ∈ F\_q[Y], v\_{ϖ\_m}(a) = q^{m−1}·v\_Y(a), because E\_m is totally ramified of index q^{m−1} over the place Y. The paper states this in Section 6.2. It also follows from `KW.minpoly_base`, because h\_{m−1}(X) − Y is Eisenstein at Y. Lean proves the statements with v\_Y.
-2. The paper defines E\_m as a fixed field inside F\_m = F\_q(Y)(θ\_m) and notes E\_m = F\_q(Y)(ϖ\_m). Lean starts from E\_m = F\_q(Y)(ϖ\_m).
+**The polynomial core.** `KW.h_closed` (h\_i = X·S\_i^{q−1}), `KW.corrected_conjecture`, `KW.conj611_prime`, `KW.not_conj611`, and `KW.μ0_irreducible` (h\_i(X) − Y is Eisenstein at Y).
 
 ## Earlier work and searches
 
