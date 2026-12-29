@@ -28,7 +28,7 @@ Signs: with the standard Jordan–Wigner sign (−1)^(number of fermions to the 
 
 So, up to a diagonal change of basis, Q̄↑ is the following operator Q. A cluster has a charge q = N↑ − N↓ ∈ {−1, 0, 1} with q ≡ size (mod 2). Q adds an up fermion at an empty site with sign (−1)^(fermions before it), merging the clusters on both sides (an empty side counts as a cluster of size 0 and charge 0). The term is kept when the merged charge q₁ + q₂ + 1 lies in {−1, 0, 1}, and dropped otherwise.
 
-**Step 3. Notation.** Cut the ring after each empty site. A state with h holes becomes h *blocks*: cluster plus the hole that follows it, with length a = size + 1 and charge q. T is the fermionic translation (Q T = T Q). A state with a hole at site L − 1 is *based*. We write it as [(a₁,q₁) | (a₂,q₂) | …], with the first block starting at site 0.
+**Step 3. Notation.** Cut the ring after each empty site. A state with h holes becomes h \*blocks\*: cluster plus the hole that follows it, with length a = size + 1 and charge q. T is the fermionic translation (Q T = T Q). A state with a hole at site L − 1 is \*based\*. We write it as [(a₁,q₁) | (a₂,q₂) | …], with the first block starting at site 0.
 
 **Step 4. The cocycle.** Let ψ be the vector on two-hole states with ψ(T^r s) σ = (−1)^r ψ(s) (σ the fermion sign of T^r), ψ[(1,0) | (L−1,0)] = 1, and zero off the orbit of single-cluster states. The orbit has L states. The relation is consistent because T^L acts as +1 on states with an even number of fermions. It forces ψ[(L−1,0) | (1,0)] = −1. The based one-hole state receives exactly two terms, from filling site 0 of [(1,0) | (L−1,0)] and from filling site L−2 of [(L−1,0) | (1,0)], both with sign +1. So (Qψ) = 1 − 1 = 0 there, and by covariance Qψ = 0.
 
@@ -40,11 +40,11 @@ So, up to a diagonal change of basis, Q̄↑ is the following operator Q. A clus
 
 Each orbit has two based representatives, related by T^(a₂) with sign (−1)^(a₂ + s₁s₂). The formula satisfies that relation in all three cases, so Φ is well defined.
 
-Φ ∘ Q = 0 on three-hole states of charge −1. By covariance it is enough to take a based state [(a₁,q₁) | (a₂,q₂) | (a₃,q₃)] with s_i = a_i − 1. Q fills each of the three holes, and all three merges are allowed when q₁ + q₂ + q₃ = −1. Filling the holes after blocks 1 and 2 gives based states with signs (−1)^(s₁) and (−1)^(s₁+s₂). Filling site L−1 gives a wrapped cluster. Rotating it back to a based state contributes a total sign (−1)^(s₃(s₁+s₂)+1) = −1, because s₁ + s₂ + s₃ = L − 3 is odd. So we need
+Φ ∘ Q = 0 on three-hole states of charge −1. By covariance it is enough to take a based state [(a₁,q₁) | (a₂,q₂) | (a₃,q₃)] with s\_i = a\_i − 1. Q fills each of the three holes, and all three merges are allowed when q₁ + q₂ + q₃ = −1. Filling the holes after blocks 1 and 2 gives based states with signs (−1)^(s₁) and (−1)^(s₁+s₂). Filling site L−1 gives a wrapped cluster. Rotating it back to a based state contributes a total sign (−1)^(s₃(s₁+s₂)+1) = −1, because s₁ + s₂ + s₃ = L − 3 is odd. So we need
 
 (−1)^(s₁) Φ[(a₁+a₂, q₁+q₂+1) | (a₃,q₃)] + (−1)^(s₁+s₂) Φ[(a₁,q₁) | (a₂+a₃, q₂+q₃+1)] − Φ[(a₃+a₁, q₃+q₁+1) | (a₂,q₂)] = 0.
 
-The charge triple is a rotation of (−1, 0, 0) or of (−1, −1, 1), and the parities s_i ≡ q_i fix the signs. For example, for (q₁,q₂,q₃) = (−1,0,0) the left side is −(a₁+a₂−a₃) + 2a₁ − (a₃+a₁−a₂) = 0, and for (1,−1,−1) it is −2a₃ + 2(a₂+a₃) − 2a₂ = 0. The other four cases are just as short (written out in proof-notes.md).
+The charge triple is a rotation of (−1, 0, 0) or of (−1, −1, 1), and the parities s\_i ≡ q\_i fix the signs. For example, for (q₁,q₂,q₃) = (−1,0,0) the left side is −(a₁+a₂−a₃) + 2a₁ − (a₃+a₁−a₂) = 0, and for (1,−1,−1) it is −2a₃ + 2(a₂+a₃) − 2a₂ = 0. The other four cases are just as short (written out in proof-notes.md).
 
 **Step 6. Pairing.** Φ and ψ have the same translation behaviour, so Φ(s)ψ(s) is constant on the orbit of single-cluster states, and
 
@@ -55,7 +55,7 @@ If ψ were Q of something, Φ(ψ) would be 0. So ψ is a nonzero cohomology clas
 
 ## Proof of Theorem 2 (four holes)
 
-Steps 1 to 3 are as above. We use the hole-list convention of the Lean file: a state is its list of holes p₀ < p₁ < … (positions 0 to L−1) with the charge q_k of the cluster that follows hole k cyclically, and filling hole r has sign (−1)^(p_r + r).
+Steps 1 to 3 are as above. We use the hole-list convention of the Lean file: a state is its list of holes p₀ < p₁ < … (positions 0 to L−1) with the charge q\_k of the cluster that follows hole k cyclically, and filling hole r has sign (−1)^(p\_r + r).
 
 **The cocycle.** Let ψ₄ be the sum, over the L translates, of two kinds of states:
 
@@ -64,7 +64,7 @@ Steps 1 to 3 are as above. We use the hole-list convention of the Lean file: a s
 
 Each state gets coefficient (−1)^r, where r is the index (in the sorted hole list) of the hole followed by the long cluster. The same rule gives the two-hole cocycle ψ of Step 4.
 
-ψ₄ is closed. Write A_i, B_i for the states whose first hole is at site i. Filling the four holes of A_i gives four three-hole states, and filling the holes of B_i gives two (the other two fillings would make a cluster of charge 2). They cancel in pairs: the state reached by filling the first hole of A_i is the one reached by filling the last hole of A_{i+1}; filling the third hole of A_i and the last hole of B_i give the same state; filling the second hole of A_i and the first hole of B_{i−1} give the same state. With the signs above each pair cancels. For the states that do not wrap around site 0 this is a telescoping sum, and the seven wrapped states cancel the boundary terms.
+ψ₄ is closed. Write A\_i, B\_i for the states whose first hole is at site i. Filling the four holes of A\_i gives four three-hole states, and filling the holes of B\_i gives two (the other two fillings would make a cluster of charge 2). They cancel in pairs: the state reached by filling the first hole of A\_i is the one reached by filling the last hole of A\_{i+1}; filling the third hole of A\_i and the last hole of B\_i give the same state; filling the second hole of A\_i and the first hole of B\_{i−1} give the same state. With the signs above each pair cancels. For the states that do not wrap around site 0 this is a telescoping sum, and the seven wrapped states cancel the boundary terms.
 
 **The dual functional.** Define Φ₄ on four-hole states by its charges alone:
 
