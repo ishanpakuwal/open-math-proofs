@@ -1,0 +1,4 @@
+k 6 balanced ok, fractional exact True denominator 2 schedule exists False search nodes 57
+k 7 balanced ok, fractional exact True denominator 14 schedule exists False search nodes 2701
+k 8 balanced ok, fractional exact True denominator 36 schedule exists False search nodes 1041
+k 9 balanced ok, fractional exact True denominator 12 schedule exists False search nodes 22452
