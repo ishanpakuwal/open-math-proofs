@@ -23,7 +23,7 @@ strictly raise ℘.
 Let X be the 7-vertex graph with edges 04, 05, 14, 15, 24, 25, 34, 35, 45, 56, with its shortest-path
 metric. This is the complete tripartite graph K\_{1,1,4} on {0, …, 5}, with a pendant vertex 6 attached to 5.
 
-    D = A\_1 = [[0,2,2,2,1,1,2],
+    D = A_1 = [[0,2,2,2,1,1,2],
                [2,0,2,2,1,1,2],
                [2,2,0,2,1,1,2],
                [2,2,2,0,1,1,2],
