@@ -114,7 +114,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 159 | [Integrality of the negative type gap for weighted Hamming cubes](#159-integrality-of-the-negative-type-gap-for-weighted-hamming-cubes) | Observation proved | Full answer | None found; the gap formula is a special case of Wolf's |
 | 160 | [Correction to a roundness example for four points on the circle](#160-correction-to-a-roundness-example-for-four-points-on-the-circle) | Example and remark corrected | Full answer | None found |
 | 166 | [Both gaps around Sparr's classes of matrix monotone functions are nonempty](#166-both-gaps-around-sparrs-classes-of-matrix-monotone-functions-are-nonempty) | Open problem settled: M\_n ⊄ P\_(n+1) for n ≥ 1 and P\_n ⊄ M\_n for n ≥ 2, on (0, ∞) and on bounded intervals | Full result | None found; closest is Osaka–Tomiyama 2008, Prop. 2.3 |
-| 167 | [All inclusions between the interpolation classes and the matrix monotone classes are proper](#167-all-inclusions-between-the-interpolation-classes-and-the-matrix-monotone-classes-are-proper) | Conjecture 3.4 proved: every inclusion in P⁰\_(n+1) ⊆ C\_(2n+1) ⊆ C\_(2n) ⊆ P⁰\_n is proper | **Not complete:** C\_m defined by the paper's Corollary 2.4; its equivalence with the paper's definition (1.1) is cited, not proved | One of the three inclusions was stated first by Osaka–Tomiyama 2008 |
+| 167 | [All inclusions between the interpolation classes and the matrix monotone classes are proper](#167-all-inclusions-between-the-interpolation-classes-and-the-matrix-monotone-classes-are-proper) | Conjecture 3.4 proved: every inclusion in P⁰\_(n+1) ⊆ C\_(2n+1) ⊆ C\_(2n) ⊆ P⁰\_n is proper | Full result | One of the three inclusions was stated first by Osaka–Tomiyama 2008 |
 | 168 | [Subdivided graphs with a theta never have negative type](#168-subdivided-graphs-with-a-theta-never-have-negative-type) | Conjecture 9 proved: the 3-subdivision of a graph with a K\_(2,3) minor never has negative type | Full result for Conjecture 9; the extension to odd k ≥ 5 by hand | None found |
 
 Physics results, described in their [own section](#physics):
@@ -1115,7 +1115,7 @@ Folder: [aks-interpolation-classes-proper-inclusions](aks-interpolation-classes-
 - **Question.** Y. Ameur, S. Kaijser and S. Silvestrov (J. Operator Theory 57 (2007), Theorem 3.1) proved P⁰\_(n+1) ⊆ C\_(2n+1) ⊆ C\_(2n) ⊆ P⁰\_n, where C\_m are the interpolation classes and P⁰\_n the positive matrix monotone functions of order n, and stated as Conjecture 3.4 that all these inclusions are proper for all n.
 - **Result.** The conjecture is true: C\_(2n) ⊊ P⁰\_n, C\_(2n+1) ⊊ C\_(2n) and P⁰\_(n+1) ⊊ C\_(2n+1) for every n ≥ 1, each with an explicit witness built from λ, 1 and λ/(t + λ).
 - **How it is proved.** Through the paper's dual form (Lemma 3.6), membership in C\_m becomes a test against polynomials nonnegative on [0, ∞) at m points, and P⁰\_n a test against u·q(u)². Each gap uses one difference between these tests.
-- **Lean.** Not complete. `AKS.conjecture_3_4` proves all three gaps with C\_m defined by the paper's Corollary 2.4 (interpolation by a positive Pick function on every m points). The paper's own definition of C\_m is the interpolation inequality (1.1); the equivalence is the paper's Corollary 2.4 and is cited, not proved in Lean.
+- **Lean.** Complete. `AKS.conjecture_3_4'` (in `lean-interpolation-inequality/`) proves all three gaps with C\_m defined by the paper's own interpolation inequality (1.1), with operator norms on ℓ²\_m; nothing is cited. An earlier file, `lean/`, proves them with C\_m in the form of the paper's Corollary 2.4.
 - **Earlier claims.** C\_(2n) ⊊ P⁰\_n was stated first by Osaka and Tomiyama (arXiv 0805.1996, Prop. 2.3), credited; we could not complete their argument. None found for the other two inclusions or the conjecture as a whole.
 
 ### 168. Subdivided graphs with a theta never have negative type
@@ -1728,7 +1728,7 @@ For the single files, in a Mathlib checkout at the matching tag, run `lake exe c
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Ten results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72, 98, 161, 162 and 167. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Nine results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72, 98, 161 and 162. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
