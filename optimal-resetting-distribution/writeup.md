@@ -18,10 +18,12 @@ The core of this problem was **claimed earlier by Zixuan He**, "Optimal physical
 
 The argument for the optimality condition is also essentially the same. So those parts are not new here. What we did not find there or elsewhere:
 
-- the exact optimum for **every** smooth, symmetric, log-concave target, not only the Gaussian;
+- the exact optimum for **every** smooth, symmetric, log-concave target, not only the Gaussian (but see the next paragraph);
 - the general statement that an interval is left empty whenever Eq. (56) goes negative;
 - the global optimality of the centre for narrow exponential targets;
 - a Lean proof of any of it.
+
+The exact optimum for smooth strictly log-concave targets, including asymmetric ones, was also posted earlier in [blakestone-x/math](https://github.com/blakestone-x/math/tree/main/Probability/Evans-Majumdar-Stochastic-Resetting-Logconcave-Optimal-Location-20261225) (25 December 2026, two days before this result was published), without Lean. It also credits He. Our symmetric case is contained in it, so that part is not new here either.
 
 ## Results
 
