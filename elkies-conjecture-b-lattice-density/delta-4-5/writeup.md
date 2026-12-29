@@ -27,7 +27,7 @@ Hence 11|S ∩ B| = 8|B| − (Σa + Σb) + O(L³).
 *Conclusion.* Whether a point is tight depends only on S, not on any window. So the SAT result says: every block of 4⁴ points (a translate of {0,1,2,3}⁴) contains a point that is not tight, because otherwise the 6⁴ window around that block would satisfy the constraints. Tile B by disjoint 4⁴ blocks. Each block contains a point with slack at least 1, so Σa + Σb ≥ |B|/4⁴ − O(L³). Therefore |S ∩ B|/|B| ≤ (8 − 1/256)/11 + O(1/L), and
   Δ₄(5) ≤ 8/11 − 1/2816.
 
-Equivalently, ℤ⁴ has no perfect 2-colouring with parameter matrix [[0, 8], [3, 5]]: an independent set T in which every other point has exactly 3 neighbours in T. Equality in Elkies' bound would need exactly such a colouring. Such colourings do exist in ℤ⁵: Khoroshilova's sufficient condition n ≥ (a + b − gcd(a, b))/2 for perfect 2-colourings of the n-dimensional grid (as cited in the zbMATH review of Dorbec, Gravier, Honkala and Mollard) gives n ≥ 5 for (a, b) = (8, 3). So dimension 4 is the first where this colouring fails to exist.
+Equivalently, ℤ⁴ has no perfect 2-colouring with parameter matrix [[0, 8], [3, 5]]: an independent set T in which every other point has exactly 3 neighbours in T. Equality in Elkies' bound would need exactly such a colouring.
 
 ## Lower bound
 
