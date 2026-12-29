@@ -1,0 +1,12 @@
+name = "elkiesdelta45"
+defaultTargets = ["ElkiesDelta45"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ElkiesDelta45"
+roots = ["ElkiesDelta45"]
+globs = ["ElkiesDelta45"]
