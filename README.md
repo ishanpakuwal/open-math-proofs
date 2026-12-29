@@ -201,7 +201,7 @@ Computer science results, described in their [own section](#computer-science):
 | 176 | [The log factor in an episode-count lemma is not needed](#176-the-log-factor-in-an-episode-count-lemma-is-not-needed) | Conjecture proved for fixed λ and ω, with the optimal power; false with one constant for all λ | **Not complete:** the lemma and conjecture in full; the consequence for the algorithm by hand | None found |
 | 177 | [A strongly regular semilattice without the ideal-extension property](#177-a-strongly-regular-semilattice-without-the-ideal-extension-property) | Conjecture disproved: the Fano plane with a bottom element (and every PG(2, q)) | Full counterexample for the Fano plane; PG(2, q) by hand | None found |
 | 178 | [Three open cases of toric surface codes over F8 are monomially equivalent](#178-three-open-cases-of-toric-surface-codes-over-f8-are-monomially-equivalent) | Conjecture 1.1 of Luo–Yau–Zhang–Zuo proved; two open dimension-7 cases settled | Full result | None found; the method (exponents modulo q − 1) is elementary |
-| 180 | [Optimal Kamada–Kawai layouts: the 2D conjecture fails, and the diameter is below 18D](#180-optimal-kamadakawai-layouts-the-2d-conjecture-fails-and-the-diameter-is-below-18d) | 2D conjecture of Demaine–Hesterberg–Koehler–Lynch–Urschel refuted on the line; their O(D log log D) bound improved to below 18D in every dimension | Full result | None found |
+| 180 | [Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D](#180-optimal-kamadakawai-layouts-the-2d-conjecture-fails-in-every-dimension-and-the-diameter-is-below-18d) | 2D conjecture of Demaine–Hesterberg–Koehler–Lynch–Urschel false in every dimension; their O(D log log D) bound improved to below 18D in every dimension | Full result | None found |
 
 ## The results
 
@@ -1821,13 +1821,13 @@ Folder: [toric-codes-f8-monomial-equivalence](toric-codes-f8-monomial-equivalenc
 - **Lean.** Complete: the general theorem for any finite field and the three pairs for every field with 8 elements.
 - **Earlier claims.** None found. The idea that exponents matter only modulo q − 1 is elementary and is used, for example, in Ruano's work on generalized toric codes.
 
-### 180. Optimal Kamada–Kawai layouts: the 2D conjecture fails, and the diameter is below 18D
+### 180. Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D
 Folder: [kamada-kawai-optimal-layout-diameter](kamada-kawai-optimal-layout-diameter) · [Write-up](kamada-kawai-optimal-layout-diameter/writeup.md)
 
 - **Question.** Demaine, Hesterberg, Koehler, Lynch and Urschel (ICML 2021, [arXiv:2109.11505](https://arxiv.org/abs/2109.11505)) proved that every layout minimizing the Kamada–Kawai objective of a graph of diameter D has diameter O(D log log D) (Lemma 5), and conjectured that it is always at most 2D. Urschel's 2021 MIT thesis repeats both.
-- **Result.** The conjecture is false for layouts on the line: some graph has every optimal layout wider than 2D (about 2.06D in the limit). In the other direction, every optimal layout in every dimension has diameter below 18D, for any dissimilarities bounded by D, so the right order is D. Whether 2D holds in dimension 2 or more, and the best constant, are open.
-- **How it is proved.** The counterexample is a king's graph with two huge cliques of twins at distance 0.995D. They act as a rigid stick, and two light vertices are pulled to opposite sides of it, beyond 2D apart. The upper bound projects onto a direction and lowers the high points by geometrically shrinking steps, using optimality to compare gains and losses.
-- **Lean.** Complete: both theorems, with the paper's objective and graph distance, plus the existence of optimal layouts.
+- **Result.** The conjecture is false in every dimension: for each r ≥ 1 some graph has every optimal layout in ℝ^r wider than 2D (on the line, about 2.06D in the limit, 3% over 2D). In the other direction, every optimal layout in every dimension has diameter below 18D, for any dissimilarities bounded by D, so the right order is D. The best constant in each dimension, above 2 and at most 18, is open.
+- **How it is proved.** The counterexample is a king's graph with two huge cliques of twins at distance 0.995D. They act as a rigid stick, and two light vertices are pulled to opposite sides of it, beyond 2D apart. In dimension r ≥ 2 a small frame of heavy cliques near two antipodal points plays the same role, and a first-order expansion shows the light vertices settle slightly more than 2D apart. The upper bound projects onto a direction and lowers the high points by geometrically shrinking steps, using optimality to compare gains and losses.
+- **Lean.** Complete: both theorems in every dimension, with the paper's objective and graph distance, plus the existence of optimal layouts.
 - **Earlier claims.** None found.
 
 ## Rerunning the checks

@@ -1,8 +1,8 @@
-# Optimal Kamada–Kawai layouts: the 2D conjecture fails, and the diameter is below 18D
+# Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D
 
 **AI-assisted proof (Claude)**
 
-**Lean status:** complete. `lean/TwoDiamFalse.lean` proves both theorems (`TwoD.two_diam_false`, `TwoD.conjecture_false`, and the 18D bound `LayoutDiameter.graph_layout_diameter`), with no `sorry` and standard axioms only. `lean/LayoutDiameter.lean` is the 18D bound on its own, for general dissimilarities.
+**Lean status:** complete. `lean/TwoDiamFalseAll.lean` proves both theorems in every dimension (`TwoD.two_diam_false_all`, `TwoD.conjecture_false_all`, and the 18D bound `LayoutDiameter.graph_layout_diameter`), with no `sorry` and standard axioms only. `lean/LayoutDiameter.lean` is the 18D bound on its own, for general dissimilarities.
 
 ## The problem
 
@@ -14,15 +14,15 @@ where d is the graph distance. Their Lemma 5 says that if G has diameter D, ever
 
 ## Results
 
-**Theorem 1 (the conjecture is false on the line).** There is a connected graph G such that every minimizer of E with r = 1 has two vertices more than 2·diam(G) apart. In the limit of the construction the width is about 2.06·diam(G).
+**Theorem 1 (the conjecture is false in every dimension).** For every r ≥ 1 there is a connected graph G such that every minimizer of E in ℝ^r has two vertices more than 2·diam(G) apart. For r = 1 the graph below has width about 2.06·diam(G) in the limit, about 3% over 2D. For r ≥ 2 a different graph is used; its proof is in [higher-dimensions.md](higher-dimensions.md).
 
 **Theorem 2 (the right order is D).** Let d(i,j) = d(j,i) be any positive numbers with d(i,j) ≤ D for i ≠ j. Then every minimizer x of E, in any dimension r, satisfies ‖x\_i − x\_j‖ < 18D for all i, j.
 
-So the log log factor in Lemma 5 can be removed, and the conjectured constant 2 is wrong at least for r = 1. Theorem 2 beats the explicit bound of Lemma 5 for D ≥ 26. It does not use the triangle inequality, so it holds for all dissimilarity data.
+So the log log factor in Lemma 5 can be removed, and the conjectured constant 2 is wrong in every dimension. Theorem 2 beats the explicit bound of Lemma 5 for D ≥ 26. It does not use the triangle inequality, so it holds for all dissimilarity data.
 
-**Still open:** whether 2D holds for r ≥ 2, and the best constant. For r = 1 the best constant is more than 2 and at most 18; for the complete graph and r = 1 the optimal layout has diameter 2(1 − 1/n)D.
+**Still open:** the best constant in each dimension. It is more than 2 and at most 18. On the line, the graph proved below exceeds 2D by about 3% (2.06D); the widest example found numerically exceeds it by about 5% (2.105D, a weighted five-cluster metric, computed but not part of the proof). In the plane the numerical example exceeds 2D by about 0.016% (2.00032D); the proof for r ≥ 2 gives only "more than 2D". For the complete graph and r = 1 the optimal layout has diameter 2(1 − 1/n)D.
 
-## Proof of Theorem 1
+## Proof of Theorem 1 on the line
 
 ### The graph
 
@@ -84,15 +84,16 @@ The gain over the paper's argument comes from the shrinking steps. The paper low
 ## What is checked
 
 **Lean** (Lean 4.36.0 with Mathlib v4.36.0, no `sorry`, axioms only `propext`, `Classical.choice` and `Quot.sound`):
-- `lean/TwoDiamFalse.lean` (1,641 lines):
-  - `TwoD.two_diam_false`: there is a connected graph that has an optimal layout on the line, and every optimal layout on the line has two vertices more than 2·diam(G) apart.
-  - `TwoD.conjecture_false`: the conjecture, stated for all ℝ^r, is false.
+- `lean/TwoDiamFalseAll.lean` (4,385 lines, about 2 minutes):
+  - `TwoD.two_diam_false_all`: for every r ≥ 1 there is a connected graph that has an optimal layout in ℝ^r, and every optimal layout in ℝ^r has two vertices more than 2·diam(G) apart.
+  - `TwoD.conjecture_false_all`: for each fixed r ≥ 1, the conjecture is false.
   - `TwoD.exists_optimal`: every finite connected graph has an optimal layout in ℝ^r, so the statements are not vacuous.
-  - `LayoutDiameter.graph_layout_diameter`: Theorem 2 for graphs, with the paper's objective (a sum over i < j) and graph distance. It is used in step 3 of the proof of Theorem 1.
+  - `LayoutDiameter.graph_layout_diameter`: Theorem 2 for graphs, with the paper's objective (a sum over i < j) and graph distance. It is used in the proofs of Theorem 1.
+  - For r ≥ 2 the Lean proof follows [higher-dimensions.md](higher-dimensions.md) with slightly different constants, chosen to be rational.
 - `lean/LayoutDiameter.lean`: `diameter_lt` is Theorem 2 for general dissimilarities in any real inner product space.
 
-**Scripts** (numerical illustrations, not part of the proof): `scripts/particles_44.py` finds a 44-point example with general distances and width 2.03975D; `scripts/weighted_exact.py` enumerates every order of a weighted five-cluster example (width 2.105D); `scripts/stick_thresholds.py` explores the parameter choices behind step 4.
+**Scripts** (numerical illustrations, not part of the proof): `scripts/particles_44.py` finds a 44-point example with general distances and width 2.03975D; `scripts/weighted_exact.py` enumerates every order of a weighted five-cluster example (width 2.105D); `scripts/stick_thresholds.py` explores the parameter choices behind step 4; `scripts/check_conditions.py` evaluates conditions (a), (b), (c) of the higher-dimensional proof for r = 2, 3, 4, 7; `scripts/plane_example.py` gives a concrete metric space in the plane whose two light points settle 2.00032 apart.
 
 ## Earlier work
 
-No earlier counterexample to the 2D conjecture and no earlier improvement of Lemma 5 was found. The search covered GitHub issues, code and READMEs; indexes of AI-written preprints and results; DataCite (Zenodo); arXiv searches for "Kamada-Kawai", optimal layouts, stress and multidimensional scaling; the authors' later arXiv papers; and the 25 papers that OpenAlex lists as citing the ICML paper, of which the nine on arXiv were text-searched (2509.09652, 2609.06329, 2612.07493, 2410.19066, 2402.06706, 2311.17840, 2312.02435, 2306.06727, 2502.16152). None of them returns to the 2D conjecture or to Lemma 5.
+No earlier counterexample to the 2D conjecture, in any dimension, and no earlier improvement of Lemma 5 was found. The search covered GitHub issues, code and READMEs; indexes of AI-written preprints and results; DataCite (Zenodo); arXiv searches for "Kamada-Kawai", optimal layouts, stress and multidimensional scaling; the authors' later arXiv papers; and the 25 papers that OpenAlex lists as citing the ICML paper, of which the nine on arXiv were text-searched (2509.09652, 2609.06329, 2612.07493, 2410.19066, 2402.06706, 2311.17840, 2312.02435, 2306.06727, 2502.16152). None of them returns to the 2D conjecture or to Lemma 5. A further arXiv search for the plane and higher dimensions, with eleven recent papers on Kamada–Kawai and stress layouts text-searched, found nothing either.
