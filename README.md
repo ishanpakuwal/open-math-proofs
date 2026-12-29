@@ -1,10 +1,10 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and seventy-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and seventy-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
-The prior-art searches were done from 25 to 28 December 2026. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
+The prior-art searches were done from 25 to 29 December 2026. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
 
 ## Overview
 
@@ -118,6 +118,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 168 | [Subdivided graphs with a theta never have negative type](#168-subdivided-graphs-with-a-theta-never-have-negative-type) | Conjecture 9 proved: the 3-subdivision of a graph with a K\_(2,3) minor never has negative type | Full result for Conjecture 9; the extension to odd k ≥ 5 by hand | None found |
 | 171 | [A zero entry in the critical vector at the supremal p-negative type](#171-a-zero-entry-in-the-critical-vector-at-the-supremal-p-negative-type) | Conjecture 6.3.2 disproved: a 7-point graph metric whose critical vector has a zero entry | Full counterexample | None found |
 | 172 | [Malamud's necessary conditions for compressions of normal matrices are not sufficient](#172-malamuds-necessary-conditions-for-compressions-of-normal-matrices-are-not-sufficient) | Final remark 2 answered (no): a 4×4 counterexample with a 2-dimensional compression | Full counterexample | None found |
+| 179 | [Genus g partition posets are not rank-symmetric](#179-genus-g-partition-posets-are-not-rank-symmetric) | Yip's Conjecture 4.16 proved: for g ≥ 2 and n > 2g + 2 the bottom rank is strictly larger than the top rank | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1154,6 +1155,15 @@ Folder: [malamud-normal-compression-conditions](malamud-normal-compression-condi
 - **How it is proved.** Explicit rotations give the majorizations. A normal matrix with real spectrum is Hermitian, and Cauchy interlacing forces the largest eigenvalue of the compression to be at least 1. For real spectra the conditions (3.9) do not force interlacing.
 - **Lean.** Complete, with the paper's definitions.
 - **Earlier claims.** None found. The counterexample is elementary.
+
+### 179. Genus g partition posets are not rank-symmetric
+Folder: [genus-g-partitions-not-rank-symmetric](genus-g-partitions-not-rank-symmetric) · [Write-up](genus-g-partitions-not-rank-symmetric/writeup.md)
+
+- **Question.** M. Yip, *Genus one partitions* (MMath thesis, University of Waterloo, 2006), proved that the posets of genus 0 and genus 1 partitions of [n], ordered by refinement, are rank-symmetric, and conjectured that the poset of genus g partitions is not rank-symmetric for g ≥ 2 and n > 2g + 2 (Conjecture 4.16).
+- **Result.** The conjecture is true. There are exactly C(n, 2g + 2) genus g partitions with two blocks (the top rank), but more than that with n − 2g blocks (the bottom rank).
+- **How it is proved.** A two-block partition has genus t − 1 when its cyclic word has 2t runs, which counts the top rank. Alternating two-block partitions of any (2g + 2)-set, padded with singletons, give as many partitions at the bottom rank, and the three-block pattern (ab)^g c a c gives one more.
+- **Lean.** Complete: the genus is defined by the Euler–Poincaré formula 2g + bk(π) + cyc(α\_π⁻¹ζ) = n + 1, and rank symmetry by equal counts at ranks j and n − 2g − 2 − j.
+- **Earlier claims.** None found. Cori and Hetyei, Zuber, Hock and Coquereaux count genus g partitions but do not address rank symmetry.
 
 ## Physics
 
