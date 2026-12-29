@@ -1,69 +1,69 @@
-# All inclusions between the interpolation classes C_m and the matrix monotone classes P⁰_n are proper
+# All inclusions between the interpolation classes C\_m and the matrix monotone classes P⁰\_n are proper
 
 **AI-assisted proof (Claude)**
 
 **In short.** Ameur, Kaijser and Silvestrov (Interpolation classes and matrix monotone functions, J. Operator Theory 57 (2007) 409–427, Theorem 3.1) proved
 
-  P⁰_{n+1} ⊆ C_{2n+1} ⊆ C_{2n} ⊆ P⁰_n  for all n ≥ 1,
+  P⁰\_{n+1} ⊆ C\_{2n+1} ⊆ C\_{2n} ⊆ P⁰\_n  for all n ≥ 1,
 
-and stated as Conjecture 3.4: "All inclusions in (3.1) are proper for all n." They proved C_4 ⊊ P⁰_2 ⊊ C_3 ⊊ C_2 ⊊ P⁰_1. Osaka and Tomiyama (arXiv 0805.1996, Proposition 2.3) stated C_{2n} ⊊ P⁰_n for all n first; we could not complete their argument (see the last section). We prove the conjecture: for every n ≥ 1,
+and stated as Conjecture 3.4: "All inclusions in (3.1) are proper for all n." They proved C\_4 ⊊ P⁰\_2 ⊊ C\_3 ⊊ C\_2 ⊊ P⁰\_1. Osaka and Tomiyama (arXiv 0805.1996, Proposition 2.3) stated C\_{2n} ⊊ P⁰\_n for all n first; we could not complete their argument (see the last section). We prove the conjecture: for every n ≥ 1,
 
-- **(a)** C_{2n} ⊊ P⁰_n,
-- **(b)** C_{2n+1} ⊊ C_{2n},
-- **(c)** P⁰_{n+1} ⊊ C_{2n+1}.
+- **(a)** C\_{2n} ⊊ P⁰\_n,
+- **(b)** C\_{2n+1} ⊊ C\_{2n},
+- **(c)** P⁰\_{n+1} ⊊ C\_{2n+1}.
 
-Each witness is an explicit finite combination of the functions λ, 1 and λ/(t + λ), with one small negative term. The proof covers C_m as the paper defines it, by the interpolation inequality (1.1), and all of it is checked in Lean.
+Each witness is an explicit finite combination of the functions λ, 1 and λ/(t + λ), with one small negative term. The proof covers C\_m as the paper defines it, by the interpolation inequality (1.1), and all of it is checked in Lean.
 
 ## Definitions (from the 2007 paper)
 
 All functions are defined on R+ = (0, ∞). Page numbers refer to J. Operator Theory 57 (2007) 409–427.
 
-- **The chain (Theorem 3.1, p. 413).** "For all n ∈ N holds: P⁰_{n+1} ⊆ C_{2n+1} ⊆ C_{2n} ⊆ P⁰_n" (display (3.1)).
+- **The chain (Theorem 3.1, p. 413).** "For all n ∈ N holds: P⁰\_{n+1} ⊆ C\_{2n+1} ⊆ C\_{2n} ⊆ P⁰\_n" (display (3.1)).
 - **The conjecture (Conjecture 3.4, p. 413).** "All inclusions in (3.1) are proper for all n."
-- **P⁰_n (p. 410).** P⁰_n is the set of functions h : R+ → R+ such that 0 < A ≤ B for n × n matrices implies h(A) ≤ h(B). The sentence there begins "This is the set of functions h : R+ → R+ having the property that for any positive definite …".
-- **P⁰ (p. 409, (1.2)).** P⁰ is the class of positive Pick functions h(λ) = ∫_[0,∞] (1 + t)λ/(1 + tλ) dμ(t), with μ a positive Radon measure on [0, ∞].
-- **C_n (p. 410).** C_n is the class of interpolation functions of order n: h must satisfy (1.1), "‖h(A)^{1/2} T h(A)^{−1/2}‖ ≤ max(‖T‖, ‖A^{1/2} T A^{−1/2}‖) for every bounded operator T", for every positive operator A on ℓ²_n (Section 2 restates it with A > 0 and T, A ∈ M_n).
-- **The interpolation form (Corollary 2.4, p. 412).** "A function f : R+ → R+ belongs to C_n if and only if for every n-set S … there exists a P⁰-function h interpolating f at S." The proofs below work with this form. Section "The definition by (1.1)" proves the two facts that transfer them to the definition by (1.1), so nothing is cited.
+- **P⁰\_n (p. 410).** P⁰\_n is the set of functions h : R+ → R+ such that 0 < A ≤ B for n × n matrices implies h(A) ≤ h(B). The sentence there begins "This is the set of functions h : R+ → R+ having the property that for any positive definite …".
+- **P⁰ (p. 409, (1.2)).** P⁰ is the class of positive Pick functions h(λ) = ∫\_[0,∞] (1 + t)λ/(1 + tλ) dμ(t), with μ a positive Radon measure on [0, ∞].
+- **C\_n (p. 410).** C\_n is the class of interpolation functions of order n: h must satisfy (1.1), "‖h(A)^{1/2} T h(A)^{−1/2}‖ ≤ max(‖T‖, ‖A^{1/2} T A^{−1/2}‖) for every bounded operator T", for every positive operator A on ℓ²\_n (Section 2 restates it with A > 0 and T, A ∈ M\_n).
+- **The interpolation form (Corollary 2.4, p. 412).** "A function f : R+ → R+ belongs to C\_n if and only if for every n-set S … there exists a P⁰-function h interpolating f at S." The proofs below work with this form. Section "The definition by (1.1)" proves the two facts that transfer them to the definition by (1.1), so nothing is cited.
 
 (Quotations are short excerpts read from the journal PDF; some words of the longer sentences are elided.)
 
-Their Lemma 3.6 gives the dual form; it is stated for h with positive values, which is the case here. For points λ_1, …, λ_m, the vector (f(λ_j)) is a restriction of P⁰ exactly when every real a with Σ_j a_j λ_j/(t + λ_j) ≥ 0 for all t > 0 also satisfies Σ_j a_j f(λ_j) ≥ 0.
+Their Lemma 3.6 gives the dual form; it is stated for h with positive values, which is the case here. For points λ\_1, …, λ\_m, the vector (f(λ\_j)) is a restriction of P⁰ exactly when every real a with Σ\_j a\_j λ\_j/(t + λ\_j) ≥ 0 for all t > 0 also satisfies Σ\_j a\_j f(λ\_j) ≥ 0.
 
-The cone P⁰ is generated by e_t(λ) = λ/(t + λ) for 0 < t < ∞, together with e_0 = 1 and e_∞ = λ.
+The cone P⁰ is generated by e\_t(λ) = λ/(t + λ) for 0 < t < ∞, together with e\_0 = 1 and e\_∞ = λ.
 
 ## Reformulation
 
-Fix distinct points Λ = {λ_1, …, λ_m} and put D_Λ(u) = ∏_j (u + λ_j)^{-1}. Then
+Fix distinct points Λ = {λ\_1, …, λ\_m} and put D\_Λ(u) = ∏\_j (u + λ\_j)^{-1}. Then
 
-  Σ_j a_j λ_j/(u + λ_j) = Q(u) D_Λ(u),
+  Σ\_j a\_j λ\_j/(u + λ\_j) = Q(u) D\_Λ(u),
 
 where Q is a polynomial of degree ≤ m − 1. By partial fractions, every such Q comes from exactly one a.
 
-**(C) The class C_m.** Take f = c_0 · 1 + c_∞ λ + Σ_k c_k e_{t_k}, a finite real combination with f > 0. Then
+**(C) The class C\_m.** Take f = c\_0 · 1 + c\_∞ λ + Σ\_k c\_k e\_{t\_k}, a finite real combination with f > 0. Then
 
-  Σ_j a_j f(λ_j) = c_0 Q(0) D_Λ(0) + c_∞ [u^{m−1}]Q + Σ_k c_k Q(t_k) D_Λ(t_k).
+  Σ\_j a\_j f(λ\_j) = c\_0 Q(0) D\_Λ(0) + c\_∞ [u^{m−1}]Q + Σ\_k c\_k Q(t\_k) D\_Λ(t\_k).
 
-Here [u^{m−1}]Q = Σ a_j λ_j is the top coefficient. The vector a is admissible exactly when Q ≥ 0 on [0, ∞). So
+Here [u^{m−1}]Q = Σ a\_j λ\_j is the top coefficient. The vector a is admissible exactly when Q ≥ 0 on [0, ∞). So
 
-  f ∈ C_m ⟺ the right-hand side is ≥ 0 for every m-point Λ and every Q ≥ 0 on [0, ∞) of degree ≤ m − 1.
+  f ∈ C\_m ⟺ the right-hand side is ≥ 0 for every m-point Λ and every Q ≥ 0 on [0, ∞) of degree ≤ m − 1.
 
-**(P) The class P⁰_n.** For C¹ functions, Löwner's criterion says f ∈ P⁰_n exactly when f > 0 and every Löwner matrix of order n is positive semidefinite. The divided differences are:
+**(P) The class P⁰\_n.** For C¹ functions, Löwner's criterion says f ∈ P⁰\_n exactly when f > 0 and every Löwner matrix of order n is positive semidefinite. The divided differences are:
 
-- e_t[x, y] = t/((t + x)(t + y));
+- e\_t[x, y] = t/((t + x)(t + y));
 - 1 for the function λ;
 - 0 for the constant 1.
 
-Write Σ_j ξ_j/(u + μ_j) = q(u)/∏_j (u + μ_j), with deg q ≤ n − 1. The quadratic form of the Löwner matrix on μ_1, …, μ_n is then
+Write Σ\_j ξ\_j/(u + μ\_j) = q(u)/∏\_j (u + μ\_j), with deg q ≤ n − 1. The quadratic form of the Löwner matrix on μ\_1, …, μ\_n is then
 
-  c_∞ ([u^{n−1}] q)² + Σ_k c_k t_k q(t_k)² D_μ(t_k)²,  where D_μ(u)² = ∏_j (u + μ_j)^{-2}.
+  c\_∞ ([u^{n−1}] q)² + Σ\_k c\_k t\_k q(t\_k)² D\_μ(t\_k)²,  where D\_μ(u)² = ∏\_j (u + μ\_j)^{-2}.
 
-So P⁰_n tests only the polynomials u·q(u)² (of degree ≤ 2n − 1) at doubled points. In these tests the constant atom e_0 drops out, and the atom at ∞ is seen through the top coefficient of q.
+So P⁰\_n tests only the polynomials u·q(u)² (of degree ≤ 2n − 1) at doubled points. In these tests the constant atom e\_0 drops out, and the atom at ∞ is seen through the top coefficient of q.
 
 Comparing the three kinds of test:
 
-- C_{2n} tests every Q ≥ 0 of degree ≤ 2n − 1, at 2n points.
-- C_{2n+1} tests every Q ≥ 0 of degree ≤ 2n, at 2n + 1 points.
-- P⁰_{n+1} tests u q² with deg q ≤ n, at n + 1 doubled points.
+- C\_{2n} tests every Q ≥ 0 of degree ≤ 2n − 1, at 2n points.
+- C\_{2n+1} tests every Q ≥ 0 of degree ≤ 2n, at 2n + 1 points.
+- P⁰\_{n+1} tests u q² with deg q ≤ n, at n + 1 doubled points.
 
 Each gap below exploits one of these differences.
 
@@ -71,75 +71,75 @@ Each gap below exploits one of these differences.
 
 **Ratio bounds.** For s, t > 0 and λ > 0, (s + λ)/(t + λ) ≥ min(1, s/t), and λ/(s + λ) ≤ 1. Hence
 
-  D_Λ(t)/D_Λ(s) ≥ min(1, s/t)^m  and  D_Λ(0)/D_Λ(s) ≥ 1.
+  D\_Λ(t)/D\_Λ(s) ≥ min(1, s/t)^m  and  D\_Λ(0)/D\_Λ(s) ≥ 1.
 
-## (a) C_{2n} ⊊ P⁰_n, for every n ≥ 1
+## (a) C\_{2n} ⊊ P⁰\_n, for every n ≥ 1
 
-Take nodes 0 < b_1 < … < b_{n−1}, weights w_i > 0, δ ∈ (0, 1) and 0 < c < (1 − δ) b_1. If n = 1 there are no nodes, and the conditions on c are vacuous. Let ℓ_i be the Lagrange basis on the b's (degree n − 2), and put
+Take nodes 0 < b\_1 < … < b\_{n−1}, weights w\_i > 0, δ ∈ (0, 1) and 0 < c < (1 − δ) b\_1. If n = 1 there are no nodes, and the conditions on c are vacuous. Let ℓ\_i be the Lagrange basis on the b's (degree n − 2), and put
 
-  S = c Σ_i ℓ_i(c)² (b_i/c)^{2n}/(w_i b_i),  β = (1 − δ)/S  (for n = 1, any β > 0),
+  S = c Σ\_i ℓ\_i(c)² (b\_i/c)^{2n}/(w\_i b\_i),  β = (1 − δ)/S  (for n = 1, any β > 0),
 
 and choose W large (below). Define
 
-  f = W λ + Σ_i w_i e_{b_i} − β e_c.
+  f = W λ + Σ\_i w\_i e\_{b\_i} − β e\_c.
 
-**f > 0.** We have f(λ)/λ = W + Σ w_i/(b_i + λ) − β/(c + λ) ≥ W − β/c, which is > 0 once W > β/c.
+**f > 0.** We have f(λ)/λ = W + Σ w\_i/(b\_i + λ) − β/(c + λ) ≥ W − β/c, which is > 0 once W > β/c.
 
-**f ∈ P⁰_n.** Every q of degree ≤ n − 1 satisfies
+**f ∈ P⁰\_n.** Every q of degree ≤ n − 1 satisfies
 
-  q(c) = Σ_i ℓ_i(c) q(b_i) + [u^{n−1}]q · ∏_i (c − b_i).
+  q(c) = Σ\_i ℓ\_i(c) q(b\_i) + [u^{n−1}]q · ∏\_i (c − b\_i).
 
-The Cauchy–Schwarz inequality, with weights w_i b_i D(b_i) and W where D = D_μ², gives
+The Cauchy–Schwarz inequality, with weights w\_i b\_i D(b\_i) and W where D = D\_μ², gives
 
-  β c D(c) q(c)² ≤ β c D(c) [ Σ_i ℓ_i(c)²/(w_i b_i D(b_i)) + ∏_i (c − b_i)²/W ] · [ Σ_i w_i b_i D(b_i) q(b_i)² + W ([u^{n−1}]q)² ].
+  β c D(c) q(c)² ≤ β c D(c) [ Σ\_i ℓ\_i(c)²/(w\_i b\_i D(b\_i)) + ∏\_i (c − b\_i)²/W ] · [ Σ\_i w\_i b\_i D(b\_i) q(b\_i)² + W ([u^{n−1}]q)² ].
 
-Now D(c)/D(b_i) ≤ (b_i/c)^{2n} and D(c) ≤ c^{−2n}. So the first bracket times βcD(c) is at most (1 − δ) + β c^{1−2n} ∏(c − b_i)²/W. This is ≤ 1 once W ≥ β c^{1−2n} ∏(c − b_i)²/δ. Hence the Löwner form is ≥ 0, and f ∈ P⁰_n.
+Now D(c)/D(b\_i) ≤ (b\_i/c)^{2n} and D(c) ≤ c^{−2n}. So the first bracket times βcD(c) is at most (1 − δ) + β c^{1−2n} ∏(c − b\_i)²/W. This is ≤ 1 once W ≥ β c^{1−2n} ∏(c − b\_i)²/δ. Hence the Löwner form is ≥ 0, and f ∈ P⁰\_n.
 
-**f ∉ C_{2n}.** Take Q = r² with r = Σ_i ρ_i ℓ_i, so deg Q ≤ 2n − 4 < 2n − 1. Then the top coefficient [u^{2n−1}]Q is 0, so the atom at ∞ is invisible. For n = 1 take Q = 1. By (C), at 2n points Λ,
+**f ∉ C\_{2n}.** Take Q = r² with r = Σ\_i ρ\_i ℓ\_i, so deg Q ≤ 2n − 4 < 2n − 1. Then the top coefficient [u^{2n−1}]Q is 0, so the atom at ∞ is invisible. For n = 1 take Q = 1. By (C), at 2n points Λ,
 
-  Σ_j a_j f(λ_j) = Σ_i w_i ρ_i² D_Λ(b_i) − β r(c)² D_Λ(c).
+  Σ\_j a\_j f(λ\_j) = Σ\_i w\_i ρ\_i² D\_Λ(b\_i) − β r(c)² D\_Λ(c).
 
-Take ρ_i = ℓ_i(c)/(w_i D_Λ(b_i)) and T = Σ_i ℓ_i(c)²/(w_i D_Λ(b_i)). The sum is then T(1 − β D_Λ(c) T). Let the 2n points tend to 0, so that D_Λ(c)/D_Λ(b_i) → (b_i/c)^{2n}. Then
+Take ρ\_i = ℓ\_i(c)/(w\_i D\_Λ(b\_i)) and T = Σ\_i ℓ\_i(c)²/(w\_i D\_Λ(b\_i)). The sum is then T(1 − β D\_Λ(c) T). Let the 2n points tend to 0, so that D\_Λ(c)/D\_Λ(b\_i) → (b\_i/c)^{2n}. Then
 
-  β D_Λ(c) T → β Σ_i ℓ_i(c)² (b_i/c)^{2n}/w_i ≥ (b_1/c) · β S = (1 − δ) b_1/c > 1.
+  β D\_Λ(c) T → β Σ\_i ℓ\_i(c)² (b\_i/c)^{2n}/w\_i ≥ (b\_1/c) · β S = (1 − δ) b\_1/c > 1.
 
-So the sum is negative for points close to 0. (For n = 1 the sum is −β D_Λ(c) < 0 directly.) ∎
+So the sum is negative for points close to 0. (For n = 1 the sum is −β D\_Λ(c) < 0 directly.) ∎
 
-This is the same mechanism as in our Sparr result ([result 166](../sparr-matrix-monotone-classes-gaps/writeup.md)), with 0 and ∞ exchanged. The atom λ at ∞ is visible to P⁰_n, through the top coefficient of q, but invisible to the squares r² of low degree tested by C_{2n}.
+This is the same mechanism as in our Sparr result ([result 166](../sparr-matrix-monotone-classes-gaps/writeup.md)), with 0 and ∞ exchanged. The atom λ at ∞ is visible to P⁰\_n, through the top coefficient of q, but invisible to the squares r² of low degree tested by C\_{2n}.
 
-## (b) C_{2n+1} ⊊ C_{2n}, for every n ≥ 1
+## (b) C\_{2n+1} ⊊ C\_{2n}, for every n ≥ 1
 
-Take distinct t_1, …, t_n > 0 and s > 0 different from them, and put f_ε = Σ_i e_{t_i} − ε e_s.
+Take distinct t\_1, …, t\_n > 0 and s > 0 different from them, and put f\_ε = Σ\_i e\_{t\_i} − ε e\_s.
 
-**f_ε ∉ C_{2n+1} for every ε > 0.** Take Q = ∏_i (u − t_i)², which has degree 2n and is ≥ 0. For any 2n + 1 points, Σ a_j f_ε(λ_j) = −ε Q(s) D_Λ(s) < 0.
+**f\_ε ∉ C\_{2n+1} for every ε > 0.** Take Q = ∏\_i (u − t\_i)², which has degree 2n and is ≥ 0. For any 2n + 1 points, Σ a\_j f\_ε(λ\_j) = −ε Q(s) D\_Λ(s) < 0.
 
-**f_ε ∈ C_{2n} for small ε.** First, f_ε > 0 once ε ≤ min(1, s/t_1). We need
+**f\_ε ∈ C\_{2n} for small ε.** First, f\_ε > 0 once ε ≤ min(1, s/t\_1). We need
 
-  ε Q(s) D_Λ(s) ≤ Σ_i Q(t_i) D_Λ(t_i)
+  ε Q(s) D\_Λ(s) ≤ Σ\_i Q(t\_i) D\_Λ(t\_i)
 
-for Q ≥ 0 of degree ≤ 2n − 1 and 2n points. By the ratio bound it suffices that ε Q(s) ≤ m_0 Σ_i Q(t_i), where m_0 = min_i min(1, s/t_i)^{2n}.
+for Q ≥ 0 of degree ≤ 2n − 1 and 2n points. By the ratio bound it suffices that ε Q(s) ≤ m\_0 Σ\_i Q(t\_i), where m\_0 = min\_i min(1, s/t\_i)^{2n}.
 
-On the compact set {Q ≥ 0 on [0, ∞), deg ≤ 2n − 1, ‖coefficients‖ = 1}, the sum Σ_i Q(t_i) is positive, by the counting fact (n positive zeros would need degree ≥ 2n). So it has a positive minimum f_0, while Q(s) ≤ M there. By homogeneity, ε = m_0 f_0/M works. ∎
+On the compact set {Q ≥ 0 on [0, ∞), deg ≤ 2n − 1, ‖coefficients‖ = 1}, the sum Σ\_i Q(t\_i) is positive, by the counting fact (n positive zeros would need degree ≥ 2n). So it has a positive minimum f\_0, while Q(s) ≤ M there. By homogeneity, ε = m\_0 f\_0/M works. ∎
 
-## (c) P⁰_{n+1} ⊊ C_{2n+1}, for every n ≥ 1
+## (c) P⁰\_{n+1} ⊊ C\_{2n+1}, for every n ≥ 1
 
-Take t_i and s as in (b), and put g_ε = 1 + Σ_i e_{t_i} − ε e_s, so there is a constant atom c_0 = 1. Then g_ε ≥ 1 − ε > 0.
+Take t\_i and s as in (b), and put g\_ε = 1 + Σ\_i e\_{t\_i} − ε e\_s, so there is a constant atom c\_0 = 1. Then g\_ε ≥ 1 − ε > 0.
 
-**g_ε ∉ P⁰_{n+1} for every ε > 0.** Take q = ∏_i (u − t_i), of degree n. The constant atom is invisible to the Löwner form, so by (P) the form on any n + 1 points μ equals
+**g\_ε ∉ P⁰\_{n+1} for every ε > 0.** Take q = ∏\_i (u − t\_i), of degree n. The constant atom is invisible to the Löwner form, so by (P) the form on any n + 1 points μ equals
 
-  ([u^n] q)² · 0 + Σ_i t_i q(t_i)² D_μ(t_i)² − ε s q(s)² D_μ(s)² = −ε s q(s)² D_μ(s)² < 0.
+  ([u^n] q)² · 0 + Σ\_i t\_i q(t\_i)² D\_μ(t\_i)² − ε s q(s)² D\_μ(s)² = −ε s q(s)² D\_μ(s)² < 0.
 
 (There is no atom at ∞, so the top coefficient term is absent.) Hence some Löwner matrix of order n + 1 is not positive semidefinite.
 
-**g_ε ∈ C_{2n+1} for small ε.** We need
+**g\_ε ∈ C\_{2n+1} for small ε.** We need
 
-  ε Q(s) D_Λ(s) ≤ Q(0) D_Λ(0) + Σ_i Q(t_i) D_Λ(t_i)
+  ε Q(s) D\_Λ(s) ≤ Q(0) D\_Λ(0) + Σ\_i Q(t\_i) D\_Λ(t\_i)
 
-for Q ≥ 0 of degree ≤ 2n and 2n + 1 points. Since D_Λ(0) ≥ D_Λ(s), it suffices that
+for Q ≥ 0 of degree ≤ 2n and 2n + 1 points. Since D\_Λ(0) ≥ D\_Λ(s), it suffices that
 
-  ε Q(s) ≤ m_0 (Q(0) + Σ_i Q(t_i)),  with m_0 = min_i min(1, s/t_i)^{2n+1}.
+  ε Q(s) ≤ m\_0 (Q(0) + Σ\_i Q(t\_i)),  with m\_0 = min\_i min(1, s/t\_i)^{2n+1}.
 
-A nonzero Q ≥ 0 of degree ≤ 2n cannot vanish at 0 and at t_1, …, t_n, since that needs degree ≥ 2n + 1. The compactness argument of (b) then applies. ∎
+A nonzero Q ≥ 0 of degree ≤ 2n cannot vanish at 0 and at t\_1, …, t\_n, since that needs degree ≥ 2n + 1. The compactness argument of (b) then applies. ∎
 
 Together, (a), (b) and (c) prove Conjecture 3.4 for every n.
 
@@ -147,81 +147,81 @@ Together, (a), (b) and (c) prove Conjecture 3.4 for every n.
 
 For a positive definite X and c ≥ 0, ‖X^{1/2} T X^{−1/2}‖ ≤ c holds exactly when ⟨X Tw, Tw⟩ ≤ c² ⟨X w, w⟩ for every w (put v = X^{1/2} w). So (1.1) says: if ‖Tw‖² ≤ c²‖w‖² and ⟨ATw, Tw⟩ ≤ c²⟨Aw, w⟩ for all w, then ⟨h(A)Tw, Tw⟩ ≤ c²⟨h(A)w, w⟩ for all w. Two facts are needed.
 
-**Fact 1: the interpolation form implies (1.1).** Write A = U diag(μ) U*, T' = U*TU and p = U*w. The hypotheses say that T' satisfies Σ_j |(T'p)_j|² ≤ c² Σ_j |p_j|² and Σ_j μ_j |(T'p)_j|² ≤ c² Σ_j μ_j |p_j|² for all p.
+**Fact 1: the interpolation form implies (1.1).** Write A = U diag(μ) U\*, T' = U\*TU and p = U\*w. The hypotheses say that T' satisfies Σ\_j |(T'p)\_j|² ≤ c² Σ\_j |p\_j|² and Σ\_j μ\_j |(T'p)\_j|² ≤ c² Σ\_j μ\_j |p\_j|² for all p.
 
 - *Resolvent step.* For ρ > 0 and complex p, q, we have (ρμ/(ρ + μ)) |p|² ≤ μ|q|² + ρ|p − q|². The difference is |(ρ + μ)q − ρp|²/(ρ + μ), so equality holds at q = ρp/(ρ + μ).
-- Apply this to T'p and T'q, with q chosen optimally for p, coordinate by coordinate. Then use the two hypotheses for q and for p − q. This gives Σ_j φ(μ_j) |(T'p)_j|² ≤ c² Σ_j φ(μ_j) |p_j|² for φ(μ) = μ/(ρ + μ).
+- Apply this to T'p and T'q, with q chosen optimally for p, coordinate by coordinate. Then use the two hypotheses for q and for p − q. This gives Σ\_j φ(μ\_j) |(T'p)\_j|² ≤ c² Σ\_j φ(μ\_j) |p\_j|² for φ(μ) = μ/(ρ + μ).
 - Hence the same inequality holds for every kernel K(s, ·) = x/((1 − s) + sx), s ∈ [0, 1]. Here s = 0 and s = 1 are the two hypotheses themselves.
-- So a_j = c²|p_j|² − |(T'p)_j|² is admissible on the eigenvalues μ_j. Pad the eigenvalues to an m-point set, and take a P⁰ function h = ∫K(s, ·) dν that equals f there. Then Σ_j a_j f(μ_j) = ∫ Σ_j a_j K(s, μ_j) dν(s) ≥ 0. This is the inequality ⟨f(A)Tw, Tw⟩ ≤ c²⟨f(A)w, w⟩.
+- So a\_j = c²|p\_j|² − |(T'p)\_j|² is admissible on the eigenvalues μ\_j. Pad the eigenvalues to an m-point set, and take a P⁰ function h = ∫K(s, ·) dν that equals f there. Then Σ\_j a\_j f(μ\_j) = ∫ Σ\_j a\_j K(s, μ\_j) dν(s) ≥ 0. This is the inequality ⟨f(A)Tw, Tw⟩ ≤ c²⟨f(A)w, w⟩.
 
 **Fact 2: a square certificate violates (1.1).**
 
-*Setup.* Let λ_1 < … < λ_m be positive, and let r be a real polynomial with 2 deg r + 1 ≤ m. Let a = cert(r²) be the certificate of Q = r² (so Σ_j a_j λ_j/(u + λ_j) = r(u)²/∏_j(u + λ_j)). Suppose Σ_j a_j f(λ_j) < 0. We build an explicit T.
+*Setup.* Let λ\_1 < … < λ\_m be positive, and let r be a real polynomial with 2 deg r + 1 ≤ m. Let a = cert(r²) be the certificate of Q = r² (so Σ\_j a\_j λ\_j/(u + λ\_j) = r(u)²/∏\_j(u + λ\_j)). Suppose Σ\_j a\_j f(λ\_j) < 0. We build an explicit T.
 
 - Let E be the odd positions (first, third, …), so #E = ⌈m/2⌉, and let O be the even positions.
-- Put w_j = 1/∏_{l≠j}(λ_l − λ_j); its sign is + on E and − on O. Put σ_j = (λ_j/|w_j|)^{1/2}.
-- For a vector v, let S_v be the polynomial of degree < #E with S_v(−λ_j) = σ_j v_j for j ∈ E. Define (Tv)_o = S_v(−λ_o)/σ_o for o ∈ O, and (Tv)_j = 0 for j ∈ E.
-- By partial fractions, the certificate of S_v² is v_j² on E and −(Tv)_o² on O. Note that deg S_v² ≤ 2(#E − 1) ≤ m − 1 and S_v² ≥ 0.
-- Its value at u = 0 gives ‖v‖² − ‖Tv‖² ≥ Σ_j cert_j ≥ 0. The behaviour as u → ∞ gives Σ_j λ_j v_j² − Σ_j λ_j (Tv)_j² ≥ Σ_j cert_j λ_j ≥ 0. So T is a contraction for both norms (for complex v, apply this to the real and imaginary parts).
+- Put w\_j = 1/∏\_{l≠j}(λ\_l − λ\_j); its sign is + on E and − on O. Put σ\_j = (λ\_j/|w\_j|)^{1/2}.
+- For a vector v, let S\_v be the polynomial of degree < #E with S\_v(−λ\_j) = σ\_j v\_j for j ∈ E. Define (Tv)\_o = S\_v(−λ\_o)/σ\_o for o ∈ O, and (Tv)\_j = 0 for j ∈ E.
+- By partial fractions, the certificate of S\_v² is v\_j² on E and −(Tv)\_o² on O. Note that deg S\_v² ≤ 2(#E − 1) ≤ m − 1 and S\_v² ≥ 0.
+- Its value at u = 0 gives ‖v‖² − ‖Tv‖² ≥ Σ\_j cert\_j ≥ 0. The behaviour as u → ∞ gives Σ\_j λ\_j v\_j² − Σ\_j λ\_j (Tv)\_j² ≥ Σ\_j cert\_j λ\_j ≥ 0. So T is a contraction for both norms (for complex v, apply this to the real and imaginary parts).
 
-*The violation.* Take x_j = r(−λ_j)/σ_j on E and 0 on O. Since deg r < #E, we get S_x = r, so a_j = x_j² − (Tx)_j². With A = diag(λ), this gives
+*The violation.* Take x\_j = r(−λ\_j)/σ\_j on E and 0 on O. Since deg r < #E, we get S\_x = r, so a\_j = x\_j² − (Tx)\_j². With A = diag(λ), this gives
 
-  ⟨f(A)x, x⟩ − ⟨f(A)Tx, Tx⟩ = Σ_j a_j f(λ_j) < 0,
+  ⟨f(A)x, x⟩ − ⟨f(A)Tx, Tx⟩ = Σ\_j a\_j f(λ\_j) < 0,
 
 while both ‖T‖ ≤ 1 and ‖A^{1/2}TA^{−1/2}‖ ≤ 1. So f fails (1.1).
 
-The certificates used for f ∉ C_m above are squares of this kind:
+The certificates used for f ∉ C\_m above are squares of this kind:
 
-- in (a), r = Σ_i ρ_i ℓ_i, of degree n − 2 < n, at 2n points (the Lean witness uses r = ∏(u − b_i));
-- in (b), r = ∏_i (u − t_i), of degree n, at 2n + 1 points.
+- in (a), r = Σ\_i ρ\_i ℓ\_i, of degree n − 2 < n, at 2n points (the Lean witness uses r = ∏(u − b\_i));
+- in (b), r = ∏\_i (u − t\_i), of degree n, at 2n + 1 points.
 
-So (a) and (b) hold for C_m defined by (1.1). The memberships in (b) and (c) transfer by Fact 1.
+So (a) and (b) hold for C\_m defined by (1.1). The memberships in (b) and (c) transfer by Fact 1.
 
 Fact 2 is the finite-dimensional Calderón property of weighted ℓ² couples (Sparr; see Ameur, arXiv 1401.6090, Section 2, whose construction also uses partial fractions), made explicit for square certificates.
 
 ## On Osaka–Tomiyama's Proposition 2.3
 
-Osaka and Tomiyama (arXiv 0805.1996 v1, 2008, Proposition 2.3) stated (a) first: C_{2n}([0, ∞)) ⊊ P⁰_n([0, ∞)) for every n.
+Osaka and Tomiyama (arXiv 0805.1996 v1, 2008, Proposition 2.3) stated (a) first: C\_{2n}([0, ∞)) ⊊ P⁰\_n([0, ∞)) for every n.
 
-We could not complete their argument. It uses g_n(x) = x + x³/3 + … + x^{2n−1}/(2n − 1) on a short interval [0, α_n], and asserts that no Pick function interpolates g_n on a 2n-point set. For n = 1, however, g_1(x) = x is itself a Pick function.
+We could not complete their argument. It uses g\_n(x) = x + x³/3 + … + x^{2n−1}/(2n − 1) on a short interval [0, α\_n], and asserts that no Pick function interpolates g\_n on a 2n-point set. For n = 1, however, g\_1(x) = x is itself a Pick function.
 
-For n = 2, 3 and α = 0.2, the evidence is numerical only. A linear program finds a positive Pick interpolant of g_n ∘ h^{-1}, with h(t) = t/(α − t), on each of 300 random 2n-point sets (osaka_tomiyama_check.py). This suggests that g_n may lie in C_{2n} for small α.
+For n = 2, 3 and α = 0.2, the evidence is numerical only. A linear program finds a positive Pick interpolant of g\_n ∘ h^{-1}, with h(t) = t/(α − t), on each of 300 random 2n-point sets (osaka\_tomiyama\_check.py). This suggests that g\_n may lie in C\_{2n} for small α.
 
 Part (a) gives a complete proof of their statement. The statement should be credited to them. Parts (b) and (c), and the conjecture as a whole, have no earlier proof that we found.
 
 ## Lean
 
-**With C_m defined by (1.1).** lean-interpolation-inequality/InterpolationInequality.lean (one file, about 2,700 lines; parts 1 to 13 are copied from lean/MatrixMonotoneClasses.lean) proves `AKS.conjecture_3_4'`: the same three gaps, with C_m defined by the paper's inequality (1.1). It uses only the standard axioms, and a clean build passed. The definition, `AKS.C'`, reads: f is positive on (0, ∞), and for every positive definite m × m complex matrix A and every m × m complex matrix T,
+**With C\_m defined by (1.1).** lean-interpolation-inequality/InterpolationInequality.lean (one file, about 2,700 lines; parts 1 to 13 are copied from lean/MatrixMonotoneClasses.lean) proves `AKS.conjecture_3_4'`: the same three gaps, with C\_m defined by the paper's inequality (1.1). It uses only the standard axioms, and a clean build passed. The definition, `AKS.C'`, reads: f is positive on (0, ∞), and for every positive definite m × m complex matrix A and every m × m complex matrix T,
 
   ‖h(A)^{1/2} T h(A)^{−1/2}‖ ≤ max(‖T‖, ‖A^{1/2} T A^{−1/2}‖),
 
-with operator norms on ℓ²_m, h(A) = cfc f A, X^{1/2} = cfc √· X, and X^{−1/2} its matrix inverse. The file proves Fact 1 (`AKS.C_imp_C'`: the interpolation form implies (1.1)) and Fact 2 (`AKS.not_C'_of`, with the explicit T), as in the section above. The weighted norm is turned into a quadratic form by `AKS.wnorm_le_iff`. The earlier definition stays in the file as `AKS.C`, linked to C' by `AKS.C_imp_C'`; the converse (the rest of Corollary 2.4) is not needed and not formalized.
+with operator norms on ℓ²\_m, h(A) = cfc f A, X^{1/2} = cfc √· X, and X^{−1/2} its matrix inverse. The file proves Fact 1 (`AKS.C_imp_C'`: the interpolation form implies (1.1)) and Fact 2 (`AKS.not_C'_of`, with the explicit T), as in the section above. The weighted norm is turned into a quadratic form by `AKS.wnorm_le_iff`. The earlier definition stays in the file as `AKS.C`, linked to C' by `AKS.C_imp_C'`; the converse (the rest of Corollary 2.4) is not needed and not formalized.
 
-**With C_m in the form of Corollary 2.4.** lean/MatrixMonotoneClasses.lean (one file, about 1,900 lines, Lean 4.36 with Mathlib) proves the conjecture: `AKS.conjecture_3_4` says that for every n ≥ 1 there are functions in C_{2n+1} \ P⁰_{n+1}, in C_{2n} \ C_{2n+1} and in P⁰_n \ C_{2n}. It uses only the standard axioms (propext, Classical.choice, Quot.sound), and a clean build passed.
+**With C\_m in the form of Corollary 2.4.** lean/MatrixMonotoneClasses.lean (one file, about 1,900 lines, Lean 4.36 with Mathlib) proves the conjecture: `AKS.conjecture_3_4` says that for every n ≥ 1 there are functions in C\_{2n+1} \ P⁰\_{n+1}, in C\_{2n} \ C\_{2n+1} and in P⁰\_n \ C\_{2n}. It uses only the standard axioms (propext, Classical.choice, Quot.sound), and a clean build passed.
 
 The definitions in the file:
 
 - **P⁰:** positive functions on (0, ∞) of the form ∫ x/((1 − s) + s x) dμ(s) over [0, 1], μ a finite positive measure. This is (1.2) of the paper after the substitution t = s/(1 − s); s = 0 gives λ and s = 1 gives the constant 1.
-- **C_m:** positive f such that on every m-point subset of (0, ∞) some P⁰ function agrees with f. This is the form of Corollary 2.4 of the paper (the file above handles the definition by (1.1)).
-- **P⁰_n:** positive f such that cfc f B − cfc f A is positive semidefinite whenever A is a positive definite n × n complex matrix and B − A is positive semidefinite. Here cfc is Mathlib's continuous functional calculus.
+- **C\_m:** positive f such that on every m-point subset of (0, ∞) some P⁰ function agrees with f. This is the form of Corollary 2.4 of the paper (the file above handles the definition by (1.1)).
+- **P⁰\_n:** positive f such that cfc f B − cfc f A is positive semidefinite whenever A is a positive definite n × n complex matrix and B − A is positive semidefinite. Here cfc is Mathlib's continuous functional calculus.
 
 What is proved, not assumed:
 
-- Non-membership in C_m is the easy direction: an admissible certificate a gives Σ a_j f(λ_j) = ∫ Σ a_j K(s, λ_j) dμ ≥ 0 for any P⁰ interpolant.
-- Membership in C_m: the cone generated by the kernel vectors is closed (Carathéodory plus compactness of the convex hull), and Hahn–Banach separation gives a finite positive combination of kernels, hence a P⁰ interpolant.
-- Membership in P⁰_n for the witness of (a): the derivative of t ↦ v*(f(A + t(B − A)))v is computed from resolvents through the spectral theorem and shown to be ≥ 0; the scalar inequality behind it is the interpolation with a node at infinity and Cauchy–Schwarz from part (a). The Lean witness is a simpler case of (a): f = λ + Σ_{i<n−1} e_{b_i} − β e_1 with b_i = i + 2, all w_i = 1, c = 1, W = 1 and β = 1/(Π² + Σ_i ℓ_i(1)² b_i^{2n−1} + 2), where Π = ∏_i (1 − b_i). For f ∉ C_{2n} it takes Q = ∏_i (u − b_i)², of degree 2n − 2, at the 2n points 1, 2, …, 2n: Q vanishes at every b_i and its top coefficient [u^{2n−1}] is 0, so Σ_j a_j f(λ_j) = −β Q(1)/D_Λ(1) < 0 for any β > 0, with no limit of points.
-- Non-membership in P⁰_{n+1} for (c): A diagonal, B = A + J (all-ones matrix); the quadratic form of the resolvent of B is computed exactly and is negative for the vector from partial fractions.
+- Non-membership in C\_m is the easy direction: an admissible certificate a gives Σ a\_j f(λ\_j) = ∫ Σ a\_j K(s, λ\_j) dμ ≥ 0 for any P⁰ interpolant.
+- Membership in C\_m: the cone generated by the kernel vectors is closed (Carathéodory plus compactness of the convex hull), and Hahn–Banach separation gives a finite positive combination of kernels, hence a P⁰ interpolant.
+- Membership in P⁰\_n for the witness of (a): the derivative of t ↦ v\*(f(A + t(B − A)))v is computed from resolvents through the spectral theorem and shown to be ≥ 0; the scalar inequality behind it is the interpolation with a node at infinity and Cauchy–Schwarz from part (a). The Lean witness is a simpler case of (a): f = λ + Σ\_{i<n−1} e\_{b\_i} − β e\_1 with b\_i = i + 2, all w\_i = 1, c = 1, W = 1 and β = 1/(Π² + Σ\_i ℓ\_i(1)² b\_i^{2n−1} + 2), where Π = ∏\_i (1 − b\_i). For f ∉ C\_{2n} it takes Q = ∏\_i (u − b\_i)², of degree 2n − 2, at the 2n points 1, 2, …, 2n: Q vanishes at every b\_i and its top coefficient [u^{2n−1}] is 0, so Σ\_j a\_j f(λ\_j) = −β Q(1)/D\_Λ(1) < 0 for any β > 0, with no limit of points.
+- Non-membership in P⁰\_{n+1} for (c): A diagonal, B = A + J (all-ones matrix); the quadratic form of the resolvent of B is computed exactly and is negative for the vector from partial fractions.
 - The constants ε in (b) and (c) come from the compactness lemma on polynomials ≥ 0 on (0, ∞) of bounded degree, also proved in the file.
 
-Also proved: C_{m+1} ⊆ C_m (`AKS.C_succ_le`). The other inclusions of Theorem 3.1 are the paper's and are not formalized.
+Also proved: C\_{m+1} ⊆ C\_m (`AKS.C_succ_le`). The other inclusions of Theorem 3.1 are the paper's and are not formalized.
 
 ## Checks
 
 check.py:
 
-- **Part (a), n = 1, …, 4, at 80 digits:** f > 0 on a grid; the minimum normalized eigenvalue of 300 random Löwner matrices of order n is ≥ 0 (about 10^-22 or more); the certificate a for 2n points near 0 is admissible (Σ a_j λ_j/(u + λ_j) ≥ 0 on a grid, top coefficient 0); Σ a_j f(λ_j) < 0.
-- **Parts (b) and (c), n = 1, 2, 3, small ε:** an LP finds positive Pick interpolants on random 2n- and (2n + 1)-point sets; the stated certificates for C_{2n+1} and for order n + 1 are negative.
-- **The only failures:** (b) and (c) for n = 3 with ε = 10^-2. That is expected, since m_0 is tiny there, and they vanish for ε ≤ 10^-3. One remaining LP failure for (c) also occurs at ε = 0, where g_0 is a Pick function, so it is a grid artefact.
+- **Part (a), n = 1, …, 4, at 80 digits:** f > 0 on a grid; the minimum normalized eigenvalue of 300 random Löwner matrices of order n is ≥ 0 (about 10^-22 or more); the certificate a for 2n points near 0 is admissible (Σ a\_j λ\_j/(u + λ\_j) ≥ 0 on a grid, top coefficient 0); Σ a\_j f(λ\_j) < 0.
+- **Parts (b) and (c), n = 1, 2, 3, small ε:** an LP finds positive Pick interpolants on random 2n- and (2n + 1)-point sets; the stated certificates for C\_{2n+1} and for order n + 1 are negative.
+- **The only failures:** (b) and (c) for n = 3 with ε = 10^-2. That is expected, since m\_0 is tiny there, and they vanish for ε ≤ 10^-3. One remaining LP failure for (c) also occurs at ε = 0, where g\_0 is a Pick function, so it is a grid artefact.
 
 ## Earlier work
 
