@@ -1,0 +1,1 @@
+n 15 edges 105 all edges once: True shortest subcycle 12 = n - 3
