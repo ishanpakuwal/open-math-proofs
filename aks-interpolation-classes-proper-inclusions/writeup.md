@@ -2,6 +2,8 @@
 
 **AI-assisted proof (Claude)**
 
+**Lean: not complete.** The Lean proof uses the paper's Corollary 2.4 as the definition of C\_m. The equivalence with the paper's definition (1.1) is cited, not proved.
+
 **In short.** Ameur, Kaijser and Silvestrov (Interpolation classes and matrix monotone functions, J. Operator Theory 57 (2007) 409–427, Theorem 3.1) proved
 
   P⁰\_{n+1} ⊆ C\_{2n+1} ⊆ C\_{2n} ⊆ P⁰\_n  for all n ≥ 1,
@@ -155,7 +157,9 @@ Part (a) gives a complete proof of their statement. The statement should be cred
 
 ## Lean
 
-lean/MatrixMonotoneClasses.lean (one file, about 1,900 lines, Lean 4.36 with Mathlib) proves the conjecture: `AKS.conjecture_3_4` says that for every n ≥ 1 there are functions in C\_{2n+1} \ P⁰\_{n+1}, in C\_{2n} \ C\_{2n+1} and in P⁰\_n \ C\_{2n}. It uses only the standard axioms (propext, Classical.choice, Quot.sound), and a clean build passed.
+**Status: Lean not complete.** Lean uses the paper's Corollary 2.4 as the definition of C\_m; the equivalence with the paper's definition (1.1) is cited, not proved.
+
+lean/MatrixMonotoneClasses.lean (one file, about 1,900 lines, Lean 4.36 with Mathlib) proves the conjecture in that form: `AKS.conjecture_3_4` says that for every n ≥ 1 there are functions in C\_{2n+1} \ P⁰\_{n+1}, in C\_{2n} \ C\_{2n+1} and in P⁰\_n \ C\_{2n}. It uses only the standard axioms (propext, Classical.choice, Quot.sound), and a clean build passed.
 
 The definitions in the file:
 
