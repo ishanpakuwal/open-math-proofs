@@ -158,7 +158,7 @@ Physics results, described in their [own section](#physics):
 | 141 | [How close light can circle a black hole](#141-how-close-light-can-circle-a-black-hole) | Bound proved in spherical symmetry, in every dimension from 4 on | Full theorem; that it is sharp is in Lean for dimension 4 only | None found |
 | 161 | [A 2007 energy bound for relativistic bosons fails](#161-a-2007-energy-bound-for-relativistic-bosons-fails) | Conjectured bound and its partial proofs fail for every N ≥ 3 | **Not complete:** Part A in full; Part B with two standard steps by hand | None found |
 | 162 | [Zero-energy states of a supersymmetric spin-1/2 fermion chain](#162-zero-energy-states-of-a-supersymmetric-spin-12-fermion-chain) | Conjecture proved for every even L, in two families of sectors | **Not complete:** the cohomology classes in full; the step to zero-energy states by hand | None found |
-| 163 | [Regions of the φ^p amplitude formula and non-crossing chord diagrams](#163-regions-of-the-φp-amplitude-formula-and-non-crossing-chord-diagrams) | Region part of Conjecture 7.3 proved for every p; conjectured closed form proved | Full result for the region part | None found; p = 4 was proved by Giménez Umbert and Yeats |
+| 163 | [Amplitude regions and non-crossing chord diagrams for every p](#163-amplitude-regions-and-non-crossing-chord-diagrams-for-every-p) | Region part of Conjecture 7.3 proved for every p; conjectured closed form proved | Full result for the region part | None found; p = 4 was proved by Giménez Umbert and Yeats |
 
 Computer science results, described in their [own section](#computer-science):
 
@@ -1461,7 +1461,7 @@ Folder: [santachiara-schoutens-ground-states](santachiara-schoutens-ground-state
 - **Lean.** Not complete. The nonzero cohomology classes are in Lean for every even L, both for the plain operator and for the paper's amplitudes with the repaired signs, with the change of basis proved. The step from cohomology to zero-energy states uses the paper's algebra and inner product and is by hand.
 - **Earlier claims.** None found.
 
-### 163. Regions of the φ^p amplitude formula and non-crossing chord diagrams
+### 163. Amplitude regions and non-crossing chord diagrams for every p
 Folder: [phi-p-amplitude-regions-noncrossing-chords](phi-p-amplitude-regions-noncrossing-chords) · [Write-up](phi-p-amplitude-regions-noncrossing-chords/writeup.md)
 
 - **Question.** F. Cachazo and N. Giménez Umbert, [arXiv:2205.02722](https://arxiv.org/abs/2205.02722) (2022), Conjecture 7.3: the regions of the φ^p global Schwinger formula, the zero set of a piecewise linear function H, correspond to non-crossing (p−2)-chord diagrams, with an explicit description of each region. N. Giménez Umbert and K. Yeats, [arXiv:2403.17051](https://arxiv.org/abs/2403.17051), proved the case p = 4 and conjectured a closed form for H for general p.
