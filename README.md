@@ -1,10 +1,10 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for one hundred and ninety-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for one hundred and ninety-seven results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
-The prior-art searches were done from 25 to 29 December 2026. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
+The prior-art searches were done from 25 to 30 December 2026. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
 
 ## Overview
 
@@ -130,6 +130,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 194 | [Jimbo's conjecture on Eulerian recurrent lengths fails for K\_15](#194-jimbos-conjecture-on-eulerian-recurrent-lengths-fails-for-k_15) | Jimbo's conjecture e(Kₙ) = n − 4 for odd n ≥ 15 is false at n = 15: an explicit Eulerian circuit of K\_15 has shortest subcycle 12, so e(K\_15) ≥ 12. With the known upper bound n − 3 this gives e(K\_15) = 12; that equality rests on the cited bound | Full for e(K\_15) ≥ 12; the upper bound is cited, not in Lean | None found |
 | 195 | [Burstein pattern-count inequalities: the variance-ratio conjecture and strictness for words](#195-burstein-pattern-count-inequalities-the-variance-ratio-conjecture-and-strictness-for-words) | Burstein (2002) conjectured that the smallest leading variance coefficient of pattern counts in random permutations, divided by the largest, tends to 0 as the pattern length grows, and that his word inequality is strict whenever the pattern uses at least two letters. Both are true. His Conjecture 1 (strictness for permutations) was already proved by Burstein and Hästö (2004) | Full result | Conjecture 1: Burstein–Hästö (2004, Lemma 4.3), later Janson–Nakamura–Zeilberger (2015). None found for the other two |
 | 196 | [The d-rigidity matroid of a represented matroid is not a combinatorial invariant](#196-the-d-rigidity-matroid-of-a-represented-matroid-is-not-a-combinatorial-invariant) | Develin, Martin and Reiner (2005) asked whether the d-rigidity matroid of a represented matroid depends only on the matroid. No, for every d ≥ 3: two representations of U\_{3,6} over ℚ, six points on a conic and six points not on a conic, give different d-rigidity matroids | Full result | None found; small (the matroid for d ≥ r is the symmetric square of the representation, and symmetric squares are known not to be matroid invariants) |
+| 197 | [A 3-generator lattice of relatively convex sets with infinite chains both ways and an infinite antichain](#197-a-3-generator-lattice-of-relatively-convex-sets-with-infinite-chains-both-ways-and-an-infinite-antichain) | Bergman (2005) knew no 3-generator lattice of convex sets, relative or absolute, with both infinite ascending and descending chains, or with an infinite antichain. For relatively convex sets there is one: a set S ⊂ ℝ⁴ made of ten segments through the origin and three relatively convex subsets generate a sublattice of RelConv(S) with all three. Ordinary convex sets (Conv(ℝⁿ)) and the planar case stay open | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1282,6 +1283,15 @@ Folder: [dmr-matroid-rigidity-invariance](dmr-matroid-rigidity-invariance) · [W
 - **How it is proved.** For d ≥ r the rigidity matroid is the matroid of the symmetric squares vᵢvᵢᵀ, since vᵢ ⊗ φ(vᵢ) = (I ⊗ φ)(vᵢ ⊗ vᵢ). Six points impose dependent conditions on conics exactly when they lie on one. The Lean proof works straight from Definition 2.3: the coefficients 1, −5, 10, −10, 5, −1 give the dependence, and a 6 × 6 minor, specialised to φ = (I₃ | 0)ᵀ, gives the independence.
 - **Lean.** Complete: `DMR.question_8_2` in `lean/DMRRigidityMatroid.lean`, for every d ≥ 3, over the fraction field of the polynomial ring in the 3d entries of φ; both sets are shown to represent U\_{3,6}; nothing assumed; standard axioms.
 - **Earlier claims.** None found. The published version still lists the question as open. Symmetric and tensor products of matroids are classically known not to be determined by the matroids, so the answer is small. Searched: the 8 works citing the paper (full text where on arXiv), recent papers on symmetric tensor and rigidity matroids (arXiv 2405.00778, 2503.14780, 2609.16747), GitHub issues, code and READMEs, DataCite, indexes of AI-written preprints and results.
+
+### 197. A 3-generator lattice of relatively convex sets with infinite chains both ways and an infinite antichain
+Folder: [bergman-three-generator-convex-lattice](bergman-three-generator-convex-lattice) · [Write-up](bergman-three-generator-convex-lattice/writeup.md)
+
+- **Question.** G. M. Bergman, *On lattices of convex sets in Rⁿ*, arXiv math/0409288 (2004); Algebra Universalis 53 (2005), end of Section 12: "I do not know any examples of 3-generator lattices of convex sets (relative or absolute) that have both infinite ascending and descending chains, or that have infinite antichains." For S ⊆ ℝⁿ, RelConv(S) is the lattice of subsets x ⊆ S with conv(x) ∩ S = x.
+- **Result.** An example for relatively convex sets, in ℝ⁴: S is a union of ten segments through the origin, and three relatively convex subsets X1, X2, X3 generate a sublattice of RelConv(S) with an infinite strictly ascending chain, an infinite strictly descending chain and an infinite antichain. The absolute case (sublattices of Conv(ℝⁿ) generated by 3 convex sets) and the planar relative case stay open.
+- **How it is proved.** ℝ⁴ is split into two planes. One carries Bergman's "snowflake" (a descending chain) and the other his ascending example. For sets containing the origin, relative convexity in S splits into the two planes, so the sublattice is computed factor by factor; combining a term that descends in one factor with one that ascends in the other gives the antichain. `check.py` recomputes the chains exactly.
+- **Lean.** Complete: `Bergman.bergman_three_generators` in `lean/BergmanThreeGenerators.lean`, with real convex hulls (`join x y = convexHull ℝ (x ∪ y) ∩ S`): every member of the generated family is relatively convex in S, and there are strictly increasing, strictly decreasing and pairwise incomparable sequences in it; standard axioms.
+- **Earlier claims.** None found. The journal version has the same remark, and Bergman's list of papers gives no update. Searched: the full text of every citing work on arXiv (including Adaricheva, Wehrung, Semenova–Wehrung, Czédli–Kincses and Cardó 2026), GitHub issues, code and READMEs, DataCite, indexes of AI-written preprints and results.
 
 ## Physics
 
