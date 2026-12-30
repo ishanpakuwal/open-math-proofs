@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and two results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -136,6 +136,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 200 | [A rank-one projection that restricts to the trace on a real spin factor](#200-a-rank-one-projection-that-restricts-to-the-trace-on-a-real-spin-factor) | Størmer (2016) asked whether, for some n, a one-dimensional projection p in the real-type algebra A\_{2n} makes Tr(p·) the trace on the spin factor V\_{2n}. Yes: at n = 4 (in Lean), and by hand exactly for n ≡ 0, 1 (mod 4), n ≥ 4. The key fact is a 1981 theorem of Ferus, Karcher and Münzner on Clifford systems | Full result (n = 4; the classification for all n is by hand) | The key theorem is Ferus–Karcher–Münzner 1981; no earlier answer to Størmer's question found |
 | 201 | [Seven equidistant points in five-dimensional ℓ\_p space](#201-seven-equidistant-points-in-five-dimensional-ℓ_p-space) | Swanepoel (2004) found more than d + 1 equidistant points in ℓ\_p^d, for some 1 < p < 2, in dimension 4 and in every dimension from 6 on, leaving 3 and 5 open. For d = 5: seven such points exist in ℓ\_p^5 for an explicit p ≈ 1.4284, and (by hand) for every p in (1, 1.4284 − 10⁻⁸]; d = 3 stays open. | Full result (for one exponent p in (1, 2); the range of p is by hand) | None found |
 | 202 | [Isomorphic coloring complexes force isomorphic graphs on five or more vertices](#202-isomorphic-coloring-complexes-force-isomorphic-graphs-on-five-or-more-vertices) | Yes for d ≥ 5; for d = 4 the paper's two-edge pair is the only exception | Full result (d ≥ 5 and the d = 4 example in Lean; that the d = 4 example is the only one is checked by script) | None found; Jonsson 2005 read only as an abstract |
+| 203 | [Which facets of the quasi-semimetric cone are adjacent, for every number of points](#203-which-facets-of-the-quasi-semimetric-cone-are-adjacent-for-every-number-of-points) | All four parts of Deza–Dutour–Panteleeva's Conjecture 1 hold for every n ≥ 3 (adjacency rule, induced subgraph, diameter 2); that the OT and NN inequalities are facets of OMCUT\_n was already known (Fiorini–Fishburn 2004) | Full result | Adjacency rule posed by Deza–Panteleeva 2000, proved there for n ≤ 4, still a conjecture in the 2019 survey; facets of OMCUT\_n due to Fiorini–Fishburn; 2016 book by Deza, Deza and Dutour Sikirić not read |
 
 Physics results, described in their [own section](#physics):
 
@@ -1344,6 +1345,16 @@ Folder: [steingrimsson-coloring-complex-isomorphism](steingrimsson-coloring-comp
 - **How it is proved.** Facet degrees of the vertices and pairs of vertices of the complex, and degrees in its 1-skeleton, recognise the singletons and their complements and recover a matrix that gives the adjacency matrix of the graph, up to a few small cases settled by edge counts and degree sequences.
 - **Lean.** Complete for d ≥ 5 (`ColCx.steingrimsson`: isomorphic complexes if and only if isomorphic graphs) and for the d = 4 example (`ColCx.d4_exception`), with the complex defined from the paper's faces. That the d = 4 pair is the only exception is checked by `check.py`.
 - **Earlier claims.** None found. Related, not this question: Example 6.9 of Aslam, Erickson and Sazdanovic (arXiv 2612.04527), which goes in the opposite direction. Jonsson, "The topology of the coloring complex" (2005), was read only as an abstract.
+
+### 203. Which facets of the quasi-semimetric cone are adjacent, for every number of points
+
+Folder: [quasi-semimetric-cone-facet-adjacency](quasi-semimetric-cone-facet-adjacency) · [Write-up](quasi-semimetric-cone-facet-adjacency/writeup.md)
+
+- **Question.** M. Deza, M. Dutour and E. Panteleeva, "Small cones of oriented semi-metrics" (Amer. J. Math. Management Sci. 22, 2002; arXiv math/0111145), Conjecture 1: in the quasi-semimetric cone QMET\_n, a triangle facet is adjacent to every facet it does not conflict with; two non-negativity facets NN\_ij and NN\_i'j' are adjacent unless i' = j or j' = i; the ridge graph has diameter 2 and is an induced subgraph of the ridge graph of the oriented multicut cone OMCUT\_n. Checked by computer for n ≤ 7. The adjacency rules first appear as Conjecture 3 of Deza–Panteleeva (European J. Combin. 21, 2000), proved there for n = 3 and 4.
+- **Result.** All four parts hold for every n ≥ 3, with the same adjacency rule in QMET\_n and in OMCUT\_n. That every triangle and non-negativity inequality is a facet of OMCUT\_n is not new: OMCUT\_n is the cone over the weak order polytope, and these are facets there by Fiorini–Fishburn (Discrete Math. 275, 2004), after Gurgel's 1992 thesis.
+- **How it is proved.** Oriented multicuts on a face span a subspace that sits inside both faces, so one dimension count settles both cones. A pair of facets involves at most 6 points; each of the 60 patterns has exact integer certificates on its own points, and a lifting argument extends them to every n. Non-adjacent pairs force a third facet to be tight, and a common neighbour exists for each of the 12 non-adjacent patterns.
+- **Lean.** Complete (`QM.facets`, `QM.adjacency_rule`, `QM.induced_subgraph`, `QM.diameter_two`), for any finite set of n ≥ 3 points, with both cones defined as in the paper. The certificate tables are checked by `decide +kernel`.
+- **Earlier claims.** None found for the adjacency rule. M. M. Deza, E. I. Deza and M. Dutour Sikirić (Chebyshevskii Sbornik 2015) and E. Deza's 2019 survey still state it as a conjecture. The facet part for OMCUT\_n is due to Fiorini–Fishburn, as above. Related, no overlap: Eriksson (AIRR ARR-2026-4P6XWJCDFA8PABFZ, 22 December 2026) on extreme rays; Dokuchaev–Mandel–Plakhotnyk (arXiv 2005.05492) on the symmetry group. Not read: the 2016 book by Deza, Deza and Dutour Sikirić, "Generalizations of finite metrics and cuts", and the 2020 survey.
 
 ## Physics
 
