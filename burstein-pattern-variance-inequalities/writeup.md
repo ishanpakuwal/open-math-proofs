@@ -105,7 +105,7 @@ This is possible only for $`l=0`$. So the inequality is strict for every $`l>0`$
 
 - Conjecture 1 is Lemma 4.3 of A. Burstein, P. Hästö, *Packing sets of patterns*, arXiv math/0409244 (2004), European J. Combin. 31 (2010). Its Remark 4.5 notes that the identity gives the maximum and asks which permutations give the minimum. Its Remark 4.8 says the method gives only a weaker bound for words. Neither Conjecture 2 nor the strict word inequality is treated there. Dimitrov–Khare (arXiv 2109.09183, Lemma 6.2) also credit Burstein–Hästö.
 - Conjecture 1 is also Theorem 4.4 of S. Janson, B. Nakamura, D. Zeilberger, *On the asymptotic statistics of the number of occurrences of multiple permutation patterns*, J. Comb. 6 (2015), arXiv 1312.3955. They prove it by linear independence of the polynomials $`g_{k,i}`$, not by the Schur product theorem.
-- M. Bóna (arXiv 0712.2792) proved the identity case.
+- M. Bóna, *The copies of any permutation pattern are asymptotically normal*, arXiv 0712.2792 (2007), Proposition 1, proved the variance lower bound Var ≥ c·n^(2k−1) for every pattern of length k, which gives Conjecture 1 again. Burstein–Hästö (2004) remains the first proof. (An earlier version of this write-up said Bóna proved only the identity case; that was wrong.)
 - We found no other treatment of Conjecture 2 or of the word conjecture. The searches covered:
   - OpenAlex (the arXiv record shows 0 citations) and web searches;
   - the papers by Janson–Nakamura–Zeilberger, Bóna 0712.2792, Rastegar 2210.12844 and Stinson 2505.22838, all read for the conjectures;
