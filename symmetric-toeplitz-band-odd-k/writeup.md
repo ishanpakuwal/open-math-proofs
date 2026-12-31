@@ -6,7 +6,8 @@
 - Conjectures 6.4 and 6.5 are proved below, for every odd k and every n ≥ 1.
 - Both are fully checked in Lean ([lean/SymToeplitz.lean](lean/SymToeplitz.lean), standard axioms only); see the Lean section.
 - The steps were checked against direct nullity computations for odd k ≤ 15 and n over a full period ([verify.py](scripts/verify.py)).
-- [t1.py](scripts/t1.py) checks all six Conjectures 6.1–6.6 numerically for odd k ≤ 9. Conjectures 6.1, 6.2, 6.3 and 6.6 are not treated here.
+- [t1.py](scripts/t1.py) checks all six Conjectures 6.1–6.6 numerically for odd k ≤ 9.
+- **Conjectures 6.1, 6.2 and 6.6** are proved in the companion file [extension-6.1-6.2-6.6.md](extension-6.1-6.2-6.6.md), also fully in Lean ([lean/SymToeplitzExt.lean](lean/SymToeplitzExt.lean)). So five of the paper's six conjectures are settled for every odd k; **Conjecture 6.3** (W′₁(k)/k² → 0) is open, with numerics and a reduction in the companion file.
 
 ## The problem
 
@@ -116,7 +117,7 @@ This proves the first two parts of Conjecture 6.5.
 
 We found no earlier proof. Searched: GitHub issue, code and README searches (title, authors, "symmetric Toeplitz band", "Toeplitz band" nullity); indexes of AI-written preprints and results; OpenAlex (the ELA paper has no citers; the three citers of the authors' 2020 skew-symmetric paper, and all of the authors' later papers, are on other questions); DataCite (Zenodo); a web search including MathOverflow. The only hit, hoechp/ultracomplexmath on GitHub, cites the paper as unrelated prior art.
 
-The skew-symmetric companion paper (Linear Algebra Appl. 2020, arXiv 2002.02550) is the source of the graph G(n,k) and of Theorem 2.1 used here; its own determinant conjecture is [result 224](../skew-toeplitz-band-determinant-conjecture/writeup.md) in this repository. Conjectures 6.1, 6.2, 6.3 and 6.6 of the ELA paper are not treated here.
+The skew-symmetric companion paper (Linear Algebra Appl. 2020, arXiv 2002.02550) is the source of the graph G(n,k) and of Theorem 2.1 used here; its own determinant conjecture is [result 224](../skew-toeplitz-band-determinant-conjecture/writeup.md) in this repository. Conjectures 6.1, 6.2 and 6.6 are treated in [extension-6.1-6.2-6.6.md](extension-6.1-6.2-6.6.md); Conjecture 6.3 is open.
 
 ## Files
 
