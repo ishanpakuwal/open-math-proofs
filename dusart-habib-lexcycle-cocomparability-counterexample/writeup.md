@@ -168,3 +168,5 @@ Not read:
 - Dusart–Habib's own paper ("A new LBFS-based algorithm for cocomparability graph recognition", Discrete Appl. Math. 2017), where the conjecture first appears;
 - the typeset J. Graph Theory text;
 - the theses of Dusart, Mouatadid (2018) and Mamcarz, HAL thesis tel-02462270, and Charbit's habilitation (its LexCycle chapter).
+
+For trees, where the conjecture is true, and split graphs, where it fails, see [the companion result](../lexbfs-plus-trees-and-split-graphs/writeup.md).
