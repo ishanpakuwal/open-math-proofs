@@ -852,3 +852,676 @@ theorem knuth_not_max_two : treeSize (knuth 2) = 86 ∧ treeSize ord6 = 90 := by
 
 end FibMatch
 
+
+namespace FibMatch
+local notation "F" => Nat.fib
+
+/-! ## Uniqueness of the minimisers (n ≥ 5) -/
+
+/-- reflecting all values `v ↦ n-1-v` does not change any level of the tree -/
+lemma nodes_rev {n} (p : Equiv.Perm (Fin n)) (k : ℕ) (hk : k ≤ n) :
+    (nodes (p.trans Fin.revPerm) k hk).card = (nodes p k hk).card := by
+  refine Finset.card_bij' (fun g _ => fun i => Fin.rev (g i)) (fun g _ => fun i => Fin.rev (g i))
+    ?_ ?_ ?_ ?_
+  · intro g hg
+    simp only [nodes, Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
+    refine ⟨fun i j h => hg.1 (Fin.rev_injective h), fun i => ?_⟩
+    have := hg.2 i
+    have h1 := (g i).isLt; have h2 := (p (Fin.castLE hk i)).isLt
+    simp only [Equiv.trans_apply, Fin.revPerm_apply, Fin.val_rev] at *; omega
+  · intro g hg
+    simp only [nodes, Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
+    refine ⟨fun i j h => hg.1 (by simpa using congrArg Fin.rev h), fun i => ?_⟩
+    have := hg.2 i
+    have h1 := (g i).isLt; have h2 := (p (Fin.castLE hk i)).isLt
+    simp only [Equiv.trans_apply, Fin.revPerm_apply, Fin.val_rev] at *; omega
+  · intro g _; funext i; simp
+  · intro g _; funext i; simp
+
+lemma treeSize_rev {n} (p : Equiv.Perm (Fin n)) : treeSize (p.trans Fin.revPerm) = treeSize p := by
+  unfold treeSize; exact Finset.sum_congr rfl (fun k _ => nodes_rev p k _)
+
+/-- at a minimiser every level attains its lower bound -/
+lemma level_eq {n} (p : Equiv.Perm (Fin n)) (h : treeSize p = lowerSum n) (k : ℕ) (hk : k ≤ n) :
+    Nw (List.ofFn (lev p k)) = lb n k := by
+  rw [← level_card p k hk]
+  have := (Finset.sum_eq_sum_iff_of_le (s := Finset.univ)
+    (f := fun k : Fin (n + 1) => lb n k)
+    (g := fun k : Fin (n + 1) => (nodes p k (Nat.lt_succ_iff.mp k.isLt)).card)
+    (fun k _ => level_lb p k _)).mp (by unfold treeSize lowerSum at h; exact h.symm)
+    ⟨k, by omega⟩ (Finset.mem_univ _)
+  exact this.symm
+
+/-! word computations -/
+
+lemma fold_FF (s : V) (j : ℕ) :
+    (List.replicate (j + 2) false).foldl step s = ⟨s.a + s.b + s.c + s.d, 0, 0, 0⟩ := by
+  induction j with
+  | zero => simp [step]; ring
+  | succ j ih =>
+    rw [List.replicate_succ', List.foldl_append, ih]; simp [step]
+
+lemma vec_app (w₁ w₂ : List Bool) : vec (w₁ ++ w₂) = w₂.foldl step (vec w₁) := by
+  simp [vec, List.foldl_append]
+
+lemma vec_F (v : ℕ) : vec (List.replicate (v + 1) false) = ⟨1, 0, 0, 0⟩ := by
+  induction v with
+  | zero => rfl
+  | succ v ih => rw [List.replicate_succ', vec_concat, ih]; rfl
+
+lemma fpos (k : ℕ) : 1 ≤ F (k + 1) := Nat.fib_pos.mpr (by omega)
+
+/-- level 1: a single member strictly inside -/
+lemma strict0 (v r : ℕ) :
+    2 < Nw (List.replicate (v + 1) false ++ true :: List.replicate (r + 1) false) := by
+  have e : List.replicate (v + 1) false ++ true :: List.replicate (r + 1) false =
+      (List.replicate (v + 1) false ++ [true]) ++ List.replicate (r + 1) false := by simp
+  rw [e]; unfold Nw; rw [(zeros_tail _ r).1, vec_concat, vec_F]; simp [step]
+
+lemma vec_TF1 (i : ℕ) : vec (List.replicate i true ++ [false]) = ⟨F (i + 1), 0, F i + F (i + 1) - 1, 0⟩ := by
+  rw [vec_concat, vec_rep]; simp only [step, V.mk.injEq]; have := fpos i
+  refine ⟨by omega, trivial, by omega, trivial⟩
+
+lemma vec_TF2 (i j : ℕ) :
+    vec (List.replicate i true ++ List.replicate (j + 2) false) = ⟨F (i + 3) - 1, 0, 0, 0⟩ := by
+  rw [vec_app, vec_rep, fold_FF]
+  have := fib3 i; have := Nat.fib_add_two (n := i); have := fpos i
+  simp only [V.mk.injEq]
+  exact ⟨by omega, trivial, trivial, trivial⟩
+
+/-- levels `k = i+1 ≥ 2`: first `i` in place, then one member `v > i` -/
+lemma strict1 (i j r : ℕ) (hi : 1 ≤ i) (hz : 2 ≤ j + 1 + r) (hex : ¬(i = 1 ∧ r = 0)) :
+    F (i + 4) - 1 < Nw (List.replicate i true ++ List.replicate (j + 1) false ++ true :: List.replicate r false) := by
+  have e4 : F (i + 4) = F (i + 3) + F (i + 2) := fib3 (i + 1)
+  have e3 : F (i + 3) = F (i + 2) + F (i + 1) := fib3 i
+  have e2 : F (i + 2) = F i + F (i + 1) := Nat.fib_add_two
+  have f1 := fpos i
+  have f2 : 2 ≤ F (i + 2) := by
+    have : F 3 ≤ F (i + 2) := Nat.fib_mono (by omega)
+    have h3 : F 3 = 2 := rfl
+    omega
+  rcases j with _ | j
+  · -- one gap
+    obtain ⟨r, rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
+    have e : List.replicate i true ++ List.replicate (0 + 1) false ++ true :: List.replicate (r + 1) false =
+        ((List.replicate i true ++ [false]) ++ [true]) ++ List.replicate (r + 1) false := by simp
+    rw [e]; unfold Nw; rw [(zeros_tail _ r).1, vec_concat, vec_TF1]
+    simp only [step]; omega
+  · rcases r with _ | r
+    · have hi2 : 2 ≤ i := by omega
+      have f3 : 2 ≤ F (i + 1) := by
+        have : F 3 ≤ F (i + 1) := Nat.fib_mono (by omega)
+        have h3 : F 3 = 2 := rfl
+        omega
+      have e : List.replicate i true ++ List.replicate (j + 1 + 1) false ++ true :: List.replicate 0 false =
+          (List.replicate i true ++ List.replicate (j + 2) false) ++ [true] := by simp
+      rw [e]; unfold Nw; rw [vec_concat, vec_TF2]
+      simp only [step]; omega
+    · have e : List.replicate i true ++ List.replicate (j + 1 + 1) false ++ true :: List.replicate (r + 1) false =
+          ((List.replicate i true ++ List.replicate (j + 2) false) ++ [true]) ++ List.replicate (r + 1) false := by
+        simp
+      rw [e]; unfold Nw; rw [(zeros_tail _ r).1, vec_concat, vec_TF2]
+      simp only [step]; omega
+
+/-- level 3 when `p₁ = 1`, `p₂ = n` (0-based `0`, `n-1`) -/
+lemma strict3 (a b : ℕ) (h : 2 ≤ a + b) :
+    7 < Nw ([true] ++ List.replicate a false ++ true :: List.replicate b false ++ [true]) := by
+  rcases a with _ | _ | a
+  · obtain ⟨b, rfl⟩ : ∃ b', b = b' + 2 := ⟨b - 2, by omega⟩
+    rw [show [true] ++ List.replicate 0 false ++ true :: List.replicate (b + 2) false ++ [true] =
+      ([true, true] ++ List.replicate (b + 2) false) ++ [true] by simp]
+    unfold Nw; rw [vec_concat, vec_app, fold_FF]; simp [vec, step]
+  · rcases b with _ | _ | b
+    · omega
+    · rw [show [true] ++ List.replicate (0 + 1) false ++ true :: List.replicate (0 + 1) false ++ [true] =
+        [true, false, true, false, true] by simp]
+      decide
+    · rw [show [true] ++ List.replicate (0 + 1) false ++ true :: List.replicate (b + 2) false ++ [true] =
+        ([true, false, true] ++ List.replicate (b + 2) false) ++ [true] by simp]
+      unfold Nw; rw [vec_concat, vec_app, fold_FF]; simp [vec, step]
+  · rcases b with _ | _ | b
+    · rw [show [true] ++ List.replicate (a + 2) false ++ true :: List.replicate 0 false ++ [true] =
+        (([true] ++ List.replicate (a + 2) false) ++ [true]) ++ [true] by simp]
+      unfold Nw; rw [vec_concat, vec_concat, vec_app, fold_FF]; simp [vec, step]
+    · rw [show [true] ++ List.replicate (a + 2) false ++ true :: List.replicate (0 + 1) false ++ [true] =
+        ((([true] ++ List.replicate (a + 2) false) ++ [true]) ++ [false]) ++ [true] by simp]
+      unfold Nw; rw [vec_concat, vec_concat, vec_concat, vec_app, fold_FF]; simp [vec, step]
+    · rw [show [true] ++ List.replicate (a + 2) false ++ true :: List.replicate (b + 2) false ++ [true] =
+        ((([true] ++ List.replicate (a + 2) false) ++ [true]) ++ List.replicate (b + 2) false) ++ [true] by simp]
+      unfold Nw; rw [vec_concat, vec_app, fold_FF, vec_concat, vec_app, fold_FF]; simp [vec, step]
+
+
+lemma word_shape1 (N i v : ℕ) (hiv : i ≤ v) (hv : v < N) :
+    List.ofFn (fun u : Fin N => decide ((u : ℕ) < i ∨ (u : ℕ) = v)) =
+      List.replicate i true ++ List.replicate (v - i) false ++ true :: List.replicate (N - 1 - v) false := by
+  apply List.ext_getElem
+  · simp; omega
+  · intro t h1 h2
+    simp only [List.length_ofFn] at h1
+    simp only [List.getElem_ofFn, List.getElem_append, List.length_replicate, List.length_append,
+      List.getElem_replicate, List.getElem_cons]
+    split_ifs <;> simp_all <;> omega
+
+lemma word_shape3 (N w : ℕ) (h0 : 0 < w) (hw : w + 1 < N) :
+    List.ofFn (fun u : Fin N => decide ((u : ℕ) = 0 ∨ (u : ℕ) = w ∨ (u : ℕ) = N - 1)) =
+      [true] ++ List.replicate (w - 1) false ++ true :: List.replicate (N - 2 - w) false ++ [true] := by
+  apply List.ext_getElem
+  · simp; omega
+  · intro t h1 h2
+    simp only [List.length_ofFn] at h1
+    simp only [List.getElem_ofFn, List.getElem_append, List.length_replicate, List.length_append,
+      List.getElem_replicate, List.getElem_cons, List.length_cons, List.length_ofFn, List.length_nil]
+    split_ifs <;> simp_all <;> omega
+
+lemma lb_low (n k : ℕ) (h : k + 2 ≤ n) : lb n k = F (k + 3) - 1 := by
+  unfold lb; rw [if_pos h]
+
+/-- the core of uniqueness: a minimiser starting with `1` is `1 2 … (n-2) n (n-1)` -/
+lemma min_unique_core (m : ℕ) (hm : 3 ≤ m) (p : Equiv.Perm (Fin (m + 2)))
+    (h : treeSize p = lowerSum (m + 2)) (h0 : (p ⟨0, by omega⟩ : ℕ) = 0) : p = pstar m := by
+  have hval : ∀ (x : Fin (m + 2)) (j : ℕ) (hj : j < m + 2), (p ⟨j, hj⟩ : ℕ) = x → (p.symm x : ℕ) = j := by
+    intro x j hj hx
+    have : p ⟨j, hj⟩ = x := Fin.ext hx
+    rw [← this]; simp
+  -- p₂ ≠ n
+  have h1 : (p ⟨1, by omega⟩ : ℕ) ≠ m + 1 := by
+    intro h1
+    set w := (p ⟨2, by omega⟩ : ℕ) with hw
+    have hw0 : w ≠ 0 := by
+      intro e; have := p.injective (Fin.ext (h0.trans e.symm) : p ⟨0, by omega⟩ = p ⟨2, by omega⟩)
+      simp [Fin.ext_iff] at this
+    have hw1 : w ≠ m + 1 := by
+      intro e; have := p.injective (Fin.ext (h1.trans e.symm) : p ⟨1, by omega⟩ = p ⟨2, by omega⟩)
+      simp [Fin.ext_iff] at this
+    have hwl : w < m + 2 := (p ⟨2, by omega⟩).isLt
+    have hl : lev p 3 = fun u : Fin (m + 2) => decide ((u : ℕ) = 0 ∨ (u : ℕ) = w ∨ (u : ℕ) = m + 2 - 1) := by
+      funext u; simp only [lev, decide_eq_decide]
+      constructor
+      · intro hu
+        have e : p (p.symm u) = u := by simp
+        interval_cases hj : (p.symm u : ℕ)
+        · left; rw [← e, show p.symm u = ⟨0, by omega⟩ from Fin.ext hj]; exact h0
+        · right; right; rw [← e, show p.symm u = ⟨1, by omega⟩ from Fin.ext hj]; omega
+        · right; left; rw [← e, show p.symm u = ⟨2, by omega⟩ from Fin.ext hj]
+      · rintro (hu | hu | hu)
+        · rw [hval u 0 (by omega) (h0.trans hu.symm)]; omega
+        · rw [hval u 2 (by omega) hu.symm]; omega
+        · rw [hval u 1 (by omega) (by omega)]; omega
+    have hN := level_eq p h 3 (by omega)
+    rw [hl, word_shape3 _ _ (by omega) (by omega), lb_low _ _ (by omega)] at hN
+    have := strict3 (w - 1) (m + 2 - 2 - w) (by omega)
+    have e6 : F (3 + 3) = 8 := rfl
+    omega
+  -- p_{i+1} = i+1 for i < n-2
+  have hfix : ∀ i (hi : i < m), (p ⟨i, by omega⟩ : ℕ) = i := by
+    intro i
+    induction i using Nat.strong_induction_on with
+    | _ i ih =>
+      intro hi
+      rcases Nat.eq_zero_or_pos i with rfl | hipos
+      · exact h0
+      set v := (p ⟨i, by omega⟩ : ℕ) with hv
+      have hvl : v < m + 2 := (p ⟨i, by omega⟩).isLt
+      have hvi : i ≤ v := by
+        by_contra hc
+        have e := ih v (by omega) (by omega)
+        have := p.injective (Fin.ext (e.trans hv) : p ⟨v, by omega⟩ = p ⟨i, by omega⟩)
+        simp [Fin.ext_iff] at this; omega
+      by_contra hne
+      have hl : lev p (i + 1) = fun u : Fin (m + 2) => decide ((u : ℕ) < i ∨ (u : ℕ) = v) := by
+        funext u; simp only [lev, decide_eq_decide]
+        constructor
+        · intro hu
+          have e : p (p.symm u) = u := by simp
+          by_cases hj : (p.symm u : ℕ) < i
+          · left
+            have := ih _ hj (by omega)
+            rw [← e, show p.symm u = ⟨(p.symm u : ℕ), by omega⟩ from Fin.ext rfl]; omega
+          · right
+            rw [← e, show p.symm u = ⟨i, by omega⟩ from Fin.ext (by first | omega | (simp; omega))]
+        · rintro (hu | hu)
+          · rw [hval u u (by omega) (ih _ hu (by omega))]; omega
+          · rw [hval u i (by omega) hu.symm]; omega
+      have hN := level_eq p h (i + 1) (by omega)
+      rw [hl, word_shape1 _ _ _ hvi hvl, lb_low _ _ (by omega)] at hN
+      obtain ⟨j, hj⟩ : ∃ j, v - i = j + 1 := ⟨v - i - 1, by omega⟩
+      rw [hj] at hN
+      have := strict1 i j (m + 2 - 1 - v) hipos (by omega) (by
+        rintro ⟨rfl, hr⟩; exact h1 (by omega))
+      have e : i + 1 + 3 = i + 4 := rfl
+      rw [e] at hN; omega
+  -- the last two places
+  have hlast : ∀ x : Fin (m + 2), m ≤ (x : ℕ) → m ≤ (p x : ℕ) := by
+    intro x hx
+    by_contra hc
+    have e := hfix (p x) (by omega)
+    have := p.injective (Fin.ext e : p ⟨(p x : ℕ), by omega⟩ = p x)
+    simp [Fin.ext_iff] at this; omega
+  have hA := hlast ⟨m, by omega⟩ (le_refl _)
+  have hB := hlast ⟨m + 1, by omega⟩ (by simp)
+  have hAB : (p ⟨m, by omega⟩ : ℕ) ≠ p ⟨m + 1, by omega⟩ := by
+    intro e; have := p.injective (Fin.ext e); simp [Fin.ext_iff] at this
+  have hAl := (p ⟨m, by omega⟩).isLt
+  have hBl := (p ⟨m + 1, by omega⟩).isLt
+  by_cases hc : (p ⟨m, by omega⟩ : ℕ) = m
+  · -- then p is the identity, which is not minimal
+    exfalso
+    have hid : p = Equiv.refl _ := by
+      ext x
+      simp only [Equiv.refl_apply]
+      by_cases hx : (x : ℕ) < m
+      · exact hfix x hx
+      · by_cases hx2 : (x : ℕ) = m
+        · rw [show x = ⟨m, by omega⟩ from Fin.ext hx2]; exact hc
+        · rw [show x = ⟨m + 1, by omega⟩ from Fin.ext (by first | omega | (simp; omega))]; simp; omega
+    have := treeSize_id m
+    rw [← hid, h, ← treeSize_pstar] at this
+    have : 1 ≤ F m := Nat.fib_pos.mpr (by omega)
+    omega
+  · ext x
+    have hs : (pstar m x : ℕ) = if (x : ℕ) = m then m + 1 else if (x : ℕ) = m + 1 then m else x := by
+      rw [← pstar_val]; unfold pstar; rw [Equiv.symm_swap]
+    rw [hs]
+    by_cases hx : (x : ℕ) < m
+    · rw [hfix x hx]; split_ifs <;> omega
+    · by_cases hx2 : (x : ℕ) = m
+      · rw [show x = ⟨m, by omega⟩ from Fin.ext hx2]; simp; omega
+      · rw [show x = ⟨m + 1, by omega⟩ from Fin.ext (by first | omega | (simp; omega))]; simp; omega
+
+/-- **Uniqueness of the minimisers.** For `n = m + 2 ≥ 5`, the only orders with the minimum number
+of nodes are `1 2 … (n-2) n (n-1)` and its mirror image `n (n-1) … 3 1 2`. -/
+theorem min_unique (m : ℕ) (hm : 3 ≤ m) (p : Equiv.Perm (Fin (m + 2))) :
+    treeSize p = treeSize (pstar m) ↔ p = pstar m ∨ p = (pstar m).trans Fin.revPerm := by
+  constructor
+  · intro h
+    rw [treeSize_pstar] at h
+    -- the first element is an end point
+    have hend : (p ⟨0, by omega⟩ : ℕ) = 0 ∨ (p ⟨0, by omega⟩ : ℕ) = m + 1 := by
+      set v := (p ⟨0, by omega⟩ : ℕ) with hv
+      have hvl : v < m + 2 := (p ⟨0, by omega⟩).isLt
+      by_contra hc
+      have hl : lev p 1 = fun u : Fin (m + 2) => decide ((u : ℕ) < 0 ∨ (u : ℕ) = v) := by
+        funext u; simp only [lev, decide_eq_decide]
+        constructor
+        · intro hu
+          have e : p (p.symm u) = u := by simp
+          right; rw [← e, show p.symm u = ⟨0, by omega⟩ from Fin.ext (show (p.symm u : ℕ) = 0 by omega)]
+        · rintro (hu | hu)
+          · omega
+          · have : p ⟨0, by omega⟩ = u := Fin.ext hu.symm
+            rw [← this]; simp
+      have hN := level_eq p h 1 (by omega)
+      rw [hl, word_shape1 _ _ _ (by omega) hvl, lb_low _ _ (by omega)] at hN
+      obtain ⟨v', hv'⟩ : ∃ v', v - 0 = v' + 1 := ⟨v - 1, by omega⟩
+      obtain ⟨r, hr⟩ : ∃ r, m + 2 - 1 - v = r + 1 := ⟨m - v, by omega⟩
+      rw [hv', hr] at hN
+      have := strict0 v' r
+      have e4 : F (1 + 3) = 3 := rfl
+      simp only [List.replicate_zero, List.nil_append] at hN
+      omega
+    rcases hend with h0 | h0
+    · left; exact min_unique_core m hm p h h0
+    · right
+      have hq := min_unique_core m hm (p.trans Fin.revPerm) (by rw [treeSize_rev]; exact h)
+        (by simp only [Equiv.trans_apply, Fin.revPerm_apply, Fin.val_rev]; omega)
+      rw [← hq]; ext x; simp
+  · rintro (rfl | rfl)
+    · rfl
+    · exact treeSize_rev _
+
+end FibMatch
+
+
+namespace FibMatch
+local notation "F" => Nat.fib
+
+/-! ## Theorem 3: Knuth's problem-2 order is exponentially far from the maximum -/
+
+/-- weight used for the upper bound on Knuth's order -/
+def lin (s : V) : ℕ := 20 * s.a + 11 * s.b + 20 * s.c + 11 * s.d
+
+def blk3 (s : V) (x y z : Bool) : V := step (step (step s x) y) z
+
+lemma blk_ub (s : V) (x y z : Bool) (hx : x = false) (hzy : z = true → y = true) :
+    20 * lin (blk3 s x y z) ≤ 113 * lin s := by
+  subst hx
+  cases y <;> cases z <;> simp_all [blk3, step, lin] <;> omega
+
+lemma fib_le5 (n : ℕ) (hn : 1 ≤ n) : F (n + 3) ≤ 5 * F n := by
+  have e3 : F (n + 3) = F (n + 2) + F (n + 1) := fib3 n
+  have e2 : F (n + 2) = F n + F (n + 1) := Nat.fib_add_two
+  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  have e1 : F (k + 1 + 1) = F k + F (k + 1) := Nat.fib_add_two
+  have : F k ≤ F (k + 1) := Nat.fib_le_fib_succ
+  omega
+
+lemma fib_3j (j : ℕ) : F (3 * j + 1) ≤ 5 ^ j := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [show 3 * (j + 1) + 1 = (3 * j + 1) + 3 by ring, pow_succ]
+    have := fib_le5 (3 * j + 1) (by omega)
+    omega
+
+lemma lin_T (j : ℕ) : 20 ^ j * lin (vec (List.replicate (3 * j) true)) ≤ 62 * 113 ^ j := by
+  rw [vec_rep]; simp only [lin]
+  have h1 : F (3 * j) ≤ F (3 * j + 1) := Nat.fib_le_fib_succ
+  have h2 := fib_3j j
+  have h3 : 20 ^ j * 5 ^ j ≤ 113 ^ j := by
+    rw [← mul_pow]; exact Nat.pow_le_pow_left (by norm_num) j
+  have h4 : 20 * 0 + 11 * F (3 * j) + 20 * F (3 * j + 1) + 11 * (F (3 * j + 1) - 1) ≤ 62 * 5 ^ j := by
+    omega
+  calc 20 ^ j * (20 * 0 + 11 * F (3 * j) + 20 * F (3 * j + 1) + 11 * (F (3 * j + 1) - 1))
+      ≤ 20 ^ j * (62 * 5 ^ j) := Nat.mul_le_mul_left _ h4
+    _ = 62 * (20 ^ j * 5 ^ j) := by ring
+    _ ≤ 62 * 113 ^ j := Nat.mul_le_mul_left _ h3
+
+lemma wordN_allT (q : ℕ → Bool) (N : ℕ) (h : ∀ v < N, q v = true) :
+    wordN q N = List.replicate N true := by
+  apply List.ext_getElem
+  · simp [wordN]
+  · intro i h1 h2
+    simp only [wordN, List.getElem_ofFn, List.getElem_replicate]
+    exact h i (by simpa [wordN] using h1)
+
+lemma wordN_blk (q : ℕ → Bool) (j : ℕ) :
+    vec (wordN q (3 * (j + 1))) = blk3 (vec (wordN q (3 * j))) (q (3 * j)) (q (3 * j + 1)) (q (3 * j + 2)) := by
+  rw [show 3 * (j + 1) = 3 * j + 2 + 1 by ring, wordN_succ, wordN_succ, wordN_succ]
+  simp only [vec_concat, blk3]
+
+/-- words made of blocks `TTT…TTT` followed by blocks from `FTT, FTF, FFF` -/
+lemma ub_words (q : ℕ → Bool)
+    (hA : ∀ i, q (3 * i) = true → q (3 * i + 1) = true ∧ q (3 * i + 2) = true)
+    (hB : ∀ i, q (3 * i + 2) = true → q (3 * i + 1) = true)
+    (hC : ∀ i i', i' ≤ i → q (3 * i) = true → q (3 * i') = true) (j : ℕ) :
+    20 ^ j * lin (vec (wordN q (3 * j))) ≤ 62 * 113 ^ j := by
+  induction j with
+  | zero => simp [wordN, vec, lin]
+  | succ j ih =>
+    by_cases hq : q (3 * j) = true
+    · rw [wordN_allT q _ (fun v hv => by
+        have hi := hC j (v / 3) (by omega) hq
+        have := hA (v / 3) hi
+        have hv3 : v = 3 * (v / 3) + v % 3 := (Nat.div_add_mod v 3).symm
+        rcases (by omega : v % 3 = 0 ∨ v % 3 = 1 ∨ v % 3 = 2) with h | h | h
+        · rw [show v = 3 * (v / 3) by omega]; exact hi
+        · rw [show v = 3 * (v / 3) + 1 by omega]; exact this.1
+        · rw [show v = 3 * (v / 3) + 2 by omega]; exact this.2)]
+      exact lin_T (j + 1)
+    · rw [wordN_blk]
+      have hb := blk_ub (vec (wordN q (3 * j))) (q (3 * j)) (q (3 * j + 1)) (q (3 * j + 2))
+        (by simpa using hq) (hB j)
+      calc 20 ^ (j + 1) * lin (blk3 _ _ _ _)
+          = 20 ^ j * (20 * lin (blk3 (vec (wordN q (3 * j))) (q (3 * j)) (q (3 * j + 1)) (q (3 * j + 2)))) := by
+            ring
+        _ ≤ 20 ^ j * (113 * lin (vec (wordN q (3 * j)))) := Nat.mul_le_mul_left _ hb
+        _ = 113 * (20 ^ j * lin (vec (wordN q (3 * j)))) := by ring
+        _ ≤ 113 * (62 * 113 ^ j) := Nat.mul_le_mul_left _ ih
+        _ = 62 * 113 ^ (j + 1) := by ring
+
+def qk (m k : ℕ) (v : ℕ) : Bool :=
+  decide ((if v % 3 = 1 then v / 3 else if v % 3 = 2 then m + v / 3 else 2 * m + v / 3) < k)
+
+lemma lev_knuth_k (m k : ℕ) : List.ofFn (lev (knuth m) k) = wordN (qk m k) (3 * m) := by
+  unfold wordN; congr 1
+
+lemma knuth_level_ub (m k : ℕ) : 20 ^ (m + 1) * Nw (List.ofFn (lev (knuth m) k)) ≤ 62 * 113 ^ m := by
+  rw [lev_knuth_k]
+  have h := ub_words (qk m k)
+    (fun i hi => by simp only [qk, decide_eq_true_eq] at hi ⊢; split_ifs at hi ⊢ <;> omega)
+    (fun i hi => by simp only [qk, decide_eq_true_eq] at hi ⊢; split_ifs at hi ⊢ <;> omega)
+    (fun i i' hii hi => by simp only [qk, decide_eq_true_eq] at hi ⊢; split_ifs at hi ⊢ <;> omega) m
+  have : 20 * Nw (wordN (qk m k) (3 * m)) ≤ lin (vec (wordN (qk m k) (3 * m))) := by
+    unfold Nw lin; omega
+  calc 20 ^ (m + 1) * Nw (wordN (qk m k) (3 * m)) = 20 ^ m * (20 * Nw (wordN (qk m k) (3 * m))) := by ring
+    _ ≤ 20 ^ m * lin (vec (wordN (qk m k) (3 * m))) := Nat.mul_le_mul_left _ this
+    _ ≤ 62 * 113 ^ m := h
+
+/-- upper bound for Knuth's order -/
+theorem knuth_ub (m : ℕ) : 20 ^ (m + 1) * treeSize (knuth m) ≤ (3 * m + 1) * (62 * 113 ^ m) := by
+  rw [treeSize_eq, Finset.mul_sum]
+  calc ∑ k : Fin (3 * m + 1), 20 ^ (m + 1) * Nw (List.ofFn (lev (knuth m) k))
+      ≤ ∑ _k : Fin (3 * m + 1), 62 * 113 ^ m := Finset.sum_le_sum (fun k _ => knuth_level_ub m k)
+    _ = (3 * m + 1) * (62 * 113 ^ m) := by simp
+
+
+/-- the order: first all numbers `≤ 12t` that are not `≡ 0 mod 4` (1-based), in increasing order,
+then the multiples of 4 up to `12t`, then the rest; `t = ⌊m/4⌋`, `n = 3m` -/
+def sk (m : ℕ) : Equiv.Perm (Fin (3 * m)) where
+  toFun i := ⟨if (i : ℕ) < 9 * (m / 4) then 4 * ((i : ℕ) / 3) + (i : ℕ) % 3
+      else if (i : ℕ) < 12 * (m / 4) then 4 * ((i : ℕ) - 9 * (m / 4)) + 3 else i,
+    by have := i.isLt; split_ifs <;> omega⟩
+  invFun v := ⟨if (v : ℕ) < 12 * (m / 4) then
+      (if (v : ℕ) % 4 = 3 then 9 * (m / 4) + (v : ℕ) / 4 else 3 * ((v : ℕ) / 4) + (v : ℕ) % 4) else v,
+    by have := v.isLt; split_ifs <;> omega⟩
+  left_inv i := by
+    apply Fin.ext; have := i.isLt
+    dsimp only
+    split_ifs <;> omega
+  right_inv v := by
+    apply Fin.ext; have := v.isLt
+    dsimp only
+    split_ifs <;> omega
+
+lemma sk_symm (m : ℕ) (v : Fin (3 * m)) : ((sk m).symm v : ℕ) = if (v : ℕ) < 12 * (m / 4) then
+      (if (v : ℕ) % 4 = 3 then 9 * (m / 4) + (v : ℕ) / 4 else 3 * ((v : ℕ) / 4) + (v : ℕ) % 4) else v := rfl
+
+def qs (m : ℕ) (v : ℕ) : Bool := decide (v < 12 * (m / 4) ∧ v % 4 ≠ 3)
+
+lemma lev_sk (m : ℕ) : List.ofFn (lev (sk m) (9 * (m / 4))) = wordN (qs m) (3 * m) := by
+  unfold wordN; congr 1; funext v
+  simp only [lev, sk_symm, qs]
+  split_ifs <;> rw [decide_eq_decide] <;> omega
+
+lemma wordN_tailF (q : ℕ → Bool) (N r : ℕ) (h : ∀ v, N ≤ v → v < N + r → q v = false) :
+    wordN q (N + r) = wordN q N ++ List.replicate r false := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    rw [← Nat.add_assoc, wordN_succ, ih (fun v h1 h2 => h v h1 (by omega)), h (N + r) (by omega) (by omega),
+      List.replicate_succ', List.append_assoc]
+
+lemma Nw_tailF (w : List Bool) (r : ℕ) : Nw w ≤ Nw (w ++ List.replicate r false) := by
+  rcases r with _ | r
+  · simp
+  · have := (zeros_tail w r).1
+    unfold Nw; rw [this]; omega
+
+lemma blk4 (s : V) : step (step (step (step s true) true) true) false =
+    ⟨7 * s.a + 2 * s.b + 3 * s.c, 0, 7 * s.a + 3 * s.b + 4 * s.c + s.d, 0⟩ := by
+  simp only [step, V.mk.injEq]; refine ⟨by ring, trivial, by ring, trivial⟩
+
+lemma lb_words (q : ℕ → Bool) (J : ℕ)
+    (hq : ∀ i < J, q (4 * i) = true ∧ q (4 * i + 1) = true ∧ q (4 * i + 2) = true ∧ q (4 * i + 3) = false)
+    (j : ℕ) (hj : j < J) :
+    9 * 103 ^ j ≤ 3 * 10 ^ j * (vec (wordN q (4 * (j + 1)))).a ∧
+    10 * 103 ^ j ≤ 3 * 10 ^ j * (vec (wordN q (4 * (j + 1)))).c := by
+  have dec : ∀ i, vec (wordN q (4 * (i + 1))) = step (step (step (step (vec (wordN q (4 * i)))
+      (q (4 * i))) (q (4 * i + 1))) (q (4 * i + 2))) (q (4 * i + 3)) := by
+    intro i
+    rw [show 4 * (i + 1) = 4 * i + 3 + 1 by ring, wordN_succ, wordN_succ, wordN_succ, wordN_succ]
+    simp only [vec_concat]
+  induction j with
+  | zero =>
+    obtain ⟨h1, h2, h3, h4⟩ := hq 0 hj
+    rw [dec]; simp only [Nat.mul_zero, Nat.zero_add] at h1 h2 h3 h4
+    rw [h1, h2, h3, h4]; simp [wordN, vec, step]
+  | succ j ih =>
+    obtain ⟨i1, i2⟩ := ih (by omega)
+    obtain ⟨h1, h2, h3, h4⟩ := hq (j + 1) hj
+    rw [dec, h1, h2, h3, h4, blk4]
+    set s := vec (wordN q (4 * (j + 1)))
+    simp only
+    set P := 103 ^ j
+    set X := 3 * 10 ^ j * s.a
+    set Y := 3 * 10 ^ j * s.c
+    have ea : 3 * 10 ^ (j + 1) * (7 * s.a + 2 * s.b + 3 * s.c) = 10 * (7 * X + 3 * Y) + 60 * 10 ^ j * s.b := by
+      simp only [X, Y]; ring
+    have ec : 3 * 10 ^ (j + 1) * (7 * s.a + 3 * s.b + 4 * s.c + s.d) =
+        10 * (7 * X + 4 * Y) + 30 * 10 ^ j * (3 * s.b + s.d) := by
+      simp only [X, Y]; ring
+    have ep : 103 ^ (j + 1) = 103 * P := by simp only [P]; ring
+    rw [ea, ec, ep]
+    constructor <;> omega
+
+/-- lower bound for the order `sk` -/
+theorem sk_lb (t : ℕ) (m : ℕ) (ht : m / 4 = t + 1) :
+    19 * 103 ^ (3 * t + 2) ≤ 3 * 10 ^ (3 * t + 2) * treeSize (sk m) := by
+  have hlev : Nw (List.ofFn (lev (sk m) (9 * (m / 4)))) ≤ treeSize (sk m) := by
+    rw [treeSize_eq]
+    exact Finset.single_le_sum (f := fun k : Fin (3 * m + 1) => Nw (List.ofFn (lev (sk m) k)))
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ ⟨9 * (m / 4), by omega⟩)
+  have ew : wordN (qs m) (3 * m) = wordN (qs m) (12 * (m / 4)) ++ List.replicate (3 * m - 12 * (m / 4)) false := by
+    conv_lhs => rw [show 3 * m = 12 * (m / 4) + (3 * m - 12 * (m / 4)) by omega]
+    exact wordN_tailF _ _ _ (fun v h1 h2 => by simp only [qs, decide_eq_false_iff_not]; omega)
+  rw [lev_sk, ew] at hlev
+  have hb := lb_words (qs m) (3 * (m / 4)) (fun i hi => by
+    simp only [qs, decide_eq_true_eq, decide_eq_false_iff_not]; omega) (3 * t + 2) (by omega)
+  rw [show 4 * (3 * t + 2 + 1) = 12 * (m / 4) by omega] at hb
+  have hm := Nw_tailF (wordN (qs m) (12 * (m / 4))) (3 * m - 12 * (m / 4))
+  have hn : (vec (wordN (qs m) (12 * (m / 4)))).a + (vec (wordN (qs m) (12 * (m / 4)))).c =
+      Nw (wordN (qs m) (12 * (m / 4))) := rfl
+  have : 3 * 10 ^ (3 * t + 2) * Nw (wordN (qs m) (12 * (m / 4))) ≤ 3 * 10 ^ (3 * t + 2) * treeSize (sk m) :=
+    Nat.mul_le_mul_left _ (hm.trans hlev)
+  rw [← hn, Nat.mul_add] at this
+  omega
+
+
+/-- exponential beats linear: with `B = 113⁴·1000 < A = 20⁴·103³` -/
+lemma exp_beats (K : ℕ) : ∃ t0, ∀ t ≥ t0, K * (12 * t + 22) * (113 ^ 4 * 1000) ^ t ≤ (20 ^ 4 * 103 ^ 3) ^ t := by
+  set A : ℕ := 20 ^ 4 * 103 ^ 3
+  set B : ℕ := 113 ^ 4 * 1000
+  have hB : (0 : ℝ) < B := by simp only [B]; norm_num
+  have hr : (1 : ℝ) < (A : ℝ) / B := by
+    rw [lt_div_iff₀ hB]; simp only [A, B]; norm_num
+  have hlim := tendsto_pow_const_div_const_pow_of_one_lt 1 hr
+  have hpos : (0 : ℝ) < 1 / (34 * K + 1) := by positivity
+  obtain ⟨t0, ht0⟩ := Filter.eventually_atTop.mp (hlim.eventually (gt_mem_nhds hpos))
+  refine ⟨max t0 1, fun t ht => ?_⟩
+  have h1 := ht0 t (le_of_max_le_left ht)
+  have ht1 : 1 ≤ t := le_of_max_le_right ht
+  simp only [pow_one, div_pow] at h1
+  have hAt : (0 : ℝ) < (A : ℝ) ^ t := by positivity
+  have hBt : (0 : ℝ) < (B : ℝ) ^ t := by positivity
+  rw [div_div_eq_mul_div, div_lt_div_iff₀ hAt (by positivity)] at h1
+  -- h1 : t * B^t * (34K+1) < 1 * A^t
+  have h2 : ((34 * K + 1) * t * B ^ t : ℕ) ≤ A ^ t := by
+    have : ((34 * K + 1) * t * B ^ t : ℝ) ≤ (A : ℝ) ^ t := by nlinarith
+    exact_mod_cast this
+  have h3 : K * (12 * t + 22) ≤ (34 * K + 1) * t := by nlinarith
+  calc K * (12 * t + 22) * B ^ t ≤ (34 * K + 1) * t * B ^ t := Nat.mul_le_mul_right _ h3
+    _ ≤ A ^ t := h2
+
+/-- **Theorem 3.** The ratio between the largest search tree and the tree of Knuth's problem-2 order
+tends to infinity: for every `C`, once `m` is large enough, the order `sk m` has more than `C` times as
+many nodes as Knuth's order on `n = 3m` elements. -/
+theorem knuth_far (C : ℕ) : ∃ m0, ∀ m ≥ m0, C * treeSize (knuth m) ≤ treeSize (sk m) := by
+  obtain ⟨t0, ht0⟩ := exp_beats (C * 3 * 100 * 62 * 113 ^ 7)
+  refine ⟨4 * t0 + 4, fun m hm => ?_⟩
+  set t := m / 4 - 1 with htdef
+  have ht : m / 4 = t + 1 := by omega
+  have htt : t0 ≤ t := by omega
+  have hub := knuth_ub m
+  have hlb := sk_lb t m ht
+  have key := ht0 t htt
+  have p1 : 113 ^ m ≤ (113 ^ 4) ^ t * 113 ^ 7 := by
+    rw [← pow_mul, ← pow_add]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+  have p2 : (20 ^ 4) ^ t ≤ 20 ^ (m + 1) := by
+    rw [← pow_mul]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+  have p3 : (103 ^ 3) ^ t ≤ 103 ^ (3 * t + 2) := by
+    rw [← pow_mul]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+  have p4 : 10 ^ (3 * t + 2) = 100 * 1000 ^ t := by
+    rw [pow_add, pow_mul]; norm_num; ring
+  have hm3 : 3 * m + 1 ≤ 12 * t + 22 := by omega
+  have hD : 0 < 20 ^ (m + 1) * (3 * 10 ^ (3 * t + 2)) := by positivity
+  apply Nat.le_of_mul_le_mul_right _ hD
+  calc C * treeSize (knuth m) * (20 ^ (m + 1) * (3 * 10 ^ (3 * t + 2)))
+      = (C * 3 * 10 ^ (3 * t + 2)) * (20 ^ (m + 1) * treeSize (knuth m)) := by ring
+    _ ≤ (C * 3 * 10 ^ (3 * t + 2)) * ((3 * m + 1) * (62 * 113 ^ m)) := by gcongr
+    _ ≤ (C * 3 * (100 * 1000 ^ t)) * ((12 * t + 22) * (62 * ((113 ^ 4) ^ t * 113 ^ 7))) := by
+        rw [p4]; gcongr
+    _ = C * 3 * 100 * 62 * 113 ^ 7 * (12 * t + 22) * (113 ^ 4 * 1000) ^ t := by rw [mul_pow]; ring
+    _ ≤ (20 ^ 4 * 103 ^ 3) ^ t := key
+    _ = (20 ^ 4) ^ t * (103 ^ 3) ^ t := by rw [mul_pow]
+    _ ≤ 20 ^ (m + 1) * 103 ^ (3 * t + 2) := Nat.mul_le_mul p2 p3
+    _ ≤ 20 ^ (m + 1) * (19 * 103 ^ (3 * t + 2)) := by gcongr; omega
+    _ ≤ 20 ^ (m + 1) * (3 * 10 ^ (3 * t + 2) * treeSize (sk m)) := by gcongr
+    _ = treeSize (sk m) * (20 ^ (m + 1) * (3 * 10 ^ (3 * t + 2))) := by ring
+
+end FibMatch
+
+namespace FibMatch
+
+/-- Corollary: `max_p T(p) / T(Knuth's order) → ∞`. -/
+theorem knuth_ratio_unbounded (C : ℕ) :
+    ∃ m0, ∀ m ≥ m0, ∃ p : Equiv.Perm (Fin (3 * m)), C * treeSize (knuth m) ≤ treeSize p := by
+  obtain ⟨m0, h⟩ := knuth_far C
+  exact ⟨m0, fun m hm => ⟨sk m, h m hm⟩⟩
+
+end FibMatch
+
+
+namespace FibMatch
+
+/-! ## The exact gain of the swap in Theorem 2 -/
+
+/-- `(U k, V k)`: `U = 1, 6, 34, 192, …` is Knuth's sequence -/
+def UV : ℕ → ℕ × ℕ
+  | 0 => (1, 1)
+  | k + 1 => (4 * (UV k).1 + 2 * (UV k).2, 3 * (UV k).1 + 2 * (UV k).2)
+
+def U (k : ℕ) : ℕ := (UV k).1
+
+lemma U_rec (k : ℕ) : U (k + 2) + 2 * U k = 6 * U (k + 1) := by
+  simp only [U, UV]; ring
+
+example : U 0 = 1 ∧ U 1 = 6 ∧ U 2 = 34 ∧ U 3 = 192 := by decide
+
+lemma ftt (s : V) :
+    (step (step (step s false) true) true).a + (step (step (step s false) true) true).c =
+      4 * (s.a + s.c) + 2 * (s.b + s.d) ∧
+    (step (step (step s false) true) true).b + (step (step (step s false) true) true).d =
+      3 * (s.a + s.c) + 2 * (s.b + s.d) := by
+  simp only [step]; constructor <;> ring
+
+lemma words_gain (m : ℕ) (hm : 3 ≤ m) :
+    (vec (wordN qS (3 * m))).a + (vec (wordN qS (3 * m))).c =
+      (vec (wordN qK (3 * m))).a + (vec (wordN qK (3 * m))).c + 18 * (UV (m - 3)).1 ∧
+    (vec (wordN qS (3 * m))).b + (vec (wordN qS (3 * m))).d =
+      (vec (wordN qK (3 * m))).b + (vec (wordN qK (3 * m))).d + 18 * (UV (m - 3)).2 := by
+  induction m, hm using Nat.le_induction with
+  | base => decide
+  | succ m hm ih =>
+    have e : 3 * (m + 1) = 3 * m + 2 + 1 := by ring
+    rw [e, wordN_succ, wordN_succ, wordN_succ, vec_concat, vec_concat, vec_concat,
+      wordN_succ, wordN_succ, wordN_succ, vec_concat, vec_concat, vec_concat]
+    obtain ⟨a1, a2, a3⟩ := qK_tail m (by omega)
+    obtain ⟨b1, b2, b3⟩ := qS_tail m (by omega)
+    rw [a1, a2, a3, b1, b2, b3]
+    obtain ⟨k1, k2⟩ := ftt (vec (wordN qK (3 * m)))
+    obtain ⟨s1, s2⟩ := ftt (vec (wordN qS (3 * m)))
+    rw [k1, k2, s1, s2, show m + 1 - 3 = (m - 3) + 1 by omega]
+    simp only [UV]
+    obtain ⟨i1, i2⟩ := ih
+    constructor <;> omega
+
+/-- **Theorem 2, exact form.** For `m ≥ 3`, swapping `p_{2m+1}` and `p_{2m+2}` (the `1` and the `4`) in
+Knuth's problem-2 order raises the size of the search tree by exactly `18·U_{m-3}`. -/
+theorem knuth_swap_gain (m : ℕ) (hm : 3 ≤ m) :
+    treeSize (knuthSw m (by omega)) = treeSize (knuth m) + 18 * U (m - 3) := by
+  rw [treeSize_eq, treeSize_eq]
+  have hk : ∀ k : Fin (3 * m + 1), Nw (List.ofFn (lev (knuthSw m (by omega)) k)) =
+      Nw (List.ofFn (lev (knuth m) k)) + if (k : ℕ) = 2 * m + 1 then 18 * U (m - 3) else 0 := by
+    intro k
+    by_cases h : (k : ℕ) = 2 * m + 1
+    · rw [if_pos h, h, lev_knuth, lev_knuthSw]; unfold Nw U; exact (words_gain m hm).1
+    · rw [if_neg h, lev_sw m (by omega) k h]; simp
+  rw [Finset.sum_congr rfl (fun k _ => hk k), Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const]
+  have : (Finset.univ.filter fun k : Fin (3 * m + 1) => (k : ℕ) = 2 * m + 1) = {⟨2 * m + 1, by omega⟩} := by
+    ext k; simp [Fin.ext_iff]
+  rw [this]; simp
+
+end FibMatch
+

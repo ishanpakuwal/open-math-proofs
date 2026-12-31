@@ -2,7 +2,7 @@
 
 **AI-assisted proof (Claude)**
 
-**Status.** Both of Knuth's yes/no questions are answered (no, and no) and fully checked in Lean. By hand only: that the two orders named in Theorem 1 are the only minimisers, the exact gain 18·U_{m−3} in Theorem 2, and the growth-rate lower bound (Theorem 3). The true maximum and its growth rate stay open.
+**Status.** Both of Knuth's yes/no questions are answered (no, and no) in Lean, together with the exact minimum, the uniqueness of its two minimisers (n ≥ 5), the exact swap gain 18·U_{m−3}, and an exponential gap between the maximum and Knuth's order. Only the exact growth constants β and α are by hand (Lean uses rational rates). The true maximum and its growth rate stay open.
 
 ## Source and reading
 
@@ -174,19 +174,26 @@ DP over subsets) are 90, 615, 4084, 25987, 162783, 999036, 6107697 at n = 6, 9, 
 
 ## What Lean checks
 
-[lean/FibonacciMatchings.lean](lean/FibonacciMatchings.lean) (one file, 854 lines, Lean 4 + Mathlib; standard axioms only, checked with
+[lean/FibonacciMatchings.lean](lean/FibonacciMatchings.lean) (one file, 1,527 lines, Lean 4 + Mathlib; standard axioms only, checked with
 `#print axioms`; no `sorry`, `native_decide` or `bv_decide`). The search tree is defined from the search itself:
 `nodes p k` is the set of maps g from the first k positions to [n] that are injective (the rejection rule) and
 send p_i to p_i − 1, p_i or p_i + 1; `treeSize p` is the sum of their sizes over k = 0, …, n. N(S) appears only
 as a working lemma (`level_card`), proved equal to the number of nodes on each level.
 
-- **Theorem 1, minimum value and one minimiser: in Lean, for every n ≥ 2** (`knuth_min`, with n = m + 2):
-  every order has T(p) + n + 3 ≥ F_{n+3} + 2F_{n+1} + F_{n−1}, with equality for 1 … (n−2) n (n−1).
-- **The identity is exactly F_{n−2} above the minimum: in Lean** (`treeSize_id`).
-- **Theorem 2, problem 2's order is not maximal: in Lean, for every m ≥ 2.** For m ≥ 3, swapping p_{2m+1} and
-  p_{2m+2} strictly increases T (`knuth_not_max`). For m = 2, T = 86 for Knuth's order and 90 for 2 5 3 4 1 6
-  (`knuth_not_max_two`). The exact gain 18·U_{m−3} is proved by hand only.
-- **Not in Lean:** that the two orders above are the only minimisers, the exact swap gain, and Theorem 3.
+- **Theorem 1, minimum value and one minimiser, every n ≥ 2** (`knuth_min`, with n = m + 2): every order has
+  T(p) + n + 3 ≥ F_{n+3} + 2F_{n+1} + F_{n−1}, with equality for 1 … (n−2) n (n−1).
+- **The identity is exactly F_{n−2} above the minimum** (`treeSize_id`).
+- **Uniqueness of the minimisers, every n ≥ 5** (`min_unique`): T(p) equals the minimum if and only if p is
+  1 … (n−2) n (n−1) or its mirror n (n−1) … 3 1 2. (For n = 4 there are six minimisers, so n ≥ 5 is needed.)
+- **Theorem 2, problem 2's order is not maximal, every m ≥ 2.** For m ≥ 3, swapping p_{2m+1} and p_{2m+2} raises
+  T by exactly 18·U_{m−3} (`knuth_swap_gain`; U = 1, 6, 34, 192, … with U_{k+2} + 2U_k = 6U_{k+1}, `U_rec`).
+  For m = 2, T = 86 for Knuth's order and 90 for 2 5 3 4 1 6 (`knuth_not_max_two`).
+- **Theorem 3, in a rational form** (`knuth_far`, `knuth_ratio_unbounded`): for every C, once m is large enough,
+  some order on n = 3m elements has at least C times as many nodes as Knuth's order. Lean proves this with
+  rational rates instead of β and α: 20^{m+1}·T(K_m) ≤ (3m+1)·62·113^m (`knuth_ub`, a weighted norm on the search
+  automaton), and the order that takes the numbers ≢ 0 (mod 4) of [1, 12t] first, t = ⌊m/4⌋, has
+  3·10^{3t−1}·T ≥ 19·103^{3t−1} (`sk_lb`). Since 103³·20⁴ > 113⁴·10³, the ratio grows exponentially.
+  The exact growth constant β of that order, and the statement max T ≥ c·βⁿ, are hand proofs only.
 
 ## Earlier claims
 
@@ -194,6 +201,6 @@ We found no earlier proof. Searched: GitHub issue, code and README searches (the
 
 ## Limits
 
-- Lean covers the parts listed under "What Lean checks"; uniqueness of minimisers, the exact swap gain and Theorem 3 are hand proofs.
+- Lean covers everything above except the exact constants β and α in Theorem 3 (Lean has rational rates instead).
 - Theorem 3 is a lower bound for the maximum. The exact maximum and its growth rate are not determined.
 - Knuth's note is not on arXiv; the questions were read from the PDF on his site.
