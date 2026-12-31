@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and twenty-five results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and twenty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -157,6 +157,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 223 | [Burgarth's hidden Markov identifiability conjectures: false for the directed cycle, true for the penta-sun](#223-burgarths-hidden-markov-identifiability-conjectures-false-for-the-directed-cycle-true-for-the-penta-sun) | Directed cycle: Burgarth conjectured that S − 1 observed states are needed; the exact criterion is that no two consecutive states are hidden, so the minimum is ⌈S/2⌉ (the construction reaching ⌈S/2⌉ is by hand). Penta-sun: observing the two leaves 9 and 10 identifies every chain, as conjectured | Full result (the ⌈S/2⌉ construction by hand) | None found |
 | 224 | [Evans, Greene and Van Veen's skew-symmetric Toeplitz determinant conjecture: true for every even n](#224-evans-greene-and-van-veens-skew-symmetric-toeplitz-determinant-conjecture-true-for-every-even-n) | True: for every even n and every k, the zero of det A(n,k,x) at x = 0 has order equal to the nullity of A(n,k,0) (the authors proved k ≥ (n−2)/2 and checked n ≤ 150) | Full result | None found |
 | 225 | [Knuth's Hamiltonian whirlpool permutations: a linear recurrence for every number of rows](#225-knuths-hamiltonian-whirlpool-permutations-a-linear-recurrence-for-every-number-of-rows) | Answered for each fixed number of rows m: the number of m × n whirlpool permutations whose consecutive entries are adjacent satisfies a linear recurrence in n with constant coefficients (finite transfer matrix); closed forms for m ≤ 4; no joint formula in m and n | Full result (the closed forms for 3 and 4 rows by exact computation) | None found |
+| 226 | [Knuth's leaper question: {1,2k}-leaper tours of (2k+1)-row boards need 12k columns](#226-knuths-leaper-question-12k-leaper-tours-of-2k1-row-boards-need-12k-columns) | True: for every k ≥ 2 the smallest n with a closed {1,2k}-leaper tour of the (2k+1) × n board is 12k, as Knuth conjectured (he had stated k = 2, and n ≥ 36 for k = 3); also 4k divides n whenever n < 4k(k+1) | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1578,6 +1579,16 @@ Folder: [knuth-whirlpool-hamiltonian-count](knuth-whirlpool-hamiltonian-count) �
 - **How it is proved.** A Hamiltonian whirlpool is encoded column by column: each column records the time order of its cells and on which side the path spends each gap between visits. Neighbouring columns must pass a finite compatibility test, and the encoding is a bijection, so the counts are the words accepted by a finite automaton.
 - **Lean.** [Whirlpool.lean](knuth-whirlpool-hamiltonian-count/lean/Whirlpool.lean) (`card_HW_eq_card_words`, `H_eq_matrix_power`, `H_linear_recurrence`): the bijection with valid words, the transfer-matrix formula and the linear recurrence for every m ≥ 1, with the whirlpool and adjacency conditions defined directly. Standard axioms only. The explicit formulas for 3 and 4 rows come from exact rational computation (Berlekamp–Massey on enough terms), not Lean.
 - **Earlier claims.** None found in the OEIS, web and MathOverflow searches, and GitHub, index and DataCite searches. Knuth's December 2024 revision still lists (a) as open.
+
+### 226. Knuth's leaper question: {1,2k}-leaper tours of (2k+1)-row boards need 12k columns
+
+Folder: [knuth-leaper-thin-board-tours](knuth-leaper-thin-board-tours) · [Write-up](knuth-leaper-thin-board-tours/writeup.md)
+
+- **Question.** D. E. Knuth, "Leaper graphs" (Math. Gazette 78 (1994); arXiv math/9411240), final section: "What is the smallest n for which {1, 2k}-leapers can make a Hamiltonian circuit of a (2k+1)×n board? ... for larger values of k it appears likely that the answer is 12k. This conjecture is true, at any rate, when k = 2; also n ≥ 36 is necessary when k = 3." N. Beluhov, "Leaper Tours" (Adv. Comb. 2022), Section 10, restates it as open.
+- **Result.** True for every k ≥ 2. Also, any tour with n < 4k(k+1) has n divisible by 4k.
+- **How it is proved.** A counting lemma on the components of the short-move graph rules out every n < 12k except 4k and 8k; n = 4k closes a short cycle; n = 8k is excluded by a lemma on the components plus a finite transfer automaton whose reachable sets repeat with period 4. An explicit circuit template, uniform in k, gives the tour at n = 12k.
+- **Lean.** [KnuthLeaper](knuth-leaper-thin-board-tours/lean) (`KL.main`): for every k ≥ 2, the leaper graph on Fin n × Fin (2k+1) has a Hamiltonian cycle for n = 12k and none for n < 12k. Standard axioms only. Run `lake exe cache get` and `lake build` in the `lean` folder.
+- **Earlier claims.** We found no earlier proof. Bullington, Eroh, Roth and Winters (São Paulo J. Math. Sci. 2022) treat only the {1,4}-leaper (k = 2, already stated by Knuth), per their abstract; full text not read.
 
 ## Physics
 
