@@ -1,0 +1,18 @@
+letters 54 useful states 34
+terms [2, 8, 16, 28, 44, 64, 88, 116, 148, 184, 224, 268, 316, 368, 424, 484, 548, 616, 688, 764]
+recurrence order 4
+denominator -(z - 1)**3
+numerator 2*z*(z**3 - z**2 + z + 1)
+check all terms True
+letters 378 useful states 122
+terms [2, 16, 24, 92, 132, 404, 628, 1640, 2768, 6512, 11696, 25760, 48256, 102080, 196416, 405632, 793344, 1615616, 3190528, 6445568]
+recurrence order 7
+denominator -(2*z - 1)*(2*z**2 - 1)**2
+numerator -2*z*(2*z**6 - 6*z**5 + 6*z**4 + 2*z**3 + 8*z**2 - 6*z - 1)
+check all terms True
+letters 3330 useful states 446
+terms [2, 28, 92, 360, 1148, 3732, 11404, 34544, 101972, 297576, 856272, 2440440, 6891304, 19314900, 53769804, 148814940, 409707436, 1122732644, 3063737280, 8328720472]
+recurrence order 14
+denominator (z**4 - 2*z**3 + 2*z**2 + 2*z - 1)**2*(z**4 - z**3 - 3*z**2 - z + 1)
+numerator 2*z*(2*z**13 - 7*z**12 + 9*z**11 + 5*z**10 - 21*z**9 + 3*z**8 + 12*z**7 - 26*z**6 + 14*z**5 + 29*z**4 - 13*z**3 - 23*z**2 + 9*z + 1)
+check all terms True
