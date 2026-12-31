@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and twenty results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and twenty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -152,6 +152,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 218 | [Same refined spectra do not make complements cospectral](#218-same-refined-spectra-do-not-make-complements-cospectral) | No to Hayat, Javaid and Koolen's Question 3.4, as the authors expected: two connected graphs on 6 vertices have the same refined spectrum, but their complements are not cospectral | Full result | None found |
 | 219 | [The hypercube Q₆ is ℤ₂⁶-distance antimagic, completing the classification of hypercubes](#219-the-hypercube-q-is-ℤ-distance-antimagic-completing-the-classification-of-hypercubes) | Yes to Cichacz, Froncek, Sugeng and Zhou's Problem 3: an explicit labelling of Q₆; with their results, Q\_d is ℤ₂^d-distance antimagic exactly when d ≠ 2 | Full result | None found |
 | 220 | [A 5 × 5 counterexample to the sepr-sequence conjecture for sign patterns, the smallest order](#220-a-5--5-counterexample-to-the-sepr-sequence-conjecture-for-sign-patterns-the-smallest-order) | Conjecture 3.8 of Hogben, Lin, Olesky and van den Driessche was already refuted by Shitov with a 12 × 12 pattern; here a 5 × 5 counterexample, the smallest possible order | Full result | Refuted earlier by Shitov (12 × 12, 2019); only the order 5 is new |
+| 221 | [Matching and lattice-path determinants of lozenge regions (Cook and Nagel, Question 12.1)](#221-matching-and-lattice-path-determinants-of-lozenge-regions-cook-and-nagel-question-121) | No as stated: a 10-triangle region has \|det Z(T)\| = 1 but \|det N(T)\| = 2, which also breaks the paper's Theorem 5.9 outside triangular regions; yes for every balanced region once lattice paths are counted inside the region | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1523,6 +1524,16 @@ Folder: [sepr-sign-pattern-minimal-counterexample](sepr-sign-pattern-minimal-cou
 - **Result.** A 5 × 5 counterexample, the smallest possible order since the authors proved n ≤ 4. Its sepr-set is the single sequence S\* S\* S\* S\* A−, but condition (2) fails at k = 3: no 3 × 3 principal subpattern has signed determinant −, yet every matrix in the class has a negative 3 × 3 principal minor, because a positive combination of two ambiguous minors is always negative.
 - **Lean.** [SeprCounterexample.lean](sepr-sign-pattern-minimal-counterexample/lean/SeprCounterexample.lean) (`conjecture_3_8_fails`, `Q_unique_sepr`, `Q_not_cond2`): sign pattern classes, principal minors, the letters t\_k, the sepr-set and signed determinants are defined from the paper and quantified over all real matrices in the class. Standard axioms only.
 - **Earlier claims.** Shitov's 12 × 12 example, credited above; no smaller counterexample was found in GitHub searches or among the 3 citing works. The journal version, where the conjecture is numbered 3.1, was not read.
+
+### 221. Matching and lattice-path determinants of lozenge regions (Cook and Nagel, Question 12.1)
+
+Folder: [lozenge-matching-lattice-path-determinants](lozenge-matching-lattice-path-determinants) · [Write-up](lozenge-matching-lattice-path-determinants/writeup.md)
+
+- **Question.** D. Cook II and U. Nagel, "Enumerations of lozenge tilings, lattice paths, and perfect matchings and the weak Lefschetz property" (arXiv 1305.1314), Question 12.1: for every non-empty balanced subregion T of the triangular region T\_d, is \|det Z(T)\| = \|det N(T)\|? Here Z(T) is the bi-adjacency matrix of the triangles of T (its permanent counts lozenge tilings) and N(T)'s entries count lattice paths in ℤ² between the region's start and end points. The paper proves it for triangular subregions (Theorem 5.17).
+- **Result.** As stated, no: a connected 10-triangle region in T\_4 with exactly one lozenge tiling has \|det Z(T)\| = 1 and \|det N(T)\| = 2. The same region contradicts the paper's Theorem 5.9 and the theorem on lattice path signs in Cook and Nagel's "Signed lozenge tilings" (Electron. J. Combin. 2017), both stated for every balanced subregion. With paths counted inside the region's lattice L(T), as the paper intends, the answer is yes, for any finite sets of upward and downward triangles.
+- **How it is proved.** The counterexample is a direct computation. For the general theorem, the path counts inside L(T) form the inverse of I − S for the step matrix S, and Jacobi's complementary minor identity turns the needed minor of that inverse into a minor of I − S that equals Z(T) up to signs.
+- **Lean.** [Lozenge.lean](lozenge-matching-lattice-path-determinants/lean/Lozenge.lean) (`question_12_1_false`, `theorem_5_9_fails`) and [LozengeGeneral.lean](lozenge-matching-lattice-path-determinants/lean/LozengeGeneral.lean) (`LozengeDet.question_12_1`, with the paper's own lattice paths; `question_12_1_lozenge`, with lozenge steps). Standard axioms only, no `native_decide`. A remark that the two signs of a tiling differ by a constant is by hand and is not part of the claim.
+- **Earlier claims.** None found among the six citing works, in GitHub issue, code and README searches, or in indexes of AI-written preprints and results.
 
 ## Physics
 
