@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and twelve results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and thirteen results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -145,6 +145,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 210 | [The signature-4 triangulation of the 6-cube: the Joswig–Witte system has no real solution for small s](#210-the-signature-4-triangulation-of-the-6-cube-the-joswigwitte-system-has-no-real-solution-for-small-s) | Yes: the seven polynomials F\_{C6,j,s} have no common real zero for 0 < s ≤ 12⁻³⁵, so by the authors' reduction the triangulation is nice | Full result (the problem as posed, in Lean; niceness and the d ≡ 2 mod 4 bound follow from the authors' theorems, not in Lean) | None found; Witte's 2007 thesis chapter on cubes unread |
 | 211 | [Finite additive posets need not be plain or have a rank (Turaev's questions)](#211-finite-additive-posets-need-not-be-plain-or-have-a-rank-turaevs-questions) | No: a 16-element additive poset is not plain and has no rank, and another has a rank but is not plain; every rank of a finite additive poset comes from an injective morphism into a powerset | Full result (both examples in Lean; the statement on ranks by hand) | None found |
 | 212 | [The octahedron answers Mandelshtam's questions on pattern-avoiding representations of circle graphs](#212-the-octahedron-answers-mandelshtams-questions-on-pattern-avoiding-representations-of-circle-graphs) | No to both of Mandelshtam's questions: the octahedron K₂,₂,₂ is a circle graph on 6 vertices that is neither 132- nor 123-representable (smaller than 2K₄ and the 7-vertex star); computed: exactly four 6-vertex graphs are not 132-representable and four are not 123-representable | Full result for Mandelshtam's questions (the octahedron in Lean); the lists of four and the 5-vertex case are computed, not in Lean | Gao–Kitaev–Zhang's own question on six vertices was already answered by their remark on prisms |
+| 213 | [Four questions of Brenti, Reiner and Roichman on alternating subgroups of Coxeter groups have negative answers](#213-four-questions-of-brenti-reiner-and-roichman-on-alternating-subgroups-of-coxeter-groups-have-negative-answers) | No to Questions 2.5.7, 2.6.2, 2.6.3 and 2.6.4: one system of type B₃ fails all four, and A₃ fails the last three | Full result | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1445,6 +1446,16 @@ Folder: [pattern-avoiding-word-representable-six-vertices](pattern-avoiding-word
 - **Lean.** [OctahedronPatterns.lean](pattern-avoiding-word-representable-six-vertices/lean/OctahedronPatterns.lean): `PatRep.oct_not_132`, `PatRep.oct_not_123` (under every labelling, no 132-avoiding, resp. 123-avoiding, word represents K₂,₂,₂), with the at-most-twice lemma proved for any length-3 pattern and a kernel-checked search (`decide +kernel`) with a soundness proof; `PatRep.oct_circle` (a 2-uniform word represents K₂,₂,₂, so it is a circle graph). Standard axioms only. Computed, not in Lean: the lists of four, the 5-vertex case and the statements about K₃,₃, K₂,₄ and the prism.
 - **Earlier claims.** For Gao–Kitaev–Zhang's question, their prism remark (repeated in Kitaev's survey, arXiv 1705.05924). For Mandelshtam's questions, none found: all citers of both papers were checked, those on pattern-avoiding representations read in full text.
 
+
+### 213. Four questions of Brenti, Reiner and Roichman on alternating subgroups of Coxeter groups have negative answers
+
+Folder: [alternating-subgroup-orders-coxeter](alternating-subgroup-orders-coxeter) · [Write-up](alternating-subgroup-orders-coxeter/writeup.md)
+
+- **Question.** F. Brenti, V. Reiner and Y. Roichman, "Alternating subgroups of Coxeter groups" (J. Combin. Theory Ser. A 115, 2008; arXiv math/0702177), study the even subgroup W⁺ with Bourbaki's generators r_s = s₀s, its length function, palindromes and weak and strong orders. Everything behaves well when s₀ is evenly-laced. For general s₀ they ask: does the set P_L(w) of left palindromic descents determine w (Question 2.5.7)? Does P_L(v) ⊆ P_L(u) imply v ≤ u in the right weak order (2.6.2)? Are the orders graded by length (2.6.3)? Are the weak orders meet semilattices (2.6.4)?
+- **Result.** No to all four. In type B₃ with s₀ the end node joined by m = 3 (W⁺ of order 24), two different elements have the same P_L, the inclusion of P_L sets does not give the weak order, all three orders have maximal chains of two lengths (the strong order has a cover that raises the length by 2), and two elements of the left weak order have no meet. In type A₃ with s₀ the middle node (W⁺ ≅ A₄), Questions 2.6.2, 2.6.3 and 2.6.4 already fail. Two solid edges from the top in the paper's Figure 2.2 belong to neither the left weak nor the left strong order; without them the A₃ picture is not graded and has no meets.
+- **How it is proved.** Exact enumeration in the two finite groups, realised as permutations and signed permutations: lengths by breadth-first search in the Cayley graph, palindromes as the closure of R ∪ R⁻¹ under x ↦ a x a (agreeing with the paper's Proposition 2.5.3), then the orders and their maximal chains.
+- **Lean.** [AlternatingOrders.lean](alternating-subgroup-orders-coxeter/lean/AlternatingOrders.lean): the paper's definitions (word length, odd palindromes, P_L, and each order as the reflexive-transitive closure of the paper's relation); `B3.all_four_B3`; `A3.q262_false_A3`, `A3.q263_false_A3`, `A3.q264_false_A3`; `A3.fig22_edges` for the figure. `A3Cox.coxA3` and `B3Cox.coxB3` prove that the permutation groups used, with their generators, are Coxeter systems of types A₃ and B₃ in Mathlib's sense. Standard axioms only.
+- **Earlier claims.** None found. The 19 citing works listed by OpenAlex were screened, and the six closest read in part. The JCTA journal text was not read.
 
 ## Physics
 
