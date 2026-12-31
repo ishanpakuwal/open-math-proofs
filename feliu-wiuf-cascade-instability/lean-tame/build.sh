@@ -5,3 +5,4 @@ for f in Lyap Data Main Chet NLdata; do
   lake env lean -o .lake/build/lib/lean/Cs2/$f.olean -i .lake/build/lib/lean/Cs2/$f.ilean Cs2/$f.lean || exit 1
 done
 lake env lean Cs2/NL.lean
+lake env lean Cs2/LinSol.lean
