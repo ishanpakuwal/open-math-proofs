@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and twenty-two results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and twenty-three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -154,6 +154,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 220 | [A 5 × 5 counterexample to the sepr-sequence conjecture for sign patterns, the smallest order](#220-a-5--5-counterexample-to-the-sepr-sequence-conjecture-for-sign-patterns-the-smallest-order) | Conjecture 3.8 of Hogben, Lin, Olesky and van den Driessche was already refuted by Shitov with a 12 × 12 pattern; here a 5 × 5 counterexample, the smallest possible order | Full result | Refuted earlier by Shitov (12 × 12, 2019); only the order 5 is new |
 | 221 | [Matching and lattice-path determinants of lozenge regions (Cook and Nagel, Question 12.1)](#221-matching-and-lattice-path-determinants-of-lozenge-regions-cook-and-nagel-question-121) | No as stated: a 10-triangle region has \|det Z(T)\| = 1 but \|det N(T)\| = 2, which also breaks the paper's Theorem 5.9 outside triangular regions; yes for every balanced region once lattice paths are counted inside the region | Full result | None found |
 | 222 | [Subdividing one edge can lower, and contracting one edge can raise, the packing chromatic number by any amount](#222-subdividing-one-edge-can-lower-and-contracting-one-edge-can-raise-the-packing-chromatic-number-by-any-amount) | Brešar, Klavžar, Rall and Wash knew of no contraction raising the packing chromatic number by more than 2, and of no subdivision lowering it by more than 2; one contraction can raise it, and one subdivision can lower it, by any amount. Problem 9(i) of the 2020 survey (a drop to ⌊j/2⌋ + 1) stays open | Full result | None found; related: a graph where every subdivision lowers it by 2 (vinnor/proof-ledger) |
+| 223 | [Burgarth's hidden Markov identifiability conjectures: false for the directed cycle, true for the penta-sun](#223-burgarths-hidden-markov-identifiability-conjectures-false-for-the-directed-cycle-true-for-the-penta-sun) | Directed cycle: Burgarth conjectured that S − 1 observed states are needed; the exact criterion is that no two consecutive states are hidden, so the minimum is ⌈S/2⌉ (the construction reaching ⌈S/2⌉ is by hand). Penta-sun: observing the two leaves 9 and 10 identifies every chain, as conjectured | Full result (the ⌈S/2⌉ construction by hand) | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1545,6 +1546,16 @@ Folder: [packing-chromatic-edge-contraction](packing-chromatic-edge-contraction)
 - **How it is proved.** An explicit packing colouring of the subdivided graph, and an upper bound on the size of each i-packing of H from a potential function along the chain of cliques. The two colour counts differ by one for each divisor i ≥ 3 of P + 2.
 - **Lean.** [PackingContraction.lean](packing-chromatic-edge-contraction/lean/PackingContraction.lean) (`PackC.subdivision_unbounded`, `PackC.contraction_unbounded`, `contractIso`): packing colourings, the packing chromatic number, subdivision and contraction defined from scratch for simple graphs. Standard axioms only.
 - **Earlier claims.** None found for changes larger than 2, among the citing works and in GitHub, index and DataCite searches. Related: vinnor/proof-ledger (conjectures/packing-no-all-weak-edges) gives a 37-vertex graph where subdividing any one edge lowers χρ by exactly 2.
+
+### 223. Burgarth's hidden Markov identifiability conjectures: false for the directed cycle, true for the penta-sun
+
+Folder: [hidden-markov-zero-forcing-identifiability](hidden-markov-zero-forcing-identifiability) · [Write-up](hidden-markov-zero-forcing-identifiability/writeup.md)
+
+- **Question.** D. K. Burgarth, "Identifying combinatorially symmetric Hidden Markov Models" (Electron. J. Linear Algebra 34 (2018); arXiv 1709.02932), Section 4: a Markov chain is observed only on a set of states. For the chain on a directed cycle with self-loops, "We conjecture that the minimum number of vertices to be observed is actually S − 1"; for the penta-sun graph H₅, "We conjecture that the corresponding Markov chain can be uniquely identified using nodes {9, 10}."
+- **Result.** The directed-cycle conjecture is false for every S ≥ 4: a set identifies every chain if and only if no two consecutive states are hidden, so at least S/2 states are needed and ⌈S/2⌉ suffice. The penta-sun conjecture is true for every chain with the H₅ pattern, not only generic ones. This also answers Burgarth's question whether a chain can be identified from fewer states than the zero forcing number of its graph: yes, since H₅ needs 2 and its zero forcing number is 3.
+- **How it is proved.** For the cycle, a two-step path computation for the criterion and an explicit similarity for the counterexamples. For the penta-sun, Burgarth's Lemma 2, first-return kernels and a uniqueness lemma that uses the interlacing of a 2 × 2 block's eigenvalues with its corner entry.
+- **Lean.** [BurgarthHMM.lean](hidden-markov-zero-forcing-identifiability/lean/BurgarthHMM.lean) (`HMMCycle.identifies_iff`, `HMMCycle.conjecture_false`, `HMMCycle.card_bound`, `PentaSun.identifiable`): the exact criterion, the refutation for S ≥ 4, the S/2 lower bound and the penta-sun theorem, for row-stochastic chains with the given pattern. The construction reaching ⌈S/2⌉ is by hand. Standard axioms only.
+- **Earlier claims.** None found among the five citing works and in GitHub, index and DataCite searches. The published ELA text was not read; the arXiv version was used.
 
 ## Physics
 
