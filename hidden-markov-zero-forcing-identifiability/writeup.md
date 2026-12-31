@@ -70,8 +70,8 @@ By strong induction, the observations therefore determine every K\_m. Write B fo
 
 *Proof.* Let q be the characteristic polynomial of B. Applying the recurrence of c\_m to the four equations removes b, giving a q(p)(p − p′) = 0. There are two cases.
 
-- \*p = p′.\* The equations for m = 0, 1, 2 force b = b′, since x > 0.
-- \*q(p) = 0.\* Then q(p′) = 0 as well. If p ≠ p′, the two numbers are the two eigenvalues of B, so (p − P₃₃)(p′ − P₃₃) = q(P₃₃) = −x < 0: the eigenvalues interlace the corner entry P₃₃. But the equations for m = 0 and m = 1 give a(p − P₃₃) = a′(p′ − P₃₃), and the left and right sides would then have opposite signs. This is impossible.
+- *p = p′.* The equations for m = 0, 1, 2 force b = b′, since x > 0.
+- *q(p) = 0.* Then q(p′) = 0 as well. If p ≠ p′, the two numbers are the two eigenvalues of B, so (p − P₃₃)(p′ − P₃₃) = q(P₃₃) = −x < 0: the eigenvalues interlace the corner entry P₃₃. But the equations for m = 0 and m = 1 give a(p − P₃₃) = a′(p′ − P₃₃), and the left and right sides would then have opposite signs. This is impossible.
 
 The positivity of a and a′ is essential. This is presumably why Burgarth's equations looked as if they had several solutions, of which only one is feasible.
 
