@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and twenty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and twenty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -160,6 +160,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 226 | [Knuth's leaper question: {1,2k}-leaper tours of (2k+1)-row boards need 12k columns](#226-knuths-leaper-question-12k-leaper-tours-of-2k1-row-boards-need-12k-columns) | True: for every k ≥ 2 the smallest n with a closed {1,2k}-leaper tour of the (2k+1) × n board is 12k, as Knuth conjectured (he had stated k = 2, and n ≥ 36 for k = 3); also 4k divides n whenever n < 4k(k+1) | Full result | None found |
 | 227 | [Evans, Greene and Van Veen's nullity conjectures for symmetric Toeplitz band matrices: true for every odd k](#227-evans-greene-and-van-veens-nullity-conjectures-for-symmetric-toeplitz-band-matrices-true-for-every-odd-k) | Conjectures 6.1, 6.2, 6.4, 6.5 and 6.6 are true for every odd k (6.3 open) | Full result | None found |
 | 228 | [Knuth's Fibonacci-matchings search trees: the identity is not minimal and problem 2's order is not maximal](#228-knuths-fibonacci-matchings-search-trees-the-identity-is-not-minimal-and-problem-2s-order-is-not-maximal) | No to both of Knuth's questions; exact minimum F_{n+3} + 2F_{n+1} + F_{n−1} − n − 3 for every n ≥ 2; the maximum grows exponentially faster than Knuth's order | Full result (only the exact growth constants are by hand) | None found |
+| 229 | [Knuth's 1985 seminar: monotonic squares in base b are infinite exactly when b − 1 has a square factor](#229-knuths-1985-seminar-monotonic-squares-in-base-b-are-infinite-exactly-when-b--1-has-a-square-factor) | True for every b ≥ 2: infinitely many n with n and n² both b-monotonic iff p² divides b − 1 for some prime p; otherwise every solution has fewer than (b + 2)·2^{b−1} digits. The report's second sentence (which digits repeat) stays open | Full result (first sentence) | None found |
 
 Physics results, described in their [own section](#physics):
 
@@ -1611,6 +1612,16 @@ Folder: [knuth-fibonacci-matchings-extremes](knuth-fibonacci-matchings-extremes)
 - **How it is proved.** Each level of the tree counts the displacement-1 injections of a set; a splitting lemma gives the least count for every level size, and one chain of sets attains all of them at once. For the maximum, a transfer matrix compares the swapped and unswapped level.
 - **Lean.** [FibonacciMatchings.lean](knuth-fibonacci-matchings-extremes/lean/FibonacciMatchings.lean) (`knuth_min`, `treeSize_id`, `min_unique`, `knuth_swap_gain`, `knuth_not_max_two`, `knuth_ratio_unbounded`): the tree is defined from the search itself. In Lean: the exact minimum, that 1 … (n−2) n (n−1) and its mirror are the only minimisers (n ≥ 5), the exact gain 18·U_{m−3}, and that the maximum exceeds any constant times Knuth's order for large m (with rational growth rates). By hand only: the exact constants β and α. The true maximum is open.
 - **Earlier claims.** We found no earlier proof. The note still leaves both questions to the reader.
+
+### 229. Knuth's 1985 seminar: monotonic squares in base b are infinite exactly when b − 1 has a square factor
+
+Folder: [knuth-monotonic-squares-every-base](knuth-monotonic-squares-every-base) · [Write-up](knuth-monotonic-squares-every-base/writeup.md)
+
+- **Question.** *Stanford's CS204 Problem Seminar 1985* (D. E. Knuth's problem seminar, ed. R. Haddad, report STAN-CS-85-1055), Problem 1, "Monotonic squares": find all n such that the digits of n and n² are both nondecreasing. Base 10 was solved there. For other bases the report states "A base, b, has classes of infinitely many solutions iff b - 1 is divisible by the square of a prime number" and proves only the "if" direction ("A rigorous formal proof looks messy").
+- **Result.** True in both directions, for every b ≥ 2. If b − 1 is squarefree, every solution has fewer than (b + 2)·2^{b−1} base-b digits, and a solution n ≥ b never ends in two digits b − 1. The report's second sentence, that only digits d with (b − 1) | d² repeat without bound, stays open.
+- **How it is proved.** A monotonic m satisfies digit-sum((b − 1)m + last digit) ≤ b − 1. Applied to n², a long run of a digit u with (b − 1) ∤ u² would force a long run of a nonzero digit in (b − 1)n² + s, which is too large a digit sum. So runs grow at most geometrically in length from the bottom up.
+- **Lean.** [MonotonicSquares.lean](knuth-monotonic-squares-every-base/lean/MonotonicSquares.lean) (`MonoSq.monotonic_squares`, `MonoSq.digits_length_lt`): the "iff" with `Nat.digits`, and the length bound with the slightly weaker constant (b + 3)·2^{b−1}. Standard axioms only.
+- **Earlier claims.** We found no earlier proof. OEIS A234841 and A028819 cover base 10 only; ITYM 2009 Problem 3 asks a related question in other bases, with no published solutions found.
 
 ## Physics
 
