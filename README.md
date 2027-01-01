@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and fifty-two results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and fifty-three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -177,6 +177,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 250 | [Fang–Mühle–Novelli: the type-D Catalan count for TamB(0,1,…,1,2)](#250-fangmühlenovelli-the-type-d-catalan-count-for-tamb0112) | Yes: \|H_α(231)\| = C(2n,n) − C(2n−2,n−1) = (3n−2)/n · C(2n−2,n−1) for α = (0,1,…,1,2) | Full result | We found no earlier proof |
 | 251 | [McConville: generalized SB-labellings, a crosscut-simplicial lattice with none, and meet-semidistributive lattices always have one](#251-mcconville-generalized-sb-labellings-a-crosscut-simplicial-lattice-with-none-and-meet-semidistributive-lattices-always-have-one) | Two theorems: a 10-element crosscut-simplicial lattice has no (SB1)+(SB2′) labelling (smallest by a computer search, not in Lean); every finite meet-semidistributive lattice has one | Full result | We found no earlier answer; the labelling itself is standard (Barnard, Reading) |
 | 252 | [Zara's experimental observation: the largest ℓ1-segment in S_n is attained at w_n](#252-zaras-experimental-observation-the-largest-ℓ1-segment-in-s_n-is-attained-at-w_n) | Yes: for every n and u ∈ S_n, #[id, u] ≤ #[id, w_n], which Zara showed is a Genocchi number | Full result | We found no earlier proof |
+| 253 | [Borisov, Dickinson and Hastings: nine distances determine a convex cube](#253-borisov-dickinson-and-hastings-nine-distances-determine-a-convex-cube) | Their 10 distances are not best possible: 9 vertex distances determine the cube among convex hexahedra with the cube's combinatorics. Only the distance half is answered; whether 8 distances can work, and whether their 9 mixed measurements are best possible, stay open | Full result | We found no earlier proof |
 
 Physics results, described in their [own section](#physics):
 
@@ -1809,6 +1810,17 @@ Folder: [l1-segment-maximal-genocchi](l1-segment-maximal-genocchi) · [Write-up]
 - **Lean.** `Zara.zara_conjecture` (Lake project, 749 lines) proves the bound for every n, and `Zara.seg_iff` shows that the interval condition used is the paper's segment defined by the ℓ1 distance. The Genocchi value is not formalised; the kernel checks Zara's values for n = 4 and 5.
 - **Earlier claims.** We found no earlier proof. Zara's paper has no citing works in OpenAlex.
 
+
+### 253. Borisov, Dickinson and Hastings: nine distances determine a convex cube
+
+Folder: [cube-nine-distance-measurements](cube-nine-distance-measurements) · [Write-up](cube-nine-distance-measurements/writeup.md)
+
+- **Question.** Borisov, Dickinson and Hastings, *A congruence problem for polyhedra* (arXiv 0811.4197; Amer. Math. Monthly 117, 2010), show that 10 distance measurements determine a cube, and write: "we do not know whether either of the results for the cube (9 measurements, or 10 distance measurements) is best possible."
+- **Result.** For the distance half, 10 is not best possible: a convex hexahedron with the cube's combinatorics and |P0P1| = |P0P2| = |P3P7| = |P5P7| = |P6P7| = 1, |P0P3| = |P0P5| = |P0P6| = |P5P6| = √2 is congruent to the unit cube. Convexity cannot be dropped. Whether 8 distances can ever suffice (a computation at the cube found no candidate, which proves nothing), and the 9 mixed measurements, stay open.
+- **How it is proved.** In a frame at P7, the distances and three convexity side conditions give inequalities s ≥ 1 + a, s ≥ 1 + b and a quadratic bound that are tight only at the cube; the planarity of five faces then places the remaining vertices.
+- **Lean.** `CB.main` proves that all 28 vertex distances equal the cube's (equal distance matrices give congruence, a classical fact not formalised); `CB.cube_ok` checks that the cube meets the hypotheses, and `CB.core` is the stronger form with five planar faces and three side conditions.
+- **Earlier claims.** We found no earlier proof.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -2614,7 +2626,7 @@ Folder: [modified-schelling-no-equilibrium](modified-schelling-no-equilibrium) �
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248, 250 and 252, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
+Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248, 250, 252 and 253, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
 
 For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` and `FullyBlocked.lean` take about five, and `LexBFSSplitFamily.lean` (result 217) about 35 minutes with up to 14 GB of memory. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
