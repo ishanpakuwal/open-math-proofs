@@ -439,3 +439,13 @@ Folder: [givens-l1-spurious-local-minima](givens-l1-spurious-local-minima) · [W
 - **How it is proved.** The first-order term vanishes because U·sign(U)ᵀ is symmetric, and the zero entries of U see every skew direction: a 21×21 integer matrix has determinant −65536, so the ℓ1 mass on the zeros grows linearly while the remainder is quadratic.
 - **Lean.** `L1O.main` proves the statement for every d ≥ 7 (a neighbourhood in O(d) itself, entrywise), `L1O.strict_local_min` the block form with an explicit radius, and `L1O.global_min` the global minimum d. The d ≤ 3 remark is by hand.
 - **Earlier claims.** We found no earlier proof.
+
+### 270. Echzell et al.: one-versus-one Schelling games on regular graphs, the jump threshold is 1/(Δ−1)
+
+Folder: [schelling-one-versus-one-jump-cycle](schelling-one-versus-one-jump-cycle) · [Write-up](schelling-one-versus-one-jump-cycle/writeup.md)
+
+- **Question.** Echzell, Friedrich, Lenzner, Molitor, Pappik, Schöne, Sommer and Stangl, *Convergence and Hardness of Strategic Schelling Segregation* (WINE 2019, arXiv 1907.07513), conclusion: "It remains open whether IRD always converge for the 1-1-SSG with τ ∈ (1/Δ, 6/Δ), and for the 1-1-JSG with τ ∈ (1/Δ, 2/Δ)." In the one-versus-one games an agent compares its own-type neighbours only with the largest group of one other type.
+- **Result.** Jumps: on every Δ-regular graph with Δ ≥ 3, improving jumps always stop for 0 < τ ≤ 1/(Δ−1); for every Δ ≥ 4 and every τ above 1/(Δ−1) a connected Δ-regular graph has an improving response cycle of six jumps. So for Δ ≥ 4 the jump range is settled. For Δ = 3, τ in (1/2, 2/3) stays open, and so does τ = 2/3, which neither of the paper's statements covers. Swaps: improving swaps always stop for 0 < τ ≤ 2/Δ. They stay open between 2/Δ and the cycle threshold, which is 6/Δ in the paper and 5/(Δ−1) in Molitor's dissertation (smaller when Δ ≥ 7).
+- **How it is proved.** The number of same-type edges never falls along improving moves below these thresholds; for jumps, a move that keeps it fixed leaves a vertex that stays empty forever, and for swaps every improving swap raises it. The cycles come from a 9-vertex 4-regular graph, padded with extra agents and copies for larger Δ.
+- **Lean.** `JSGGap.no_improving_cycle` and `JSGGap.fip` (jumps), `JSGGap.swap_no_improving_cycle` and `JSGGap.swap_fip` (swaps) on any finite Δ-regular graph; `JSG11.irc_regular` with `JSG11.GH_connected` (Δ ≥ 5) and `JSG11.irc4` with `JSG11.G4_connected` (Δ = 4) for the cycles.
+- **Earlier claims.** We found no earlier proof. Molitor's dissertation (read in part) improves the swap cycle bound to 5/(Δ−1) but does not treat these ranges.
