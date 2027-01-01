@@ -1,0 +1,12 @@
+a=41: state translate ok: 1  enc 336 checked r=0..5, mismatches 0, touched box x[-39,66] y[-90,87], erased 19481 
+a=125: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-79,75] y[-192,156], erased 68996 
+a=208: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-14,8] y[-37,29], erased 1434 
+a=291: state translate ok: 1  enc 336 checked r=0..3, mismatches 0, touched box x[-72,78] y[-158,155], erased 51845 
+a=375: state translate ok: 1  enc 336 checked r=0..16, mismatches 0, touched box x[-105,109] y[-320,268], erased 150903 
+a=458: state translate ok: 1  enc 336 checked r=0..5, mismatches 0, touched box x[-73,64] y[-148,126], erased 47698 
+a=541: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-55,62] y[-157,147], erased 42833 
+a=625: state translate ok: 1  enc 336 checked r=0..13, mismatches 0, touched box x[-78,57] y[-131,159], erased 42114 
+a=791: state translate ok: 1  enc 336 checked r=0..5, mismatches 0, touched box x[-79,102] y[-199,186], erased 79135 
+a=708: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-61,32] y[-103,112], erased 22751 
+a=875: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-66,60] y[-169,162], erased 54487 
+a=958: state translate ok: 1  enc 336 checked r=0..4, mismatches 0, touched box x[-46,81] y[-178,186], erased 57229 
