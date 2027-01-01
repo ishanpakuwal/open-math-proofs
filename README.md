@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and forty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and forty-seven results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -171,6 +171,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 242 | [Shadow Douglas–Rachford: the step-size bound 1/(3L) is sharp](#242-shadow-douglasrachford-the-step-size-bound-13l-is-sharp) | The conjectured extension to λ < 1/(2L) is false: for every λ > 1/(3L), skew linear operators on ℝ² make the iterates diverge. At λ = 1/(3L) they still do not converge | Full result (Lean for L = 1; general L by scaling) | None found |
 | 244 | [The weak gap condition for discrete low-discrepancy partitions fails: a small certified counterexample](#244-the-weak-gap-condition-for-discrete-low-discrepancy-partitions-fails-a-small-certified-counterexample) | No partition of the positive integers into sets of densities (2/11, 4/11, 5/11) keeps every gap within 1 (weak sense) of its ideal length. The answer already follows from Liu–Reis Prop. 5 (computer); ours is a small Lean-certified example plus a classification for denominators ≤ 10 | Full result (small) | Implied earlier by Liu–Reis 2025 (credited) |
 | 246 | [Mühle's Conjecture 7.1: the interval polynomial of the shuffle lattices](#246-mühles-conjecture-71-the-interval-polynomial-of-the-shuffle-lattices) | True: $`G_{n-1,1}(x,y)=(x+y+1)^{n-2}(x^2+y^2+1+(n+1)(xy+x+y))`$, and a formula for every $`G_{k,l}`$ | Conjecture 7.1 in full; the general formula for all k, l by hand | We found no earlier proof; the l = 1 case may be folklore |
+| 247 | [Bollobás, Leader and Walters: an explicit Borel set in the plane where neither player can draw the race to a point](#247-bollobás-leader-and-walters-an-explicit-borel-set-in-the-plane-where-neither-player-can-draw-the-race-to-a-point) | Yes: with explicit co-countable sets A and B their two-arc space is a G\_δ subset of the plane, and neither player has a drawing strategy | Full result for the race game; the two-lions space by hand | We found no earlier answer |
 
 Physics results, described in their [own section](#physics):
 
@@ -1737,6 +1738,16 @@ Folder: [shuffle-lattice-interval-polynomial](shuffle-lattice-interval-polynomia
 - **How it is proved.** For l = 1, a direct sum over the letters kept, deleted and inserted. For general k and l, each interval is merged into one word, a normal form for commuting deleted and added letters is chosen, and inclusion–exclusion gives the generating function $`1/((1-ws)(1-wt)-e\,st)`$.
 - **Lean.** `ShufL.muhle_conjecture_7_1` (n ≥ 2) and `ShufL.muhle_conjecture_7_1_n1` (n = 1) prove Conjecture 7.1 over any commutative ring, for Shuf(n − 1, 1) encoded as the a-letters present and the down-set of a-letters before b, with Greene's order and the paper's rank. The general formula for all k and l is by hand and checked by computer.
 - **Earlier claims.** We found no earlier proof. The l = 1 case is a short computation, so it may be folklore. McConville and Mühle's *Bubble Lattices II* (arXiv:2208.13683) proves a formula of the same shape for a different polynomial, the F-triangle of the noncrossing bipartite complex.
+
+### 247. Bollobás, Leader and Walters: an explicit Borel set in the plane where neither player can draw the race to a point
+
+Folder: [lion-man-explicit-no-drawing-space](lion-man-explicit-no-drawing-space) · [Write-up](lion-man-explicit-no-drawing-space/writeup.md)
+
+- **Question.** Bollobás, Leader and Walters, *Lion and man — can both win?* (Israel J. Math. 2012, arXiv 0909.2524), build a space in which neither player has a drawing strategy in the race to a point, using sets A, B ⊂ (0,1) obtained by transfinite recursion. Section 5 asks: "Is there an 'explicit' (constructive) example of a metric space in which, for race to a point, neither player has a drawing strategy? In particular, can this happen for a Borel subset of a Euclidean space?"
+- **Result.** Yes to both. A = (0,1) minus the points 1/m and 1/m + 1/(8m²n), and B = (0,1) minus the points 1/m and 1/m − 1/(8m²n), work in their construction with no choice. The space is a G\_δ, hence Borel, subset of the plane. An explicit version of their two-lions-against-one-man space (neither side has a winning strategy) follows too, using an abstract comb instead of the planar space.
+- **How it is proved.** The removed sets accumulate from one side only: S from the right, T from the left. A continuous map f with f(0) = 0 sending B into A (or A into B) would carry a one-sided limit point to a limit from the wrong side, which is impossible. The paper's reduction from strategies to such maps goes through with solid sectors in place of spokes.
+- **Lean.** `LionMan.neither_player_draws` proves that in the race to the origin on the planar space (Euclidean metric, speed 1, no lookahead) neither player has a drawing strategy, and `LionMan.X_measurable` proves the space is Borel. The two-lions space is by hand and not in Lean.
+- **Earlier claims.** We found no earlier answer. The published journal text could not be obtained, so only the arXiv version was read.
 
 ## Physics
 
