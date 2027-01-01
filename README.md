@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and sixty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and sixty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -290,6 +290,7 @@ Computer science results, described in [computer-science.md](computer-science.md
 | 258 | [Distance preservation games on a path: "at least" distances can rule out jump stability](computer-science.md#258-distance-preservation-games-on-a-path-at-least-distances-can-rule-out-jump-stability) | No: on the 5-vertex path, three agents with cyclic "at least 3" distances have no jump-stable allocation | Full result | We found no earlier proof |
 | 263 | [Weighted-median opinion dynamics with different prejudices need not converge](computer-science.md#263-weighted-median-opinion-dynamics-with-different-prejudices-need-not-converge) | No: a 4-agent period-2 cycle under the paper's cohesive-set condition, also with symmetric doubly stochastic W | Full result (the positive self-weight proposition is by hand) | We found no earlier claim |
 | 265 | [Garg et al.'s Iterative Local Voting: Model A need not reach the social optimum, but its limits are directional equilibria](computer-science.md#265-garg-et-als-iterative-local-voting-model-a-need-not-reach-the-social-optimum-but-its-limits-are-directional-equilibria) | No for the social optimum (every p ≠ 2); yes for the directional-equilibrium conjecture at interior regular points | Full result (which utilities are regular is by hand) | We found no earlier claim |
+| 269 | [Frerix and Bruna: the entrywise ℓ1 norm on the orthogonal group has spurious local minima](computer-science.md#269-frerix-and-bruna-the-entrywise-ℓ1-norm-on-the-orthogonal-group-has-spurious-local-minima) | Yes, for every d ≥ 7: an explicit 7×7 weighing-matrix point (‖U‖₁ = d + 7) is a strict local minimum, so greedy Givens descent can stall. d = 4 to 6 open; no spurious minima for d ≤ 3 (by hand) | Full result (the d ≤ 3 remark is by hand) | We found no earlier proof |
 
 ## The results
 

@@ -429,3 +429,13 @@ Folder: [iterative-local-voting-model-a-not-optimal](iterative-local-voting-mode
 - **How it is proved.** (1) Three voter clusters are weighted so that the Model B field vanishes at the optimum while the Model A field does not; a martingale argument rules out convergence there. (2) Near a regular point the exact favourite step is close to the normalised gradient, so a non-zero mean direction pushes the process out of every small ball.
 - **Lean.** `ILV.modelA_not_optimal`, `ILV.modelA_process_exists` (ILVModelA.lean) and `ILVDE.modelA_DE_random` with its fixed-limit and local forms (ModelADE.lean). Which utilities satisfy the regularity hypothesis (L^p with 1 < p < ∞, weighted Euclidean) is argued by hand.
 - **Earlier claims.** We found no earlier claim. The authors' own Lean formalisation of the paper does not treat these two questions.
+
+### 269. Frerix and Bruna: the entrywise ℓ1 norm on the orthogonal group has spurious local minima
+
+Folder: [givens-l1-spurious-local-minima](givens-l1-spurious-local-minima) · [Write-up](givens-l1-spurious-local-minima/writeup.md)
+
+- **Question.** T. Frerix and J. Bruna, *Approximating orthogonal matrices with effective Givens factorization* (ICML 2019, arXiv 1905.05796), minimise f(U) = ‖U‖₁/d over O(d) by Givens coordinate descent and write in Section 6: "we conjecture that the landscape of f does have spurious local minima."
+- **Result.** True for every d ≥ 7. With W the 7×7 circulant weighing matrix with first row (1, −1, −1, 0, −1, 0, 0), U = W/2 ⊕ I_{d−7} is a strict local minimum of ‖·‖₁ on O(d), with ‖U‖₁ = d + 7 against the global minimum d. So greedy Givens descent started at or near U stalls. For d ≤ 3 there are no spurious local minima (by hand); d = 4, 5, 6 stay open.
+- **How it is proved.** The first-order term vanishes because U·sign(U)ᵀ is symmetric, and the zero entries of U see every skew direction: a 21×21 integer matrix has determinant −65536, so the ℓ1 mass on the zeros grows linearly while the remainder is quadratic.
+- **Lean.** `L1O.main` proves the statement for every d ≥ 7 (a neighbourhood in O(d) itself, entrywise), `L1O.strict_local_min` the block form with an explicit radius, and `L1O.global_min` the global minimum d. The d ≤ 3 remark is by hand.
+- **Earlier claims.** We found no earlier proof.
