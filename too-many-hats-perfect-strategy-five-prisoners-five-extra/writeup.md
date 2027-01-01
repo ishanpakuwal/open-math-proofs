@@ -41,5 +41,8 @@ lean/TooManyHatsFive.lean (Lean 4.36, Mathlib; axioms propext, Classical.choice,
 - Not read: Dukes, "Coding with injections" (Des. Codes Cryptogr. 65, paywalled; its 15 citers were listed and none is relevant); Bierbrauer's chapter VI.38, "Ordered designs, perpendicular arrays and permutation sets", in the Handbook of Combinatorial Designs (2nd ed., 2007), the paper's reference [1].
 - We found no earlier answer, but the unread sources above could contain this design.
 
+## Also: nine extra hats
+Five prisoners with nine extra hats also have a perfect strategy (an OD₁(4, 5, 14), 24,024 words, a union of 22 orbits of PSL(2,13)), with its own Lean file: see [nine-extra-hats/writeup.md](nine-extra-hats/writeup.md).
+
 ## Still open from the paper
 Questions 1 and 3; α_{7,4} ∈ [204, 206]; α_{9,7} ∈ [50880, 60479].
