@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and eighty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and eighty-two results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -248,6 +248,7 @@ Physics results, described in [physics.md](physics.md):
 | 169 | [Tadpole contact terms of the inverse KLT integrand](physics.md#169-tadpole-contact-terms-of-the-inverse-klt-integrand) | Conjectures (4.57) and (4.58) proved | Full result for (4.57); (4.58) proved by hand | None found |
 | 173 | [The stringy recursion for the inverse KLT kernel holds for all n](physics.md#173-the-stringy-recursion-for-the-inverse-klt-kernel-holds-for-all-n) | Recursion observed to n = 10 proved for all n | **Not complete:** proved for Mizera's published diagram formula; its equality with the inverse KLT kernel is cited | None found |
 | 174 | [The open entries in a review's fidelity tables all hold](physics.md#174-the-open-entries-in-a-reviews-fidelity-tables-all-hold) | Every "?" entry for F\_N, F\_C and F\_A proved | Full result | None found; methods close to Miszczak et al. 2009; the F\_AM entry follows from Hästö 2002 |
+| 282 | [Warmuth and Kuzmin: the conditional of a density matrix does not determine the joint, even for entangled states](physics.md#282-warmuth-and-kuzmin-the-conditional-of-a-density-matrix-does-not-determine-the-joint-even-for-entangled-states) | Conjecture false: two different full-rank entangled states on C² ⊗ C³ have the same conditional exp(log ρ − I ⊗ log ρ\_B). Further result, by hand: exactly which states share their conditional; the entangled version holds for n\_B = 2 and fails for n\_B = 3 | Full result for the refutation; the characterisation by hand, using cited theorems | None found |
 | 188 | [Extremal theories for three-dimensional gravity: no Monster symmetry for 2 ≤ k ≤ 8 and no Baby Monster symmetry at c = 72](physics.md#188-extremal-theories-for-three-dimensional-gravity-no-monster-symmetry-for-2--k--8-and-no-baby-monster-symmetry-at-c--72) | Witten's speculation of Monster symmetry "for all k" fails for 2 ≤ k ≤ 8; his suggested Baby Monster symmetry at k\* = 6 fails | **Not complete:** everything in Theorem A except the published theorems it cites; for Theorem B, only the finite last step | None found for k ≥ 3 or for the Baby Monster; k = 2 and k\* = 4 are Gaiotto's |
 
 Computer science results, described in [computer-science.md](computer-science.md):
