@@ -12,6 +12,8 @@ and consequently |H_α(231)| = C(2n, n−t).
 
 **Status.** Proved below for every t ≥ 1 and n ≥ t, by hand, and in Lean 4 with Mathlib (see "Lean proof" below; standard axioms only, no `native_decide`). The case t = 0 (type-B Narayana numbers, which the paper cites as known) comes out of the same argument and is included in the Lean theorem. Computer checks: the conjectured formula against brute-force enumeration for n ≤ 6 and all t; every lemma of Part A against the same enumeration; the path bijection of Part B for t ≤ 3 and n ≤ 9.
 
+**Companion result.** The paper's other closing prediction, that |H_α(231)| for α = (0,1,…,1,2) is the type-D Catalan number, is proved, with a complete Lean proof, in [type-b-parabolic-tamari-type-d-catalan](../type-b-parabolic-tamari-type-d-catalan) (same definitions; its proof uses the case t = 0 here).
+
 **Earlier claims.** We found no earlier proof (search of 1 Jan 2027). We searched: extended web search for the title and the conjecture; GitHub code, issue and README searches for the arXiv id and the topic words; OpenAlex title search and the 7 citing works of the journal version; Zenodo/DataCite; Z. He's index; isitsolved; the claimant READMEs we track.
 
 ---

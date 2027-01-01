@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and forty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and fifty results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -174,6 +174,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 247 | [Bollobás, Leader and Walters: an explicit Borel set in the plane where neither player can draw the race to a point](#247-bollobás-leader-and-walters-an-explicit-borel-set-in-the-plane-where-neither-player-can-draw-the-race-to-a-point) | Yes: with explicit co-countable sets A and B their two-arc space is a G\_δ subset of the plane, and neither player has a drawing strategy | Full result for the race game; the two-lions space by hand | We found no earlier answer |
 | 248 | [Fang–Mühle–Novelli Conjecture 7.2: cover enumerator of the type-B parabolic Tamari lattices](#248-fangmühlenovelli-conjecture-72-cover-enumerator-of-the-type-b-parabolic-tamari-lattices) | Yes: for α = (t,1,…,1) the cover enumerator is Σ_k C(n−t,k) C(n+t,k) x^k, so \|H_α(231)\| = C(2n, n−t) | Full result | We found no earlier proof |
 | 249 | [Codenotti and Santos: a rational hollow 3-simplex with a lattice vertex and width 25/8](#249-codenotti-and-santos-a-rational-hollow-3-simplex-with-a-lattice-vertex-and-width-258) | Yes: conv{0, (−9,−26,4)/8, (9,−13,−3)/8, (16,−14,23)/8} is hollow with lattice width 25/8 > 3 | Full result (the 24-dimensional corollary is by hand) | We found no earlier answer |
+| 250 | [Fang–Mühle–Novelli: the type-D Catalan count for TamB(0,1,…,1,2)](#250-fangmühlenovelli-the-type-d-catalan-count-for-tamb0112) | Yes: \|H_α(231)\| = C(2n,n) − C(2n−2,n−1) = (3n−2)/n · C(2n−2,n−1) for α = (0,1,…,1,2) | Full result | We found no earlier proof |
 
 Physics results, described in their [own section](#physics):
 
@@ -1773,6 +1774,17 @@ Folder: [hollow-3-simplex-lattice-vertex](hollow-3-simplex-lattice-vertex) · [W
 - **Lean.** `HollowSimplex.main` proves hollowness (topological interior of the convex hull) and that the lattice width, defined as an infimum over all nonzero integer functionals, equals 25/8. The 24-dimensional corollary is not in Lean.
 - **Earlier claims.** We found no earlier answer. Codenotti's 2020 thesis was not read.
 
+
+### 250. Fang–Mühle–Novelli: the type-D Catalan count for TamB(0,1,…,1,2)
+
+Folder: [type-b-parabolic-tamari-type-d-catalan](type-b-parabolic-tamari-type-d-catalan) · [Write-up](type-b-parabolic-tamari-type-d-catalan/writeup.md)
+
+- **Question.** The last sentence of Section 7 of Fang, Mühle and Novelli, *Parabolic Tamari lattices in linear type B* (arXiv 2112.13400): computational evidence suggests that \|H_α(231)\| for α = (0,1,…,1,2) is the type-D Catalan number (3n−2)/n · C(2n−2, n−1). A small companion of result 248.
+- **Result.** True for every n ≥ 2.
+- **How it is proved.** H_α(231) is the set of elements of the type-B Tamari set B_n with π(n−1) < π(n); the elements of B_n with a descent at n−1 are in bijection with B_(n−1), and \|B_n\| = C(2n,n) is the case t = 0 of result 248.
+- **Lean.** `TB.card_PaperD` and `TB.fang_muhle_novelli_type_D_catalan` (Lake project shared with result 248, plus two files) are stated with the paper's own definitions: split pattern (Definition 5.15), regions, J_α and the parabolic quotient.
+- **Earlier claims.** We found no earlier proof.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -2578,7 +2590,7 @@ Folder: [modified-schelling-no-equilibrium](modified-schelling-no-equilibrium) �
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214 and 248, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
+Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248 and 250, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
 
 For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` and `FullyBlocked.lean` take about five, and `LexBFSSplitFamily.lean` (result 217) about 35 minutes with up to 14 GB of memory. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
