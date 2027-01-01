@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and forty-five results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and forty-six results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -170,6 +170,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 241 | [Knuth's "Signed skeletons", Problem 5: for embedded 3VPs the smallest nonplanar skeleton has 14 vertices](#241-knuths-signed-skeletons-problem-5-for-embedded-3vps-the-smallest-nonplanar-skeleton-has-14-vertices) | For embedded 3VPs the answer is 14, as Knuth guessed (Heawood graph, Szilassi polyhedron). Under his definition as written, no nonplanar skeleton has 8 or fewer vertices, so K₃,₃ is unrealizable (his bet), and so are C5 and C7; 10 and 12 stay open there | **Not complete:** no Lean; by hand and exact computation | The 7-face torus step was claimed earlier (credited) |
 | 242 | [Shadow Douglas–Rachford: the step-size bound 1/(3L) is sharp](#242-shadow-douglasrachford-the-step-size-bound-13l-is-sharp) | The conjectured extension to λ < 1/(2L) is false: for every λ > 1/(3L), skew linear operators on ℝ² make the iterates diverge. At λ = 1/(3L) they still do not converge | Full result (Lean for L = 1; general L by scaling) | None found |
 | 244 | [The weak gap condition for discrete low-discrepancy partitions fails: a small certified counterexample](#244-the-weak-gap-condition-for-discrete-low-discrepancy-partitions-fails-a-small-certified-counterexample) | No partition of the positive integers into sets of densities (2/11, 4/11, 5/11) keeps every gap within 1 (weak sense) of its ideal length. The answer already follows from Liu–Reis Prop. 5 (computer); ours is a small Lean-certified example plus a classification for denominators ≤ 10 | Full result (small) | Implied earlier by Liu–Reis 2025 (credited) |
+| 246 | [Mühle's Conjecture 7.1: the interval polynomial of the shuffle lattices](#246-mühles-conjecture-71-the-interval-polynomial-of-the-shuffle-lattices) | True: $`G_{n-1,1}(x,y)=(x+y+1)^{n-2}(x^2+y^2+1+(n+1)(xy+x+y))`$, and a formula for every $`G_{k,l}`$ | Conjecture 7.1 in full; the general formula for all k, l by hand | We found no earlier proof; the l = 1 case may be folklore |
 
 Physics results, described in their [own section](#physics):
 
@@ -1726,6 +1727,16 @@ Folder: [low-discrepancy-gap-condition-counterexample](low-discrepancy-gap-condi
 - **Earlier work.** The answer already follows from S. Liu and V. Reis, arXiv:2511.18546 (ITCS 2026), Proposition 5. They show by a Gurobi computation that π = (0.01, 0.48, 0.51) admits no assignment of 100 slots with interval discrepancy at most 1. The weak gap condition implies that interval bound on every window past the first elements (two-line argument in the write-up). What we add is a much smaller explicit example, checked in Lean, and the exact classification.
 - **How it is proved.** A valid partition would colour {1, …, 11} so that any two positions x < y of colour i, with k positions of colour i in (x, y], satisfy |a_i(y − x) − 11k| ≤ a_i, where (a_i) = (2, 4, 5). No colouring does.
 - **Lean.** [GapCounterexample.lean](low-discrepancy-gap-condition-counterexample/lean/GapCounterexample.lean) (`GapLD.no_gap_partition`): there is no partition of the positive integers into the ranges of three strictly increasing sequences that meets the weak gap condition for this π. The finite search is checked by `decide +kernel`. Standard axioms only.
+
+### 246. Mühle's Conjecture 7.1: the interval polynomial of the shuffle lattices
+
+Folder: [shuffle-lattice-interval-polynomial](shuffle-lattice-interval-polynomial) · [Write-up](shuffle-lattice-interval-polynomial/writeup.md)
+
+- **Question.** Mühle, *Hochschild lattices and shuffle lattices* (European J. Combin. 2022, arXiv:2008.13247), Conjecture 7.1: for Greene's shuffle lattice, the interval polynomial $`G_{a,b}(x,y)=\sum_{u\preceq v}x^{\mathrm{rk}(u)}y^{a+b-\mathrm{rk}(v)}`$ satisfies $`G_{n-1,1}(x,y)=(x+y+1)^{n-2}\bigl(x^2+y^2+1+(n+1)(xy+x+y)\bigr)`$ for n > 0.
+- **Result.** The conjecture is true. More generally, with w = x + y + 1 and e = xy + x + y, $`G_{k,l}=\sum_j \binom{k}{j}\binom{l}{j} e^j w^{k+l-2j}`$ for all k, l ≥ 0, which refines Greene's count of intervals.
+- **How it is proved.** For l = 1, a direct sum over the letters kept, deleted and inserted. For general k and l, each interval is merged into one word, a normal form for commuting deleted and added letters is chosen, and inclusion–exclusion gives the generating function $`1/((1-ws)(1-wt)-e\,st)`$.
+- **Lean.** `ShufL.muhle_conjecture_7_1` (n ≥ 2) and `ShufL.muhle_conjecture_7_1_n1` (n = 1) prove Conjecture 7.1 over any commutative ring, for Shuf(n − 1, 1) encoded as the a-letters present and the down-set of a-letters before b, with Greene's order and the paper's rank. The general formula for all k and l is by hand and checked by computer.
+- **Earlier claims.** We found no earlier proof. The l = 1 case is a short computation, so it may be folklore. McConville and Mühle's *Bubble Lattices II* (arXiv:2208.13683) proves a formula of the same shape for a different polynomial, the F-triangle of the noncrossing bipartite complex.
 
 ## Physics
 
