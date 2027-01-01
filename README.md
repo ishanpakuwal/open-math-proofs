@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and fifty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and fifty-two results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -176,6 +176,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 249 | [Codenotti and Santos: a rational hollow 3-simplex with a lattice vertex and width 25/8](#249-codenotti-and-santos-a-rational-hollow-3-simplex-with-a-lattice-vertex-and-width-258) | Yes: conv{0, (−9,−26,4)/8, (9,−13,−3)/8, (16,−14,23)/8} is hollow with lattice width 25/8 > 3 | Full result (the 24-dimensional corollary is by hand) | We found no earlier answer |
 | 250 | [Fang–Mühle–Novelli: the type-D Catalan count for TamB(0,1,…,1,2)](#250-fangmühlenovelli-the-type-d-catalan-count-for-tamb0112) | Yes: \|H_α(231)\| = C(2n,n) − C(2n−2,n−1) = (3n−2)/n · C(2n−2,n−1) for α = (0,1,…,1,2) | Full result | We found no earlier proof |
 | 251 | [McConville: generalized SB-labellings, a crosscut-simplicial lattice with none, and meet-semidistributive lattices always have one](#251-mcconville-generalized-sb-labellings-a-crosscut-simplicial-lattice-with-none-and-meet-semidistributive-lattices-always-have-one) | Two theorems: a 10-element crosscut-simplicial lattice has no (SB1)+(SB2′) labelling (smallest by a computer search, not in Lean); every finite meet-semidistributive lattice has one | Full result | We found no earlier answer; the labelling itself is standard (Barnard, Reading) |
+| 252 | [Zara's experimental observation: the largest ℓ1-segment in S_n is attained at w_n](#252-zaras-experimental-observation-the-largest-ℓ1-segment-in-s_n-is-attained-at-w_n) | Yes: for every n and u ∈ S_n, #[id, u] ≤ #[id, w_n], which Zara showed is a Genocchi number | Full result | We found no earlier proof |
 
 Physics results, described in their [own section](#physics):
 
@@ -1797,6 +1798,17 @@ Folder: [crosscut-simplicial-lattice-no-sb2prime-labelling](crosscut-simplicial-
 - **Lean.** `CrosscutSB.answer` (theorem 1) and `CrosscutSB.exists_SB2_labelling` (theorem 2, for any finite meet-semidistributive lattice), with crosscut-simplicial and (SB1)+(SB2′) labellings defined in general. The minimality search is not in Lean.
 - **Earlier claims.** We found no earlier answer. The labelling m(x, y) is standard (the κ map of semidistributive lattices; Barnard, Reading); we found no statement that it satisfies (SB2′). The theses of McConville (2015) and Barnard (2017) were not read.
 
+
+### 252. Zara's experimental observation: the largest ℓ1-segment in S_n is attained at w_n
+
+Folder: [l1-segment-maximal-genocchi](l1-segment-maximal-genocchi) · [Write-up](l1-segment-maximal-genocchi/writeup.md)
+
+- **Question.** C. Zara, *Cardinality of ℓ1-segments and Genocchi numbers* (arXiv 1304.5798, 2013), proves that the segment [id, w_n] = {v : D(id, v) + D(v, w_n) = D(id, w_n)} in S_n, with D the ℓ1 distance, has a Genocchi number of elements, and reports: "Experimental data suggests that the maximal cardinality of a segment [id, u] in S_n is attained for" u = w_n.
+- **Result.** True for every n: #[id, u] ≤ #[id, w_n] for all u ∈ S_n. The Genocchi value is Zara's theorem. Uniqueness of the maximiser (w_n, and also w_n⁻¹ for odd n) was only checked by computer for n ≤ 10.
+- **How it is proved.** #[id, u] is the permanent of a board of intervals. Uncrossing two strictly nested intervals never lowers the count, so swaps that do not decrease #[id, u] lead from any u to a cyclic shift (or one odd exception), and explicit chains of uncrossings lead from these to w_n.
+- **Lean.** `Zara.zara_conjecture` (Lake project, 749 lines) proves the bound for every n, and `Zara.seg_iff` shows that the interval condition used is the paper's segment defined by the ℓ1 distance. The Genocchi value is not formalised; the kernel checks Zara's values for n = 4 and 5.
+- **Earlier claims.** We found no earlier proof. Zara's paper has no citing works in OpenAlex.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -2602,7 +2614,7 @@ Folder: [modified-schelling-no-equilibrium](modified-schelling-no-equilibrium) �
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248 and 250, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
+Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248, 250 and 252, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
 
 For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` and `FullyBlocked.lean` take about five, and `LexBFSSplitFamily.lean` (result 217) about 35 minutes with up to 14 GB of memory. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
