@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and seventy results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and seventy-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -189,6 +189,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 266 | [Borisov, Dickinson and Hastings: six measurements never determine a regular hexagon](#266-borisov-dickinson-and-hastings-six-measurements-never-determine-a-regular-hexagon) | No: for each of the C(120,6) choices of six simple measurements there is a non-congruent (even strictly convex) hexagon with the same values | **Not complete (computer-assisted):** exhaustive enumeration plus 40-digit Newton–Kantorovich certificates; no Lean | We found no earlier answer |
 | 267 | [Drusvyatskiy–Ioffe: quadratic growth without subregularity of the subdifferential, for a C¹ semialgebraic function](#267-drusvyatskiyioffe-quadratic-growth-without-subregularity-of-the-subdifferential-for-a-c-semialgebraic-function) | The converse of "subregularity ⇒ quadratic growth" still fails for a C¹ semialgebraic function on ℝ² (its gradient is even locally Lipschitz, by hand); for C² it is true (Rebjock–Boumal) | Full result, stated with the gradient (a C¹ function's subdifferential is its gradient); the C^{1,1} claim is by hand | A nonsmooth semialgebraic counterexample was already known (Josz–Ouyang 2026), and a discontinuous one (Liu–Pan) |
 | 268 | [Guglielmi, Gürbüzbalaban, Mitchell and Overton: the real stability radius ODE can converge to a static point](#268-guglielmi-gürbüzbalaban-mitchell-and-overton-the-real-stability-radius-ode-can-converge-to-a-static-point) | Yes, from an open set of starting points, with a simple, unique rightmost eigenvalue along the way | Full result | We found no earlier answer |
+| 271 | [Gravell, Guo and Summers: regularised LQR can have three global minima](#271-gravell-guo-and-summers-regularised-lqr-can-have-three-global-minima) | No, "at most two local minima" fails: a noise-free 3×3 instance with the ℓ1 penalty has three distinct global minimisers (cyclic images of one gain). Isolation of the minima is numerical only; the example has zero noise variances | Full result (isolation numerical only) | We found no earlier proof |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -1950,6 +1951,17 @@ Folder: [real-stability-radius-ode-static-point](real-stability-radius-ode-stati
 - **How it is proved.** E* is a critical point of Re λ in the whole space (that is what Re(uv*) = 0 means) and a strict local maximum along the circle, so the flow, which reduces to θ̇ = k(θ) g'(θ) with k > 0, is attracted to it.
 - **Lean.** `GGO.static_point` proves that E* is static, that solutions exist for all t ≥ 0 from every start near E*, and that every such solution keeps a simple, unique rightmost eigenvalue and converges to E*. The eigenvalue is defined through Mathlib's implicit function theorem.
 - **Earlier claims.** We found no earlier answer.
+
+
+### 271. Gravell, Guo and Summers: regularised LQR can have three global minima
+
+Folder: [regularized-lqr-three-local-minima](regularized-lqr-three-local-minima) · [Write-up](regularized-lqr-three-local-minima/writeup.md)
+
+- **Question.** B. Gravell, Y. Guo and T. Summers, *Sparse optimal control of networks with multiplicative noise via policy gradient* (IFAC-PapersOnLine 52(20), 2019; arXiv 1905.13548), Section 3.3: "We conjecture that for the regularized LQRm problem there are at most two local minima, one associated with the LQRm cost and one associated with the regularization which tends to be more sparse."
+- **Result.** False. For n = m = 3, A = circ(3/5, 2/5, 2/5), B = Q = I, R = I/10, x₀ ∼ N(0, I) and λ = 10, the ℓ1-regularised cost has at least three distinct global minimisers, the three cyclic images of one gain, hence more than two local minima. The instance has no multiplicative noise (the special case with all noise variances zero), and that the three minima are isolated is shown only numerically.
+- **How it is proved.** The cost is invariant under the cyclic relabelling K ↦ CKCᵀ. Every gain fixed by it has equal row sums and cost at least 21, while an explicit non-circulant gain, certified with a rational Lyapunov solution, has cost below 20.95; so no global minimiser is fixed, and its orbit has three points.
+- **Lean.** `RLQR.main` gives three pairwise distinct stabilising gains, each a global minimiser of the cost over all real 3×3 matrices, with the cost defined as the infinite sum of expected stage costs. Isolation is not in Lean.
+- **Earlier claims.** We found no earlier proof.
 
 ## Physics
 
