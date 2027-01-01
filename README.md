@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and eighty results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and eighty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -198,6 +198,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 278 | [Charlier and Steiner: permutations realised by every negative beta-transformation are not polynomially many](#278-charlier-and-steiner-permutations-realised-by-every-negative-beta-transformation-are-not-polynomially-many) | No: c\_n outgrows every polynomial (full Lean, nothing cited); by hand, log c\_n has exact order (log n)² | Full result in Lean for the question as asked (the (log n)² order is by hand) | None found (journal text not read) |
 | 279 | [Chudnovsky, Hompe, Scott, Seymour and Spirkl: regular weighted bipartite graphs with exponentially large denominators](#279-chudnovsky-hompe-scott-seymour-and-spirkl-regular-weighted-bipartite-graphs-with-exponentially-large-denominators) | Yes (small): at order n there is an F\_n/F\_(n+1)-regular weighted bipartite graph, so q can grow like 1.618ⁿ; the gap up to the Hadamard-type bound stays open | Full result in Lean | None found |
 | 280 | [Elizalde: the smallest β at which a β-shift realises a pattern is 1 or a Parry number, and every Parry number occurs](#280-elizalde-the-smallest-β-at-which-a-β-shift-realises-a-pattern-is-1-or-a-parry-number-and-every-parry-number-occurs) | Elizalde's question answered: the values B(π) are exactly 1 and the Parry numbers, so every β ≥ 1 is an accumulation point. That every value is 1 or Parry was already known (Elizalde 2011, as stated in Charlier's 2016 survey); we add that every Parry number occurs, which we didn't find in earlier work | Full result in Lean (both directions; the accumulation points follow from Parry's density theorem, by hand) | **One direction known** (Elizalde 2011; Charlier 2016) |
+| 281 | [Ohnaka and Watanabe: the gap value r1 = (48 + √10)/31 is the exponent of repetition of a Sturmian word](#281-ohnaka-and-watanabe-the-gap-value-r1--48--1031-is-the-exponent-of-repetition-of-a-sturmian-word) | Yes: r₁ is attained, so it is the second largest exponent of repetition of a Sturmian word. A short deduction from the authors' own results and Bugeaud–Kim's formula | **Not complete:** two cited facts (Bugeaud–Kim's formula for rep, and Ohnaka–Watanabe's Theorem 4.1) are hypotheses; the rest is in Lean | None found |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -2061,6 +2062,17 @@ Folder: [beta-shift-pattern-thresholds-parry](beta-shift-pattern-thresholds-parr
 - **Lean.** `BP.values` (with `BP.parry_is_B`, `BP.B_is_parry`, `BP.B_one`), from the map x ↦ {βx} and the definition of B(π) as an infimum, with no hypotheses. The accumulation-point statement follows by hand from Parry's density theorem.
 - **Earlier claims.** One direction is known, as above. We found no earlier proof that every Parry number occurs.
 
+
+### 281. Ohnaka and Watanabe: the gap value r1 = (48 + √10)/31 is the exponent of repetition of a Sturmian word
+
+Folder: [sturmian-repetition-exponent-r1-attained](sturmian-repetition-exponent-r1-attained) · [Write-up](sturmian-repetition-exponent-r1-attained/writeup.md)
+
+- **Question.** For an infinite word x, Bugeaud and Kim defined the exponent of repetition rep(x) = liminf r(n, x)/n, where r(n, x) is the length of the shortest prefix containing two occurrences of some word of length n; every Sturmian word has 1 ≤ rep(x) ≤ √10 − 3/2. S. Ohnaka and T. Watanabe, *A gap of the exponents of repetitions of Sturmian words* (arXiv 2003.10721, Moscow J. Combin. Number Theory 2021), showed that no Sturmian word has rep(x) strictly between r₁ = (48 + √10)/31 = 1.6504… and √10 − 3/2, and that r₁ is a limit of values. They wrote: "We do not know whether r₁ is contained in rep(St) or not."
+- **Result.** It is: rep(x) = r₁ for an explicit Sturmian word, of slope [0; 1, P(m₁), P(m₂), …] with P(m) = (2, 1, 1)^m, 2, 1, 1, 1 and m\_j nondecreasing to infinity. So r₁ is the second largest value. This is a modest result: a short deduction from the authors' own lemmas that answers their stated question.
+- **How it is proved.** An explicit word x = 1 M₀ M₁ M₂ ⋯ stays in Bugeaud–Kim's case [2] at every level, so its exponent is the liminf of an explicit quantity Φ\_k. Φ\_k forgets the distant past of the continued fraction geometrically fast, so along each block it is close to the values for Ohnaka–Watanabe's periodic words, whose exponents tend to r₁.
+- **Lean.** `SR.rep_eq_r1 : HypF → HypOW → rep (xw aour) = r1`, with the words, r(n, x), rep and the slope defined from scratch. The two hypotheses are the cited facts: Bugeaud–Kim's formula for rep in case [2] (their Lemma 7.6 with the matching lower bound) and Ohnaka–Watanabe's Theorem 4.1. So the Lean column says not complete.
+- **Earlier claims.** We found no earlier answer. D. Sim (arXiv 2106.11628) calls r₁ "the second largest value" in passing, without a proof that it is attained.
+
 ## Physics
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
@@ -2078,7 +2090,7 @@ The section for each computer science result is in [computer-science.md](compute
 - `ore-subcubic-trees/lean/Insertion.lean` and `Counting.lean` use v4.38.0-rc2.
 - `toroidal-grid-representation-number/lean/TorusWords.lean`, a separate check of six explicit words, does not need Mathlib: run `lean TorusWords.lean`.
 
-Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248, 250, 252, 253, 261, 274, 275, 276, 278 and 280, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
+Results 99 to 101, 108, 128 and 129 have several files each. For these, run `lake exe cache get` and `lake build` in the `lean` folder, then `lake env lean Check.lean` (`F114/Check.lean` for result 101). Result 108 takes about ten minutes to build, and result 128 about six. For results 142, 144, 147, 150, 152, 214, 248, 250, 252, 253, 261, 274, 275, 276, 278, 280 and 281, run `lake exe cache get` and `lake build` in the `lean` folder (result 214 needs about 13 GB of memory); for result 216, run `build.sh` in `lean` and in `lean-tame` from a Mathlib checkout, as its first lines explain; for 142 the build prints the axioms used. For the Δ₄(5) part of result 187, do the same in `elkies-conjecture-b-lattice-density/delta-4-5/lean` (about four minutes, mostly the check of the SAT certificate, which is read from that folder). For result 193, `HAP9.lean` and `HAPAll.lean` read `hap9.cnf` and `hap9.lrat` from the current folder, so copy those two files to the folder you run `lake env lean` from; the other files there need nothing extra.
 
 For the single files, in a Mathlib checkout at the matching tag, run `lake exe cache get`, then `lake env lean <path to file>`. Most files take about a minute or less; `LeastUsedDirection.lean` and `FullyBlocked.lean` take about five, and `LexBFSSplitFamily.lean` (result 217) about 35 minutes with up to 14 GB of memory. None of them uses `sorry`, and the axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Most write-ups with a Lean proof end with a "Lean check" section, which says what Lean checks, what is assumed and what is done by hand only.
 
@@ -2089,7 +2101,7 @@ For the single files, in a Mathlib checkout at the matching tag, run `lake exe c
 Collaborators are welcome, especially for:
 
 - **Checking proofs.** If you work in one of these areas, comments and corrections on any of the write-ups would help.
-- **Lean proofs.** Nineteen results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72, 98, 161, 162, 173, 176, 188, 235, 239, 241, 262, 266, 273 and 274. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
+- **Lean proofs.** Twenty results do not have a complete Lean proof yet: 2, 15, 33, 56, 58, 72, 98, 161, 162, 173, 176, 188, 235, 239, 241, 262, 266, 273, 274 and 281. Their sections say what is missing. For the others, checking that the formal statements match the original questions would help.
 - **New problems.** Suggestions of open questions that look approachable.
 
 To get in touch, open an issue in this repository and say which result or problem it is about.
