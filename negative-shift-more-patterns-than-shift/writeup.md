@@ -16,7 +16,7 @@ Elizalde and Moore prove it for k = 2 and say it is open for k ≥ 3.
 
 **Theorem.** For all n ≥ 3 and k ≥ 2, |Allow_n(Σ_k)| ≤ |Allow_n(Σ_{−k})|. The inequality is strict for 2 ≤ k ≤ n−2, and both sides equal n! for k ≥ n−1.
 
-This is the right-hand inequality of the conjecture. The left-hand inequality, for a general signature σ, is still open; nothing here addresses it.
+This is the right-hand inequality of the conjecture. The left-hand inequality is treated in the companion result [signed-shift-fewer-patterns-three-letters](../signed-shift-fewer-patterns-three-letters/writeup.md): it holds for k = 3 and k = 4 and every n, and for every k once n ≥ k(2 ln k + 8), so the whole conjecture holds for k = 3 and k = 4. In general it is still open.
 
 The proof takes the exact counts of both sets from the literature: Elizalde, SIAM J. Discrete Math. 2009, restated as Theorem 6.9 of 1711.05213, for Σ_k; Lemma 6.7 and Theorem 6.8 of 1711.05213 for Σ_{−k}. The counts were also recomputed independently. Enumerating all words of length n−1+L (L = 7 to 15) gives exactly the formula values for n ≤ 8 and k ≤ 4, where feasible (scripts/chk.c).
 
