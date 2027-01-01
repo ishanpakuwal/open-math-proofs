@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and fifty-three results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and fifty-four results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -178,6 +178,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 251 | [McConville: generalized SB-labellings, a crosscut-simplicial lattice with none, and meet-semidistributive lattices always have one](#251-mcconville-generalized-sb-labellings-a-crosscut-simplicial-lattice-with-none-and-meet-semidistributive-lattices-always-have-one) | Two theorems: a 10-element crosscut-simplicial lattice has no (SB1)+(SB2′) labelling (smallest by a computer search, not in Lean); every finite meet-semidistributive lattice has one | Full result | We found no earlier answer; the labelling itself is standard (Barnard, Reading) |
 | 252 | [Zara's experimental observation: the largest ℓ1-segment in S_n is attained at w_n](#252-zaras-experimental-observation-the-largest-ℓ1-segment-in-s_n-is-attained-at-w_n) | Yes: for every n and u ∈ S_n, #[id, u] ≤ #[id, w_n], which Zara showed is a Genocchi number | Full result | We found no earlier proof |
 | 253 | [Borisov, Dickinson and Hastings: nine distances determine a convex cube](#253-borisov-dickinson-and-hastings-nine-distances-determine-a-convex-cube) | Their 10 distances are not best possible: 9 vertex distances determine the cube among convex hexahedra with the cube's combinatorics. Only the distance half is answered; whether 8 distances can work, and whether their 9 mixed measurements are best possible, stay open | Full result | We found no earlier proof |
+| 254 | [Sinkovic: the inertia bound is tight for the Paley graph on 13 vertices](#254-sinkovic-the-inertia-bound-is-tight-for-the-paley-graph-on-13-vertices) | Yes, P(13) has an optimal weight matrix: an explicit integer matrix with 10 positive and 3 negative eigenvalues, so α = 3 meets the inertia bound. Vertex-transitive graphs on 14 to 16 vertices were not checked | Full result | We found no earlier proof |
 
 Physics results, described in their [own section](#physics):
 
@@ -1820,6 +1821,17 @@ Folder: [cube-nine-distance-measurements](cube-nine-distance-measurements) · [W
 - **How it is proved.** In a frame at P7, the distances and three convexity side conditions give inequalities s ≥ 1 + a, s ≥ 1 + b and a quadratic bound that are tight only at the cube; the planarity of five faces then places the remaining vertices.
 - **Lean.** `CB.main` proves that all 28 vertex distances equal the cube's (equal distance matrices give congruence, a classical fact not formalised); `CB.cube_ok` checks that the cube meets the hypotheses, and `CB.core` is the stronger form with five planar faces and three side conditions.
 - **Earlier claims.** We found no earlier proof.
+
+
+### 254. Sinkovic: the inertia bound is tight for the Paley graph on 13 vertices
+
+Folder: [paley-13-inertia-bound-tight](paley-13-inertia-bound-tight) · [Write-up](paley-13-inertia-bound-tight/writeup.md)
+
+- **Question.** J. Sinkovic, *A graph for which the inertia bound is not tight* (arXiv 1609.02826; J. Algebraic Combin. 47, 2018), shows that P(17) attains no inertia (Cvetković) bound and asks: "Does there exist an optimal weight matrix for Paley 13?"
+- **Result.** Yes. An explicit symmetric integer matrix, zero on the diagonal and nonzero exactly on the 39 edges of P(13), with weights in {±1, ±2, ±3, ±4}, has 10 positive and 3 negative eigenvalues, so min(13 − 10, 13 − 3) = 3 = α(P(13)). We say nothing about vertex-transitive graphs on 14 to 16 vertices; we have not checked them.
+- **How it is proved.** The matrix was found by a numerical search and then checked exactly: all roots of its characteristic polynomial are real, so Descartes' rule of signs counts them exactly (10 positive, 3 negative, no zero).
+- **Lean.** `Paley13.paley13_inertia_tight` states the matrix's support, its eigenvalue counts through Mathlib's `IsHermitian.eigenvalues`, and α = 3. The counts come from 13 sign changes of det(aI − A), each determinant certified by a triangular factorisation checked with `decide +kernel`.
+- **Earlier claims.** We found no earlier proof. The question also appears in Elzinga's 2007 thesis, as reported by others; we have not read it.
 
 ## Physics
 
