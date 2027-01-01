@@ -51,7 +51,7 @@ We found no earlier proof. Searched:
 - He's index: WRS-P013062, "Absolute order and reflection subgroups of Coxeter prefixes", is on Gobet's conjectures and unrelated; PDF read.
 - isitsolved/journal, blakestone-x/math, MathNotSlop, 1337isnot1337, s66lem/conjectures.
 - The journal version (Springer) still poses the question.
-- Later papers by the authors and their students that cite the paper: Adin–Roichman (maximal chains in the noncrossing partition lattice) and Jennings 1306.3611 (perfect matchings, from a master's thesis supervised by Adin and Roichman) do not treat it. Also grepped: Gobet 2203.00405 and 2507.11340 (absolute order and involutions).
+- Later papers by the authors and their students that cite the paper: Adin–Roichman (maximal chains in the noncrossing partition lattice) and Jennings 1306.3611 (perfect matchings, from a master's thesis supervised by Adin and Roichman) do not treat it. Also grepped: Carnevale–Dyer–Sentinelli 2203.00405 and Gobet 2507.11340 (absolute order and involutions).
 
 Not read: MathSciNet reviews of later work, and R. Ben-Ari's 2013 thesis on matchings (cites the paper).
 
