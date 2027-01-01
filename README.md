@@ -187,109 +187,109 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 262 | [Bauschke, Wang and Wylie's Gauss–Seidel iteration for the resolvent average converges](#262-bauschke-wang-and-wylies-gaussseidel-iteration-for-the-resolvent-average-converges) | Yes: Fix T = S for every m, and the iteration converges whenever S ≠ ∅ (weakly in Hilbert space) | **Not complete:** Fix T = S and convergence in finite dimensions in Lean; weak convergence in Hilbert space by hand | We found no earlier proof |
 | 264 | [Nutini et al.'s open problem: the GS-q rule contracts by 1 − µ1/L at every step](#264-nutini-et-als-open-problem-the-gs-q-rule-contracts-by-1--µ1l-at-every-step) | Yes: for any separable convex g_i, one GS-q step gives F(x⁺) − F* ≤ (1 − µ1/L)(F(x) − F*) | Full result | We found no earlier proof |
 | 266 | [Borisov, Dickinson and Hastings: six measurements never determine a regular hexagon](#266-borisov-dickinson-and-hastings-six-measurements-never-determine-a-regular-hexagon) | No: for each of the C(120,6) choices of six simple measurements there is a non-congruent (even strictly convex) hexagon with the same values | **Not complete (computer-assisted):** exhaustive enumeration plus 40-digit Newton–Kantorovich certificates; no Lean | We found no earlier answer |
-| 267 | [Drusvyatskiy–Ioffe: quadratic growth without subregularity of the subdifferential, for a C¹ semialgebraic function](#267-drusvyatskiyioffe-quadratic-growth-without-subregularity-of-the-subdifferential-for-a-c¹-semialgebraic-function) | The converse of "subregularity ⇒ quadratic growth" still fails for a C¹ semialgebraic function on ℝ² (its gradient is even locally Lipschitz, by hand); for C² it is true (Rebjock–Boumal) | Full result, stated with the gradient (a C¹ function's subdifferential is its gradient); the C^{1,1} claim is by hand | A nonsmooth semialgebraic counterexample was already known (Josz–Ouyang 2026), and a discontinuous one (Liu–Pan) |
+| 267 | [Drusvyatskiy–Ioffe: quadratic growth without subregularity of the subdifferential, for a C¹ semialgebraic function](#267-drusvyatskiyioffe-quadratic-growth-without-subregularity-of-the-subdifferential-for-a-c-semialgebraic-function) | The converse of "subregularity ⇒ quadratic growth" still fails for a C¹ semialgebraic function on ℝ² (its gradient is even locally Lipschitz, by hand); for C² it is true (Rebjock–Boumal) | Full result, stated with the gradient (a C¹ function's subdifferential is its gradient); the C^{1,1} claim is by hand | A nonsmooth semialgebraic counterexample was already known (Josz–Ouyang 2026), and a discontinuous one (Liu–Pan) |
 | 268 | [Guglielmi, Gürbüzbalaban, Mitchell and Overton: the real stability radius ODE can converge to a static point](#268-guglielmi-gürbüzbalaban-mitchell-and-overton-the-real-stability-radius-ode-can-converge-to-a-static-point) | Yes, from an open set of starting points, with a simple, unique rightmost eigenvalue along the way | Full result | We found no earlier answer |
 
-Physics results, described in their [own section](#physics):
+Physics results, described in [physics.md](physics.md):
 
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
-| 53 | [Telling noisy quantum states apart](#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
-| 54 | [Probe states for a one-qubit detector](#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result | Underlying geometry known since 1990 |
-| 55 | [Correlations in time and Tsirelson's bound](#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
-| 56 | [Telling qutrit SIC measurements apart](#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | **Not complete:** assumes one published theorem | None found |
-| 57 | [Bound entanglement as a measurement resource](#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
-| 58 | [Entanglement in dual-unitary circuits](#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | **Not complete:** the eigenvalue version of part (i) in full; everything about almost all W by hand | None found |
-| 59 | [A layer invisible from both sides](#59-a-layer-invisible-from-both-sides) | Conjecture false | Counterexample in full; that there are infinitely many is by hand | None found (journal version not read) |
-| 60 | [Exclusive events in quantum logic](#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
-| 67 | [The output of a hysteresis model](#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
-| 68 | [Bodies chasing each other on a figure-eight](#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
-| 69 | [An identity in a quantum field theory](#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
-| 70 | [Conserved quantities of relativistic particles](#70-conserved-quantities-of-relativistic-particles) | Conjectured formulas proved for every number of particles | Full result | None found (journal version not read) |
-| 72 | [Eigenvectors of products of random matrices](#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | **Not complete:** main part; one known first step by hand | None found |
-| 73 | [Dimers with two empty boundary sites](#73-dimers-with-two-empty-boundary-sites) | Conjecture proved for every even square | Full conjecture | None found |
-| 74 | [Magnets where each spin feels half its neighbours](#74-magnets-where-each-spin-feels-half-its-neighbours) | Conjecture proved, with a full classification | Full result | None found |
-| 80 | [Low moments of a conserved tensor](#80-low-moments-of-a-conserved-tensor) | Conjecture proved in every dimension | Full result | None found |
-| 81 | [Fluctuations in ensembles of small heat machines](#81-fluctuations-in-ensembles-of-small-heat-machines) | Conjectured bound disproved | Full counterexamples, starting from the paper's model | None found |
-| 82 | [Time spent against the second law](#82-time-spent-against-the-second-law) | Conjecture disproved | Full counterexample | None found |
-| 83 | [Balanced gain and loss](#83-balanced-gain-and-loss) | Two conjectures disproved, the second only with point interactions | Full counterexamples | None found |
-| 84 | [Where a random search should restart](#84-where-a-random-search-should-restart) | Expectation confirmed, with the exact optimum for bell-shaped targets | Full result | **Main part claimed earlier, twice** |
-| 85 | [The majority-vote model on a ring](#85-the-majority-vote-model-on-a-ring) | Conjecture proved for every n ≥ 3 | Full result | None found |
-| 86 | [Random walks on networks](#86-random-walks-on-networks) | True without degree correlations, false in general | Full result, starting from the paper's formula | None found |
-| 87 | [A list of conformal field theories](#87-a-list-of-conformal-field-theories) | The list is complete | Full result | None found |
-| 88 | [Degree growth of lattice KdV reductions](#88-degree-growth-of-lattice-kdv-reductions) | All four conjectures proved | Full result | None found |
-| 89 | [A repeating singularity in the DTKQ equation](#89-a-repeating-singularity-in-the-dtkq-equation) | Conjecture proved | Full conjecture | None found |
-| 111 | [The affine E8 frieze has a quantity of period 2](#111-the-affine-e8-frieze-has-a-quantity-of-period-2) | Conjecture proved | Full conjecture | None found |
-| 112 | [A formula for the affine E7 frieze](#112-a-formula-for-the-affine-e7-frieze) | Conjectured formula proved | Full conjecture | None found; the period-2 property was already known |
-| 113 | [Linear relations in a family of discrete Painlevé type](#113-linear-relations-in-a-family-of-discrete-painlevé-type) | Conjecture proved for every N ≥ 3 | Full conjecture | None found |
-| 114 | [Where a recut polygon collapses](#114-where-a-recut-polygon-collapses) | True for odd m; false as printed for even m, and corrected | Full result | None found |
-| 125 | [A scattering amplitude formula for all k and n](#125-a-scattering-amplitude-formula-for-all-k-and-n) | Conjectured formula proved | Full conjecture | None found (two citing works not read) |
-| 126 | [Planar poles at the minimal kinematics](#126-planar-poles-at-the-minimal-kinematics) | Conjecture proved (companion of 125) | Full conjecture | None found; the first step of the proof was already known |
-| 127 | [A column sum rule for webs of gluons](#127-a-column-sum-rule-for-webs-of-gluons) | Conjecture proved for every web | Full conjecture | None found; two families were already known |
-| 130 | [Dressians of point configurations are too big](#130-dressians-of-point-configurations-are-too-big) | Two of the three claims disproved from 11 points on; the third stays open | Full counterexample to the two claims | None found |
-| 131 | [Quiver A-polynomials are tempered](#131-quiver-a-polynomials-are-tempered) | Conjecture proved | Full conjecture | None found; the main mechanism was already known |
-| 132 | [How long a black hole horizon takes to form](#132-how-long-a-black-hole-horizon-takes-to-form) | Conjecture disproved in the closed case | Full counterexample | None found for the closed case |
-| 133 | [Hair outside a black hole's light ring](#133-hair-outside-a-black-holes-light-ring) | Conjecture disproved for the paper's general assumptions | Full counterexample | **The idea that it is false was already public**, without a proof |
-| 140 | [Light can circle closer to a black hole than expected](#140-light-can-circle-closer-to-a-black-hole-than-expected) | Bound fails without the extra assumption (a counterexample) | Full counterexample | None found |
-| 141 | [How close light can circle a black hole](#141-how-close-light-can-circle-a-black-hole) | Bound proved in spherical symmetry, in every dimension from 4 on | Full theorem; that it is sharp is in Lean for dimension 4 only | None found |
-| 161 | [A 2007 energy bound for relativistic bosons fails](#161-a-2007-energy-bound-for-relativistic-bosons-fails) | Conjectured bound and its partial proofs fail for every N ≥ 3 | **Not complete:** Part A in full; Part B with two standard steps by hand | None found |
-| 162 | [Zero-energy states of a supersymmetric spin-1/2 fermion chain](#162-zero-energy-states-of-a-supersymmetric-spin-12-fermion-chain) | Conjecture proved for every even L, in two families of sectors | **Not complete:** the cohomology classes in full; the step to zero-energy states by hand | None found |
-| 163 | [Amplitude regions and non-crossing chord diagrams for every p](#163-amplitude-regions-and-non-crossing-chord-diagrams-for-every-p) | Region part of Conjecture 7.3 proved for every p; conjectured closed form proved | Full result for the region part | None found; p = 4 was proved by Giménez Umbert and Yeats |
-| 169 | [Tadpole contact terms of the inverse KLT integrand](#169-tadpole-contact-terms-of-the-inverse-klt-integrand) | Conjectures (4.57) and (4.58) proved | Full result for (4.57); (4.58) proved by hand | None found |
-| 173 | [The stringy recursion for the inverse KLT kernel holds for all n](#173-the-stringy-recursion-for-the-inverse-klt-kernel-holds-for-all-n) | Recursion observed to n = 10 proved for all n | **Not complete:** proved for Mizera's published diagram formula; its equality with the inverse KLT kernel is cited | None found |
-| 174 | [The open entries in a review's fidelity tables all hold](#174-the-open-entries-in-a-reviews-fidelity-tables-all-hold) | Every "?" entry for F\_N, F\_C and F\_A proved | Full result | None found; methods close to Miszczak et al. 2009; the F\_AM entry follows from Hästö 2002 |
-| 188 | [Extremal theories for three-dimensional gravity: no Monster symmetry for 2 ≤ k ≤ 8 and no Baby Monster symmetry at c = 72](#188-extremal-theories-for-three-dimensional-gravity-no-monster-symmetry-for-2--k--8-and-no-baby-monster-symmetry-at-c--72) | Witten's speculation of Monster symmetry "for all k" fails for 2 ≤ k ≤ 8; his suggested Baby Monster symmetry at k\* = 6 fails | **Not complete:** everything in Theorem A except the published theorems it cites; for Theorem B, only the finite last step | None found for k ≥ 3 or for the Baby Monster; k = 2 and k\* = 4 are Gaiotto's |
+| 53 | [Telling noisy quantum states apart](physics.md#53-telling-noisy-quantum-states-apart) | Conjecture proved, in every finite dimension | Full result | Confirmed numerically by others in 2021; no earlier exact proof found |
+| 54 | [Probe states for a one-qubit detector](physics.md#54-probe-states-for-a-one-qubit-detector) | Conjecture false | Full result | Underlying geometry known since 1990 |
+| 55 | [Correlations in time and Tsirelson's bound](physics.md#55-correlations-in-time-and-tsirelsons-bound) | One conjecture proved, one false | Full result | None found (journal version not read) |
+| 56 | [Telling qutrit SIC measurements apart](physics.md#56-telling-qutrit-sic-measurements-apart) | Conjecture proved | **Not complete:** assumes one published theorem | None found |
+| 57 | [Bound entanglement as a measurement resource](physics.md#57-bound-entanglement-as-a-measurement-resource) | Partial: conjecture proved for a natural class of states; within 3.5% for all | All three statements proved | None found |
+| 58 | [Entanglement in dual-unitary circuits](physics.md#58-entanglement-in-dual-unitary-circuits) | Partial: false as written; eigenvalue version proved in part | **Not complete:** the eigenvalue version of part (i) in full; everything about almost all W by hand | None found |
+| 59 | [A layer invisible from both sides](physics.md#59-a-layer-invisible-from-both-sides) | Conjecture false | Counterexample in full; that there are infinitely many is by hand | None found (journal version not read) |
+| 60 | [Exclusive events in quantum logic](physics.md#60-exclusive-events-in-quantum-logic) | Both conjectures false | Full result | None found |
+| 67 | [The output of a hysteresis model](physics.md#67-the-output-of-a-hysteresis-model) | Conjectured formula proved | Full result | None found (a related thesis partly read) |
+| 68 | [Bodies chasing each other on a figure-eight](physics.md#68-bodies-chasing-each-other-on-a-figure-eight) | Conjectured motions and constants proved; independence of the constants open | Full result | None found (journal version not read) |
+| 69 | [An identity in a quantum field theory](physics.md#69-an-identity-in-a-quantum-field-theory) | Identity proved for every N ≥ 2 | Full identity; not the physics behind it | None found (journal version not read) |
+| 70 | [Conserved quantities of relativistic particles](physics.md#70-conserved-quantities-of-relativistic-particles) | Conjectured formulas proved for every number of particles | Full result | None found (journal version not read) |
+| 72 | [Eigenvectors of products of random matrices](physics.md#72-eigenvectors-of-products-of-random-matrices) | Conjectured formula proved for every size and number of matrices | **Not complete:** main part; one known first step by hand | None found |
+| 73 | [Dimers with two empty boundary sites](physics.md#73-dimers-with-two-empty-boundary-sites) | Conjecture proved for every even square | Full conjecture | None found |
+| 74 | [Magnets where each spin feels half its neighbours](physics.md#74-magnets-where-each-spin-feels-half-its-neighbours) | Conjecture proved, with a full classification | Full result | None found |
+| 80 | [Low moments of a conserved tensor](physics.md#80-low-moments-of-a-conserved-tensor) | Conjecture proved in every dimension | Full result | None found |
+| 81 | [Fluctuations in ensembles of small heat machines](physics.md#81-fluctuations-in-ensembles-of-small-heat-machines) | Conjectured bound disproved | Full counterexamples, starting from the paper's model | None found |
+| 82 | [Time spent against the second law](physics.md#82-time-spent-against-the-second-law) | Conjecture disproved | Full counterexample | None found |
+| 83 | [Balanced gain and loss](physics.md#83-balanced-gain-and-loss) | Two conjectures disproved, the second only with point interactions | Full counterexamples | None found |
+| 84 | [Where a random search should restart](physics.md#84-where-a-random-search-should-restart) | Expectation confirmed, with the exact optimum for bell-shaped targets | Full result | **Main part claimed earlier, twice** |
+| 85 | [The majority-vote model on a ring](physics.md#85-the-majority-vote-model-on-a-ring) | Conjecture proved for every n ≥ 3 | Full result | None found |
+| 86 | [Random walks on networks](physics.md#86-random-walks-on-networks) | True without degree correlations, false in general | Full result, starting from the paper's formula | None found |
+| 87 | [A list of conformal field theories](physics.md#87-a-list-of-conformal-field-theories) | The list is complete | Full result | None found |
+| 88 | [Degree growth of lattice KdV reductions](physics.md#88-degree-growth-of-lattice-kdv-reductions) | All four conjectures proved | Full result | None found |
+| 89 | [A repeating singularity in the DTKQ equation](physics.md#89-a-repeating-singularity-in-the-dtkq-equation) | Conjecture proved | Full conjecture | None found |
+| 111 | [The affine E8 frieze has a quantity of period 2](physics.md#111-the-affine-e8-frieze-has-a-quantity-of-period-2) | Conjecture proved | Full conjecture | None found |
+| 112 | [A formula for the affine E7 frieze](physics.md#112-a-formula-for-the-affine-e7-frieze) | Conjectured formula proved | Full conjecture | None found; the period-2 property was already known |
+| 113 | [Linear relations in a family of discrete Painlevé type](physics.md#113-linear-relations-in-a-family-of-discrete-painlevé-type) | Conjecture proved for every N ≥ 3 | Full conjecture | None found |
+| 114 | [Where a recut polygon collapses](physics.md#114-where-a-recut-polygon-collapses) | True for odd m; false as printed for even m, and corrected | Full result | None found |
+| 125 | [A scattering amplitude formula for all k and n](physics.md#125-a-scattering-amplitude-formula-for-all-k-and-n) | Conjectured formula proved | Full conjecture | None found (two citing works not read) |
+| 126 | [Planar poles at the minimal kinematics](physics.md#126-planar-poles-at-the-minimal-kinematics) | Conjecture proved (companion of 125) | Full conjecture | None found; the first step of the proof was already known |
+| 127 | [A column sum rule for webs of gluons](physics.md#127-a-column-sum-rule-for-webs-of-gluons) | Conjecture proved for every web | Full conjecture | None found; two families were already known |
+| 130 | [Dressians of point configurations are too big](physics.md#130-dressians-of-point-configurations-are-too-big) | Two of the three claims disproved from 11 points on; the third stays open | Full counterexample to the two claims | None found |
+| 131 | [Quiver A-polynomials are tempered](physics.md#131-quiver-a-polynomials-are-tempered) | Conjecture proved | Full conjecture | None found; the main mechanism was already known |
+| 132 | [How long a black hole horizon takes to form](physics.md#132-how-long-a-black-hole-horizon-takes-to-form) | Conjecture disproved in the closed case | Full counterexample | None found for the closed case |
+| 133 | [Hair outside a black hole's light ring](physics.md#133-hair-outside-a-black-holes-light-ring) | Conjecture disproved for the paper's general assumptions | Full counterexample | **The idea that it is false was already public**, without a proof |
+| 140 | [Light can circle closer to a black hole than expected](physics.md#140-light-can-circle-closer-to-a-black-hole-than-expected) | Bound fails without the extra assumption (a counterexample) | Full counterexample | None found |
+| 141 | [How close light can circle a black hole](physics.md#141-how-close-light-can-circle-a-black-hole) | Bound proved in spherical symmetry, in every dimension from 4 on | Full theorem; that it is sharp is in Lean for dimension 4 only | None found |
+| 161 | [A 2007 energy bound for relativistic bosons fails](physics.md#161-a-2007-energy-bound-for-relativistic-bosons-fails) | Conjectured bound and its partial proofs fail for every N ≥ 3 | **Not complete:** Part A in full; Part B with two standard steps by hand | None found |
+| 162 | [Zero-energy states of a supersymmetric spin-1/2 fermion chain](physics.md#162-zero-energy-states-of-a-supersymmetric-spin-12-fermion-chain) | Conjecture proved for every even L, in two families of sectors | **Not complete:** the cohomology classes in full; the step to zero-energy states by hand | None found |
+| 163 | [Amplitude regions and non-crossing chord diagrams for every p](physics.md#163-amplitude-regions-and-non-crossing-chord-diagrams-for-every-p) | Region part of Conjecture 7.3 proved for every p; conjectured closed form proved | Full result for the region part | None found; p = 4 was proved by Giménez Umbert and Yeats |
+| 169 | [Tadpole contact terms of the inverse KLT integrand](physics.md#169-tadpole-contact-terms-of-the-inverse-klt-integrand) | Conjectures (4.57) and (4.58) proved | Full result for (4.57); (4.58) proved by hand | None found |
+| 173 | [The stringy recursion for the inverse KLT kernel holds for all n](physics.md#173-the-stringy-recursion-for-the-inverse-klt-kernel-holds-for-all-n) | Recursion observed to n = 10 proved for all n | **Not complete:** proved for Mizera's published diagram formula; its equality with the inverse KLT kernel is cited | None found |
+| 174 | [The open entries in a review's fidelity tables all hold](physics.md#174-the-open-entries-in-a-reviews-fidelity-tables-all-hold) | Every "?" entry for F\_N, F\_C and F\_A proved | Full result | None found; methods close to Miszczak et al. 2009; the F\_AM entry follows from Hästö 2002 |
+| 188 | [Extremal theories for three-dimensional gravity: no Monster symmetry for 2 ≤ k ≤ 8 and no Baby Monster symmetry at c = 72](physics.md#188-extremal-theories-for-three-dimensional-gravity-no-monster-symmetry-for-2--k--8-and-no-baby-monster-symmetry-at-c--72) | Witten's speculation of Monster symmetry "for all k" fails for 2 ≤ k ≤ 8; his suggested Baby Monster symmetry at k\* = 6 fails | **Not complete:** everything in Theorem A except the published theorems it cites; for Theorem B, only the finite last step | None found for k ≥ 3 or for the Baby Monster; k = 2 and k\* = 4 are Gaiotto's |
 
-Computer science results, described in their [own section](#computer-science):
+Computer science results, described in [computer-science.md](computer-science.md):
 
 | # | Result | Answer | Lean coverage | Earlier claims |
 |---|---|---|---|---|
-| 90 | [Entropy of one-letter languages](#90-entropy-of-one-letter-languages) | Conjecture proved | Full conjecture | None found |
-| 91 | [A second cycle through given vertices](#91-a-second-cycle-through-given-vertices) | Two conjectures proved | Full conjectures; the use for an algorithm by hand | None found |
-| 92 | [Codes for magnetic recording](#92-codes-for-magnetic-recording) | Conjecture proved for any number of errors | Full conjecture | None found |
-| 93 | [Subtraction games with a score](#93-subtraction-games-with-a-score) | Conjecture proved | Full conjecture | None found |
-| 94 | [Shortest unique substrings](#94-shortest-unique-substrings) | Conjecture disproved | Full counterexamples | None found |
-| 95 | [Sets that correct erasures](#95-sets-that-correct-erasures) | Partial: a better lower bound, conjecture open | Full lower bound; the exact values up to r = 6 by computer | None found |
-| 96 | [Stopping redundancy of MDS codes (Schwartz–Vardy)](#96-stopping-redundancy-of-mds-codes-schwartzvardy) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
-| 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
-| 98 | [Growth of the single-exclusion number](#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found; **the link to codes was claimed earlier by others** |
-| 110 | [A pivot rule that cannot visit every corner of a cube](#110-a-pivot-rule-that-cannot-visit-every-corner-of-a-cube) | Conjecture proved for the one rule left open | Full result | None found |
-| 115 | [Fair division with a priority order](#115-fair-division-with-a-priority-order) | Yes for up to two agents, no for three or more | Full result | None found |
-| 116 | [Boolean patterns in tables and their lattices](#116-boolean-patterns-in-tables-and-their-lattices) | Conjecture true for k ≥ 3, false for k = 1 and 2 | Full result | None found (a related thesis could not be opened) |
-| 117 | [Codes whose trace code is as large as possible](#117-codes-whose-trace-code-is-as-large-as-possible) | Conjecture proved | Full result | None found |
-| 118 | [Small graphs where every flip makes a cycle](#118-small-graphs-where-every-flip-makes-a-cycle) | Both questions answered with 15 vertices | Full result; that 15 is the minimum is by computer | None found; the flip conjecture was already refuted by others |
-| 119 | [Best responses that go round in circles](#119-best-responses-that-go-round-in-circles) | Termination claim false | Full counterexample | None found |
-| 120 | [A chocolate-bar game with even slope](#120-a-chocolate-bar-game-with-even-slope) | Conjecture proved | Full conjecture | None found for the full statement; special cases by others |
-| 121 | [Shortening words by removing a repeat](#121-shortening-words-by-removing-a-repeat) | Conjecture proved, with a slightly better bound | Full result | None found |
-| 122 | [Pure LCD codes over fields of even size](#122-pure-lcd-codes-over-fields-of-even-size) | Conjecture proved for codes with minimum distance at least 2 and k < n | Full result for these codes | None found; conditional results by others |
-| 123 | [A linear program for dots in a triangle](#123-a-linear-program-for-dots-in-a-triangle) | Conjecture proved for every n | Full conjecture | None found; upper bound and one third of the cases are the authors' |
-| 124 | [Eliminating strategies by regret takes longer than guessed](#124-eliminating-strategies-by-regret-takes-longer-than-guessed) | Conjecture false for pure strategies | Full counterexamples, for every size | None found |
-| 134 | [The Z-channel sphere packing bound for every radius](#134-the-z-channel-sphere-packing-bound-for-every-radius) | Conjecture proved | Full conjecture | None found |
-| 164 | [The exact gap number of the Johnson incidence graphs](#164-the-exact-gap-number-of-the-johnson-incidence-graphs) | Open problem answered (no): γ₂ = √3, and γ_p = 3^(1/p) for 1 ≤ p ≤ 2 | Full result for γ₂ and γ_p; the exact value for each graph by hand | None found; γ₂ ≥ √3 is the authors' |
-| 165 | [A rook problem from cyclic convolutional codes is Hall's 1952 theorem](#165-a-rook-problem-from-cyclic-convolutional-codes-is-halls-1952-theorem) | Solvable for every k ≤ n − 1 (restatement of Hall 1952) | Full result | None found; Hall's theorem is classical |
-| 170 | [The Dual Integrality conjecture for causal bounds is false](#170-the-dual-integrality-conjecture-for-causal-bounds-is-false) | Conjecture disproved (both halves) | Full counterexample | None found |
-| 175 | [Three improper Gaussian process kernels are valid in every dimension](#175-three-improper-gaussian-process-kernels-are-valid-in-every-dimension) | Conjecture proved for the Smooth Walk, Gaussian Walk and Matérn Walk kernels, and for a general class | Full result | None found; the method is Schoenberg's |
-| 176 | [The log factor in an episode-count lemma is not needed](#176-the-log-factor-in-an-episode-count-lemma-is-not-needed) | Conjecture proved for fixed λ and ω, with the optimal power; false with one constant for all λ | **Not complete:** the lemma and conjecture in full; the consequence for the algorithm by hand | None found |
-| 177 | [A strongly regular semilattice without the ideal-extension property](#177-a-strongly-regular-semilattice-without-the-ideal-extension-property) | Conjecture disproved: the Fano plane with a bottom element (and every PG(2, q)) | Full counterexample for the Fano plane; PG(2, q) by hand | None found |
-| 178 | [Three open cases of toric surface codes over F8 are monomially equivalent](#178-three-open-cases-of-toric-surface-codes-over-f8-are-monomially-equivalent) | Conjecture 1.1 of Luo–Yau–Zhang–Zuo proved; two open dimension-7 cases settled | Full result | None found; the method (exponents modulo q − 1) is elementary |
-| 180 | [Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D](#180-optimal-kamadakawai-layouts-the-2d-conjecture-fails-in-every-dimension-and-the-diameter-is-below-18d) | 2D conjecture of Demaine–Hesterberg–Koehler–Lynch–Urschel false in every dimension; their O(D log log D) bound improved to below 18D in every dimension | Full result | None found |
-| 189 | [Random Fourier features need far fewer samples on bounded data than conjectured](#189-random-fourier-features-need-far-fewer-samples-on-bounded-data-than-conjectured) | Conjecture of Avron, Kapralov, Musco, Musco, Velingker and Zandieh (ICML 2017) that about n/λ classical random Fourier features are needed even on bounded domains: false, the true rate is exp(Θ(log N / log log N)) | Full result | None found |
-| 190 | [SINR minimum principle holds exactly when α ≥ d − 2](#190-sinr-minimum-principle-holds-exactly-when-α--d--2) | Kantor–Lotker–Parter–Peleg (FOCS 2015): the strong minimum principle holds for every α > d − 2, so for every α in the plane (their open problem); the principle holds for all networks exactly when α ≥ d − 2, so their Theorem 3.1 (α = 2, any d) fails for d ≥ 5; likewise their no-free-hole conjecture (STOC 2011) holds exactly when α ≥ d − 2 | Full result (the strong form at α = d − 2 is by hand) | None found |
-| 191 | [Opinion formation games: the price of anarchy of Eulerian graphs is exactly Δ + 1](#191-opinion-formation-games-the-price-of-anarchy-of-eulerian-graphs-is-exactly-δ--1) | Bindel–Kleinberg–Oren (FOCS 2011): their Δ + 1 bound is exact for every Δ, so Eulerian graphs with price of anarchy above 2 exist | Full | None found |
-| 192 | [Mixtures of k Plackett–Luce models are identifiable with 2k alternatives](#192-mixtures-of-k-plackettluce-models-are-identifiable-with-2k-alternatives) | Conjecture of Zhao–Piech–Xia proved for every k: identifiable exactly when there are at least 2k alternatives | Full result | None found |
-| 207 | [LexCycle is not polynomially bounded on connected cocomparability graphs, and the Dusart–Habib conjecture is false](#207-lexcycle-is-not-polynomially-bounded-on-connected-cocomparability-graphs-and-the-dusarthabib-conjecture-is-false) | No: LexCycle is not bounded by any polynomial on connected cocomparability graphs; for every k ≥ 3 a graph on 4k + 2 vertices has sweep period exactly 4k, and a 10-vertex graph already gives period 4 | Full result (the family, the polynomial lower bound and the 10-vertex example in Lean; only the sharper rate exp((1/2 − o(1))√(n ln n)) is by hand; the enumeration facts by computer) | None found |
-| 217 | [LexBFS⁺ sweeps on trees and split graphs: two questions of Charbit, Habib, Mouatadid and Naserasr](#217-lexbfs-sweeps-on-trees-and-split-graphs-two-questions-of-charbit-habib-mouatadid-and-naserasr) | Trees: yes, from every start σ₅ = σ₃, so LexCycle = 2 (index 3 sharp; the 2017 claim σ₄ = σ₂ is false). Split graphs: no, and LexCycle is unbounded: for every k ≥ 16 a connected split graph on 3k vertices has a sweep cycle of length exactly 4k | Full result | The authors claimed the tree case in 2017 (arXiv v1, Theorem 8) and withdrew it by 2022 |
-| 232 | [Tolerance Schelling games on regular graphs need not have an equilibrium](#232-tolerance-schelling-games-on-regular-graphs-need-not-have-an-equilibrium) | No for regular graphs: a 6-regular graph on 10 vertices has no equilibrium for every tolerance vector [1, t1, t2] with 1 + t2 < 2t1 and t1 < 1; grids stay open | Full result | None found |
-| 233 | [Swap Schelling games: stable placements are guaranteed exactly when τ ≤ 1/2](#233-swap-schelling-games-stable-placements-are-guaranteed-exactly-when-τ--12) | For every τ > 1/2 some connected graph has no stable placement in the two-type swap game, so existence on every graph holds exactly when τ ≤ 1/2 (refutes Chauhan et al.'s conjecture for swap games; proves the two-type swap case of Echzell et al.'s Conjecture 1) | Full result | Earlier corrections for τ in (2/3, 1] credited |
-| 234 | [Jump Schelling games: no stable placement for any τ > 1/2](#234-jump-schelling-games-no-stable-placement-for-any-τ--12) | One 9-vertex two-type jump game has no stable placement for every τ > 1/2 (known before only for τ in (3/4, 1]); τ ≤ 1/2 stays open | Full result | Earlier examples for τ in (3/4, 1] credited |
-| 235 | [A planar forbidden minor for the quadruplet LP relaxation](#235-a-planar-forbidden-minor-for-the-quadruplet-lp-relaxation) | An explicit planar 7-vertex graph S7 on which LP+L4 is not tight, so the minimal forbidden minors include a planar graph on at most 7 vertices besides K5; S7 is not claimed to be minimal | **Not complete:** the certificate only; planarity, treewidth, no K5 minor and the minor analysis by hand and computation | Planar non-tight grids claimed earlier (credited) |
-| 236 | [Nesterov's method is unstable on switching quadratics once κ > 17.06](#236-nesterovs-method-is-unstable-on-switching-quadratics-once-κ--1706) | Conjecture confirmed: with fixed parameters α = 1/L, β = (√κ−1)/(√κ+1), switching 1-D quadratics with a common minimiser make the iterates grow geometrically for every κ > 17.06 | Full result for κ ≥ 18; the exact threshold and the growth rate by hand | Heavy-ball analogue credited |
-| 243 | [Hedonic diversity games: two types of single-peaked preferences do not guarantee a non-empty core](#243-hedonic-diversity-games-two-types-of-single-peaked-preferences-do-not-guarantee-a-non-empty-core) | False: a 10-agent game (8 red, 2 blue) where every agent has one of two single-peaked orders has no core stable partition | Full result | None found |
-| 245 | [Modified Schelling games need not have an equilibrium, for any number of types k ≥ 2](#245-modified-schelling-games-need-not-have-an-equilibrium-for-any-number-of-types-k--2) | No: for every k ≥ 2 there is a modified Schelling jump game with k types and no equilibrium. The smallest two-type example has 7 vertices with 3 + 3 agents | Full result | None found |
-| 256 | [Network allocation games: a tree with no 1-jump-stable allocation](#256-network-allocation-games-a-tree-with-no-1-jump-stable-allocation) | No: on the 8-vertex double star, 5 identical agents with u(2) > u(0) > u(1) > u(3) have no 1-jump-stable allocation | Full result | We found no earlier proof |
-| 258 | [Distance preservation games on a path: "at least" distances can rule out jump stability](#258-distance-preservation-games-on-a-path-at-least-distances-can-rule-out-jump-stability) | No: on the 5-vertex path, three agents with cyclic "at least 3" distances have no jump-stable allocation | Full result | We found no earlier proof |
-| 263 | [Weighted-median opinion dynamics with different prejudices need not converge](#263-weighted-median-opinion-dynamics-with-different-prejudices-need-not-converge) | No: a 4-agent period-2 cycle under the paper's cohesive-set condition, also with symmetric doubly stochastic W | Full result (the positive self-weight proposition is by hand) | We found no earlier claim |
-| 265 | [Garg et al.'s Iterative Local Voting: Model A need not reach the social optimum, but its limits are directional equilibria](#265-garg-et-als-iterative-local-voting-model-a-need-not-reach-the-social-optimum-but-its-limits-are-directional-equilibria) | No for the social optimum (every p ≠ 2); yes for the directional-equilibrium conjecture at interior regular points | Full result (which utilities are regular is by hand) | We found no earlier claim |
+| 90 | [Entropy of one-letter languages](computer-science.md#90-entropy-of-one-letter-languages) | Conjecture proved | Full conjecture | None found |
+| 91 | [A second cycle through given vertices](computer-science.md#91-a-second-cycle-through-given-vertices) | Two conjectures proved | Full conjectures; the use for an algorithm by hand | None found |
+| 92 | [Codes for magnetic recording](computer-science.md#92-codes-for-magnetic-recording) | Conjecture proved for any number of errors | Full conjecture | None found |
+| 93 | [Subtraction games with a score](computer-science.md#93-subtraction-games-with-a-score) | Conjecture proved | Full conjecture | None found |
+| 94 | [Shortest unique substrings](computer-science.md#94-shortest-unique-substrings) | Conjecture disproved | Full counterexamples | None found |
+| 95 | [Sets that correct erasures](computer-science.md#95-sets-that-correct-erasures) | Partial: a better lower bound, conjecture open | Full lower bound; the exact values up to r = 6 by computer | None found |
+| 96 | [Stopping redundancy of MDS codes (Schwartz–Vardy)](computer-science.md#96-stopping-redundancy-of-mds-codes-schwartzvardy) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
+| 97 | [Stopping redundancy and single-exclusion numbers (Han–Siegel)](computer-science.md#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel) | Conjecture proved for all linear MDS codes | Full conjecture | **Claimed earlier by others** |
+| 98 | [Growth of the single-exclusion number](computer-science.md#98-growth-of-the-single-exclusion-number) | Question answered: a different constant from the one suggested | **Not complete:** lower bound only; the upper bound by hand | None found; **the link to codes was claimed earlier by others** |
+| 110 | [A pivot rule that cannot visit every corner of a cube](computer-science.md#110-a-pivot-rule-that-cannot-visit-every-corner-of-a-cube) | Conjecture proved for the one rule left open | Full result | None found |
+| 115 | [Fair division with a priority order](computer-science.md#115-fair-division-with-a-priority-order) | Yes for up to two agents, no for three or more | Full result | None found |
+| 116 | [Boolean patterns in tables and their lattices](computer-science.md#116-boolean-patterns-in-tables-and-their-lattices) | Conjecture true for k ≥ 3, false for k = 1 and 2 | Full result | None found (a related thesis could not be opened) |
+| 117 | [Codes whose trace code is as large as possible](computer-science.md#117-codes-whose-trace-code-is-as-large-as-possible) | Conjecture proved | Full result | None found |
+| 118 | [Small graphs where every flip makes a cycle](computer-science.md#118-small-graphs-where-every-flip-makes-a-cycle) | Both questions answered with 15 vertices | Full result; that 15 is the minimum is by computer | None found; the flip conjecture was already refuted by others |
+| 119 | [Best responses that go round in circles](computer-science.md#119-best-responses-that-go-round-in-circles) | Termination claim false | Full counterexample | None found |
+| 120 | [A chocolate-bar game with even slope](computer-science.md#120-a-chocolate-bar-game-with-even-slope) | Conjecture proved | Full conjecture | None found for the full statement; special cases by others |
+| 121 | [Shortening words by removing a repeat](computer-science.md#121-shortening-words-by-removing-a-repeat) | Conjecture proved, with a slightly better bound | Full result | None found |
+| 122 | [Pure LCD codes over fields of even size](computer-science.md#122-pure-lcd-codes-over-fields-of-even-size) | Conjecture proved for codes with minimum distance at least 2 and k < n | Full result for these codes | None found; conditional results by others |
+| 123 | [A linear program for dots in a triangle](computer-science.md#123-a-linear-program-for-dots-in-a-triangle) | Conjecture proved for every n | Full conjecture | None found; upper bound and one third of the cases are the authors' |
+| 124 | [Eliminating strategies by regret takes longer than guessed](computer-science.md#124-eliminating-strategies-by-regret-takes-longer-than-guessed) | Conjecture false for pure strategies | Full counterexamples, for every size | None found |
+| 134 | [The Z-channel sphere packing bound for every radius](computer-science.md#134-the-z-channel-sphere-packing-bound-for-every-radius) | Conjecture proved | Full conjecture | None found |
+| 164 | [The exact gap number of the Johnson incidence graphs](computer-science.md#164-the-exact-gap-number-of-the-johnson-incidence-graphs) | Open problem answered (no): γ₂ = √3, and γ_p = 3^(1/p) for 1 ≤ p ≤ 2 | Full result for γ₂ and γ_p; the exact value for each graph by hand | None found; γ₂ ≥ √3 is the authors' |
+| 165 | [A rook problem from cyclic convolutional codes is Hall's 1952 theorem](computer-science.md#165-a-rook-problem-from-cyclic-convolutional-codes-is-halls-1952-theorem) | Solvable for every k ≤ n − 1 (restatement of Hall 1952) | Full result | None found; Hall's theorem is classical |
+| 170 | [The Dual Integrality conjecture for causal bounds is false](computer-science.md#170-the-dual-integrality-conjecture-for-causal-bounds-is-false) | Conjecture disproved (both halves) | Full counterexample | None found |
+| 175 | [Three improper Gaussian process kernels are valid in every dimension](computer-science.md#175-three-improper-gaussian-process-kernels-are-valid-in-every-dimension) | Conjecture proved for the Smooth Walk, Gaussian Walk and Matérn Walk kernels, and for a general class | Full result | None found; the method is Schoenberg's |
+| 176 | [The log factor in an episode-count lemma is not needed](computer-science.md#176-the-log-factor-in-an-episode-count-lemma-is-not-needed) | Conjecture proved for fixed λ and ω, with the optimal power; false with one constant for all λ | **Not complete:** the lemma and conjecture in full; the consequence for the algorithm by hand | None found |
+| 177 | [A strongly regular semilattice without the ideal-extension property](computer-science.md#177-a-strongly-regular-semilattice-without-the-ideal-extension-property) | Conjecture disproved: the Fano plane with a bottom element (and every PG(2, q)) | Full counterexample for the Fano plane; PG(2, q) by hand | None found |
+| 178 | [Three open cases of toric surface codes over F8 are monomially equivalent](computer-science.md#178-three-open-cases-of-toric-surface-codes-over-f8-are-monomially-equivalent) | Conjecture 1.1 of Luo–Yau–Zhang–Zuo proved; two open dimension-7 cases settled | Full result | None found; the method (exponents modulo q − 1) is elementary |
+| 180 | [Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D](computer-science.md#180-optimal-kamadakawai-layouts-the-2d-conjecture-fails-in-every-dimension-and-the-diameter-is-below-18d) | 2D conjecture of Demaine–Hesterberg–Koehler–Lynch–Urschel false in every dimension; their O(D log log D) bound improved to below 18D in every dimension | Full result | None found |
+| 189 | [Random Fourier features need far fewer samples on bounded data than conjectured](computer-science.md#189-random-fourier-features-need-far-fewer-samples-on-bounded-data-than-conjectured) | Conjecture of Avron, Kapralov, Musco, Musco, Velingker and Zandieh (ICML 2017) that about n/λ classical random Fourier features are needed even on bounded domains: false, the true rate is exp(Θ(log N / log log N)) | Full result | None found |
+| 190 | [SINR minimum principle holds exactly when α ≥ d − 2](computer-science.md#190-sinr-minimum-principle-holds-exactly-when-α--d--2) | Kantor–Lotker–Parter–Peleg (FOCS 2015): the strong minimum principle holds for every α > d − 2, so for every α in the plane (their open problem); the principle holds for all networks exactly when α ≥ d − 2, so their Theorem 3.1 (α = 2, any d) fails for d ≥ 5; likewise their no-free-hole conjecture (STOC 2011) holds exactly when α ≥ d − 2 | Full result (the strong form at α = d − 2 is by hand) | None found |
+| 191 | [Opinion formation games: the price of anarchy of Eulerian graphs is exactly Δ + 1](computer-science.md#191-opinion-formation-games-the-price-of-anarchy-of-eulerian-graphs-is-exactly-δ--1) | Bindel–Kleinberg–Oren (FOCS 2011): their Δ + 1 bound is exact for every Δ, so Eulerian graphs with price of anarchy above 2 exist | Full | None found |
+| 192 | [Mixtures of k Plackett–Luce models are identifiable with 2k alternatives](computer-science.md#192-mixtures-of-k-plackettluce-models-are-identifiable-with-2k-alternatives) | Conjecture of Zhao–Piech–Xia proved for every k: identifiable exactly when there are at least 2k alternatives | Full result | None found |
+| 207 | [LexCycle is not polynomially bounded on connected cocomparability graphs, and the Dusart–Habib conjecture is false](computer-science.md#207-lexcycle-is-not-polynomially-bounded-on-connected-cocomparability-graphs-and-the-dusarthabib-conjecture-is-false) | No: LexCycle is not bounded by any polynomial on connected cocomparability graphs; for every k ≥ 3 a graph on 4k + 2 vertices has sweep period exactly 4k, and a 10-vertex graph already gives period 4 | Full result (the family, the polynomial lower bound and the 10-vertex example in Lean; only the sharper rate exp((1/2 − o(1))√(n ln n)) is by hand; the enumeration facts by computer) | None found |
+| 217 | [LexBFS⁺ sweeps on trees and split graphs: two questions of Charbit, Habib, Mouatadid and Naserasr](computer-science.md#217-lexbfs-sweeps-on-trees-and-split-graphs-two-questions-of-charbit-habib-mouatadid-and-naserasr) | Trees: yes, from every start σ₅ = σ₃, so LexCycle = 2 (index 3 sharp; the 2017 claim σ₄ = σ₂ is false). Split graphs: no, and LexCycle is unbounded: for every k ≥ 16 a connected split graph on 3k vertices has a sweep cycle of length exactly 4k | Full result | The authors claimed the tree case in 2017 (arXiv v1, Theorem 8) and withdrew it by 2022 |
+| 232 | [Tolerance Schelling games on regular graphs need not have an equilibrium](computer-science.md#232-tolerance-schelling-games-on-regular-graphs-need-not-have-an-equilibrium) | No for regular graphs: a 6-regular graph on 10 vertices has no equilibrium for every tolerance vector [1, t1, t2] with 1 + t2 < 2t1 and t1 < 1; grids stay open | Full result | None found |
+| 233 | [Swap Schelling games: stable placements are guaranteed exactly when τ ≤ 1/2](computer-science.md#233-swap-schelling-games-stable-placements-are-guaranteed-exactly-when-τ--12) | For every τ > 1/2 some connected graph has no stable placement in the two-type swap game, so existence on every graph holds exactly when τ ≤ 1/2 (refutes Chauhan et al.'s conjecture for swap games; proves the two-type swap case of Echzell et al.'s Conjecture 1) | Full result | Earlier corrections for τ in (2/3, 1] credited |
+| 234 | [Jump Schelling games: no stable placement for any τ > 1/2](computer-science.md#234-jump-schelling-games-no-stable-placement-for-any-τ--12) | One 9-vertex two-type jump game has no stable placement for every τ > 1/2 (known before only for τ in (3/4, 1]); τ ≤ 1/2 stays open | Full result | Earlier examples for τ in (3/4, 1] credited |
+| 235 | [A planar forbidden minor for the quadruplet LP relaxation](computer-science.md#235-a-planar-forbidden-minor-for-the-quadruplet-lp-relaxation) | An explicit planar 7-vertex graph S7 on which LP+L4 is not tight, so the minimal forbidden minors include a planar graph on at most 7 vertices besides K5; S7 is not claimed to be minimal | **Not complete:** the certificate only; planarity, treewidth, no K5 minor and the minor analysis by hand and computation | Planar non-tight grids claimed earlier (credited) |
+| 236 | [Nesterov's method is unstable on switching quadratics once κ > 17.06](computer-science.md#236-nesterovs-method-is-unstable-on-switching-quadratics-once-κ--1706) | Conjecture confirmed: with fixed parameters α = 1/L, β = (√κ−1)/(√κ+1), switching 1-D quadratics with a common minimiser make the iterates grow geometrically for every κ > 17.06 | Full result for κ ≥ 18; the exact threshold and the growth rate by hand | Heavy-ball analogue credited |
+| 243 | [Hedonic diversity games: two types of single-peaked preferences do not guarantee a non-empty core](computer-science.md#243-hedonic-diversity-games-two-types-of-single-peaked-preferences-do-not-guarantee-a-non-empty-core) | False: a 10-agent game (8 red, 2 blue) where every agent has one of two single-peaked orders has no core stable partition | Full result | None found |
+| 245 | [Modified Schelling games need not have an equilibrium, for any number of types k ≥ 2](computer-science.md#245-modified-schelling-games-need-not-have-an-equilibrium-for-any-number-of-types-k--2) | No: for every k ≥ 2 there is a modified Schelling jump game with k types and no equilibrium. The smallest two-type example has 7 vertices with 3 + 3 agents | Full result | None found |
+| 256 | [Network allocation games: a tree with no 1-jump-stable allocation](computer-science.md#256-network-allocation-games-a-tree-with-no-1-jump-stable-allocation) | No: on the 8-vertex double star, 5 identical agents with u(2) > u(0) > u(1) > u(3) have no 1-jump-stable allocation | Full result | We found no earlier proof |
+| 258 | [Distance preservation games on a path: "at least" distances can rule out jump stability](computer-science.md#258-distance-preservation-games-on-a-path-at-least-distances-can-rule-out-jump-stability) | No: on the 5-vertex path, three agents with cyclic "at least 3" distances have no jump-stable allocation | Full result | We found no earlier proof |
+| 263 | [Weighted-median opinion dynamics with different prejudices need not converge](computer-science.md#263-weighted-median-opinion-dynamics-with-different-prejudices-need-not-converge) | No: a 4-agent period-2 cycle under the paper's cohesive-set condition, also with symmetric doubly stochastic W | Full result (the positive self-weight proposition is by hand) | We found no earlier claim |
+| 265 | [Garg et al.'s Iterative Local Voting: Model A need not reach the social optimum, but its limits are directional equilibria](computer-science.md#265-garg-et-als-iterative-local-voting-model-a-need-not-reach-the-social-optimum-but-its-limits-are-directional-equilibria) | No for the social optimum (every p ≠ 2); yes for the directional-equilibrium conjecture at interior regular points | Full result (which utilities are regular is by hand) | We found no earlier claim |
 
 ## The results
 
@@ -1953,839 +1953,11 @@ Folder: [real-stability-radius-ode-static-point](real-stability-radius-ode-stati
 
 These are mathematical statements about quantum theory and other models in physics. They say what the theory or model implies, and are not new claims about nature.
 
-### 53. Telling noisy quantum states apart
-Folder: [noisy-state-discrimination-tradeoff](noisy-state-discrimination-tradeoff) · [Write-up](noisy-state-discrimination-tradeoff/writeup.md)
-
-- **Question.** Schmid and Spekkens, *Contextual advantage for state discrimination*, Phys. Rev. X 8 (2018) 011015, [arXiv:1706.04588](https://arxiv.org/abs/1706.04588). Two quantum states are to be told apart in a noisy experiment. The authors find a one-qubit experiment whose success rate is given by a formula in the noise and in how easily the two states are confused (their equation 36). They conjecture that no qubit experiment does better.
-- **Result.** The conjecture is true, and it holds in every finite dimension, not only for qubits. The possible combinations of success rate, confusability and noise are described exactly, and a qubit already reaches all of them. Infinite-dimensional systems are not covered.
-- **How it is proved.** By hand, with an argument of the same type as Tsirelson's proof of the quantum bound for Bell's inequality. A numerical search over about 57,000 models found no violation.
-- **Lean.** The full result is checked, with nothing assumed.
-- **Earlier claims.** The answer was already known numerically. Tavakoli, Zambrini Cruzeiro, Uola and Abbott, *Bounding and simulating contextual correlations in quantum theory*, PRX Quantum 2 (2021), [arXiv:2010.04751](https://arxiv.org/abs/2010.04751), confirmed the formula by computer to within 10⁻⁵ on a grid of values, and the credit for that is theirs. What is added here is an exact proof for all values. We found no earlier one.
-
-### 54. Probe states for a one-qubit detector
-Folder: [qubit-optimal-probe-states](qubit-optimal-probe-states) · [Write-up](qubit-optimal-probe-states/writeup.md)
-
-- **Question.** Xiao, Wang, Dong and Zhang, *Optimal and two-step adaptive quantum detector tomography*, Automatica 141 (2022) 110296, [arXiv:2106.09255](https://arxiv.org/abs/2106.09255), Appendix B. A quantum detector is calibrated by sending it known probe states. The authors conjecture that optimal sets of M one-qubit probe states exist only for M = 4, 6, 8, 12 and 20, the numbers of corners of the five Platonic solids.
-- **Result.** The conjecture is false. Optimal sets exist exactly for M = 4 and every M ≥ 6. The smallest number that the conjecture misses is 7.
-- **How it is proved.** By hand. Two parallel rings of states on the Bloch sphere give an explicit optimal set, and a short argument rules out M ≤ 3 and M = 5.
-- **Lean.** The full result is checked from the paper's definition of optimal probe states, with nothing assumed. This includes the paper's own Theorem 1 for one qubit, which gives the smallest possible values.
-- **Earlier claims.** The underlying geometry was known. Optimal sets are the same as spherical 2-designs on the sphere, and Y. Mimura (Graphs and Combinatorics 6 (1990) 369–372) proved that these exist exactly for 4 points and for 6 or more. What is added here is the link that settles the conjecture, a short proof with explicit states, and the Lean check. We found no earlier note that the conjecture fails.
-
-### 55. Correlations in time and Tsirelson's bound
-Folder: [temporal-tsirelson-bound](temporal-tsirelson-bound) · [Write-up](temporal-tsirelson-bound/writeup.md)
-
-- **Question.** Le, Pollock, Paterek, Paternostro and Modi, *Divisible quantum dynamics satisfies temporal Tsirelson's bound*, J. Phys. A 50 (2017), [arXiv:1510.04425](https://arxiv.org/abs/1510.04425). Bell's inequality limits correlations between distant measurements to 2 in classical physics, and Tsirelson's bound limits them to 2√2 in quantum theory. The paper studies the same quantity for one system measured at different times, and makes two conjectures for a qubit. First, it is at most 2√2 whenever the evolution does not depend on what was measured. Second, it is at most 2 if the system starts in the maximally mixed state and the middle step of the evolution is entanglement-breaking.
-- **Result.** The first conjecture is true, in every finite dimension. The second is false: an explicit qubit example reaches (1 + √10)/2 ≈ 2.081. Numerically the largest value in that setting is about 2.0998, but that is not proved.
-- **How it is proved.** By hand. The bound follows from two standard operator inequalities, and the counterexample can be checked line by line.
-- **Lean.** The bound for all finite dimensions and the counterexample are checked, with nothing assumed. The value 2.0998 is by script only.
-- **Earlier claims.** None found. The paper itself proves special cases of both conjectures. We read its arXiv version, not the journal version.
-
-### 56. Telling qutrit SIC measurements apart
-Folder: [qutrit-sics-estimation-fidelity](qutrit-sics-estimation-fidelity) · [Write-up](qutrit-sics-estimation-fidelity/writeup.md)
-
-- **Question.** Zhu, *Quantum measurements in the light of quantum state estimation*, PRX Quantum 3 (2022) 030306, [arXiv:2111.02841](https://arxiv.org/abs/2111.02841), Conjecture 1. A SIC is a highly symmetric quantum measurement. For three-level systems (qutrits) there is a whole one-parameter family of them. Do two of them perform equally well at estimating an unknown state from three copies only when they are the same up to a change of basis?
-- **Result.** Yes. There is also a simple formula for how the performance depends on the parameter, and it strictly increases over the range that covers all cases.
-- **How it is proved.** By hand. Symmetry reduces the problem to a few explicit eigenvalues. The step from the family to all qutrit SICs uses the published classification of Hughston and Salamon, [arXiv:1410.5862](https://arxiv.org/abs/1410.5862).
-- **Lean.** Not complete. The conjecture is checked for the whole one-parameter family with nothing assumed. For all qutrit SICs, Lean takes the Hughston–Salamon classification as a stated hypothesis and does not prove it.
-- **Earlier claims.** None found. An open GitHub issue from October 2026 lists the conjecture as a problem to attempt.
-
-### 57. Bound entanglement as a measurement resource
-Folder: [ppt-metrology-bound](ppt-metrology-bound) · [Write-up](ppt-metrology-bound/writeup.md)
-
-- **Question.** Pál, Tóth, Bene and Vértesi, *Bound entangled singlet-like states for quantum metrology*, Phys. Rev. Research 3 (2021) 023101, [arXiv:2002.12409](https://arxiv.org/abs/2002.12409), Conjecture 1. Some entangled states cannot be distilled into pure entanglement, but can still make a measurement more precise. Two parties each hold a qubit and a further system of dimension d. How precise can a measurement get with states that have a positive partial transpose (PPT), which include these? The conjecture says that the quantum Fisher information is at most 16√d/(1+√d). Separable states reach 8, and no state exceeds 16.
-- **Result (partial).** The conjecture is true for every PPT state with no coherence between the even qubit sector (00, 11) and the odd one (01, 10). For all PPT states we prove a slightly weaker limit, at most 3.5% above the conjectured value. The conjectured value is reached for every d. The exact maximum is still open for PPT states that do have coherence between the two sectors.
-- **How it is proved.** By hand. A bound on the Fisher information from any decomposition of the state is combined with an inequality that follows from the positive partial transpose.
-- **Lean.** All three statements above are checked, with nothing assumed. The conjecture itself is not proved in full, by hand or in Lean.
-- **Earlier claims.** No proof or disproof found, in whole or in part. The states that reach the value are due to the authors, and the version for every d is due to Haobo Ma and Wenlin Zhang on GitHub, who settled a different question from the paper.
-
-### 58. Entanglement in dual-unitary circuits
-Folder: [dual-unitary-transfer-matrix](dual-unitary-transfer-matrix) · [Write-up](dual-unitary-transfer-matrix/writeup.md)
-
-- **Question.** Reid and Bertini, *Entanglement barriers in dual-unitary circuits*, Phys. Rev. B 104 (2021) 014301, [arXiv:2103.12794](https://arxiv.org/abs/2103.12794), Appendix B. The late-time entanglement in a class of quantum circuits is governed by high powers of a matrix built from a unitary W, which acts on two systems of dimensions χ and d. The authors conjecture that (i) its norm, meaning its largest singular value, is d² for all W, and (ii) for almost all W, what remains after removing the leading part has norm below d².
-- **Result (partial).** As written, part (i) is false: the swap gate is a counterexample. With eigenvalues in place of singular values, part (i) is true for every W. Part (ii) for eigenvalues is proved when χ divides d or χ is a power of d. In those cases this is enough for the paper's use of the conjecture. Part (ii) for eigenvalues is open for all other χ and d.
-- **How it is proved.** By hand. Powers of the matrix have the same form as the matrix itself, which bounds every eigenvalue. Part (ii) then follows from one explicit example for each pair of dimensions listed.
-- **Lean.** Not complete. Lean checks part (i) for eigenvalues in full: for every W, the largest modulus of an eigenvalue of the paper's matrix is exactly d². It also checks the counterexample to the trace inequality from which the authors hoped to derive part (i). Everything about almost all W, including part (ii), is by hand only.
-- **Earlier claims.** None found. We read version 2 on arXiv, which its authors describe as the journal version.
-
-### 59. A layer invisible from both sides
-Folder: [two-sided-invisibility](two-sided-invisibility) · [Write-up](two-sided-invisibility/writeup.md)
-
-- **Question.** Mostafazadeh, J. Phys. A 49 (2016) 445302, [arXiv:1605.06292](https://arxiv.org/abs/1605.06292), Conjecture 1. A thin layer with balanced gain and loss can let light through from one side almost as if the layer were not there, while reflecting light from the other side. The paper solves the standard model of such a layer exactly. It conjectures that the Bessel functions J_(ν+1) and J_(1−ν) have no common zeros other than 0 when ν > 0. If so, the layer is exactly invisible from both sides only at a simple list of wavenumbers.
-- **Result.** The conjecture is false. The two functions share a zero at ν ≈ 1.1353, x ≈ 5.3068, and there are infinitely many such cases. Each gives a layer that is exactly invisible from both sides at a wavenumber missing from the paper's list. This is a statement about the model, not a proposal for a device.
-- **How it is proved.** By hand. As ν grows from 1 to 2, the zeros of one function move up and those of the other move down, so they must cross.
-- **Lean.** The common zero, the invisibility from both sides and the failure of the paper's "only if" statement are checked, with nothing assumed. That there are infinitely many common zeros is by hand only.
-- **Earlier claims.** None found. It was already known that Bessel functions of other orders can share zeros. We read the paper's arXiv version, not the journal version.
-
-### 60. Exclusive events in quantum logic
-Folder: [partial-boolean-algebra-exclusivity](partial-boolean-algebra-exclusivity) · [Write-up](partial-boolean-algebra-exclusivity/writeup.md)
-
-- **Question.** Abramsky and Barbosa, *The logic of contextuality*, CSL 2021, [arXiv:2011.03064](https://arxiv.org/abs/2011.03064), Conjectures 30 and 31. Partial Boolean algebras describe yes/no events that cannot all be measured together. One principle says that events which exclude each other can be measured together. Another says only that the probabilities of such events add up to at most 1. The first implies the second. The authors conjecture that the second also implies the first (30), and a similar converse for single states (31).
-- **Result.** Both conjectures are false. The counterexamples have 12 and 30 events. This is about the logical framework, not about nature, since quantum theory satisfies both principles.
-- **How it is proved.** By hand, with explicit examples: two three-outcome measurements that refine each other, and five measurements arranged in a cycle.
-- **Lean.** Both counterexamples are checked, with nothing assumed. For Conjecture 31, the paper's extended algebra is described by its defining property rather than constructed, and the disproof holds for every algebra with that property.
-- **Earlier claims.** No answer to either conjecture found. The 12-event algebra was already known: Liu, Wang, Wang, He and Wang, [arXiv:2506.15071](https://arxiv.org/abs/2506.15071), use it as an example where the first principle fails, but do not discuss the conjectures.
-
-### 67. The output of a hysteresis model
-Folder: [preisach-output-distribution](preisach-output-distribution) · [Write-up](preisach-output-distribution/writeup.md)
-
-- **Question.** Schubert and Radons, *Preisach models of hysteresis driven by Markovian input processes*, Phys. Rev. E 96 (2017) 022117, [arXiv:1706.05182](https://arxiv.org/abs/1706.05182), Section III C. The Preisach model describes hysteresis, for example in magnets, as a large collection of two-state switches. The authors drive it with independent random inputs. From simulations they propose a formula for the long-run distribution of the output, and write that they are not able to prove it.
-- **Result.** The formula is correct for every value of its parameter, for all symmetric inputs without atoms, and for any starting state. This is a statement about a standard model, not a prediction about a particular material. Inputs with memory, non-symmetric switches and the speed of convergence are not covered.
-- **How it is proved.** By hand. Looking backwards in time turns the output into a random stick-breaking process, whose distribution is known. The full proof works with moments.
-- **Lean.** The full theorem is checked, with nothing assumed.
-- **Earlier claims.** None found. We searched most, but not all, of Schubert's doctoral thesis on the same subject, which treats the formula as an empirical fit.
-
-### 68. Bodies chasing each other on a figure-eight
-Folder: [lemniscate-choreographies](lemniscate-choreographies) · [Write-up](lemniscate-choreographies/writeup.md)
-
-- **Question.** Lopez Vieyra and Turbiner, *Superintegrability of (2n+1)-body choreographies, n = 1, 2, 3, …, ∞, on the algebraic lemniscate by Bernoulli*, Int. J. Mod. Phys. A 36 (2021) 2150116, [arXiv:2103.14642](https://arxiv.org/abs/2103.14642). An odd number N of equal bodies follow each other around a figure-eight curve, equally spaced in time. The authors checked numerically up to N = 21 that this solves Newton's equations for a certain force law, and that a list of quantities stays constant. They conjecture both for every odd N.
-- **Result.** Both are true for every odd N ≥ 3, and the strength of the repulsive force is given exactly. Most of it also holds for even N. The force law is a mathematical model, not gravity, and nothing is claimed about stability. The paper also expects 8n − 1 independent constants of the motion for N = 2n + 1 bodies. That is not settled here.
-- **How it is proved.** By hand, with Jacobi elliptic functions. The positions turn out to be the sides of a closed polygon inscribed in a circle.
-- **Lean.** The full result for odd N is checked, with nothing assumed, and so are the statements for even N. A numerical remark on one constant for even N and a remark on large N are not in Lean.
-- **Earlier claims.** None found for general N. The cases of three and five bodies are due to Fujiwara, Fukuda and Ozaki (2003) and to Lopez Vieyra ([arXiv:1808.07158](https://arxiv.org/abs/1808.07158)). We did not read the journal version of the 2021 paper.
-
-### 69. An identity in a quantum field theory
-Folder: [principal-chiral-identity](principal-chiral-identity) · [Write-up](principal-chiral-identity/writeup.md)
-
-- **Question.** Mariño and Reis, *Renormalons in integrable field theories*, JHEP 04 (2020) 160, [arXiv:1909.12134](https://arxiv.org/abs/1909.12134), Eq. (2.102). In the principal chiral field, a two-dimensional quantum field theory, the free energy can be computed in two independent ways. They agree only if a certain identity between a finite sum and the digamma function holds. The authors checked it for many values of N but had no proof.
-- **Result.** The identity holds for every N ≥ 2. This confirms that two published calculations agree. It does not derive either of them, and it makes no new prediction.
-- **How it is proved.** By hand. The double sum unfolds into a single sum, which is a case of Gauss' digamma theorem. The result is modest in depth.
-- **Lean.** The identity is checked for every N ≥ 2, with nothing assumed, including the case of Gauss' theorem that it needs. The physics that leads to the two calculations is not in Lean.
-- **Earlier claims.** None found. The limit of large N was known from Fateev, Kazakov and Wiegmann ([hep-th/9403099](https://arxiv.org/abs/hep-th/9403099)). We did not read the journal version.
-
-### 70. Conserved quantities of relativistic particles
-Folder: [ruijsenaars-trace-formulae](ruijsenaars-trace-formulae) · [Write-up](ruijsenaars-trace-formulae/writeup.md)
-
-- **Question.** Arutyunov, Klabbers and Olivucci, *Quantum trace formulae for the integrals of the hyperbolic Ruijsenaars–Schneider model*, JHEP 05 (2019) 069, [arXiv:1902.06755](https://arxiv.org/abs/1902.06755), Eqs. (3.38) and (3.39). The model describes N relativistic particles on a line and can be solved exactly. Classically, its conserved quantities are the traces of powers of one matrix. In quantum theory the entries of that matrix do not commute, and the authors conjectured what replaces these traces: explicit determinant formulas linking two families of quantum traces to the Macdonald operators. They found the formulas by computing small cases.
-- **Result.** The formulas hold for every number of particles and every order, for both families. This confirms conjectured formulas for a model. It is not a new prediction about nature. The spin version of the model and the part of the paper with a spectral parameter are not covered.
-- **How it is proved.** By hand. The traces themselves are complicated, but certain alternating sums of them have a simple closed form, because all repeated shifts cancel. Partial fractions and induction then give a version of Newton's identities, and the determinant formulas follow because the Macdonald operators commute. That last fact is a known theorem of Ruijsenaars and Macdonald, not a new result.
-- **Lean.** The full result is checked, with nothing assumed. This includes our own Lean proof that the Macdonald operators commute.
-- **Earlier claims.** None found. We did not read the journal version. A July 2026 paper by two of the same authors and Hardi, [arXiv:2607.28043](https://arxiv.org/abs/2607.28043), uses the determinant formula again without a proof.
-
-### 72. Eigenvectors of products of random matrices
-Folder: [ginibre-product-overlap](ginibre-product-overlap) · [Write-up](ginibre-product-overlap/writeup.md)
-
-- **Question.** Burda, Spisak and Vivo, *Eigenvector statistics of the product of Ginibre matrices*, Phys. Rev. E 95, 022134 (2017), [arXiv:1610.09184](https://arxiv.org/abs/1610.09184), Eq. (59). Multiply m random N × N matrices whose entries are independent complex Gaussian numbers. Such products model transfer through many random layers. The eigenvectors of the product are not perpendicular, and a number called the overlap measures by how much. It also controls how strongly small disturbances can move an eigenvalue. From small cases and simulations, the authors conjectured that the mean overlap is 1 + (m/2)(N − 1).
-- **Result.** The formula is true for every m ≥ 1 and every N ≥ 1. This is an exact statement about a standard random matrix model, not a new prediction about a particular physical system.
-- **How it is proved.** By hand. The matrices are first brought to triangular form, a known step that the paper also starts from. Following all cyclic shifts of the product at once then turns the average into a determinant in a single operator, which has a closed form.
-- **Lean.** Not complete. The formula is checked for all m and N, with the average written in the triangular form. The step from the original matrices to that form is a known theorem (Akemann and Burda, 2012) and is not in Lean.
-- **Earlier claims.** None found for the general formula. The case m = 1 is due to Chalker and Mehlig, and the paper itself proves N = 2 and the case N = 3, m = 2. We could not go through the full list of papers that cite it.
-
-### 73. Dimers with two empty boundary sites
-Folder: [dimer-boundary-monomers](dimer-boundary-monomers) · [Write-up](dimer-boundary-monomers/writeup.md)
-
-- **Question.** Allegra, *Exact solution of the 2d dimer model: Corner free energy, correlation functions and combinatorics*, Nuclear Physics B (2015), [arXiv:1410.4131](https://arxiv.org/abs/1410.4131), Section 5.2. The dimer model counts the ways to cover a lattice with two-site molecules, like dominoes on a board. For a square with even side 2n, the number of coverings is 2ⁿ g² for a whole number g. If two boundary sites are left empty, tables suggested that the new count is always divisible by g, up to powers of 2. Is that true for every even square and every two boundary sites?
-- **Result.** Yes. The count with two empty boundary sites is always divisible by 2ⁿ⁻¹ g. This is an exact counting statement about an idealised lattice model. It explains a pattern seen in tables and makes no new prediction about nature.
-- **How it is proved.** By hand. The counts are determinants of a signed matrix (Kasteleyn's theorem, a classical result). Writing g as a resultant of two polynomials shows that 2g times the inverse of that matrix has whole-number entries.
-- **Lean.** The full conjecture is checked from the definition of the coverings, with nothing assumed. This includes our own Lean proof of Kasteleyn's theorem for these boards, which is classical and not a new result. The extension to more than two empty sites is not in Lean.
-- **Earlier claims.** None found.
-
-### 74. Magnets where each spin feels half its neighbours
-Folder: [directed-ising-gibbs](directed-ising-gibbs) · [Write-up](directed-ising-gibbs/writeup.md)
-
-- **Question.** Godrèche and Bray, *Nonequilibrium stationary states and phase transitions in directed Ising models*, J. Stat. Mech. (2009) P12016, [arXiv:0911.4011](https://arxiv.org/abs/0911.4011). The Ising model is a standard model of a magnet. In its directed version, each spin reacts to only half of its nearest neighbours, one from each opposite pair. Can the flip rates still be chosen so that the usual equilibrium (Gibbs) distribution stays unchanged in time? The authors found such rates in one and two dimensions, and conjectured that there are none, of any form, on lattices where each site has at least 8 nearest neighbours.
-- **Result.** The conjecture is true, in any dimension. More exactly, nonzero rates exist only when each spin feels at most two neighbours, or three in directions of the form a, b and a + b. So they never exist when the chosen directions span three or more dimensions. This holds on periodic lattices with period at least 5, with the same rates at every site. It is a theorem about a model, not a statement about a measured system. Rates that vary from site to site are not covered. Neither is the honeycomb lattice, which Godrèche settled in 2013 ([arXiv:1302.5279](https://arxiv.org/abs/1302.5279)) for rates that are the same in every cell and unchanged when all spins are reversed.
-- **How it is proved.** By hand. Comparing the balance equation before and after flipping a few well-chosen spins removes almost every term. What is left forces the rates to be exponential, and then to be zero.
-- **Lean.** The full result is checked, including the classification, with nothing assumed.
-- **Earlier claims.** None found. The paper itself treats the cubic lattice and rates of exponential form.
-
-### 80. Low moments of a conserved tensor
-Folder: [conserved-tensor-moments](conserved-tensor-moments) · [Write-up](conserved-tensor-moments/writeup.md)
-
-- **Question.** Schwartz, *A conjecture about conserved symmetric tensors*, [arXiv:1206.2594](https://arxiv.org/abs/1206.2594) (2012). Take a symmetric tensor field with r indices that is conserved and vanishes quickly at infinity. Multiply it by fewer than r coordinates and integrate over all space. Is the result always zero? The question comes from the gravitational field of a static source.
-- **Result.** Yes, for every r and in every dimension. The paper proved special cases, for large enough dimension. This is a small result with a short proof.
-- **How it is proved.** By hand. Integration by parts gives linear equations between the integrals, and an induction shows that they have only the zero solution.
-- **Lean.** The full statement is checked for tensor fields on ℝⁿ, with nothing assumed.
-- **Earlier claims.** None found. The case of two indices is familiar in physics.
-
-### 81. Fluctuations in ensembles of small heat machines
-Folder: [ensemble-fluctuation-bound](ensemble-fluctuation-bound) · [Write-up](ensemble-fluctuation-bound/writeup.md)
-
-- **Question.** Gerry, Kalantar and Segal, *Bounds on fluctuations for ensembles of quantum thermal machines*, J. Phys. A 55 (2022) 104005, [arXiv:2109.03526](https://arxiv.org/abs/2109.03526). For several independent refrigerators or engines working between the same heat baths, is the square of the total efficiency always at most the ratio of the total output noise to the total input noise? Numerical simulations suggested so.
-- **Result.** No. The bound already fails for pairs of three-level refrigerators, three-level engines and thermoelectric refrigerators, at every operating point. The violations are small, which is why simulations did not show them. If all machines have the same couplings and differ only in their energy gaps, we found no violation, and that version stays open.
-- **How it is proved.** By hand. Two machines can be almost equally efficient while one is noisier per unit of current, and that breaks the bound.
-- **Lean.** All three cases are checked. The master equation of the machines, the paper's formula for the thermoelectric noise and the standard link between noise and the leading eigenvalue are taken from physics.
-- **Earlier claims.** None found. One author's PhD thesis could not be opened, so it was not checked.
-
-### 82. Time spent against the second law
-Folder: [violation-fraction-monotonicity](violation-fraction-monotonicity) · [Write-up](violation-fraction-monotonicity/writeup.md)
-
-- **Question.** García-García and Domínguez, *Symmetry for the duration of entropy-consuming intervals*, Phys. Rev. E 89, 052121 (2014), [arXiv:1403.2421](https://arxiv.org/abs/1403.2421). A small driven system can run against the second law for part of the time. The authors link the share of time υ spent this way to a function Φ(υ), and conjecture that Φ quite generally decreases, so that υ = 1/2 is its only zero.
-- **Result.** No. The conjecture fails in the paper's own example, a particle dragged by a trap, if the trap is moved quickly forward and then partly back. Whether it holds for steady dragging is open.
-- **How it is proved.** By hand. When the trap moves fast the particle hardly moves, and its starting point decides everything. The time spent against the second law and the total entropy then separate.
-- **Lean.** The whole argument is checked in continuous time, for any temperature. The formula for the entropy production rate is taken from the paper.
-- **Earlier claims.** None found. Lists of citing papers could not be opened.
-
-### 83. Balanced gain and loss
-Folder: [pt-symmetric-spectral-singularities](pt-symmetric-spectral-singularities) · [Write-up](pt-symmetric-spectral-singularities/writeup.md)
-
-- **Question.** Ahmed, Kumar and Ghosh, *Three types of discrete energy eigenvalues in complex PT-symmetric scattering potentials*, Phys. Rev. A 98, 042101 (2018), [arXiv:1806.06578](https://arxiv.org/abs/1806.06578). In a PT-symmetric potential, gain on one side is balanced by loss on the other. A spectral singularity is an energy at which such a system acts as a laser at threshold. The authors conjecture that real bound states and spectral singularities exclude each other, and that there is at most one spectral singularity.
-- **Result.** Both are false. An explicit smooth potential has a real bound state and a spectral singularity. A potential made of three point interactions has two spectral singularities. A smooth example with two singularities was not found, so the second conjecture stays open for smooth potentials.
-- **How it is proved.** By hand. The smooth potential is built backwards from the two solutions that it should have. For point interactions, everything reduces to the zeros of one explicit function.
-- **Lean.** All the counterexamples are checked with nothing assumed. That the smooth potential has no other bound state is numerical only.
-- **Earlier claims.** None found. Related constructions by Konotop, Zezyulin and others are described in the write-up. Lists of citing papers could not be searched completely.
-
-### 84. Where a random search should restart
-Folder: [optimal-resetting-distribution](optimal-resetting-distribution) · [Write-up](optimal-resetting-distribution/writeup.md)
-
-- **Question.** Evans and Majumdar, *Diffusion with optimal resetting*, J. Phys. A 44 (2011) 435001, [arXiv:1107.4225](https://arxiv.org/abs/1107.4225). A searcher diffuses on a line and is sent back at random times to a restart point. Which distribution of restart points finds the target fastest? The authors' formula can become negative. They expected that the true optimum then avoids some regions, but had no proof.
-- **Result.** Their expectation is right: the best distribution then leaves an interval empty. There is exactly one best distribution whenever some distribution has a finite search time. For smooth, symmetric, log-concave targets it is given exactly, and it can have point masses at the two ends of an interval.
-- **How it is proved.** By hand. The search time is a convex function of the restart distribution, so one inequality characterises the optimum.
-- **Lean.** All of this is checked, starting from the paper's formula for the mean search time.
-- **Earlier claims.** **The main part was claimed earlier** by Zixuan He, *Optimal physical resetting distributions for arbitrary target laws*, Zenodo [10.5281/zenodo.24701576](https://doi.org/10.5281/zenodo.24701576) (1 December 2026). Zenodo has since removed the record, but the paper is in the author's [GitHub archive](https://github.com/eli3360593302-hue/published-preprints). It has existence, uniqueness and the optimality condition for arbitrary targets, which is more general, and the exact optimum for a Gaussian target. We found it only after our proof was finished. We did not find there the exact optimum for every log-concave target, the general statement about the empty interval, or a Lean proof. The exact optimum for smooth strictly log-concave targets, including asymmetric ones, was also posted earlier in [blakestone-x/math](https://github.com/blakestone-x/math/tree/main/Probability/Evans-Majumdar-Stochastic-Resetting-Logconcave-Optimal-Location-20261225) (25 December 2026), without Lean; our symmetric case is contained in it.
-
-### 85. The majority-vote model on a ring
-Folder: [majority-vote-n-site-exact](majority-vote-n-site-exact) · [Write-up](majority-vote-n-site-exact/writeup.md)
-
-- **Question.** Tilles and Fontanari, *Mean-field analysis of the majority-vote model broken-ergodicity steady state*, J. Stat. Mech. (2012), [arXiv:1203.0162](https://arxiv.org/abs/1203.0162). Agents on a ring hold one of two opinions, and change it when both neighbours disagree with them. Is the approximation that follows strings of n neighbouring agents exact for n ≥ 3, as numerical work suggested?
-- **Result.** Yes. In the limit of a long ring it gives the exact probabilities of all strings of n neighbours, in the final state and at every earlier time. The three explicit formulas that the paper conjectured are exact.
-- **How it is proved.** By hand. Two neighbours that disagree have never changed their opinion, so such a pair cuts the ring into two independent parts.
-- **Lean.** The full result is checked, from the master equation on a finite ring to both limits. The match with the paper's own equations is checked for n = 3, and for larger n the equations follow the paper's pattern.
-- **Earlier claims.** None found. De Smedt, Godrèche and Luck solved the evenly balanced start in 2002, and the main idea is a known tool for adsorption models. The list of citing papers could not be opened.
-
-### 86. Random walks on networks
-Folder: [distinct-sites-lower-bound](distinct-sites-lower-bound) · [Write-up](distinct-sites-lower-bound/writeup.md)
-
-- **Question.** De Bacco, Majumdar and Sollich, *The average number of distinct sites visited by a random walker on random graphs*, J. Phys. A 48, 205004 (2015), [arXiv:1501.01528](https://arxiv.org/abs/1501.01528). Among large random networks with the same average number of links per node, does a random walker find new nodes most slowly on the regular one?
-- **Result.** Yes, if the numbers of links of neighbouring nodes are uncorrelated. In general, no. In networks where half the nodes have 3 links and half have 7, and each node has exactly one link to the other kind, exploration is slower than on the regular network, by about 0.2 percent.
-- **How it is proved.** By hand. Without correlations the bound follows from Jensen's inequality. For the counterexample, four explicit fractions bound the speed from above.
-- **Lean.** Both parts are checked for the paper's formula for the speed. That this formula describes a real walk on a large network is the paper's result and is not proved in Lean. A simulation of 150 million steps agrees with it.
-- **Earlier claims.** None found. Lists of citing papers could not be opened.
-
-### 87. A list of conformal field theories
-Folder: [three-character-cft-list](three-character-cft-list) · [Write-up](three-character-cft-list/writeup.md)
-
-- **Question.** Hampapura and Mukhi, *Two-dimensional RCFT's without Kac-Moody symmetry*, JHEP 07 (2016) 138, [arXiv:1605.03314](https://arxiv.org/abs/1605.03314). The authors look for candidate theories with three characters and no Kac-Moody symmetry. Testing one integer up to 2,000,000, they found eleven candidates, and wrote: "We suspect (but cannot rigorously prove) that these are all the solutions."
-- **Result.** These are all the solutions. If the integer may be negative, there is exactly one more. This is a modest result about the list of candidates. Whether each candidate is a real theory is a separate question.
-- **How it is proved.** By hand down to a finite check. The integer condition limits the denominator of one exponent to divisors of 1680, and leaves about 3,200 cases.
-- **Lean.** The full classification is checked, starting from the paper's differential equation and rational exponents.
-- **Earlier claims.** None found. Later papers classify such theories much further under stronger assumptions.
-
-### 88. Degree growth of lattice KdV reductions
-Folder: [kdv-reductions-degree-growth](kdv-reductions-degree-growth) · [Write-up](kdv-reductions-degree-growth/writeup.md)
-
-- **Question.** Van der Kamp, *Growth of degrees of integrable mappings*, J. Difference Equ. Appl. 18 (2012), [arXiv:1005.2065](https://arxiv.org/abs/1005.2065). Periodic reductions of the lattice KdV equation, a standard integrable model, give rational recurrences. Their degrees should grow only quadratically, which is a sign of integrability. The paper conjectures the exact rate of growth, in two forms, and two statements about common factors.
-- **Result.** All four are true for every coprime pair of steps except (3, 1), which the paper itself excludes. The degrees are exact, not only upper bounds.
-- **How it is proved.** By hand. All the denominators are shown to be different prime polynomials. The degrees and the common factors then follow by counting.
-- **Lean.** All four conjectures are checked with nothing assumed, over any field. The paper words one of them informally, and the write-up says how it was read.
-- **Earlier claims.** None found, but Hamad's master's thesis (La Trobe, 2013), *Proving polynomial growth of degrees*, could not be read, and some overlap with it cannot be ruled out. Related results are listed in the write-up.
-
-### 89. A repeating singularity in the DTKQ equation
-Folder: [dtkq3-period-8-singularity](dtkq3-period-8-singularity) · [Write-up](dtkq3-period-8-singularity/writeup.md)
-
-- **Question.** Hamad and van der Kamp, *From integrable equations to Laurent recurrences*, J. Difference Equ. Appl. 22 (2016), [arXiv:1412.5712](https://arxiv.org/abs/1412.5712), Conjecture 9. In the third-order DTKQ equation, an integrable recurrence, does the order of the zero or pole along u₂ = 0 repeat with period 8?
-- **Result.** Yes, for every nonzero parameter and over any field of characteristic zero. The orders are 0, 1, 0, −1, −1, 2, −1, −1, repeated forever. This is a modest result.
-- **How it is proved.** By hand. Eight steps bring the recurrence back to the same shape, and a simple linear map shows that this never breaks down.
-- **Lean.** The conjecture is checked for the paper's own polynomials, after correcting a misprint in one of its equations.
-- **Earlier claims.** None found, but Hamad's PhD thesis, *Laurentification* (La Trobe, 2017), could not be read, and an overlap cannot be ruled out.
-
-### 111. The affine E8 frieze has a quantity of period 2
-Folder: [pallister-e8-period-two](pallister-e8-period-two) · [Write-up](pallister-e8-period-two/writeup.md)
-
-- **Question.** Pallister, *Linear relations and integrability for cluster algebras from affine quivers*, Glasgow Math. J. (2021), [arXiv:1909.10306](https://arxiv.org/abs/1909.10306), Conjecture 4.30. The frieze of the affine E8 diagram is a system of nine linked recurrences, studied as a discrete integrable system. Pallister found combinations of its terms that repeat with periods 5 and 3. Does (a(n+30) + a(n)) / a(n+15) repeat with period 2?
-- **Result.** Yes, for every solution whose terms are never zero, and as an identity between rational functions of the nine starting values.
-- **How it is proved.** By hand from a chain of short identities that a computer search found. The combination a(n) a(n+17) − a(n+2) a(n+15) is written in terms of the quantities of periods 5 and 3, so it has period 15. That is the conjecture in another form.
-- **Lean.** The full conjecture is checked with nothing assumed, starting from the paper's recurrences.
-- **Earlier claims.** None found. Pallister's PhD thesis (Kent, 2020) also states it as a conjecture. Result 112 is the companion for E7.
-
-### 112. A formula for the affine E7 frieze
-Folder: [pallister-e7-conjecture](pallister-e7-conjecture) · [Write-up](pallister-e7-conjecture/writeup.md)
-
-- **Question.** The same paper by Pallister, [arXiv:1909.10306](https://arxiv.org/abs/1909.10306), Conjecture 4.22. In the frieze of the affine E7 diagram, the quantity a(n) h(n+7) − h(n+3) a(n+4) repeats with period 2. Is it always equal to (a(n+12) + a(n)) / h(n+6)?
-- **Result.** Yes, for every solution whose terms are never zero, and as an identity between rational functions of the eight starting values.
-- **How it is proved.** By hand, with some of the smaller identities found by computer search. A standard relation between three vectors in the plane reduces the formula to one product identity and the known linear relation between terms four steps apart.
-- **Lean.** The full conjecture is checked with nothing assumed, together with the period-2 property.
-- **Earlier claims.** None found for the formula. The period-2 property is not new: Pallister's PhD thesis (Kent, 2020) proves it. The formula is still a conjecture there.
-
-### 113. Linear relations in a family of discrete Painlevé type
-Folder: [hone-inoue-tz-linear-relations](hone-inoue-tz-linear-relations) · [Write-up](hone-inoue-tz-linear-relations/writeup.md)
-
-- **Question.** Hone and Inoue, *Discrete Painlevé equations from Y-systems*, J. Phys. A 47 (2014), [arXiv:1405.5379](https://arxiv.org/abs/1405.5379), Conjecture 5.2. A family of nonlinear recurrences, one for each N ≥ 3, has coefficients that change periodically. Numerical experiments suggested that every solution also satisfies a linear recurrence of order 4(N−1)(N−2) with constant coefficients. The authors verified N = 4 by computer algebra.
-- **Result.** True for every N ≥ 3, in exactly the form conjectured for odd and for even N. The constants depend on the solution but not on n. That they are Laurent polynomials in the starting values is not claimed.
-- **How it is proved.** By hand. Neighbouring terms satisfy a three-term relation whose coefficient returns to itself after N−1 steps, up to a known factor. After enough steps the factors cancel, and the Cayley–Hamilton theorem gives the linear recurrence.
-- **Lean.** The full conjecture is checked with nothing assumed, for every solution that is never zero and for the general solution as rational functions.
-- **Earlier claims.** None found.
-
-### 114. Where a recut polygon collapses
-Folder: [polygon-recutting-singularity](polygon-recutting-singularity) · [Write-up](polygon-recutting-singularity/writeup.md)
-
-- **Question.** Affolter, de Tilière and Melotti, *The Schwarzian octahedron recurrence (dSKP equation) II: geometric systems*, Discrete Comput. Geom. (2024), [arXiv:2208.00244](https://arxiv.org/abs/2208.00244), Conjecture 7.8. Polygon recutting is an integrable move that reflects each vertex in the perpendicular bisector of its neighbours. If every second vertex starts at one point, the polygon collapses to a point again after a fixed number of steps, as Glick proved. The conjecture gives an explicit formula for that point when the polygon closes after m steps.
-- **Result.** For odd m the formula is true as printed. For even m it fails as printed, already for m = 2, where the point is 3 and the formula gives 6/7. Changing one index set and dropping one sign makes it true for every even m, so this may be a misprint.
-- **How it is proved.** By hand. Each step is written with 2 × 2 matrices whose product does not depend on the path taken. This gives linear equations for the final point. Cramer's rule solves them, and expanding the determinants gives the sums in the paper.
-- **Lean.** The full result is checked with nothing assumed: the paper's sums for odd m, the corrected sums for even m, and the counterexample. Each formula is stated as a product, and as a quotient when the denominator is not zero.
-- **Earlier claims.** None found.
-
-### 125. A scattering amplitude formula for all k and n
-Folder: [minimal-kinematics-amplitude-formula](minimal-kinematics-amplitude-formula) · [Write-up](minimal-kinematics-amplitude-formula/writeup.md)
-
-- **Question.** Cachazo and Early, *Minimal kinematics: an all k and n peek into Trop⁺G(k,n)*, SIGMA 17 (2021), 078, [arXiv:2003.07958](https://arxiv.org/abs/2003.07958), equation (2.4). Generalized scattering amplitudes for n particles depend on a second number k, with k = 2 the usual case. They are sums over the solutions of the scattering equations, which are hard to solve. On a special family of inputs, the minimal kinematics, the authors showed that there is exactly one solution. They conjectured a short product formula for the amplitude, which they checked up to n = 10.
-- **Result.** The formula is true for all k ≥ 2 and n ≥ k + 2, up to an overall sign that depends on a convention and is worked out in the write-up.
-- **How it is proved.** By hand. An identity between Lagrange interpolation polynomials makes the matrix of second derivatives factor into simple pieces, and its determinant becomes a product of triangular ones.
-- **Lean.** The formula, the determinant behind it and the uniqueness of the solution are checked with nothing assumed. The amplitude is defined by the scattering equations, as in the paper. That it equals a sum over generalized Feynman diagrams for k ≥ 3 is a separate statement, not proved here.
-- **Earlier claims.** We found no earlier proof. That the solution is unique is the authors' own result. The closest work is Giménez Umbert and Sturmfels, [arXiv:2501.10805](https://arxiv.org/abs/2501.10805), who evaluate the amplitude for all k and n on a different family of inputs. Two works that cite the paper were not read.
-
-### 126. Planar poles at the minimal kinematics
-Folder: [minimal-kinematics-planar-basis](minimal-kinematics-planar-basis) · [Write-up](minimal-kinematics-planar-basis/writeup.md)
-
-- **Question.** The same paper as result 125, Conjecture 9.1. The amplitudes have poles where certain linear functions of the inputs vanish. Early's planar basis lists the basic ones, one for each set J of k labels. What are their values at the minimal kinematics?
-- **Result.** The conjecture is true for all n and all k from 1 to n − 1. Each value is a sum of some of the parameters minus a sum of equally many others, and the two sets can be read off from J.
-- **How it is proved.** By hand. Each value is written with counting functions, and the coefficient of each parameter is found by elementary counting.
-- **Lean.** The full conjecture is checked with nothing assumed, including the statement on the order of the two sets and the value zero for sets of consecutive labels.
-- **Earlier claims.** We found no earlier proof. The first step of the proof is not new: it is essentially Theorem 3.10 of Early and Lam, [arXiv:2604.25212](https://arxiv.org/abs/2604.25212).
-
-### 127. A column sum rule for webs of gluons
-Folder: [web-mixing-column-sum-rule](web-mixing-column-sum-rule) · [Write-up](web-mixing-column-sum-rule/writeup.md)
-
-- **Question.** Gardi, Smillie and White, *On the renormalization of multiparton webs*, JHEP 09 (2011) 114, [arXiv:1108.1357](https://arxiv.org/abs/1108.1357), equation (5.1). Webs are groups of Feynman diagrams with soft gluons that differ only in the order in which the gluons attach. A web mixing matrix says how they combine. The authors conjectured that every column of this matrix sums to zero when each row is weighted by the number of ways to shrink its diagram to a point, piece by piece.
-- **Result.** True for every web with at least two connected pieces, also when identical gluons are not told apart.
-- **How it is proved.** By hand, with a short counting argument. The weights form a common left eigenvector of the matrices from which the mixing matrix is built, and an alternating sum of Stirling numbers then vanishes.
-- **Lean.** The full conjecture is checked with nothing assumed, starting from the known combinatorial formula for the mixing matrix. That formula is not derived from quantum field theory here.
-- **Earlier claims.** We found no earlier proof. Dukes, Gardi, McAslan, Scott and White, [arXiv:1310.3127](https://arxiv.org/abs/1310.3127), proved it for two families of webs. A special case appears in Appendix D.1 of [arXiv:2612.24704](https://arxiv.org/abs/2612.24704). A few theses and articles could not be read in full.
-
-### 130. Dressians of point configurations are too big
-Folder: [chirotopal-dressian-dimension](chirotopal-dressian-dimension) · [Write-up](chirotopal-dressian-dimension/writeup.md)
-
-- **Question.** Cachazo, Early and Zhang, *Color-dressed generalized biadjoint scalar amplitudes: local planarity*, SIGMA 20 (2024), 016, [arXiv:2212.11243](https://arxiv.org/abs/2212.11243), Conjecture 13.6. Particle scattering amplitudes of a generalized kind are organised by fans of cones. For n points in the plane in general position, the signs of all the 3 × 3 determinants define one such fan, the chirotopal Dressian. The conjecture makes three claims: the fan has dimension 2(n − 4) throughout, all its vectors come from actual linear spaces, and each largest cone of the tropical Grassmannian lies in no such fan or in a fixed number of them.
-- **Result.** The first two claims are false for every n ≥ 11. For a suitable choice of points the fan contains a cone of dimension at least (n − 1)(n − 2)/6, which is more than 2(n − 4). The third claim stays open, and so do n = 9 and 10.
-- **How it is proved.** By hand. Start from points on a cubic curve with many collinear triples and move them slightly, so that no three are collinear. Each of the former collinear triples then gives its own direction in the fan. There are too many of them for the claimed dimension and for all vectors to come from linear spaces.
-- **Lean.** Both counterexamples, for every n ≥ 11, are checked with nothing assumed, from the paper's definitions.
-- **Earlier claims.** None found. Antolini and Early, [arXiv:2411.07293](https://arxiv.org/abs/2411.07293), proved the second claim for n = 6, 7 and 8 and left the general case open. That the full Dressian has dimension of order n² was already known.
-
-### 131. Quiver A-polynomials are tempered
-Folder: [quiver-a-polynomials-tempered](quiver-a-polynomials-tempered) · [Write-up](quiver-a-polynomials-tempered/writeup.md)
-
-- **Question.** Noshchenko, *Combinatorics of Nahm sums, quiver resultants and the K-theoretic condition*, JHEP 03 (2021) 236, [arXiv:2007.15398](https://arxiv.org/abs/2007.15398), Conjecture 4.1. A symmetric matrix of integers (a quiver) gives a plane curve, its quiver A-polynomial. Such curves occur in knot theory and topological strings. The curve is called tempered if the polynomials along the edges of its Newton polygon have only roots of unity as roots, which is a condition for it to be quantizable. Is every quiver A-polynomial tempered?
-- **Result.** Yes, for every symmetric integer matrix of any size, when the parameters λᵢ by which the variables are scaled are roots of unity, in particular when all λᵢ = 1. For arbitrary λᵢ it already fails for one vertex.
-- **How it is proved.** By hand, with a known mechanism. For a symmetric matrix certain symbols attached to the solutions cancel in pairs, and this controls what happens at the ends of the curve.
-- **Lean.** The full conjecture is checked with nothing assumed, including that the quiver resultant exists and is unique up to sign.
-- **Earlier claims.** We found no earlier proof. Noshchenko proved the case of two vertices and the case of a multiple of the identity matrix. The cancellation is due to Nahm and is used for related varieties by Dimofte, Gabella and Goncharov, by Schrader, Shen and Zaslow, and by others named in the write-up.
-
-### 132. How long a black hole horizon takes to form
-Folder: [horizon-formation-time-closed-collapse](horizon-formation-time-closed-collapse) · [Write-up](horizon-formation-time-closed-collapse/writeup.md)
-
-- **Question.** Khodabakhshi, Lü and Shojai, *Gravitational collapse: generalizing Oppenheimer–Snyder and a conjecture on horizon formation time*, Phys. Rev. D 112, 124057 (2025), [arXiv:2506.03702](https://arxiv.org/abs/2506.03702), equation (90). A uniform star collapses to a black hole. Take the time, measured on the surface of the star, from the birth of the horizon at the centre until the surface crosses it. Among all black holes of the same mass, is this time longest for the Schwarzschild black hole? This entry is about a star with a closed interior, released from rest.
-- **Result.** No, and no other constant works either. For a given mass the time can be as long as one likes, even when all the usual energy conditions hold. If black holes with the same starting radius are compared, Schwarzschild does have the longest time.
-- **How it is proved.** By hand, with an explicit family of black holes for which the time can be written down. The corrected statement follows by comparing two averages.
-- **Lean.** The counterexamples, with their energy conditions, and the corrected statement are checked with nothing assumed. The formulas for the time are taken from the paper and not derived from Einstein's equations in Lean.
-- **Earlier claims.** None found for the closed case. The flat case of the conjecture is true and was proved by Li, Khodabakhshi and Lü, [arXiv:2512.24421](https://arxiv.org/abs/2512.24421).
-
-### 133. Hair outside a black hole's light ring
-Folder: [hairy-black-hole-mass-photonsphere](hairy-black-hole-mass-photonsphere) · [Write-up](hairy-black-hole-mass-photonsphere/writeup.md)
-
-- **Question.** Hod, *Hairy black holes and null circular geodesics*, Phys. Rev. D 84, 124030 (2011), [arXiv:1112.3286](https://arxiv.org/abs/1112.3286), equation (31). Matter that stays outside a black hole is called its hair. Does at least half of the mass of the hair always lie beyond the circular orbit of light?
-- **Result.** Not under the paper's general assumptions. There are black holes that meet all of them and have as small a share of the hair's mass beyond the light orbit as one likes. The matter is given by its density and pressures, not by a named field theory, so the bound may still hold in particular theories.
-- **How it is proved.** By hand. A thin shell of mass D just inside the light orbit creates a pressure of order D² only, so matter with a mass of order D² is enough outside it.
-- **Lean.** The whole statement is checked with nothing assumed, from the paper's equations and conditions. The field equations are taken in the form printed in the paper.
-- **Earlier claims.** The idea that the conjecture is false is not ours. The public idea list [andrew-scorchsoft/physics, entry T06-27](https://github.com/andrew-scorchsoft/physics/blob/main/explorations/thousand-directions/territories/T06.md#t06-27) already names it as a claim to test, without a proof and with matter that breaks one of the paper's conditions. Peng, [arXiv:1808.07988](https://arxiv.org/abs/1808.07988), found numerical violations in a model outside the paper's assumptions. We found no earlier proof.
-
-### 140. Light can circle closer to a black hole than expected
-Folder: [photonsphere-lower-bound-dominant-energy](photonsphere-lower-bound-dominant-energy) · [Write-up](photonsphere-lower-bound-dominant-energy/writeup.md)
-
-- **Question.** Around a round black hole without charge or matter, light can circle at 3/2 times the radius of the horizon. Lü and Lyu, [arXiv:1911.02019](https://arxiv.org/abs/1911.02019), proposed that with matter present it can never circle closer than that. Hod, [arXiv:2012.03962](https://arxiv.org/abs/2012.03962), proved this under the dominant energy condition and a condition on the trace of the matter, with one extra assumption: a certain pressure function decreases steadily outwards. Is that assumption needed?
-- **Result.** Yes. There is an explicit black hole that meets the two energy conditions everywhere outside the horizon, and its only circular orbit of light lies at about 1.33 times the horizon radius. The matter is given by its density and pressures, not by a named field theory.
-- **How it is proved.** By hand, with an explicit formula for the metric. The matter is almost constant near the horizon and thins out like a charge further away.
-- **Lean.** The counterexample is checked with nothing assumed, from the paper's equations and conditions, including that there is exactly one light orbit. The remark that the orbit can lie even closer is numerical and is not in Lean.
-- **Earlier claims.** None found. Yang and Lü, [arXiv:2001.00027](https://arxiv.org/abs/2001.00027), had an example under the weak energy condition, which breaks the conditions used here. For matter with zero trace, Hod, [arXiv:2311.17462](https://arxiv.org/abs/2311.17462), proved a weaker bound of 6/5.
-- **See also.** [Result 141](#141-how-close-light-can-circle-a-black-hole) shows that the bound does hold under a different energy condition.
-
-### 141. How close light can circle a black hole
-Folder: [photonsphere-lower-bound-strong-energy](photonsphere-lower-bound-strong-energy) · [Write-up](photonsphere-lower-bound-strong-energy/writeup.md)
-
-- **Question.** The same bound of 3/2 as in [result 140](#140-light-can-circle-closer-to-a-black-hole-than-expected), now under the null, weak and strong energy conditions. Yang and Lü, [arXiv:2001.00027](https://arxiv.org/abs/2001.00027), conjectured it and proved it for round black holes under an extra condition on the pressure, their (2.15). Is that condition needed?
-- **Result.** No. This removes the extra condition for round (spherically symmetric) black holes. Every circular orbit of light lies at 3/2 times the horizon radius or further out, and the black hole without matter shows that 3/2 is the exact limit. Only the null energy condition in the radial direction and the strong energy condition are used. The same proof gives the corresponding bound in every dimension from 4 on. Yang and Lü's conjecture for black holes that are not round stays open.
-- **How it is proved.** By hand, from known ingredients. Under the strong energy condition a quantity called the Komar mass can only grow outwards. Together with the null energy condition this controls how fast the gravitational potential changes, and one integration gives the bound.
-- **Lean.** The bound is checked with nothing assumed in dimension 4 and in every higher dimension. That it is sharp is checked in Lean in dimension 4, and by computer algebra in dimensions 4 to 7.
-- **Earlier claims.** None found. Earlier proofs need an extra condition on the pressure, and Hod, [arXiv:2603.03421](https://arxiv.org/abs/2603.03421), still lists such a condition in March 2026. For matter with zero trace and nonnegative density the bound improves Hod's 6/5 ([arXiv:2311.17462](https://arxiv.org/abs/2311.17462)) to 3/2.
-
-### 161. A 2007 energy bound for relativistic bosons fails
-Folder: [hall-lucha-boson-lower-bound-fails](hall-lucha-boson-lower-bound-fails) · [Write-up](hall-lucha-boson-lower-bound-fails/writeup.md)
-
-- **Question.** R. L. Hall and W. Lucha, *Binding energy of semirelativistic N-boson systems*, J. Phys. A 40 (2007) 6183, [arXiv:0704.3580](https://arxiv.org/abs/0704.3580), conjectured a lower bound E ≥ E\_c^L for the ground-state energy of N identical bosons with kinetic energy √(p² + m²) and an attractive pair potential V, by reduction to a scaled one-body problem (their eq. 2.11). They proved it for N = 3, and for N = 4 with m = 0; a companion preprint, [arXiv:0706.0710](https://arxiv.org/abs/0706.0710), claims a proof for m = 0 and every N.
-- **Result.** The bound fails for every N ≥ 3 and every m ≥ 0. (A) The state inequality ⟨H⟩ ≥ ⟨H\_c⟩ on which all the proofs rest fails for every potential, so the proofs for N = 3, for N = 4 and for m = 0 do not hold. (B) The energy bound itself fails for an explicit smooth, increasing, confining potential. Caveat: that potential grows like exp(r²/4) and is not physical; for the linear and Coulomb-plus-linear potentials in the papers the bound is now unproved rather than disproved. The cases the authors cite as known by other arguments (harmonic oscillator, large-mass limit, static gravity) are not affected.
-- **How it is proved.** (A) Momenta with two opposite particles and the rest at rest make the difference δ negative. (B) The potential is chosen so that a Gaussian is an exact zero-energy state of the model operator and E\_c^L = 0, while a small symmetric bump lowers the true N-body energy below 0.
-- **Lean.** Not complete. Part A is complete. Part B is in Lean with the kinetic energy defined by subordination with the explicit heat kernel; two standard steps are by hand: that this form equals the Fourier definition of √(p² + m²), and reading E and E\_c^L as infima of these forms.
-- **Earlier claims.** None found. Later papers use the 2007 bound as a valid lower bound: C. Semay, [arXiv:1307.5158](https://arxiv.org/abs/1307.5158), and Buisseret, Matagne and Semay, [arXiv:1006.4729](https://arxiv.org/abs/1006.4729). Hall and Lucha's 2009 follow-up ([arXiv:0908.2815](https://arxiv.org/abs/0908.2815)) uses a different reduction.
-
-### 162. Zero-energy states of a supersymmetric spin-1/2 fermion chain
-Folder: [santachiara-schoutens-ground-states](santachiara-schoutens-ground-states) · [Write-up](santachiara-schoutens-ground-states/writeup.md)
-
-- **Question.** R. Santachiara and K. Schoutens, *Supersymmetric model of spin-1/2 fermions on a chain*, J. Phys. A 38 (2005), [arXiv:cond-mat/0503354](https://arxiv.org/abs/cond-mat/0503354), Section 2.4: "there is an obvious conjecture that supersymmetric ground states exist for general even L", from explicit results up to L = 14.
-- **Result.** True. For every even L ≥ 4 the model has a zero-energy state with two empty sites, in the sector (L/2 − 1, L/2 − 1), and for every even L ≥ 6 one with four empty sites, in the sector (L/2 − 2, L/2 − 2), which is the family of sectors the paper reports.
-- **How it is proved.** Zero-energy states are the cohomology of the supercharge. After a diagonal change of basis the paper's supercharge becomes a plain merge operator. For each sector an explicit closed vector is paired with a functional that vanishes on every image, and the pairing is nonzero. Reading the paper's sign formulas with the standard Jordan–Wigner sign does not give a nilpotent operator; the write-up lists the sign repairs used, and every nilpotent sign choice found is equivalent to the plain one.
-- **Lean.** Not complete. The nonzero cohomology classes are in Lean for every even L, both for the plain operator and for the paper's amplitudes with the repaired signs, with the change of basis proved. The step from cohomology to zero-energy states uses the paper's algebra and inner product and is by hand.
-- **Earlier claims.** None found.
-
-### 163. Amplitude regions and non-crossing chord diagrams for every p
-Folder: [phi-p-amplitude-regions-noncrossing-chords](phi-p-amplitude-regions-noncrossing-chords) · [Write-up](phi-p-amplitude-regions-noncrossing-chords/writeup.md)
-
-- **Question.** F. Cachazo and N. Giménez Umbert, [arXiv:2205.02722](https://arxiv.org/abs/2205.02722) (2022), Conjecture 7.3: the regions of the φ^p global Schwinger formula, the zero set of a piecewise linear function H, correspond to non-crossing (p−2)-chord diagrams, with an explicit description of each region. N. Giménez Umbert and K. Yeats, [arXiv:2403.17051](https://arxiv.org/abs/2403.17051), proved the case p = 4 and conjectured a closed form for H for general p.
-- **Result.** The region part of Conjecture 7.3 holds for every p: H vanishes exactly on the regions, the regions are disjoint and nonempty, and they are in bijection with the diagrams. The Giménez Umbert–Yeats closed form holds for every p ≥ 5. Not proved: the last clause, that the region contributions add up to all φ^p trees.
-- **How it is proved.** Each term of H is nonnegative and vanishes unless an interval is isolated, so H = 0 exactly when every isolated interval has length divisible by p − 2. Grouping the points of equal value in each component into blocks of p − 2 then gives the unique diagram.
-- **Lean.** Complete for the region part and the closed form, with the papers' definitions.
-- **Earlier claims.** None found for general p. The case p = 4 is Giménez Umbert and Yeats's, by a different route.
-
-### 169. Tadpole contact terms of the inverse KLT integrand
-Folder: [inverse-klt-tadpole-contact-terms](inverse-klt-tadpole-contact-terms) · [Write-up](inverse-klt-tadpole-contact-terms/writeup.md)
-
-- **Question.** C. Bartsch, K. Kampf, J. Novotný and J. Trnka, [arXiv:2602.15102](https://arxiv.org/abs/2602.15102) (JHEP 2026), define the loop-level contact terms κ\_(L,n) of the inverse KLT integrand by a quadratic recursion, eq. (4.53). From data up to 22 loops they conjecture that the tadpole terms are κ\_(2l,1) = ½ · 3^l/(4l − 1) · C\_(2l), with C the Catalan numbers, together with a closed form for their generating function (eq. (4.57)). They write that this relation could not be found in closed form.
-- **Result.** Conjecture (4.57) holds for every l ≥ 1, closed form included. Conjecture (4.58) also holds, by hand only: for each L ≥ 1 the contact terms have the paper's form with a monic integer polynomial P\_L of degree exactly L, given by an explicit formula.
-- **How it is proved.** Tutte's quadratic method. The recursion turns into a quadratic equation for a generating function in two variables. A resultant shows that the tadpole series is the unique root of an explicit polynomial, and the conjectured closed form is checked to be that root.
-- **Lean.** Complete for (4.57) and its closed form, with the contact terms defined by the paper's recursion itself. The proof of (4.58) (Lagrange inversion and a 2-adic count) is by hand, not in Lean.
-- **Earlier claims.** None found, including in the seven papers that cite it.
-
-### 173. The stringy recursion for the inverse KLT kernel holds for all n
-Folder: [stringy-associahedral-grid-recursion](stringy-associahedral-grid-recursion) · [Write-up](stringy-associahedral-grid-recursion/writeup.md)
-
-- **Question.** Bartsch, Kampf, Podivín and Stalknecht, *Positive Geometry for Stringy Scalar Amplitudes*, Phys. Rev. Lett. 136, 011601 (2026), [arXiv:2508.20161](https://arxiv.org/abs/2508.20161), End Matter, eq. (37): a recursion for the diagonal entries of the inverse string KLT kernel derived from the associahedral grid. The authors call it "a small miracle" that the spurious poles conspire to give all contact terms, and verified it up to n = 10.
-- **Result.** The recursion holds for every n ≥ 4, as an identity of meromorphic functions of the planar variables.
-- **How it is proved.** In the variables u = cot(πα′X) the diagram sum is affine in each chord variable, with derivative a product of two smaller sums. A cotangent partial-fraction identity (Lagrange interpolation), evaluated at u = ±i, where the diagram sum factorizes, gives the recursion.
-- **Lean.** Not complete. `Stringy.main_mz` and `Stringy.main_X` prove the recursion for Mizera's diagram formula (arXiv 1610.04230), in the u variables and in the paper's X variables with its shift. That this formula equals the inverse KLT kernel is Mizera's theorem (arXiv 1706.08527, Lemma 1), cited, not proved.
-- **Earlier claims.** None found. arXiv 2602.15102 (Bartsch, Kampf, Novotný, Trnka) proves a different, cubic recursion, which is credited and re-proved here from the diagram sum.
-
-### 174. The open entries in a review's fidelity tables all hold
-Folder: [fidelity-review-open-entries](fidelity-review-open-entries) · [Write-up](fidelity-review-open-entries/writeup.md)
-
-- **Question.** Y.-C. Liang, Y.-H. Yeh, P. E. M. F. Mendonça, R. Y. Teh, M. D. Reid and P. D. Drummond, "Quantum fidelity measures for mixed states", Rep. Prog. Phys. 82, 076001 (2019), [arXiv:1810.08034](https://arxiv.org/abs/1810.08034), mark several properties of candidate fidelities with "?" in Tables 3, 5 and 6 (no counterexample found) and say they are inclined to conjecture that these hold.
-- **Result.** All of them hold. F\_C is jointly and separately concave; F\_N and F\_C do not decrease under a projective measurement (any pinching); F\_A is concave in each argument; arccos√F\_C and √(1−√F\_C) are metrics; arccos√F\_A is a metric. The remaining entry, √(1−F\_AM) as a metric, follows from Hästö's 2002 theorem and is credited to him.
-- **How it is proved.** F\_C is a positive affine function of F\_N, and F\_C = cos²(φ/2), where φ is the angle between two unit vectors built from the states. A pinching is an orthogonal projection on matrices, which gives the monotonicity by Cauchy–Schwarz. Concavity of F\_A uses operator concavity of the square root and homogeneity.
-- **Lean.** Complete for the F\_N, F\_C and F\_A entries, on density matrices, with the paper's definitions.
-- **Earlier claims.** None found. Miszczak, Puchała, Horodecki, Uhlmann and Życzkowski (2009) used the same kind of embedding to show that arccos F\_N is a metric; Ma, Zhang and Chen (2008) checked A-fidelity metrics numerically. The joint concavity of F\_C follows directly from that of F\_N.
-
-### 188. Extremal theories for three-dimensional gravity: no Monster symmetry for 2 ≤ k ≤ 8 and no Baby Monster symmetry at c = 72
-Folder: [witten-extremal-theories-monster-symmetry](witten-extremal-theories-monster-symmetry) · [Write-up](witten-extremal-theories-monster-symmetry/writeup.md)
-
-- **Question.** E. Witten ([arXiv 0706.3359](https://arxiv.org/abs/0706.3359), section 3) proposed extremal theories with c = 24k as duals of pure three-dimensional gravity and wrote: "This makes it tempting to speculate that the CFT's dual to three-dimensional gravity have M symmetry for all k." For supergravity he found "hints that supergravity may have monster symmetry at k\*=4 and baby monster symmetry at k\*=6". D. Gaiotto ([arXiv 0801.0988](https://arxiv.org/abs/0801.0988)) excluded the Monster at k = 2 and k\* = 4, and wrote: "Our strategy does not allow a clear cut conclusion about higher k ECFTs."
-- **Result.** Theorem A: for 2 ≤ k ≤ 8, no simple, rational, C₂-cofinite, holomorphic vertex operator algebra of CFT type with c = 24k whose weights up to k are Virasoro descendants of the vacuum has the Monster in its automorphism group. No physical assumption is used. Theorem B: the extremal N=1 theory at c = 72 (Witten's k\* = 6) admits no faithful action of the Baby Monster, its double cover or the Monster, under stated hypotheses. So both of Witten's suggestions about sporadic symmetry fail in these ranges. k ≥ 9 is open, as is the existence of the theories.
-- **How it is proved.** The trace of a 2A involution is a modular function for Γ₀(2) up to a character (Dong–Li–Mason); the anomalous character fails an integrality test. The orbifold theory of van Ekeren, Möller and Scheithauer turns the lowest twisted state into a field of a vertex operator algebra, and crossing symmetry of its four-point function against the Virasoro vacuum block excludes low twisted weights. Then the trace on the weight k + 1 space is too small for any Monster representation of that dimension. For Theorem B, the same expansion with supersymmetry limits the trace of any involution to 23 values, and no decomposition into Baby Monster representations fits both classes of involutions.
-- **Lean.** Not complete: everything in Theorem A except the published theorems it cites; for Theorem B, only the finite last step. For Theorem A the results taken from the literature (modularity of twisted traces, the orbifold theory, the projective action of 2.B, the character table, crossing symmetry) enter as stated hypotheses, and the file does not define vertex operator algebras. The numerical hypotheses are shown to be consistent by a Lean instance at k = 1 (the Moonshine module with an involution of class 2B); consistency of the full list is not shown. For Theorem B the trace formula and the character values are inputs, checked by scripts in exact arithmetic and with the GAP character table library.
-- **Earlier claims.** None found for k ≥ 3 or for the Baby Monster: papers citing Witten's paper that mention the Monster, and all papers citing Gaiotto, Gaberdiel ([arXiv 0707.4073](https://arxiv.org/abs/0707.4073)) and van Ekeren–Möller–Scheithauer ([arXiv 1507.08142](https://arxiv.org/abs/1507.08142)), were searched in full text. G. Höhn ([arXiv 0801.1822](https://arxiv.org/abs/0801.1822)) excluded the Monster at c = 48 by an orbifold argument, and Tuite–Van ([arXiv 1401.5229](https://arxiv.org/abs/1401.5229)) give a condition at c = 48. Maloney–Witten and Duncan–Frenkel describe the k = 2 results as if general; the published arguments cover k = 2 only. Public notes of the-omega-institute (trureturing-requests issues 1236, 1238 and 1240, December 2026) use the same method at c = 48 and 72 without a Monster conclusion.
+The section for each physics result, with its question, result, proof, Lean coverage and earlier claims, is in [physics.md](physics.md).
 
 ## Computer science
 
-### 90. Entropy of one-letter languages
-Folder: [unary-language-topological-entropy](unary-language-topological-entropy) · [Write-up](unary-language-topological-entropy/writeup.md)
-
-- **Question.** Starke, *Exploring the topological entropy of formal languages*, Theoret. Comput. Sci. 849 (2021), [arXiv:1801.07321](https://arxiv.org/abs/1801.07321), Conjecture 3.11. The topological entropy of a formal language measures how fast its complexity grows. Over an alphabet with one letter it lies between 0 and 1. Does every value in between occur?
-- **Result.** Yes. For every number h from 0 to 1 there is a language over one letter with entropy exactly h.
-- **How it is proved.** By hand. Such a language is an infinite string of zeros and ones. Free letters are placed at a set of positions with density h, and all other letters are 0.
-- **Lean.** The full conjecture is checked with nothing assumed.
-- **Earlier claims.** None found. Specialists in symbolic dynamics may not find the statement surprising. The journal version of the paper was not read.
-
-### 91. A second cycle through given vertices
-Folder: [second-cycle-through-vertex-set](second-cycle-through-vertex-set) · [Write-up](second-cycle-through-vertex-set/writeup.md)
-
-- **Question.** Abu-Affash, Carmi and Parush Tzur, *Dual power assignment via second Hamiltonian cycle*, J. Comput. System Sci. 93 (2018), [arXiv:1402.5783](https://arxiv.org/abs/1402.5783), Conjectures 2.1 and 2.2. A graph has a cycle through exactly the vertices of a set Γ, and stays connected when the edges of the cycle are removed. Is there always a second cycle through all of Γ?
-- **Result.** Yes. Both conjectures are true. With the paper's Theorem 4.2, a simple known algorithm for the smallest strongly connected spanning subgraph of a symmetric directed graph is then within a factor 3/2 of the best possible. The factor itself was already known, from a more complicated algorithm.
-- **How it is proved.** By hand. A suitable subgraph is chosen, and a parity theorem of Cameron and Thomassen (2020) says that the number of such cycles in it is even. There is one, so there are at least two.
-- **Lean.** Both conjectures are checked with nothing assumed, including a proof of the parity theorem. The consequence for the algorithm is not in Lean.
-- **Earlier claims.** None found. The journal version of the paper was not available to read.
-
-### 92. Codes for magnetic recording
-Folder: [grain-correcting-codes-fractional-covering](grain-correcting-codes-fractional-covering) · [Write-up](grain-correcting-codes-fractional-covering/writeup.md)
-
-- **Question.** Kashyap and Zémor, *Upper bounds on the size of grain-correcting codes*, IEEE Trans. Inform. Theory 60 (2014), [arXiv:1302.6154](https://arxiv.org/abs/1302.6154), Conjecture 3.1. Grains on a magnetic track can overwrite a bit with the bit before it. For t such errors, the authors conjecture an inequality that bounds how many codewords a correcting code can have. They proved it for t = 1, 2 and 3.
-- **Result.** The inequality holds for every t and every length, and so does the bound on the size of codes. A stronger conjecture in the same paper, 4.1, is not addressed.
-- **How it is proved.** By hand. An explicit one-to-one map proves an average version of the inequality, which the authors had suggested. The Cauchy–Schwarz inequality does the rest.
-- **Lean.** The conjecture and the bound on codes are checked with nothing assumed.
-- **Earlier claims.** None found. The journal version still lists the conjecture as open. One later paper, by Sharov and Roth, was read only in its abstract.
-
-### 93. Subtraction games with a score
-Folder: [cumulative-subtraction-duality](cumulative-subtraction-duality) · [Write-up](cumulative-subtraction-duality/writeup.md)
-
-- **Question.** Cohensius, Larsson, Meir and Wahlstedt, *Cumulative subtraction games*, Electron. J. Combin. 26(4) (2019), P4.52, [arXiv:1805.09368](https://arxiv.org/abs/1805.09368), Conjecture 16. Two players take turns removing between a and m pebbles from a heap, and each scores the number they remove. For a fixed m, the point from which taking m is always best depends on a. The authors saw an unexplained duality in the values that occur: the gaps between them equal their multiplicities in reverse order.
-- **Result.** The duality is true for every m, and so is the conjectured number of different values, ⌊√(4m − 7)⌋. The best play is also given exactly for every heap.
-- **How it is proved.** By hand. An explicit formula for best play turns the question into a known pattern in the values of ⌊N/d⌋.
-- **Lean.** The full conjecture is checked with nothing assumed. The paper's formula for the duality has a slip in its indices. We prove the version that matches the paper's own example.
-- **Earlier claims.** None found. The journal PDF could not be opened.
-
-### 94. Shortest unique substrings
-Folder: [shortest-unique-substrings-counterexample](shortest-unique-substrings-counterexample) · [Write-up](shortest-unique-substrings-counterexample/writeup.md)
-
-- **Question.** Mieno, Inenaga, Bannai and Takeda, *Tight bounds on the maximum number of shortest unique substrings*, CPM 2017, [arXiv:1609.07220](https://arxiv.org/abs/1609.07220). For each position in a string, take the shortest substrings that contain it and occur only once. For strings of length n over an alphabet of σ letters, is the largest possible number of such substrings n + σ − 2?
-- **Result.** No. The string `abbbc` has 7, one more than the conjecture allows. For every σ ≥ 3 the conjecture fails at every length n ≥ 2σ + 5. For two letters it fails for `aabaaaabb`, and computer searches found failures at every length from 12 to 26. The true maximum is open.
-- **How it is proved.** By hand for the general family, starting from small examples found by computer.
-- **Lean.** The family for σ ≥ 3 and the two small examples are checked with nothing assumed. The other statements about two letters are by computer only.
-- **Earlier claims.** None found. One survey (Abedin, Külekci and Thankachan, 2020) was read only in part.
-
-### 95. Sets that correct erasures
-Folder: [erasure-correcting-sets-lower-bound](erasure-correcting-sets-lower-bound) · [Write-up](erasure-correcting-sets-lower-bound/writeup.md)
-
-- **Question.** Hollmann and Tolhuizen, *On parity check collections for iterative erasure decoding that correct all correctable erasure patterns of a given size*, IEEE Trans. Inform. Theory 53 (2007), [arXiv:cs/0507068](https://arxiv.org/abs/cs/0507068), Conjecture 5.5. For codes with r check equations, how many combinations of these equations does a simple decoder need to repair every repairable loss of r − 1 symbols? The authors conjecture 2^(r−1) − 1.
-- **Result.** Partial. At least 3·2^(r−3) are needed for every r ≥ 3. The best bound we found in the literature was 2^(r−2) + 1, so the bound rises from about half to about three quarters of the conjectured value. A computer search confirms the conjecture for r up to 6. It stays open for r ≥ 7.
-- **How it is proved.** The bound is proved by hand, by a counting argument with hyperplanes. The small cases use a SAT solver.
-- **Lean.** The lower bound is checked with nothing assumed. The cases r ≤ 6 are not in Lean.
-- **Earlier claims.** None found. The IEEE version of the paper with the previous bound (Ahlswede and Aydinian) could not be read.
-
-### 96. Stopping redundancy of MDS codes (Schwartz–Vardy)
-Folder: [mds-stopping-redundancy](mds-stopping-redundancy) · [Write-up](mds-stopping-redundancy/writeup.md)
-
-- **Question.** Schwartz and Vardy, *On the stopping distance and the stopping redundancy of codes*, IEEE Trans. Inform. Theory 52 (2006), [arXiv:cs/0503058](https://arxiv.org/abs/cs/0503058). Simple iterative decoders work better when a code is described by more parity checks than necessary. The stopping redundancy is the least number of checks for which such a decoder repairs every pattern of fewer than d lost symbols, where d is the minimum distance. For MDS codes, a family that includes the Reed–Solomon codes, does it depend only on the length and the dimension, and not on the particular code or field?
-- **Result.** Yes, for every linear MDS code over every finite field. Han, Siegel and Roth had proved this for d ≤ 5, and in an asymptotic sense when d or the dimension is small compared with the square root of the length.
-- **How it is proved.** By hand. Only the positions of the nonzero entries of the checks matter. Unless the field is as small as it can be, every set of positions that is large enough occurs in a check, so the question is purely about sets. The remaining small fields are treated separately.
-- **Lean.** The full conjecture is checked with nothing assumed.
-- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry IC-01-C01, repository created 18 December 2026). Our proof was found separately and adds a full Lean proof. Yang's proof is of the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), which implies this one.
-
-### 97. Stopping redundancy and single-exclusion numbers (Han–Siegel)
-Folder: [han-siegel-stopping-redundancy-conjecture](han-siegel-stopping-redundancy-conjecture) · [Write-up](han-siegel-stopping-redundancy-conjecture/writeup.md)
-
-- **Question.** Han and Siegel, *On the stopping redundancy of MDS codes*, Proc. IEEE ISIT 2006, Conjecture 3, repeated in Han, Siegel and Roth, IEEE Trans. Inform. Theory 55 (2009), [arXiv:0712.2857](https://arxiv.org/abs/0712.2857). Is the stopping redundancy of an MDS code of length n and minimum distance d equal to the single-exclusion number S(n, d − 2), a number defined only by families of sets?
-- **Result.** Yes, for every linear MDS code with 2 ≤ d ≤ n. This implies the Schwartz–Vardy conjecture of [result 96](#96-stopping-redundancy-of-mds-codes-schwartzvardy). The value of S(n, d − 2) itself is a separate problem, and result 98 treats one range of it.
-- **How it is proved.** By hand. Result 96 turns the question into one about families of sets of different sizes. A short exchange argument then shows that larger sets never help.
-- **Lean.** The full conjecture is checked with nothing assumed, including everything that it uses from result 96.
-- **Earlier claims.** **Claimed earlier** by Yang-Guang Yang, in a hand proof posted on [GitHub](https://github.com/yangyangguang1991-tech/information-and-coding-01) (entry IC-01-C01, repository created 18 December 2026). Our proof was found separately and adds a full Lean proof.
-
-### 98. Growth of the single-exclusion number
-Folder: [single-exclusion-number-fixed-k-asymptotics](single-exclusion-number-fixed-k-asymptotics) · [Write-up](single-exclusion-number-fixed-k-asymptotics/writeup.md)
-
-- **Question.** Han, Siegel and Roth, *Single-exclusion number and the stopping redundancy of MDS codes*, IEEE Trans. Inform. Theory 55 (2009), [arXiv:0712.2857](https://arxiv.org/abs/0712.2857), Section V. For a fixed dimension k, how does S(n, n − k − 1) grow with n? Is it asymptotic to C(n, k)/k, where C(n, k) is the binomial coefficient?
-- **Result.** No, for every k ≥ 2. It is asymptotic to 2·C(n, k)/(2k + 1), and it is never smaller than that for n ≥ k + 2. By [result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel), this is also the growth of the stopping redundancy of MDS codes of dimension k. The paper's second question, a comparison with Turán numbers, is settled only for fixed k.
-- **How it is proved.** By hand. The lower bound is a counting argument. The upper bound is a random construction, which uses a published theorem of Kang, Kühn, Methuku and Osthus on nearly perfect matchings in hypergraphs.
-- **Lean.** Only the lower bound is checked, for the single-exclusion number and for the stopping redundancy of MDS codes. The upper bound, and so the exact constant, is proved by hand only.
-- **Earlier claims.** None found for the growth question. The link to stopping redundancy, which is the Han–Siegel conjecture ([result 97](#97-stopping-redundancy-and-single-exclusion-numbers-hansiegel)), was claimed earlier by Yang-Guang Yang. [Destopirow/open-math-notes](https://github.com/Destopirow/open-math-notes) claims a related comparison with Turán numbers when k grows with n, not for fixed k. We have not checked it.
-
-### 110. A pivot rule that cannot visit every corner of a cube
-Folder: [least-used-direction-no-hamiltonian-path](least-used-direction-no-hamiltonian-path) · [Write-up](least-used-direction-no-hamiltonian-path/writeup.md)
-
-- **Question.** Aoshima, Avis, Deering, Matsumoto and Moriyama, *On the existence of Hamiltonian paths for history based pivot rules on acyclic unique sink orientations of hypercubes*, Discrete Applied Math. 160 (2012), [arXiv:1110.3014](https://arxiv.org/abs/1110.3014), Section 3.3. A pivot rule tells the simplex method which edge to follow next. On an abstract model of a cube, can a rule that looks at its own history be led through every corner? The authors conjecture that above dimension 6 this can happen only for Zadeh's rule. They proved it for every other rule they studied except the least-used-direction rule.
-- **Result.** The conjecture is true for the least-used-direction rule, in every dimension from 7 on and however ties are broken. This excludes only paths through all corners. Whether the rule can take other very long paths is a separate question.
-- **How it is proved.** By hand. In every face of the cube only one corner has all its edges pointing out. This forces nearly every step of the path, and each of the few remaining branches gets stuck.
-- **Lean.** The full result is checked with nothing assumed, from the definitions of the orientation and the rule.
-- **Earlier claims.** None found. Deering's thesis (McGill, 2010) reports that there are no such paths in dimensions 6 to 8, without a general proof.
-
-### 115. Fair division with a priority order
-Folder: [priority-envy-fair-division-counterexample](priority-envy-fair-division-counterexample) · [Write-up](priority-envy-fair-division-counterexample/writeup.md)
-
-- **Question.** Freeman, Shah and Vaish, *Best of both worlds: ex-ante and ex-post fairness in resource allocation*, EC 2020, [arXiv:2005.14122](https://arxiv.org/abs/2005.14122). Goods that cannot be split are shared among agents. An allocation is wanted that is efficient (Pareto optimal), envy-free up to one good, and in which no agent envies an agent of lower priority. Does one always exist?
-- **Result.** Yes for one or two agents, and no for every larger number. The smallest example here has three agents and five goods, with all values between 1 and 4. The other open questions in the paper stay open.
-- **How it is proved.** By hand. In the example, a short case analysis shows that a fair allocation respecting the priorities can always be improved. Each further agent brings one good that only they want.
-- **Lean.** The full result is checked with nothing assumed, for all finite sets of agents and goods.
-- **Earlier claims.** None found. For two agents, Aziz et al. ([arXiv:2608.08966](https://arxiv.org/abs/2608.08966)) prove stronger statements with a similar method.
-
-### 116. Boolean patterns in tables and their lattices
-Folder: [boolean-suborders-concept-lattices](boolean-suborders-concept-lattices) · [Write-up](boolean-suborders-concept-lattices/writeup.md)
-
-- **Question.** Koyda and Stumme, *Boolean substructures in formal concept analysis*, ICFCA 2021, [arXiv:2104.07159](https://arxiv.org/abs/2104.07159), Conjecture 1. Formal concept analysis turns a table of objects and attributes into a lattice. If no two rows and no two columns are equal, does the lattice contain at least as many Boolean patterns of dimension k as the table does?
-- **Result.** Yes for every k ≥ 3, and trivially for k = 0. No for k = 1 and k = 2, with tables of four objects and four attributes.
-- **How it is proved.** By hand. Each pattern in the table is sent to a pattern in the lattice, using the objects at the bottom and the attributes at the top. For k ≥ 3 both can be read off again, so different patterns stay different.
-- **Lean.** The full result is checked with nothing assumed.
-- **Earlier claims.** None found. Koyda's PhD thesis (Kassel, 2023) covers the same topic and could not be opened, so an overlap cannot be ruled out.
-
-### 117. Codes whose trace code is as large as possible
-Folder: [maximum-trace-dimension-multipliers](maximum-trace-dimension-multipliers) · [Write-up](maximum-trace-dimension-multipliers/writeup.md)
-
-- **Question.** Erdélyi, Hegedüs, Kiss and Nagy, *On linear codes with random multiplier vectors and the maximum trace dimension property*, J. Math. Cryptology 18 (2024), [arXiv:2309.00687](https://arxiv.org/abs/2309.00687). Codes used in cryptography are often made by rescaling the coordinates of a code over a large field and taking traces down to a smaller one. If the result has the largest possible dimension, then every subcode of the first code must use enough coordinates. Is that condition also sufficient for some rescaling to work?
-- **Result.** Yes. A rescaling that works exists exactly when every subcode of dimension i uses at least i·m coordinates, where m is the degree of the field extension.
-- **How it is proved.** By hand. The question becomes one of choosing one vector from each of several subspaces so that they span the whole space, which a classical theorem of Rado answers.
-- **Lean.** The full result is checked with nothing assumed, including the version of Rado's theorem that is used.
-- **Earlier claims.** None found. The journal version still states it as a conjecture.
-
-### 118. Small graphs where every flip makes a cycle
-Folder: [small-fully-blocked-digraphs](small-fully-blocked-digraphs) · [Write-up](small-fully-blocked-digraphs/writeup.md)
-
-- **Question.** Bom, Unger and Vogtenhuber, [arXiv:2510.22862](https://arxiv.org/abs/2510.22862) (2025), Section 5. In a fully blocked digraph there is no directed 3-cycle, but reversing any edge creates one. The authors built one with 12,276 vertices, and used it to refute a conjecture of Unger and Krebs on removing 3-cycles one flip at a time. Are there smaller ones? Can every edge lie in at most three triangles, the lowest possible limit?
-- **Result.** Yes to both. A graph with 15 vertices works, and each of its edges lies in exactly three triangles. A separate graph with 25 vertices is a direct and much smaller counterexample to the Unger–Krebs conjecture: every flip increases the number of directed 3-cycles.
-- **How it is proved.** By hand. Both graphs are circular, so only a few edges need checking. A computer search found no fully blocked digraph with 14 or fewer vertices.
-- **Lean.** Both graphs and their properties are checked from the definitions. That 15 is the minimum rests on the computer search only.
-- **Earlier claims.** None found for these graphs. The Unger–Krebs conjecture was already refuted in the paper above.
-
-### 119. Best responses that go round in circles
-Folder: [alternating-best-response-cycling](alternating-best-response-cycling) · [Write-up](alternating-best-response-cycling/writeup.md)
-
-- **Question.** Bakshi and Sinha, *On zero-sum two person perfect information stochastic games*, [arXiv:2302.07151](https://arxiv.org/abs/2302.07151) (2023), Section 4. Their algorithm lets the two players answer each other in turn with a best strategy. They say that it stops after finitely many steps, citing a conjecture of Raghavan and Syed. Google DeepMind's Lean library states this termination claim as an open conjecture. Is it true?
-- **Result.** No. In a game with four states and two actions in each, the algorithm repeats the same two pairs of strategies forever, although every best response is unique. The paper's theorem that optimal strategies exist is not affected.
-- **How it is proved.** By hand, with explicit formulas for the values of the four pairs of strategies involved.
-- **Lean.** The counterexample is checked with nothing assumed, against the statement in DeepMind's library.
-- **Earlier claims.** None found. That simple schemes of this kind can cycle is well known. The paper of Raghavan and Syed could not be read, so this is not a claim about their own conjecture. Its abstract describes a different algorithm, for discounted games.
-
-### 120. A chocolate-bar game with even slope
-Folder: [chocolate-bar-even-slope](chocolate-bar-even-slope) · [Write-up](chocolate-bar-even-slope/writeup.md)
-
-- **Question.** Miyadera, Manabe and Nakamura, *Previous player's positions of impartial three-dimensional chocolate-bar games*, [arXiv:2205.11884](https://arxiv.org/abs/2205.11884) (2022), Conjecture 1. Two players take turns cutting a three-dimensional chocolate bar whose height is limited by ⌊(x+z)/k⌋. For certain even k and bars that are not too large, are the losing positions exactly those where the Nim sum of the three sizes is zero?
-- **Result.** Yes, for every k and every size covered by the conjecture.
-- **How it is proved.** By hand. Each size is split into a high and a low part. The size limit keeps the height below the splitting point, and following the carries shows how the players can answer each other.
-- **Lean.** The full conjecture is checked with nothing assumed, as stated in Google DeepMind's library.
-- **Earlier claims.** None found for the full statement. DeepMind's library proves the case a = 0. Result 932 of [muhammadsqlan/math-with-ai](https://github.com/muhammadsqlan/math-with-ai) covers the losing positions of height two for every even k. [LuminaBench/solved-conjectures](https://github.com/LuminaBench/solved-conjectures) proves a corrected form of the paper's other conjecture.
-
-### 121. Shortening words by removing a repeat
-Folder: [square-reduction-out-degree](square-reduction-out-degree) · [Write-up](square-reduction-out-degree/writeup.md)
-
-- **Question.** Grytczuk and Stankiewicz, *Square-free reducts of words*, [arXiv:2011.12822](https://arxiv.org/abs/2011.12822) (2020), Conjecture 3. If a word contains the same block twice in a row, one copy may be deleted. Can a word of length n be turned into at most n different words by one such deletion?
-- **Result.** Yes, and at most n − 1, over every alphabet. This is not the exact maximum: for binary words of length 22 it is 16.
-- **How it is proved.** By hand, following the proof of the runs theorem of Bannai et al. (2017). Each different result is given its own position in the word.
-- **Lean.** The full result is checked with nothing assumed. A remark in the write-up on Conjecture 4 of the paper is by hand.
-- **Earlier claims.** None found for this conjecture. Problem 1 and Conjecture 1 of the same paper were answered by P. Graham ([6/clank-lab](https://github.com/6/clank-lab)).
-
-### 122. Pure LCD codes over fields of even size
-Folder: [pure-lcd-even-characteristic](pure-lcd-even-characteristic) · [Write-up](pure-lcd-even-characteristic/writeup.md)
-
-- **Question.** Maouche, *Pure LCD codes*, Finite Fields Appl. 89 (2023), [arXiv:2306.00285](https://arxiv.org/abs/2306.00285), Conjecture 4.1. A linear code is LCD if it meets its dual code only in zero, and pure LCD if this survives every rescaling of the coordinates. Are there no pure LCD codes over fields with 4, 8, 16, ... elements?
-- **Result.** There are none among codes with minimum distance at least 2 and dimension k with 1 ≤ k < n. Without these conditions the printed conjecture is false for degenerate codes, as Google DeepMind's library already notes.
-- **How it is proved.** By hand. A rescaling that breaks the property exists if a certain determinant is zero for some nonzero weights. The determinant is linear in each weight, and four field elements leave enough room to make it zero.
-- **Lean.** The full result is checked with nothing assumed, as stated in DeepMind's library.
-- **Earlier claims.** None found for the general statement. DeepMind's library proves the case k = 1. Chen ([arXiv:2206.14516](https://arxiv.org/abs/2206.14516), Theorem 4.1) and Bhowmick, Dalai and Mesnager ([arXiv:2511.18779](https://arxiv.org/abs/2511.18779), Theorem 3.3) proved related results under extra conditions.
-
-### 123. A linear program for dots in a triangle
-Folder: [dots-in-triangles-lp](dots-in-triangles-lp) · [Write-up](dots-in-triangles-lp/writeup.md)
-
-- **Question.** Blackburn, Paterson and Stinson, *Putting dots in triangles*, J. Combin. Math. Combin. Comput. 78 (2011), [arXiv:0910.4325](https://arxiv.org/abs/0910.4325), Conjecture 3.1. Dots are placed in a triangle of cells with at most one in each row, column and diagonal. If fractions of dots are allowed, this becomes a linear program. Is its optimum given by the three formulas the authors guessed?
-- **Result.** Yes, for every n. The upper bound for all n and the case n = 3t+1 are already in the paper. The new part is a best fractional placement for n = 3t and n = 3t+2. This is a modest result about the linear program only.
-- **How it is proved.** By hand. The weight of a cell is a sum of three terms, one for its row, one for its column and one for its diagonal, and every line can then be added up exactly.
-- **Lean.** The full conjecture is checked with nothing assumed, including the authors' upper bound.
-- **Earlier claims.** None found for the two remaining cases.
-
-### 124. Eliminating strategies by regret takes longer than guessed
-Folder: [iterated-regret-minimization-rounds](iterated-regret-minimization-rounds) · [Write-up](iterated-regret-minimization-rounds/writeup.md)
-
-- **Question.** Halpern and Pass, *Iterated regret minimization: a new solution concept*, Games Econ. Behav. 74 (2012), [arXiv:0810.3023](https://arxiv.org/abs/0810.3023), Section 3.4. In each round every player keeps only the strategies whose largest possible regret is smallest, and this is repeated until nothing changes. The authors conjecture that the number of rounds is never more than the number of strategies of the player who has most, for pure and for mixed strategies.
-- **Result.** False for pure strategies. A game with three strategies for each of two players needs four rounds. For every k ≥ 1 there is a two-player game with k + 1 strategies each that needs exactly 2k rounds, the most possible, so the conjectured bound can be missed by any amount. With n players and two strategies each, n rounds can be needed. The question for mixed strategies alone stays open here.
-- **How it is proved.** By hand. The payoffs are chosen so that the two players take turns, each deleting one strategy per round.
-- **Lean.** The counterexamples are checked with nothing assumed, including both families for every size.
-- **Earlier claims.** None found. Two works that cite the paper could not be opened.
-
-### 134. The Z-channel sphere packing bound for every radius
-Folder: [z-channel-sphere-packing-all-radii](z-channel-sphere-packing-all-radii) · [Write-up](z-channel-sphere-packing-all-radii/writeup.md)
-
-- **Question.** Fazeli, Vardy and Yaakobi, *Generalized sphere packing bound*, IEEE Trans. Inform. Theory 61 (2015), 2313–2334, [arXiv:1401.6496](https://arxiv.org/abs/1401.6496). In the Z channel, transmission errors can only turn ones into zeros. The authors bound the size of codes that correct r such errors by a linear program, and give a formula for its solution. They proved the formula for r up to 20 with the help of a computer and conjectured it for every r.
-- **Result.** The formula is optimal for every r and every word length n.
-- **How it is proved.** By hand. Combining two neighbouring equations shows that the proposed weights are never negative, and the same trick works for the dual program. The two solutions then certify each other. This replaces the separate computer check for each r.
-- **Lean.** The full conjecture is checked with nothing assumed, for the linear program over all words of length n as well as for the reduced one.
-- **Earlier claims.** None found. The journal version, read through an automatic summary, still states the general case as a conjecture. Of the 53 papers listed as citing it, all titles and the text of about nine were checked.
-
-### 164. The exact gap number of the Johnson incidence graphs
-Folder: [johnson-incidence-gap-number-l2](johnson-incidence-gap-number-l2) · [Write-up](johnson-incidence-gap-number-l2/writeup.md)
-
-- **Question.** V. Cohen-Addad, Karthik C. S. and E. Lee, *Johnson Coverage Hypothesis*, SODA 2022, [arXiv:2111.10912](https://arxiv.org/abs/2111.10912), Section 5. Open Problem 5.3 asks whether the gap number γ₂ of the Johnson incidence graphs is at least 2 (they suspected γ₂ ≤ 2); Open Problem 5.4 asks for a closed form of γ\_p.
-- **Result.** No: γ₂ = √3, not attained. More precisely, g₂(J(q,t))² = 2 + √(t(q−t+1)/((t−1)(q−t))) for every t ≥ 2 and q ≥ t + 1. For 1 ≤ p ≤ 2, γ\_p = 3^(1/p), which answers Open Problem 5.4 on that range.
-- **How it is proved.** An explicit embedding gives the lower bound, and a dual certificate built from the Johnson scheme gives the matching upper bound. In Lean, the upper bound for γ₂ and γ\_p uses a three-step random walk inequality instead.
-- **Lean.** Complete for γ₂ = √3 and γ\_p = 3^(1/p) (1 ≤ p ≤ 2), with the paper's definitions. The exact value for each finite J(q,t) and the extension to J(q,t,s) are by hand.
-- **Earlier claims.** None found. The lower bound γ₂ ≥ √3 is the authors' Lemma 3.8.
-
-### 165. A rook problem from cyclic convolutional codes is Hall's 1952 theorem
-Folder: [cyclic-convolutional-codes-modified-rook-problem](cyclic-convolutional-codes-modified-rook-problem) · [Write-up](cyclic-convolutional-codes-modified-rook-problem/writeup.md)
-
-- **Question.** H. Gluesing-Luerssen and F.-L. Tsang, *A matrix ring description for cyclic convolutional codes*, Adv. Math. Commun. 2 (2008), [arXiv:0708.1343](https://arxiv.org/abs/0708.1343), Problem 4.5, the "modified rook problem". Let D̂ be the n × n matrix with entries b − a mod n. Given r₁, …, r\_k in {0, …, n − 1}, can they be found in D̂ in pairwise different rows and columns? The authors proved it for k ≤ (n + 1)/2 and checked n ≤ 10 by computer, and by their Theorem 4.8 a yes for every k ≤ n − 1 gives σ-cyclic convolutional codes for every dimension and every list of Forney indices.
-- **Result.** Yes: solvable if and only if k ≤ n − 1, or k = n and r₁ + ⋯ + r\_n ≡ 0 (mod n). The open problem is a restatement of M. Hall's 1952 theorem on abelian groups (Proc. Amer. Math. Soc. 3 (1952) 584–587). What is new here is noticing this, plus the Lean proof.
-- **How it is proved.** The problem asks for distinct i\_l with i\_l + r\_l also distinct in ℤ/n, which is Hall's theorem. The write-up gives Hall's exchange argument as the orbit of one permutation.
-- **Lean.** Complete. Hall's theorem is proved for every finite abelian group (`HallRook.realizable_full_iff`), and `HallRook.modified_rook` states the answer with the paper's matrix D̂. The step from the rook problem to codes is the authors' theorem and is not formalized.
-- **Earlier claims.** None found for the problem. Hall's theorem is classical. We found no earlier formal proof of it: [mathdiscoveries/ryser-latin-transversals](https://github.com/mathdiscoveries/ryser-latin-transversals) formalizes only the necessity direction.
-
-### 170. The Dual Integrality conjecture for causal bounds is false
-Folder: [causal-bounds-dual-integrality](causal-bounds-dual-integrality) · [Write-up](causal-bounds-dual-integrality/writeup.md)
-
-- **Question.** M. Shridharan and G. Iyengar, *Scalable Computation of Causal Bounds* (ICML 2022, Conjecture 4.1; JMLR 2023, [arXiv:2308.02709](https://arxiv.org/abs/2308.02709), Conjecture 13), conjecture that the dual linear programs for the best lower and upper bounds on a causal query always have optimal solutions with values in {−1, 0, 1}. The conjecture motivates their greedy heuristic.
-- **Result.** False, for both bounds, on a graph with five binary variables (Z₁ → X → Y → W, Z₀ → Y). The exact lower bound is 3/8, while every integer-valued feasible dual solution gives at most 1/4. The exact upper bound is 5/8, while every integer-valued one gives at least 3/4.
-- **How it is proved.** An explicit model with eight response types gives the primal side, and an explicit half-integer dual solution, checked against all 144 valid hyperarcs, gives the matching bound. Since every observed probability is 0 or 1/4, an integer dual solution has value in ¼ℤ.
-- **Lean.** Complete. The paper's graphs, queries, valid hyperarcs and both dual programs are defined in general.
-- **Earlier claims.** None found. M. Shridharan's 2025 Columbia PhD thesis on the same topic could not be read.
-
-### 175. Three improper Gaussian process kernels are valid in every dimension
-Folder: [improper-kernels-every-dimension](improper-kernels-every-dimension) · [Write-up](improper-kernels-every-dimension/writeup.md)
-
-- **Question.** L. Ambrogioni, *Stationarity without mean reversion in improper Gaussian processes* (ICML 2024, [arXiv:2310.02877](https://arxiv.org/abs/2310.02877)), proves in one dimension that the Smooth Walk kernel −r tanh(r/l) and the Gaussian Walk and Matérn Walk kernels −∫|w| k(r−w) dw are conditionally positive definite, and conjectures (Supplement F) that they are valid in every dimension.
-- **Result.** True for all three, in every dimension and every real inner product space, for every length scale and every Matérn smoothness ν > 0. More generally, the walk kernel of any Gaussian mixture k = ∫ e^(−σt²) dμ(σ) with |w|k(w) integrable is conditionally positive definite in every dimension.
-- **How it is proved.** The partial fractions of tanh and the identity |r−w| + |r+w| = 2|w| + 2(r−|w|)₊ write each kernel as a constant plus a mixture of Gaussians in r, and the constant drops out of the quadratic form.
-- **Lean.** Complete, with the kernels as the paper defines them. The step to the paper's closed forms (29) and (30) is by hand.
-- **Earlier claims.** None found. The method (Schoenberg's Gaussian mixtures, Bernstein functions) is classical.
-
-### 176. The log factor in an episode-count lemma is not needed
-Folder: [episode-count-log-factor](episode-count-log-factor) · [Write-up](episode-count-log-factor/writeup.md)
-
-- **Question.** V. Boone and B. Gaujal, *The Regret of Exploration and the Control of Bad Episodes in Reinforcement Learning* (ICML 2023), Lemma 13: an integer sequence with x\_1 = 1 and x\_(n+1) ≥ (1 + (λx\_n/T)^ω) x\_n has at most 3 (T/λ)^(ω/(ω+1)) log T terms up to T. They conjecture that the factor log T is not necessary. Boone's 2024 thesis repeats the conjecture.
-- **Result.** True for fixed λ and ω: at most (1 + 2/ω)(T/λ)^(ω/(ω+1)) + 3 + Λ terms, where Λ is of size log log λ and is 0 for λ ≤ 2. The power is optimal. With one constant for all λ ≤ T the conjecture fails, so a term like Λ is needed. By hand: the algorithm UCRL2-PT then has O(√T) episodes instead of O(√T log T) for fixed confidence.
-- **How it is proved.** While λx\_n/T ≤ 1, the quantity x\_n^(−ω) drops by a fixed amount at each step (Bernoulli's inequality). After that the sequence grows doubly exponentially.
-- **Lean.** Not complete. The lemma without log T, the conjecture and both sharpness statements are complete. The episode count of the algorithm is by hand and uses the paper's Lemmas 2 to 4.
-- **Earlier claims.** None found. A later rule by Boone (COLT 2025) uses only O(log T) episodes; this result is about the 2023 algorithm.
-
-### 177. A strongly regular semilattice without the ideal-extension property
-Folder: [strongly-regular-semilattice-ie-counterexample](strongly-regular-semilattice-ie-counterexample) · [Write-up](strongly-regular-semilattice-ie-counterexample/writeup.md)
-
-- **Question.** A. Barg, L. V. Felix, M. Firer and M. V. P. Spreafico, *Linear codes on posets with extension property*, Discrete Math. 317 (2014), [arXiv:1304.2263](https://arxiv.org/abs/1304.2263), conjecture that strongly regular semilattices have the ideal-extension property: isomorphic ideals of the poset are mapped onto each other by an automorphism. This property decides when poset-metric isometry orbits are determined by the ideal of a vector's support.
-- **Result.** False. The Fano plane with a bottom element adjoined is a strongly regular meet semilattice, but two isomorphic three-point ideals (three collinear points and three non-collinear points, each with the bottom) are not related by any automorphism. The same holds for every Desarguesian projective plane PG(2, q).
-- **How it is proved.** The collineation group is transitive enough that all of Delsarte's regularity counts and the conditions (r1) and (r2) hold. An automorphism would have to send the line through three collinear points to a common upper bound of three non-collinear points, and there is none.
-- **Lean.** Complete for the Fano plane on its 15 elements, with the paper's definitions. The general PG(2, q) statement is by hand.
-- **Earlier claims.** None found. M. V. P. Spreafico's 2016 UNICAMP thesis on the ideal-extension property could not be read.
-
-### 178. Three open cases of toric surface codes over F8 are monomially equivalent
-Folder: [toric-codes-f8-monomial-equivalence](toric-codes-f8-monomial-equivalence) · [Write-up](toric-codes-f8-monomial-equivalence/writeup.md)
-
-- **Question.** Luo, Yau, Zhang and Zuo (Finite Fields Appl. 2015, [arXiv:1402.0060](https://arxiv.org/abs/1402.0060)) left open whether two toric surface codes of dimension 6 over F₈ are monomially equivalent and conjectured that they are (Conjecture 1.1). The dimension-7 classification ([arXiv:2009.09821](https://arxiv.org/abs/2009.09821), Involve 2021) left two more pairs open over F₈, and Hussain, Luo, Yau, Zhang and Zuo (Comm. Anal. Geom. 2020) conjectured both to be equivalent.
-- **Result.** All three pairs are monomially equivalent over F₈. This proves Conjecture 1.1 of the 2015 paper and parts (1) and (2) of Conjecture 1.1 of the 2020 paper. Part (3), over F₂₉, had already been refuted in the 2021 paper.
-- **How it is proved.** On the torus a monomial depends only on its exponent modulo q − 1, so an affine map p ↦ Ap + s modulo 7, with A invertible modulo 7, gives a monomial equivalence. Such a map relates each pair.
-- **Lean.** Complete: the general theorem for any finite field and the three pairs for every field with 8 elements.
-- **Earlier claims.** None found. The idea that exponents matter only modulo q − 1 is elementary and is used, for example, in Ruano's work on generalized toric codes.
-
-### 180. Optimal Kamada–Kawai layouts: the 2D conjecture fails in every dimension, and the diameter is below 18D
-Folder: [kamada-kawai-optimal-layout-diameter](kamada-kawai-optimal-layout-diameter) · [Write-up](kamada-kawai-optimal-layout-diameter/writeup.md)
-
-- **Question.** Demaine, Hesterberg, Koehler, Lynch and Urschel (ICML 2021, [arXiv:2109.11505](https://arxiv.org/abs/2109.11505)) proved that every layout minimizing the Kamada–Kawai objective of a graph of diameter D has diameter O(D log log D) (Lemma 5), and conjectured that it is always at most 2D. Urschel's 2021 MIT thesis repeats both.
-- **Result.** The conjecture is false in every dimension: for each r ≥ 1 some graph has every optimal layout in ℝ^r wider than 2D (on the line, about 2.06D in the limit, 3% over 2D). In the other direction, every optimal layout in every dimension has diameter below 18D, for any dissimilarities bounded by D, so the right order is D. The best constant in each dimension, above 2 and at most 18, is open.
-- **How it is proved.** The counterexample is a king's graph with two huge cliques of twins at distance 0.995D. They act as a rigid stick, and two light vertices are pulled to opposite sides of it, beyond 2D apart. In dimension r ≥ 2 a small frame of heavy cliques near two antipodal points plays the same role, and a first-order expansion shows the light vertices settle slightly more than 2D apart. The upper bound projects onto a direction and lowers the high points by geometrically shrinking steps, using optimality to compare gains and losses.
-- **Lean.** Complete: both theorems in every dimension, with the paper's objective and graph distance, plus the existence of optimal layouts.
-- **Earlier claims.** None found.
-
-### 189. Random Fourier features need far fewer samples on bounded data than conjectured
-Folder: [random-fourier-features-bounded-data](random-fourier-features-bounded-data) · [Write-up](random-fourier-features-bounded-data/writeup.md)
-
-- **Question.** H. Avron, M. Kapralov, C. Musco, C. Musco, A. Velingker and A. Zandieh, *Random Fourier Features for Kernel Ridge Regression: Approximation Bounds and Statistical Guarantees*, ICML 2017, [arXiv 1804.09893](https://arxiv.org/abs/1804.09893). With N = n/λ, about N log N classical random Fourier features always give a spectral approximation of K + λI for the Gaussian kernel, and about N are needed for some data whose radius grows with N. Section 5 conjectures that "the upper bound is tight even for bounded domains."
-- **Result.** False. For fixed dimension, radius, accuracy and failure probability the number of features needed grows as exp(Θ(log N / log log N)): smaller than every power N^ε, larger than every power of log N. The paper's own lower bound, for growing radius, is unaffected.
-- **How it is proved.** Upper bound: the forms S\_A = Σ b̄\_a b\_c e^{A⟨x\_a, x\_c⟩} interpolate between the kernel form (A = 1) and a crude bound (A = 8^m); writing each sample |f\_α(η)|² as a Gaussian average of an entire function bounds the leverage of every frequency, and a second-moment bound with Markov's inequality finishes. Lower bound: k + 1 evenly spaced points with k-th finite-difference weights; the true form is carried by frequencies near √(2k), which s ≤ e^{k/16}/4 samples miss with probability ½, and k is of order log N / log log N.
-- **Lean.** Complete (`RFF.few_features`, `RFF.conjecture_false`, `RFF.upper_rate`, `RFF.lower_core`, `RFF.lower_rate`); standard axioms.
-- **Earlier claims.** None found. Erdélyi, Musco and Musco (2020) remove the radius dependence with modified features but give no bound for classical features on bounded data; Li, Ton, Oglic and Sejdinovic (JMLR 2021) bound plain features through the effective dimension. Searched: both arXiv versions of the source, all 215 citing papers by title and about 45 in full text (every one from the last six months included), later work by the authors, GitHub code and issues, Zenodo, indexes of AI-written preprints and results.
-
-### 190. SINR minimum principle holds exactly when α ≥ d − 2
-Folder: [sinr-minimum-principle-dimension](sinr-minimum-principle-dimension) · [Write-up](sinr-minimum-principle-dimension/writeup.md)
-
-- **Question.** E. Kantor, Z. Lotker, M. Parter and D. Peleg, *The Minimum Principle of SINR: A Useful Discretization Tool for Wireless Communication* (FOCS 2015; ACM TALG 19(1), 2023), prove that the SINR function of a network with path-loss exponent α = 2 attains its minimum over a station-free bounded domain only on the boundary (Theorem 3.1, stated for networks in any dimension d), and write: "Extending the result to other α values remains a challenging open problem."
-- **Result.** The strong minimum principle holds for every network in R^d with α > d − 2; in the plane this is every α > 0, which answers the open problem for d = 2. For α = 2 and every d ≥ 5 there is a network whose SINR has a strict local minimum in a station-free ball, so Theorem 3.1 as stated is false for d ≥ 5. For every 0 < α < d − 2 there is a network with a strict local minimum; so for α > 0 the principle holds for all networks in R^d exactly when α ≥ d − 2. The same threshold settles the no-free-hole conjecture of Kantor, Lotker, Parter and Peleg (*The topology of wireless communication*, STOC 2011, [arXiv 1103.4566](https://arxiv.org/abs/1103.4566)), stated there for every dimension: reception cells have no station-free holes for every network when α ≥ d − 2, and some network has one for every 0 < α < d − 2 and every threshold. For α = 2 it holds for d ≤ 4 and fails for d ≥ 5.
-- **How it is proved.** Inverting space about the station turns 1/SINR into a positive combination of the functions \|y − a\|^(−α), which are strictly subharmonic when α > d − 2, so 1/SINR has no interior maximum. When α < d − 2 they are superharmonic, and 2d interferers placed symmetrically around a point give a strict local maximum of 1/SINR. The paper's averaging lemma is the planar Poisson-kernel identity and fails for d ≥ 3.
-- **Lean.** Full for the weak form: `SINRT.weak_iff` proves that for α > 0 the weak principle holds for all networks if and only if α ≥ d − 2, and `SINRT.strong_dichotomy` proves the strong form for α > d − 2 and its failure for α < d − 2, with the paper's definitions of networks, SINR and the two principles, standard axioms. `lean/SINRNoFreeHole.lean` adds the no-free-hole corollary (`noFreeHole_of_ge`, `not_noFreeHole`). Only the strong form at α = d − 2 (harmonic case) is by hand.
-- **Earlier claims.** None found. For the no-free-hole conjecture, the 28 works citing the STOC version and the 16 citing the journal version were checked by title; none treats higher dimensions. Searched: GitHub, the citing works, DataCite, indexes of AI-written preprints and results; the journal version's full text could not be opened (its abstract still concerns free-space path loss in the plane).
-
-### 191. Opinion formation games: the price of anarchy of Eulerian graphs is exactly Δ + 1
-Folder: [opinion-games-eulerian-poa-above-2](opinion-games-eulerian-poa-above-2) · [Write-up](opinion-games-eulerian-poa-above-2/writeup.md)
-
-- **Question.** D. Bindel, J. Kleinberg and S. Oren, *How bad is forming your own opinion?* (FOCS 2011; Games and Economic Behavior 2015; [arXiv 1203.2973](https://arxiv.org/abs/1203.2973)), prove that in the opinion formation game on an unweighted Eulerian digraph of maximum degree Δ the price of anarchy is at most Δ + 1, and write: "For general Eulerian graphs we leave open the question of whether the bound of Δ + 1 is a tight bound or not. Indeed, it is an intriguing open question whether there exists a Eulerian graph with PoA greater than 2."
-- **Result.** The bound is exact for every Δ: the blow-up of a long directed cycle, with each vertex replaced by d copies and all arcs between consecutive clusters, is a simple d-regular Eulerian digraph whose price of anarchy tends to d + 1. In particular Eulerian graphs with price of anarchy above 2 exist; an explicit one is the circulant on 28 vertices with arcs i → i + 1 and i → i + 2 (ratio 2.0611).
-- **How it is proved.** With opinions constant on clusters, the game reduces to a directed cycle with arc weight d. Writing g\_i = y\_i − y\_{i+1} for the equilibrium differences, the equilibrium cost is (d² + d)Σg\_i², while choosing every opinion equal to its internal opinion costs d[Σg\_i² + d(d + 1)Σ(g\_i − g\_{i+1})²]; slowly varying g makes the ratio tend to d + 1.
-- **Lean.** Complete: `exactly_delta_plus_one` (the upper bound `poa_le`, re-proved with credit to the authors, and the matching family `tight`) with the paper's cost, social cost and Nash equilibrium, and `BKO.poa_gt_two` for the 28-vertex example in exact arithmetic; standard axioms.
-- **Earlier claims.** None found. The journal version still lists both questions as open; Chen, Chen and Lu ([arXiv 1602.02527](https://arxiv.org/abs/1602.02527)) recover the d + 1 upper bound for d-regular Eulerian graphs without settling tightness. Searched: the 121 citing works on arXiv in full text, GitHub, DataCite, and indexes of AI-written preprints and results.
-
-### 192. Mixtures of k Plackett–Luce models are identifiable with 2k alternatives
-Folder: [plackett-luce-mixture-identifiability](plackett-luce-mixture-identifiability) · [Write-up](plackett-luce-mixture-identifiability/writeup.md)
-
-- **Question.** Zhao, Piech and Xia (ICML 2016, [arXiv:1603.07323](https://arxiv.org/abs/1603.07323)) proved that mixtures of k Plackett–Luce models over m alternatives are not identifiable when m ≤ 2k − 1, and that mixtures of two are identifiable when m ≥ 4. They conjectured that m ≥ 2k suffices for every k. Later papers by the same group (NeurIPS 2019, IJCAI 2022) still list k ≥ 3 as open.
-- **Result.** True for every k. Any at most m different Plackett–Luce distributions over m alternatives are linearly independent, so k-mixtures are identifiable exactly when m ≥ 2k.
-- **How it is proved.** Induction on m. Removing one item from a linear relation gives two relations on the smaller set; together they force every parameter to have a "partner" for each item that agrees with it after that item is removed, and a short counting argument shows there are not enough parameters for that.
-- **Lean.** Complete: linear independence, the conjecture with the paper's definition of identifiability, the form allowing shared components, and the exact condition 2k ≤ m.
-- **Earlier claims.** None found. Related: generic identifiability for two components (Zhang–Zhang–Loh–Liang 2022) and identifiability with extra alternatives of distinct scores (MoPLEx, 2026). Zhao's 2020 dissertation could not be read.
-
-### 207. LexCycle is not polynomially bounded on connected cocomparability graphs, and the Dusart–Habib conjecture is false
-
-Folder: [dusart-habib-lexcycle-cocomparability-counterexample](dusart-habib-lexcycle-cocomparability-counterexample) · [Write-up](dusart-habib-lexcycle-cocomparability-counterexample/writeup.md)
-
-- **Question.** Dusart and Habib conjectured that on every cocomparability graph, repeated LexBFS⁺ sweeps, each breaking ties by the previous ordering, end in a cycle of length 2 (σᵢ = σᵢ₊₂ for large i). It is Conjecture 1.2 in Charbit, Habib, Mouatadid and Naserasr, "A new graph parameter to measure linearity" (arXiv 1702.02133; J. Graph Theory 2023). The same paper asks whether LexCycle is bounded by a function of the asteroidal number, notes that it has no AT-free graph with LexCycle above 2, and suggests that LexCycle may not be polynomially bounded.
-- **Result.** False, and in a strong form. For every k ≥ 3 the graph G\_k (four cliques indexed by ℤ\_k plus two vertices) is a connected cocomparability graph on 4k + 2 vertices, and the sweeps from one of its cocomparability orderings return after exactly 4k steps and not before. Joining copies of the G\_k to a universal vertex keeps the graph a connected cocomparability graph and multiplies the periods: for every d there is such a graph on n vertices whose sweep period exceeds n^d. So LexCycle is not bounded by any polynomial, nor by any function of the asteroidal number (cocomparability graphs are AT-free). Using the primes gives the sharper rate exp((1/2 − o(1))·√(n ln n)). A 10-vertex cocomparability graph (graph6 I?otTalMw) already cycles with period 4 from every start.
-- **How it is proved.** A pairwise criterion characterises LexBFS⁺ outputs. With orderings S(x) that list each clique by circular distance to a point x, one sweep maps S(x) to an explicit R(x) and the next maps R(x) to S(x − 1/2), so the sweeps rotate through 2k distinct orderings. LexBFS⁺ restricted to a module is LexBFS⁺ of the module, so in the joined graph every period is divisible by each 4k; with k = 3, …, 2r it is divisible by the central binomial coefficient C(2r, r), which outgrows every polynomial in the O(r²) vertices.
-- **Lean.** [LexCycleSuperpoly.lean](dusart-habib-lexcycle-cocomparability-counterexample/lean/LexCycleSuperpoly.lean): `CocompLex.lexcycle_family` (for every k ≥ 3, G\_k is connected, the start is a cocomparability ordering and a permutation of the vertices, and its least sweep period is exactly 4k), `CocompLex.lexcycle_unbounded`, the module lemma `CocompLex.transfer_iter`, `CocompLex.lexcycle_superpoly` (primes: period divisible by 4·∏p), `CocompLex.lexcycle_centralBinom` and `CocompLex.lexcycle_not_polynomial` (for every d, every eventual period exceeds n^d). The LexBFS⁺ definitions are copied verbatim from `lean/CocompLexCycle.lean`, which proves the 10-vertex example (`CocompLex.dusart_habib_fails`). `lean/LongCycles.lean` proves examples with every even period from 4 to 24 and with period 90. Standard axioms only. The generated part of the family proof comes from the scripts in `lean-generator/`. Not in Lean: the prime-number estimate behind the rate exp((1/2 − o(1))·√(n ln n)) (`lcm.md`), and the enumeration and minimality facts for the 10-vertex graph (by computer).
-- **Earlier claims.** None found, for the counterexample or for unboundedness. Xu and Gao (2020) still treat the conjecture as open. Not read: Dusart–Habib's own 2017 paper, the typeset journal text, the theses of Dusart, Mouatadid and Mamcarz, and Charbit's habilitation. For trees, where the conjecture is true, and split graphs, where it fails, see [result 217](#217-lexbfs-sweeps-on-trees-and-split-graphs-two-questions-of-charbit-habib-mouatadid-and-naserasr).
-
-### 217. LexBFS⁺ sweeps on trees and split graphs: two questions of Charbit, Habib, Mouatadid and Naserasr
-
-Folder: [lexbfs-plus-trees-and-split-graphs](lexbfs-plus-trees-and-split-graphs) · [Write-up](lexbfs-plus-trees-and-split-graphs/writeup.md)
-
-- **Question.** Charbit, Habib, Mouatadid and Naserasr, "A new graph parameter to measure linearity" (arXiv 1702.02133; J. Graph Theory 2023), study repeated LexBFS⁺ sweeps σ\_{i+1} = LexBFS⁺(σ\_i) and conjecture that they end in a cycle of length 2. The final version asks: "Outside cocomparability graphs, we wonder if the conjecture holds for split graphs as well. And, although we haven't been able to prove the conjecture for trees, we strongly believe that it holds for trees". Companion of [result 207](#207-lexcycle-is-not-polynomially-bounded-on-connected-cocomparability-graphs-and-the-dusarthabib-conjecture-is-false), which refutes the conjecture on cocomparability graphs.
-- **Result.** Trees: yes. From any starting ordering σ₅ = σ₃, so σ\_{i+2} = σ\_i for every i ≥ 3; the index 3 cannot be lowered, since σ₄ ≠ σ₂ on a 6-vertex tree. Split graphs: no, and LexCycle is not even bounded. For every k ≥ 16 a connected split graph S\_k on 3k vertices (a k-clique and 2k independent vertices, each attached to clique vertices at fixed offsets mod k) has sweeps that, from an explicit start, are periodic with least period exactly 4k. The smallest example found is a 12-vertex split graph with a 3-cycle.
-- **How it is proved.** On a tree, LexBFS⁺ is a BFS from the last vertex of the previous ordering, with each vertex's children in the reverse of their previous order. By Jordan's 1869 lemma, the roots settle on the two ends of a diametral path by the third sweep, and tracking how the child orders flip gives σ₅ = σ₃. For S\_k, four explicit orderings satisfy a pairwise criterion that characterises one LexBFS⁺ sweep; deleting one index from each long run carries the criterion from k to k + 1 once k ≥ 69, the cases 16 ≤ k ≤ 69 are checked directly, and the index shift is an automorphism that gives the period 4k. Exhaustive search finds only 2-cycles on split graphs with up to 7 vertices.
-- **Lean.** [LexBFSTrees.lean](lexbfs-plus-trees-and-split-graphs/lean/LexBFSTrees.lean): `CocompLex.tree_lexBFSplus` (σ₅ = σ₃ for every tree and every starting ordering) and `CocompLex.sharp_tree_counterexample`. [LexBFSSplitFamily.lean](lexbfs-plus-trees-and-split-graphs/lean/LexBFSSplitFamily.lean): `SplitFam.split_family` (for every k ≥ 16, S\_k is a connected split graph and the sweeps from the start return to it exactly when 4k divides the number of sweeps). [LexBFSSplit3.lean](lexbfs-plus-trees-and-split-graphs/lean/LexBFSSplit3.lean): `CocompLex.split_period3`, `split_distinct`, `split_connected`, `split_clique`, `split_indep`. Standard axioms only, no `native_decide`.
-- **Earlier claims.** The authors' arXiv v1 (2017), Theorem 8, claims σ₄ = σ₂ for every sequence of BFS⁺ orderings on a tree, which the 6-vertex example refutes as stated. The 2017 conference version lists trees among the classes with LexCycle = 2. v4 (2021) keeps only the existence of one good start, and v5 (2022) says the tree case is unproved. Xu and Gao (DMTCS 2020) cite it as proved. For split graphs, nothing was found. Not read: the theses of Mouatadid and Dusart, Charbit's habilitation and the typeset journal text.
-
-### 232. Tolerance Schelling games on regular graphs need not have an equilibrium
-
-Folder: [tolerance-schelling-regular-no-equilibrium](tolerance-schelling-regular-no-equilibrium) · [Write-up](tolerance-schelling-regular-no-equilibrium/writeup.md)
-
-- **Question.** Kanellopoulos, Kyropoulou and Voudouris, *Not all strangers are the same: the impact of tolerance in Schelling games* (arXiv 2105.02699; MFCS 2022; TCS 2023), ask whether equilibria always exist on grids and regular graphs for every tolerance vector, and say they believe so.
-- **Result.** No for regular graphs. A 6-regular connected graph on 10 vertices, with three types of two agents each and four empty vertices, has no equilibrium for every tolerance vector [1, t1, t2] with 1 + t2 < 2t1 and t1 < 1 (for example [1, 2/3, 0]). Grids stay open.
-- **How it is proved.** An exhaustive search over connected regular graphs on 7 to 12 vertices found the graph. For each of the 18,900 placements, a listed jump is checked to be improving for the whole region of tolerance vectors at once, through an integer certificate.
-- **Lean.** [Tol.lean](tolerance-schelling-regular-no-equilibrium/lean/Tol.lean) (`TolSG.no_equilibrium`, `TolSG.regular`, `TolSG.connected`, `TolSG.region_ok`), by `decide +kernel` and a general soundness lemma. Standard axioms only.
-- **Earlier claims.** None found.
-
-### 233. Swap Schelling games: stable placements are guaranteed exactly when τ ≤ 1/2
-
-Folder: [swap-schelling-threshold-half](swap-schelling-threshold-half) · [Write-up](swap-schelling-threshold-half/writeup.md)
-
-- **Question.** Chauhan, Lenzner and Molitor (arXiv 1806.08713, SAGT 2018) conjectured that stable placements exist in every variant of their Schelling games, and state in Theorem 8 that they exist for two swap variants at every τ. Echzell et al. (arXiv 1907.07513, WINE 2019) conjectured that equilibria can fail wherever they built improving-response cycles (τ > 1/2). Agarwal et al. (AIJ 2021, footnote 3) first pointed out that Theorem 8 fails, and noted failures for τ in (2/3, 1], so 1/2 < τ ≤ 2/3 was open.
-- **Result.** For every even j, a graph on 2j + 6 vertices (a triangle with pendants plus j edges joined to the triangle) has no stable placement with j + 3 agents of each type whenever τ > (j+2)/(2j+3). Hence, in the two-type swap game, stable placements exist on every graph if and only if τ ≤ 1/2. Existence for τ ≤ 1/2 is Chauhan et al.'s potential argument.
-- **How it is proved.** A four-case argument gives an improving swap in every placement; the swaps used also work with favourite nodes.
-- **Lean.** [Swap.lean](swap-schelling-threshold-half/lean/Swap.lean) (`SwapSch.no_stable`, `SwapSch.no_stable_of_gt_half`, `SwapGen.exists_stable`, `SwapSch.threshold`). Standard axioms only.
-- **Earlier claims.** None found for 1/2 < τ ≤ 2/3. Credits: existence for τ ≤ 1/2 (Chauhan et al.); the first correction of Chauhan et al.'s Theorem 8 and non-existence for τ in (2/3, 1] (Agarwal, Elkind, Gan and Voudouris, AAAI 2020; Agarwal et al., AIJ 2021). Jump companion: result 234.
-
-### 234. Jump Schelling games: no stable placement for any τ > 1/2
-
-Folder: [jump-schelling-tolerance-half](jump-schelling-tolerance-half) · [Write-up](jump-schelling-tolerance-half/writeup.md)
-
-- **Question.** Chauhan, Lenzner and Molitor (arXiv 1806.08713, SAGT 2018) conjectured that stable placements exist in every variant of their Schelling games. Agarwal et al. (AIJ 2021, footnote 3) pointed out that this fails for the jump game at τ = 1, and remarked that it fails for every τ in (3/4, 1). Echzell et al. (arXiv 1907.07513) conjectured that equilibria can fail wherever they built improving-response cycles.
-- **Result.** The graph K₃,₃ plus three pendant edges (9 vertices), with 4 agents of each type and one empty vertex, has no stable placement for every τ > 1/2, also with favourite nodes. For τ ≤ 1/2 the question stays open. Swap companion: result 233.
-- **How it is proved.** In each of the 630 placements some agent with same-type fraction at most 1/2 can raise it by jumping to the empty vertex.
-- **Lean.** [Jump.lean](jump-schelling-tolerance-half/lean/Jump.lean) (`JumpSch.no_stable` for every real τ > 1/2, `JumpSch.connected`, `JumpSch.exists_place`), by `decide +kernel`. Standard axioms only.
-- **Earlier claims.** None found for 1/2 < τ ≤ 3/4. Credits: non-existence for τ in (3/4, 1] and the first correction of Chauhan et al.'s Theorem 8 (Agarwal, Elkind, Gan, Igarashi, Suksompong and Voudouris, AIJ 2021).
-
-### 235. A planar forbidden minor for the quadruplet LP relaxation
-
-Folder: [sherali-adams-l4-planar-forbidden-minor](sherali-adams-l4-planar-forbidden-minor) · [Write-up](sherali-adams-l4-planar-forbidden-minor/writeup.md)
-
-- **Question.** Rowland, Pacchiano and Weller (AISTATS 2017, Sec. 5.4) showed that the minimal forbidden minors for tightness of the quadruplet (Sherali–Adams level 4) relaxation of binary pairwise models include one besides K5, but could not identify it (their argument assumes P ≠ NP).
-- **Result.** S7, the octahedron with one extra vertex on a face (7 vertices, planar, treewidth 4, no K5 minor), is not tight: an exact rational point of L4 has value −11/5 while the integer minimum is −2. So some minimal forbidden minor is planar, differs from K5, and has at most 7 vertices: S7 itself or a minor of one 14-edge graph (that case is open). For every level r, large grids are not tight either, a short consequence of Aboulker, Fiorini, Huynh, Macchia and Seif (arXiv 1806.00541).
-- **How it is proved.** An exact rational feasible point of the L4 relaxation with value below the integer optimum.
-- **Lean.** [S7NotTight.lean](sherali-adams-l4-planar-forbidden-minor/lean/S7NotTight.lean) (`not_tight`): checks the certificate by `decide +kernel` (Lean core, no Mathlib; axiom `propext` only). Not complete: planarity, treewidth, the absence of a K5 minor and the minor analysis are by hand and computation.
-- **Earlier claims.** Related and earlier: an AI-assisted GitHub write-up by Blake Stone (blakestone-x/math, 25 Dec 2026) claims that square grids of side O(t) are not tight at every level t, which already gives a planar member besides K5 without identifying a small one. The explicit 7-vertex graph is new as far as we found.
-
-### 236. Nesterov's method is unstable on switching quadratics once κ > 17.06
-
-Folder: [nesterov-time-varying-quadratics-unstable](nesterov-time-varying-quadratics-unstable) · [Write-up](nesterov-time-varying-quadratics-unstable/writeup.md)
-
-- **Question.** Gibson, Acharya, Parashar, Gaudio and Annaswamy (TMLR 2025, arXiv 2405.13765), Sec. 4.2: "while Nesterov's method does indeed have some stability guarantees for fixed quadratic cost functions ..., we conjecture that those guarantees vanish when the quadratic cost functions vary over time."
-- **Result.** True. Run constant-parameter Nesterov (step 1/L, momentum (√κ−1)/(√κ+1)) on f_t(x) = (h_t/2)x², with m steps at h = μ followed by one at h = L, repeated. Every f_t is μ-strongly convex, L-smooth and minimised at 0, yet the period matrix has spectral radius m(1 − 1/√κ)^(m+1), which exceeds 1 for a suitable m exactly when κ > 17.055; it grows like √κ/e.
-- **How it is proved.** A closed form for the period matrix of the switching schedule.
-- **Lean.** [NesterovSwitch.lean](nesterov-time-varying-quadratics-unstable/lean/NesterovSwitch.lean) (`NesterovSwitch.unbounded`): the actual iteration with μ = 1 and the schedule 1, 1, 1, κ is unbounded for every real κ ≥ 18. Standard axioms only. The range 17.055 < κ < 18, general μ and the growth rate are by hand.
-- **Earlier claims.** Closest: Madden, Becker and Dall'Anese (arXiv 2003.02400, JOTA 2021) showed that heavy ball diverges on the period-2 switching schedule for κ ≥ 6, while Nesterov stays stable there. No earlier Nesterov example found; it may be folklore in control.
-
-### 243. Hedonic diversity games: two types of single-peaked preferences do not guarantee a non-empty core
-
-Folder: [hedonic-diversity-core-two-types-empty](hedonic-diversity-core-two-types-empty) · [Write-up](hedonic-diversity-core-two-types-empty/writeup.md)
-
-- **Question.** R. Bredereck, E. Elkind, A. Igarashi, *Hedonic Diversity Games* (AAMAS 2019), arXiv:1903.00303, after Proposition 3.5: "We conjecture that with only two types of single-peaked preferences, the core is non-empty as well."
-- **Result.** False, with 10 agents and two single-peaked orders, peaks 7/8 and 4/5. Under the narrower reading "all reds share one order, all blues another", this example does not apply, and that reading stays open.
-- **Lean.** [HDG.lean](hedonic-diversity-core-two-types-empty/lean/HDG.lean) (`HDG.core_empty`, plus `singlePeaked_A`, `singlePeaked_B`, `rank_injective`): no partition is core stable; the case check is done by `decide +kernel`. Standard axioms only.
-- **Earlier claims.** We found no earlier answer. The 47 OpenAlex citers include Boehmer–Elkind (AAAI 2020) and Ganian et al. (AIJ 2023), which treat other stability notions.
-
-### 245. Modified Schelling games need not have an equilibrium, for any number of types k ≥ 2
-
-Folder: [modified-schelling-no-equilibrium](modified-schelling-no-equilibrium) · [Write-up](modified-schelling-no-equilibrium/writeup.md)
-
-- **Question.** P. Kanellopoulos, M. Kyropoulou, A. A. Voudouris, *Modified Schelling games*, Theoret. Comput. Sci. 880 (2021), arXiv:2005.12149. The utility of an agent is x/(1 + d), where d counts the occupied neighbours and x counts the friends among them. Equilibria exist for k = 1. Their conclusion: "the most interesting and challenging open question is whether equilibria always exist for k ≥ 2."
-- **Result.** No, for every k ≥ 2. Take a clique on a hub and m other vertices, and hang a leaf on each non-hub vertex of the clique. With one empty vertex, every type of size 2 or 3, and fewer than m types of size 2, no placement is an equilibrium. For k types use m = k + 1 and type sizes 3, 3, 2, …, 2. For k = 2 that is a 7-vertex graph with 3 + 3 agents.
-- **How it is proved.** A case analysis on where the empty vertex is (a leaf, a clique vertex or the hub). In each case some agent gains by jumping to it.
-- **Lean.** [ModSchK.lean](modified-schelling-no-equilibrium/lean/ModSchK.lean) (`ModSchK.no_equilibrium`, `ModSchK.no_equilibrium_k`, `ModSchK.exists_place`, `ModSchK.connected`), with the paper's utility as rationals. [ModSch.lean](modified-schelling-no-equilibrium/lean/ModSch.lean) is an independent kernel check of the 7-vertex example. Standard axioms only.
-- **Earlier claims.** We found no earlier answer. Equilibria can also fail in the standard Schelling jump games (Agarwal et al.; Elkind et al.), but those use a different utility.
-
-### 256. Network allocation games: a tree with no 1-jump-stable allocation
-
-Folder: [network-allocation-one-jump-trees](network-allocation-one-jump-trees) · [Write-up](network-allocation-one-jump-trees/writeup.md)
-
-- **Question.** Deligkas, Eiben, Schierreich and Voudouris (arXiv 2607.23248, SAGT 2026) show that on trees a 1-jump-stable allocation always exists when every utility is binary (their Theorem 8). Their conclusion asks for a complete dichotomy for 1-jump stability on trees, and says their algorithm does not immediately work for other utility functions.
-- **Result.** Binary utilities cannot be replaced by general utilities. On the double star with 8 vertices (two adjacent centres, three leaves on each), 5 agents who share one utility function with u(2) > u(0) > u(1) > u(3) have no 1-jump-stable allocation. Every tree with at most 7 vertices always has one. For single-peaked utilities no failure was found on trees with up to 10 vertices, and that case stays open.
-- **How it is proved.** A case check on the numbers of occupied leaves at each centre: in each of the seven cases some agent gains by moving to an adjacent empty vertex.
-- **Lean.** `NAG.G_isTree` shows the topology is a tree and `NAG.no_one_jump_stable` shows that every injective allocation of the 5 agents has a profitable 1-jump, for every real utility satisfying the three inequalities. Neighbour counts follow the paper's definition. The finite core is checked by `decide +kernel`.
-- **Earlier claims.** We found no earlier proof. The one paper citing the source (on refugee housing) was not read.
-
-### 258. Distance preservation games on a path: "at least" distances can rule out jump stability
-
-Folder: [distance-preservation-path-at-least-jump](distance-preservation-path-at-least-jump) · [Write-up](distance-preservation-path-at-least-jump/writeup.md)
-
-- **Question.** Deligkas, Eiben, Goldsmith, Knop and Schierreich (arXiv 2602.15784) ask in their conclusion whether jump-stable and swap-stable allocations always exist on paths under "at least" and "at most" distance functions.
-- **Result.** For jump stability with "at least" distances, no. On the path with 5 vertices, take agents A, B, C where A wants to be at least 3 from B, B at least 3 from C and C at least 3 from A. No allocation is jump stable. The other three cases ("at most" distances, and swap stability with either kind) stay open.
-- **How it is proved.** Up to reversing the path and relabelling the agents cyclically there are 10 allocations, and each has an agent who lowers its cost by jumping to an empty vertex.
-- **Lean.** `DPG.no_jump_stable` shows that every injective allocation of the three agents on `pathGraph 5` has a profitable jump, with costs measured by Mathlib's graph distance. `DPG.pathGraph_dist` identifies that distance on every path, and the 60 allocations are checked by `decide +kernel`.
-- **Earlier claims.** We found no earlier proof. Jump-stable allocations were already known to fail on paths for exact distances with two agents (the paper's own proposition); the question is about "at least" and "at most" distances.
-
-### 263. Weighted-median opinion dynamics with different prejudices need not converge
-
-Folder: [weighted-median-prejudice-no-convergence](weighted-median-prejudice-no-convergence) · [Write-up](weighted-median-prejudice-no-convergence/writeup.md)
-
-- **Question.** Zhang, Liu, Chen and Mei, *Convergence Analysis of Weighted-Median Opinion Dynamics with Prejudice* (arXiv 2408.01899; IEEE TAC 2025), prove convergence when all prejudices are equal and write: "if they have different prejudices the convergence of system (15) is still unknown."
-- **Result.** It need not converge. Four agents, two prejudiced with prejudices 0 and 1, two unprejudiced followers: the followers swap opinions forever, although no cohesive set consists of unprejudiced agents only and every self-weight is positive. A second example has W symmetric, doubly stochastic and entrywise positive.
-- **How it is proved.** Every weighted median along the cycle is unique, so the cycle holds for every tie rule and every susceptibility of the prejudiced agents.
-- **Lean.** `WMed.not_convergent` and `WMed.not_convergent2` (with the weight and cohesive-set checks) are proved for any choice of weighted median at each step. A by-hand proposition (self-weight at least 1/2 for unprejudiced agents gives convergence, via the authors' Theorem 3.1) is not in Lean.
-- **Earlier claims.** We found no earlier claim. Without prejudice, oscillation under synchronous updates was already known (Wu–Wang–Hu, ISAICS 2025).
-
-### 265. Garg et al.'s Iterative Local Voting: Model A need not reach the social optimum, but its limits are directional equilibria
-
-Folder: [iterative-local-voting-model-a-not-optimal](iterative-local-voting-model-a-not-optimal) · [Write-up](iterative-local-voting-model-a-not-optimal/writeup.md)
-
-- **Question.** Garg, Kamble, Goel, Marn and Munagala, *Iterative Local Voting for Collective Decision-making in Continuous Spaces* (arXiv 1702.07984; JAIR 64, 2019): Table 1 leaves a "?" for Model A (exact local maximisation) with general dual norms 1/p + 1/q = 1, and Section 3.3 says: "We further conjecture that even under voter Model A, if Algorithm 1 converges, the fixed point is a Directional Equilibrium."
-- **Result.** (1) For every p in (1, ∞) other than 2 there is a voter distribution on ℝ² satisfying their conditions C1 to C3 for which Model A converges to the social optimum with probability 0. (2) Almost surely, if Model A iterates converge to an interior point at which almost every voter's utility is strictly differentiable with non-zero gradient, that point is a directional equilibrium. On the boundary the statement can fail even under Model B, as the authors' own formalisation notes.
-- **How it is proved.** (1) Three voter clusters are weighted so that the Model B field vanishes at the optimum while the Model A field does not; a martingale argument rules out convergence there. (2) Near a regular point the exact favourite step is close to the normalised gradient, so a non-zero mean direction pushes the process out of every small ball.
-- **Lean.** `ILV.modelA_not_optimal`, `ILV.modelA_process_exists` (ILVModelA.lean) and `ILVDE.modelA_DE_random` with its fixed-limit and local forms (ModelADE.lean). Which utilities satisfy the regularity hypothesis (L^p with 1 < p < ∞, weighted Euclidean) is argued by hand.
-- **Earlier claims.** We found no earlier claim. The authors' own Lean formalisation of the paper does not treat these two questions.
+The section for each computer science result is in [computer-science.md](computer-science.md).
 
 ## Rerunning the checks
 
