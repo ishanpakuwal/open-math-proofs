@@ -2,9 +2,11 @@
 
 **AI-assisted proof (Claude)**
 
+> **Answered earlier.** This question was already settled by Sinkovic in the journal version of the paper (J. Algebraic Combin. 47 (2018) 39–50). N. A. Nielsen's master's thesis *The tightness of the inertia bound of graphs* (Aalborg University, 1 June 2018), Example 4.4, reproduces a tight weight matrix for P(13) and credits it to Sinkovic (2018, p. 40). We know the journal text only through that thesis; the arXiv version quoted below still asks the question. What this folder adds is a Lean verification with a different explicit matrix.
+
 ## Question
 
-J. Sinkovic, "A graph for which the inertia bound is not tight", J. Algebraic Combin. 47 (2018) 39–50, arXiv 1609.02826. Sinkovic shows that the Paley graph P(17) has no optimal weight matrix. In the Conclusion the paper asks:
+J. Sinkovic, "A graph for which the inertia bound is not tight", J. Algebraic Combin. 47 (2018) 39–50, arXiv 1609.02826. Sinkovic shows that the Paley graph P(17) has no optimal weight matrix. In the Conclusion the arXiv version asks:
 
 > Does there exist an optimal weight matrix for Paley 13?
 
@@ -15,7 +17,7 @@ Definitions, as in the paper:
 - The inertia (Cvetković) bound says α(G) ≤ min(n − n₊(W), n − n₋(W)), where n₊ and n₋ count the positive and negative eigenvalues.
 - W is *optimal* if equality holds.
 
-## Answer: yes
+## A tight weight matrix (Lean-checked)
 
 P(13) has vertex set Z/13, with i ~ j when i − j is a nonzero square mod 13, that is, in {1, 3, 4, 9, 10, 12}. It has 39 edges and α(P(13)) = 3.
 
@@ -49,7 +51,7 @@ W is real symmetric, so every root is real. For a polynomial with only real root
 
 ## What this changes
 
-Sinkovic cites computer checks: every graph on at most 10 vertices, and every vertex-transitive graph on at most 12 vertices, attains the inertia bound (Elzinga; Elzinga–Gregory). P(13) was the smallest vertex-transitive graph still undecided. It now joins the graphs that attain the bound. P(17) remains his example of a vertex-transitive graph that does not. We say nothing about the vertex-transitive graphs on 14 to 16 vertices; we have not checked them.
+Sinkovic cites computer checks: every graph on at most 10 vertices, and every vertex-transitive graph on at most 12 vertices, attains the inertia bound (Elzinga; Elzinga–Gregory). In the arXiv version P(13) was the smallest vertex-transitive graph still undecided; the journal version already settles it (see the note at the top), and the matrix here is a second, Lean-checked example. P(17) remains Sinkovic's example of a vertex-transitive graph that does not. We say nothing about the vertex-transitive graphs on 14 to 16 vertices; we have not checked them.
 
 ## Lean
 
@@ -83,7 +85,7 @@ Local optimisation of a low eigenvalue is unreliable, so only the exact check ab
 - The question is older than the paper: R. J. Elzinga's PhD thesis (Queen's University, 2007) is reported to name P(13) as the smallest vertex-transitive graph left open; we have not read the thesis.
 - A 2017 conference abstract by Sinkovic announces an undergraduate project with Z. Dockstader on graphs where the bound is not tight; it names no graph, and we found no paper from it.
 - Later papers on the inertia bound that we read (Kwan–Wigderson 2312.04925; 2312.09524; Chen–Zhang 2611.27000) do not treat P(13).
-- We found no earlier proof.
+- **Missed at first:** the journal version (Sinkovic 2018, p. 40) already gives a tight weight matrix for P(13), as reproduced in Nielsen's Aalborg thesis, Example 4.4 (note at the top).
 
 ## Files
 
