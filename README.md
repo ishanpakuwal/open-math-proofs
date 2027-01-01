@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and forty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and forty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -173,6 +173,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 246 | [Mühle's Conjecture 7.1: the interval polynomial of the shuffle lattices](#246-mühles-conjecture-71-the-interval-polynomial-of-the-shuffle-lattices) | True: $`G_{n-1,1}(x,y)=(x+y+1)^{n-2}(x^2+y^2+1+(n+1)(xy+x+y))`$, and a formula for every $`G_{k,l}`$ | Conjecture 7.1 in full; the general formula for all k, l by hand | We found no earlier proof; the l = 1 case may be folklore |
 | 247 | [Bollobás, Leader and Walters: an explicit Borel set in the plane where neither player can draw the race to a point](#247-bollobás-leader-and-walters-an-explicit-borel-set-in-the-plane-where-neither-player-can-draw-the-race-to-a-point) | Yes: with explicit co-countable sets A and B their two-arc space is a G\_δ subset of the plane, and neither player has a drawing strategy | Full result for the race game; the two-lions space by hand | We found no earlier answer |
 | 248 | [Fang–Mühle–Novelli Conjecture 7.2: cover enumerator of the type-B parabolic Tamari lattices](#248-fangmühlenovelli-conjecture-72-cover-enumerator-of-the-type-b-parabolic-tamari-lattices) | Yes: for α = (t,1,…,1) the cover enumerator is Σ_k C(n−t,k) C(n+t,k) x^k, so \|H_α(231)\| = C(2n, n−t) | Full result | We found no earlier proof |
+| 249 | [Codenotti and Santos: a rational hollow 3-simplex with a lattice vertex and width 25/8](#249-codenotti-and-santos-a-rational-hollow-3-simplex-with-a-lattice-vertex-and-width-258) | Yes: conv{0, (−9,−26,4)/8, (9,−13,−3)/8, (16,−14,23)/8} is hollow with lattice width 25/8 > 3 | Full result (the 24-dimensional corollary is by hand) | We found no earlier answer |
 
 Physics results, described in their [own section](#physics):
 
@@ -1760,6 +1761,17 @@ Folder: [type-b-parabolic-tamari-cover-enumerator](type-b-parabolic-tamari-cover
 - **How it is proved.** A generating tree: inserting ±n into an element of H(n−1,t) and tracking (type, label, number of covers) gives the same tree as the lattice paths with n−t E's and n+t N's, counted by EN factors.
 - **Lean.** `TB.fang_muhle_novelli_conjecture_7_2` (Lake project, ten files) is stated with the paper's own definitions: Coxeter length, reflections, inversions and cover inversions, H_α as the minimal-length representatives, and H_α(231) by join-pattern avoidance. Lemma 4.2 (covers) and Lemma 5.2 (block-increasing windows) are proved along the way.
 - **Earlier claims.** We found no earlier proof.
+
+
+### 249. Codenotti and Santos: a rational hollow 3-simplex with a lattice vertex and width 25/8
+
+Folder: [hollow-3-simplex-lattice-vertex](hollow-3-simplex-lattice-vertex) · [Write-up](hollow-3-simplex-lattice-vertex/writeup.md)
+
+- **Question.** Codenotti and Santos, *Hollow polytopes of large width* (arXiv 1812.00916; Proc. AMS 148 (2020)), Section 6 of the arXiv version: they need "a rational hollow simplex with the origin as a vertex and of width larger than its dimension, which can be found in dimension four. We do not know whether one exists in dimension three."
+- **Result.** Yes: S = conv{0, (−9,−26,4)/8, (9,−13,−3)/8, (16,−14,23)/8} has no integer point in its interior and lattice width exactly 25/8 > 3. With their direct-sum theorem, eight copies of 8S give a hollow lattice 24-simplex of width 25 (by hand; not a record, since Doolittle–Katthän–Nill–Santos have empty lattice 10-simplices of width 11).
+- **How it is proved.** A finite exact check: interior integer points lie in a small box (125 points), and any integer functional of width at most 3 lies in a box of 75 vectors.
+- **Lean.** `HollowSimplex.main` proves hollowness (topological interior of the convex hull) and that the lattice width, defined as an infimum over all nonzero integer functionals, equals 25/8. The 24-dimensional corollary is not in Lean.
+- **Earlier claims.** We found no earlier answer. Codenotti's 2020 thesis was not read.
 
 ## Physics
 
