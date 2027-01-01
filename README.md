@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and fifty results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and fifty-one results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -175,6 +175,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 248 | [Fang–Mühle–Novelli Conjecture 7.2: cover enumerator of the type-B parabolic Tamari lattices](#248-fangmühlenovelli-conjecture-72-cover-enumerator-of-the-type-b-parabolic-tamari-lattices) | Yes: for α = (t,1,…,1) the cover enumerator is Σ_k C(n−t,k) C(n+t,k) x^k, so \|H_α(231)\| = C(2n, n−t) | Full result | We found no earlier proof |
 | 249 | [Codenotti and Santos: a rational hollow 3-simplex with a lattice vertex and width 25/8](#249-codenotti-and-santos-a-rational-hollow-3-simplex-with-a-lattice-vertex-and-width-258) | Yes: conv{0, (−9,−26,4)/8, (9,−13,−3)/8, (16,−14,23)/8} is hollow with lattice width 25/8 > 3 | Full result (the 24-dimensional corollary is by hand) | We found no earlier answer |
 | 250 | [Fang–Mühle–Novelli: the type-D Catalan count for TamB(0,1,…,1,2)](#250-fangmühlenovelli-the-type-d-catalan-count-for-tamb0112) | Yes: \|H_α(231)\| = C(2n,n) − C(2n−2,n−1) = (3n−2)/n · C(2n−2,n−1) for α = (0,1,…,1,2) | Full result | We found no earlier proof |
+| 251 | [McConville: generalized SB-labellings, a crosscut-simplicial lattice with none, and meet-semidistributive lattices always have one](#251-mcconville-generalized-sb-labellings-a-crosscut-simplicial-lattice-with-none-and-meet-semidistributive-lattices-always-have-one) | Two theorems: a 10-element crosscut-simplicial lattice has no (SB1)+(SB2′) labelling (smallest by a computer search, not in Lean); every finite meet-semidistributive lattice has one | Full result | We found no earlier answer; the labelling itself is standard (Barnard, Reading) |
 
 Physics results, described in their [own section](#physics):
 
@@ -1784,6 +1785,17 @@ Folder: [type-b-parabolic-tamari-type-d-catalan](type-b-parabolic-tamari-type-d-
 - **How it is proved.** H_α(231) is the set of elements of the type-B Tamari set B_n with π(n−1) < π(n); the elements of B_n with a descent at n−1 are in bijection with B_(n−1), and \|B_n\| = C(2n,n) is the case t = 0 of result 248.
 - **Lean.** `TB.card_PaperD` and `TB.fang_muhle_novelli_type_D_catalan` (Lake project shared with result 248, plus two files) are stated with the paper's own definitions: split pattern (Definition 5.15), regions, J_α and the parabolic quotient.
 - **Earlier claims.** We found no earlier proof.
+
+
+### 251. McConville: generalized SB-labellings, a crosscut-simplicial lattice with none, and meet-semidistributive lattices always have one
+
+Folder: [crosscut-simplicial-lattice-no-sb2prime-labelling](crosscut-simplicial-lattice-no-sb2prime-labelling) · [Write-up](crosscut-simplicial-lattice-no-sb2prime-labelling/writeup.md)
+
+- **Question.** McConville, *Crosscut-simplicial lattices* (arXiv 1409.6269; Order 34, 2017), Section 2, shows that a lattice with a labelling satisfying (SB1) and his weaker (SB2′) is crosscut-simplicial, and writes: "We do not know of a crosscut-simplicial lattice that does not admit this more general version of SB-labelling." His abstract also asks whether all meet-semidistributive lattices admit an SB-labelling.
+- **Result.** Two theorems. (1) The 10-element lattice with covers 0̂ ⋖ a, b, c; a ⋖ p, r; b ⋖ p, q; c ⋖ d, e; e ⋖ r, q; p, q, r, d ⋖ 1̂ is crosscut-simplicial and has no (SB1)+(SB2′) labelling; an exhaustive computer search (not in Lean) shows it is the smallest. (2) Every finite meet-semidistributive lattice has an (SB1)+(SB2′) labelling: label x ⋖ y by the largest m with m ∧ y = x. With [result 208](#208-a-semidistributive-trim-lattice-with-no-sb-labelling), a semidistributive lattice with no (SB2) labelling, this settles both relaxations for meet-semidistributive lattices.
+- **How it is proved.** (1) Four applications of (SB2′), at the bottom and at c, force two distinct atom labels onto the same edge. (2) Meet-semidistributivity makes {m : m ∧ y = x} closed under joins; both parts of (SB2′) follow from where a chain first passes above each atom.
+- **Lean.** `CrosscutSB.answer` (theorem 1) and `CrosscutSB.exists_SB2_labelling` (theorem 2, for any finite meet-semidistributive lattice), with crosscut-simplicial and (SB1)+(SB2′) labellings defined in general. The minimality search is not in Lean.
+- **Earlier claims.** We found no earlier answer. The labelling m(x, y) is standard (the κ map of semidistributive lattices; Barnard, Reading); we found no statement that it satisfies (SB2′). The theses of McConville (2015) and Barnard (2017) were not read.
 
 ## Physics
 
