@@ -263,7 +263,7 @@ Theorems:
 
 - Part 1 is known: Charlier's DLT 2016 survey *Permutations and shifts*, Theorem 10 (attributed to Elizalde 2011), says "B+(π) is 1 or a Parry number". The survey does not say whether every Parry number occurs.
 - Charlier and Steiner (arXiv 1702.00652, IJFCS 2018) still call the question of which numbers occur as B⁺(π) an open problem of Elizalde; Steiner's habilitation thesis says nothing more about it.
-- Searched 1 January 2027, no earlier proof of Part 2 found: OpenAlex citers of Elizalde's paper (14), of Elizalde–Moore (arXiv 1512.04479) and of Charlier–Steiner; GitHub issue, README and code searches (arXiv id, title, "beta-shift", "Parry numbers" with "permutations", "shift-complexity", "Yrrap"); the public collections of AI-written results we know of; Z. He's preprint index; DataCite.
+- Searched 1 January 2027, no earlier proof of Part 2 found: OpenAlex citers of Elizalde's paper (14), of Elizalde–Moore (arXiv 1512.04479) and of Charlier–Steiner; GitHub issue, README and code searches (arXiv id, title, "beta-shift", "Parry numbers" with "permutations", "shift-complexity"); the public collections of AI-written results we know of; Z. He's preprint index; DataCite.
 
 ## Rerunning the checks
 
