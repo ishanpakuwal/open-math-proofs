@@ -15,7 +15,7 @@ near the cube). The full theorem is checked in Lean (below).
 
 What stays open: whether **8** distances can ever suffice (our screen of all choices of 8 is a computation at the
 cube and proves nothing), and the authors' other question, whether 9 mixed measurements (distances and angles) are
-best possible, which is not touched here. Convexity cannot be dropped: non-convex hexahedra with planar faces and
+best possible, which is answered here only locally and only for a non-face angle (Remarks). Convexity cannot be dropped: non-convex hexahedra with planar faces and
 the same nine distances exist.
 
 ## Setting and statement
@@ -116,7 +116,16 @@ expand every vertex in the orthonormal frame e1, e2, p.
   argument.
 - **Eight distances.** Of all C(28, 8) = 3,108,105 choices, none has a single self-stress with a definite
   second-order form at the cube (code/so8.py). This is a computation, not a proof that eight distances never suffice.
-- **The mixed 9-measurement question** (distances and angles) is not addressed.
+- **Eight mixed measurements, locally (exact computation, not in Lean).** The seven distances 01, 02, 16, 17, 34,
+  35, 36 together with the right angle at vertex 4 between 40 and 47 determine the cube *locally*, in the sense of
+  the paper's "locally near P". The angle is written as (P0 − P4)·(P7 − P4) = 0, which has the same level set. The
+  check is exact (code/eight/exact8.py): one self-stress, a 5-dimensional flex space, and leading minors −400/9,
+  1472/3, −3584/3, 29696/9, −65536/9, so the form is negative definite. This is **not** a global answer: other
+  strictly convex hexahedra have the same eight values (code/eight/gs8.py found 289 in 3,000 random solves). The
+  angle is not a face angle, since vertices 0, 4 and 7 do not share a face, and 16 and 34 are space diagonals. The
+  authors' own 9 measurements use distances and face angles, so under that reading their 9-measurement question stays
+  open. This design was found by screening every choice of 7 distances plus 1 angle; choices with two or more angles
+  were not screened (code/eight/README.md).
 
 ## Prior work
 
