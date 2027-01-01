@@ -431,3 +431,228 @@ theorem dense_values (x : ℝ) (hx : 0 < x) (ε : ℝ) (hε : 0 < ε) :
     linarith
 
 end RevRes
+namespace RevRes
+variable (n k : ℕ)
+
+/-- h is a hitting-time function for target y: the standard linear equations
+h(y) = 0 and deg(x) h(x) = deg(x) + Σ_w A(x,w) h(w) for x ≠ y. -/
+def IsHit (y : V n k) (g : V n k → ℚ) : Prop :=
+  g y = 0 ∧ ∀ x, x ≠ y → deg n k x * g x = deg n k x + ∑ w, A n k x w * g w
+
+lemma A_nonneg (x w : V n k) : 0 ≤ A n k x w := by
+  rcases A01 n k x w with h | h <;> rw [h] <;> norm_num
+
+lemma succ_ne (i : Fin (n+3)) : i + 1 ≠ i := by
+  intro h
+  have : (1:Fin (n+3)) = 0 := by simpa using congrArg (· - i) h
+  simp at this
+
+lemma pred_ne (i : Fin (n+3)) : i - 1 ≠ i := by
+  intro h
+  have : (1:Fin (n+3)) = 0 := by simpa using (congrArg (fun z => i - z) h)
+  simp at this
+
+lemma succ_ne_pred (i : Fin (n+3)) : i + 1 ≠ i - 1 := by
+  intro h
+  have h2 : (2:Fin (n+3)) = 0 := by
+    have := congrArg (fun z => z - (i - 1)) h; simp at this
+    rw [← this]; abel
+  have h3 := congrArg Fin.val h2
+  rw [Fin.val_two] at h3
+  simp at h3
+
+lemma A_succ (i : Fin (n+3)) (s t : Fin (k+1)) : A n k (i, s) (i + 1, t) = 1 := by
+  unfold A; dsimp only
+  rw [if_neg (fun h => succ_ne n i h.1), if_pos rfl, if_neg (succ_ne_pred n i)]; norm_num
+
+lemma A_same (i : Fin (n+3)) (s t : Fin (k+1)) (h : t ≠ s) : A n k (i, s) (i, t) = 1 := by
+  unfold A; dsimp only
+  rw [if_pos ⟨rfl, h⟩, if_neg (fun e => succ_ne n i e.symm), if_neg (fun e => pred_ne n i e.symm)]
+  norm_num
+
+/-- m mod B as a cycle position -/
+def fc (m : ℕ) : Fin (n+3) := ⟨m % (n+3), Nat.mod_lt _ (by omega)⟩
+
+lemma fc_zero : fc n 0 = 0 := by ext; simp [fc]
+
+lemma fc_succ (m : ℕ) : fc n (m+1) = fc n m + 1 := by
+  ext; simp only [fc, Fin.val_add]; simp [Nat.add_mod]
+
+lemma fc_val (j : Fin (n+3)) : fc n j.val = j := by ext; simp [fc, Nat.mod_eq_of_lt j.isLt]
+
+/-- maximum principle: a function harmonic off y that is ≤ its value ... -/
+lemma harmonic_zero (y : V n k) (g : V n k → ℚ) (hy : g y = 0)
+    (hh : ∀ x, x ≠ y → deg n k x * g x = ∑ w, A n k x w * g w) : ∀ x, g x ≤ 0 := by
+  classical
+  obtain ⟨x0, -, hx0⟩ := Finset.exists_max_image Finset.univ g Finset.univ_nonempty
+  set M := g x0
+  -- neighbours of a maximiser other than y are maximisers
+  have prop : ∀ x, g x = M → x ≠ y → ∀ w, A n k x w = 1 → g w = M := by
+    intro x hx hxy w hw
+    by_contra hne
+    have hlt : g w < M := lt_of_le_of_ne (hx0 w (Finset.mem_univ _)) hne
+    have key := hh x hxy
+    rw [hx] at key
+    have : ∑ v, A n k x v * g v < ∑ v, A n k x v * M := by
+      apply Finset.sum_lt_sum
+      · intro v _; exact mul_le_mul_of_nonneg_left (hx0 v (Finset.mem_univ _)) (A_nonneg n k x v)
+      · exact ⟨w, Finset.mem_univ _, by rw [hw]; linarith⟩
+    rw [← Finset.sum_mul] at this
+    unfold deg at key; linarith
+  -- walk from x0 along the cycle to y
+  have walk : ∀ m : ℕ, g y = M ∨ ∀ t, g (x0.1 + fc n m, t) = M := by
+    intro m
+    induction m with
+    | zero =>
+      by_cases hy0 : x0 = y
+      · left; rw [← hy0]
+      · right; intro t
+        have e0 : x0.1 + fc n 0 = x0.1 := by rw [fc_zero, add_zero]
+        rw [e0]
+        by_cases ht : t = x0.2
+        · subst ht; rfl
+        · exact prop x0 rfl hy0 (x0.1, t) (A_same n k x0.1 x0.2 t ht)
+    | succ m ih =>
+      rcases ih with h | h
+      · left; exact h
+      · by_cases hyy : (x0.1 + fc n m, x0.2) = y
+        · left; rw [← hyy]; exact h _
+        · right; intro t
+          have := prop _ (h x0.2) hyy _ (A_succ n k _ _ t)
+          have e : x0.1 + fc n (m+1)
+              = x0.1 + fc n m + 1 := by
+            rw [fc_succ, add_assoc]
+          rw [e]; exact this
+  have hM : M ≤ 0 := by
+    rcases walk ((y.1 - x0.1).val) with h | h
+    · rw [← h, hy]
+    · have := h y.2
+      have e : x0.1 + fc n ((y.1 - x0.1).val) = y.1 := by
+        rw [fc_val]; abel
+      rw [e] at this
+      rw [← this]; exact le_of_eq hy
+  intro x; exact le_trans (hx0 x (Finset.mem_univ _)) hM
+
+lemma hit_unique (y : V n k) (g g' : V n k → ℚ) (hg : IsHit n k y g) (hg' : IsHit n k y g') :
+    g = g' := by
+  have hh : ∀ (f : V n k → ℚ), (f = fun x => g x - g' x) ∨ (f = fun x => g' x - g x) →
+      ∀ x, f x ≤ 0 := by
+    intro f hf
+    apply harmonic_zero n k y f
+    · rcases hf with rfl | rfl <;> simp [hg.1, hg'.1]
+    · intro x hx
+      have e1 := hg.2 x hx; have e2 := hg'.2 x hx
+      rcases hf with rfl | rfl
+      · simp only [mul_sub, Finset.sum_sub_distrib]; linarith
+      · simp only [mul_sub, Finset.sum_sub_distrib]; linarith
+  funext x
+  have a := hh _ (Or.inl rfl) x; have b := hh _ (Or.inr rfl) x
+  simp at a b; linarith
+
+/-- the linear map whose invertibility gives existence -/
+def T (y : V n k) : (V n k → ℚ) →ₗ[ℚ] (V n k → ℚ) where
+  toFun g := fun x => if x = y then g y else deg n k x * g x - ∑ w, A n k x w * g w
+  map_add' g g' := by
+    funext x; simp only [Pi.add_apply]; split_ifs <;> simp [mul_add, Finset.sum_add_distrib] <;> ring
+  map_smul' c g := by
+    funext x; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    split_ifs
+    · rfl
+    · rw [mul_sub, Finset.mul_sum]
+      congr 1
+      · ring
+      · apply Finset.sum_congr rfl; intro w _; ring
+
+lemma T_inj (y : V n k) : Function.Injective (T n k y) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro g hg
+  have hy : g y = 0 := by
+    have := congrFun hg y; simpa only [T, LinearMap.coe_mk, AddHom.coe_mk, if_pos rfl, ↓reduceIte, Pi.zero_apply] using this
+  have hh : ∀ x, x ≠ y → deg n k x * g x = ∑ w, A n k x w * g w := by
+    intro x hx; have := congrFun hg x
+    simp only [T, LinearMap.coe_mk, AddHom.coe_mk, if_neg hx, Pi.zero_apply] at this; linarith
+  have a := harmonic_zero n k y g hy hh
+  have b := harmonic_zero n k y (fun x => - g x) (by simp [hy]) (by
+    intro x hx; simp only [mul_neg, Finset.sum_neg_distrib]; rw [hh x hx])
+  funext x; have := a x; have := b x; simp at *; linarith
+
+lemma hit_exists (y : V n k) : ∃ g, IsHit n k y g := by
+  have hs : Function.Surjective (T n k y) := LinearMap.injective_iff_surjective.mp (T_inj n k y)
+  obtain ⟨g, hg⟩ := hs (fun x => if x = y then 0 else deg n k x)
+  refine ⟨g, ?_, ?_⟩
+  · have := congrFun hg y; simpa only [T, LinearMap.coe_mk, AddHom.coe_mk, if_pos rfl, ↓reduceIte, Pi.zero_apply] using this
+  · intro x hx; have := congrFun hg x
+    simp only [T, LinearMap.coe_mk, AddHom.coe_mk, if_neg hx] at this; linarith
+
+open Classical in
+/-- expected hitting time H(x, y), defined by its standard linear equations -/
+noncomputable def Hit (x y : V n k) : ℚ := (hit_exists n k y).choose x
+
+/-- the swapping automorphism -/
+def sig (x y : V n k) (u : V n k) : V n k :=
+  (x.1 + y.1 - u.1, Equiv.swap x.2 y.2 u.2)
+
+lemma sig_invol (x y : V n k) : Function.Involutive (sig n k x y) := by
+  intro u; simp [sig]
+
+open Fin.CommRing in
+lemma A_sig (x y u v : V n k) : A n k (sig n k x y u) (sig n k x y v) = A n k u v := by
+  unfold A sig; dsimp only
+  have e1 : (x.1 + y.1 - v.1 = x.1 + y.1 - u.1) ↔ v.1 = u.1 := by
+    constructor <;> intro h
+    · have := congrArg (fun z => x.1 + y.1 - z) h; simpa using this
+    · rw [h]
+  have e2 : (Equiv.swap x.2 y.2 v.2 ≠ Equiv.swap x.2 y.2 u.2) ↔ v.2 ≠ u.2 :=
+    not_congr (Equiv.injective _).eq_iff
+  have e3 : (x.1 + y.1 - v.1 = x.1 + y.1 - u.1 + 1) ↔ v.1 = u.1 - 1 := by
+    constructor <;> intro h
+    · have := congrArg (fun z => x.1 + y.1 - z + 1) h
+      rw [eq_sub_iff_add_eq]; linear_combination this
+    · rw [h]; abel
+  have e4 : (x.1 + y.1 - v.1 = x.1 + y.1 - u.1 - 1) ↔ v.1 = u.1 + 1 := by
+    constructor <;> intro h
+    · have := congrArg (fun z => x.1 + y.1 - z - 1) h
+      linear_combination this
+    · rw [h]; abel
+  simp only [e1, e2, e3, e4]; ring
+
+lemma sig_xy (x y : V n k) : sig n k x y x = y := by
+  obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y; simp [sig]
+
+/-- hitting times are symmetric: H(x,y) = H(y,x) for all vertices -/
+theorem hit_symm (x y : V n k) : Hit n k x y = Hit n k y x := by
+  classical
+  set σ := (sig_invol n k x y).toPerm
+  have hσ : ∀ u, σ u = sig n k x y u := fun u => rfl
+  -- g_y ∘ σ is the hitting function for target x
+  set gy := (hit_exists n k y).choose
+  have hgy := (hit_exists n k y).choose_spec
+  have hsig_y : sig n k x y y = x := by
+    have := sig_invol n k x y x; rw [sig_xy] at this; exact this
+  have H : IsHit n k x (fun u => gy (sig n k x y u)) := by
+    refine ⟨by simp only; rw [sig_xy]; exact hgy.1, ?_⟩
+    intro u hu
+    have hu' : sig n k x y u ≠ y := by
+      intro h; apply hu
+      have := congrArg (sig n k x y) h; rw [sig_invol, hsig_y] at this; exact this
+    have e := hgy.2 _ hu'
+    rw [deg_eq] at e ⊢
+    show (3 * ((k:ℚ)+1) - 1) * gy (sig n k x y u) = _ + ∑ w, A n k u w * gy (sig n k x y w)
+    rw [e]
+    congr 1
+    rw [← Equiv.sum_comp σ]
+    apply Finset.sum_congr rfl; intro w _
+    rw [hσ, A_sig]
+  have := hit_unique n k x _ _ H (hit_exists n k x).choose_spec
+  unfold Hit
+  rw [← this]; simp only; rw [hsig_y]
+
+/-- Final: for every x > 0 and ε > 0 there is a graph C_B[K_a] with symmetric hitting
+times whose R_π is within ε of x. -/
+theorem dense_reversible (x : ℝ) (hx : 0 < x) (ε : ℝ) (hε : 0 < ε) :
+    ∃ n k : ℕ, (∀ u v : V n k, Hit n k u v = Hit n k v u) ∧
+      (∀ v v' : V n k, Rd n k v = Rd n k v') ∧ |((Rpi n k (0, 0) : ℚ) : ℝ) - x| < ε := by
+  obtain ⟨n, k, h⟩ := dense_values x hx ε hε
+  exact ⟨n, k, hit_symm n k, Rd_const n k, h⟩
+
+end RevRes

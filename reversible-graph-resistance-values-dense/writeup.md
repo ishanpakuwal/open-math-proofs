@@ -6,7 +6,7 @@
 A. Georgakopoulos, "On walk-regular graphs and graphs with symmetric hitting times" (arXiv:1211.5689, 2012), Problem 2.2: for a reversible graph G (hitting times symmetric, H_xy = H_yx), R_d(v) = Σ_w d(w) r(v,w) does not depend on v, and R_π(G) = R_d(G)/2m. The paper asks: "Which (rational) numbers appear as R_π(G) for some reversible graph G? Are they dense in the positive reals?" It notes that R_π(C_n) = Θ(n) and prints R_π(K_n) = 2/n². Its own definition gives R_π(K_n) = 2(n−1)/n² (our formula gives the same at b = 3, a = 1, where C_3[K_1] = K_3: 4/9). This changes nothing in the question.
 
 ## Result
-Yes, they are dense. For a ≥ 1, b ≥ 3 let G_{a,b} = C_b[K_a], the cycle C_b with every vertex replaced by a clique K_a and all edges between cliques of adjacent cycle vertices (lexicographic product). It is vertex-transitive, hence walk-regular, hence reversible (the paper states that walk-regular graphs are reversible, citing its reference [CTree]; for this family the Lean file proves directly that R_d(v) is constant, which the paper cites as equivalent), and
+Yes, they are dense. For a ≥ 1, b ≥ 3 let G_{a,b} = C_b[K_a], the cycle C_b with every vertex replaced by a clique K_a and all edges between cliques of adjacent cycle vertices (lexicographic product). It is vertex-transitive, hence walk-regular, hence reversible (the paper states that walk-regular graphs are reversible, citing its reference [CTree]; the Lean file proves directly that this family has symmetric hitting times), and
 
   R_π(C_b[K_a]) = (b² − 1)/(6a²b) + 2(a − 1)/(3a²).
 
@@ -20,12 +20,15 @@ Checked numerically from the definition (effective resistances, R_d/2m) for (a,b
 General form: R_π(G[K_a]) = R_π(G)/a² + 2(a−1)/(a²(d+1)), and R_π(G[K̄_a]) = R_π(G)/a² + 2(a−1)/(a²d).
 
 ## Lean
-lean/ReversibleResistanceDense.lean (433 lines; compiles on its own with `lake env lean` inside a Mathlib v4.36.0 checkout; axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide). Complete:
+lean/ReversibleResistanceDense.lean (658 lines; compiles on its own with `lake env lean` inside a Mathlib v4.36.0 checkout; axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide). Complete:
 - The graph C_B[K_a] on Fin B × Fin a (B = n+3, a = k+1), with adjacency symmetric, 0/1 and loopless (A_symm, A01, A_irrefl).
 - Effective resistance defined from the graph: r(v,w) = φ(v) − φ(w) for any φ with Lφ = e_v − e_w; it does not depend on the choice of φ (pot_unique, by symmetry of L). R_d(v) = Σ_w d(w) r(v,w) and R_π(v) = R_d(v)/Σ_x d(x).
 - An explicit potential (cycle part from the function p(B−p)/(2B), plus a clique correction), so r is given in closed form (phi_pot, res_formula).
 - Rpi_formula: R_π(v) = (B²−1)/(6a²B) + 2(a−1)/(3a²) for every vertex v.
-- Rd_const: R_d(v) is the same for every vertex. The equivalence of this with symmetric hitting times is cited from the paper, which credits its reference [CTree]; it is not proved in Lean.
+- Rd_const: R_d(v) is the same for every vertex.
+- hit_symm: hitting times are symmetric, H(x,y) = H(y,x) for all vertices, so the graphs are reversible in the paper's sense. The hitting time is defined by its standard linear equations (h(y) = 0 and deg(x)h(x) = deg(x) + Σ_w A(x,w)h(w) for x ≠ y), not through a Markov chain. Uniqueness is by the maximum principle (walking along the cycle to y); existence follows because the linear map is injective, hence surjective, in finite dimension. Symmetry comes from an automorphism swapping x and y: the reflection i ↦ i_x + i_y − i of cycle positions with the transposition of the two clique indices.
+- dense_reversible: for every x > 0 and ε > 0 there is a graph C_B[K_a] with symmetric hitting times and constant R_d whose R_π is within ε of x.
+No cited equivalence is needed any more.
 - dense_values: for every x > 0 and ε > 0 there are B ≥ 3, a ≥ 1 with |R_π(C_B[K_a]) − x| < ε.
 The Lean proof uses the explicit potential, not the spectrum.
 
