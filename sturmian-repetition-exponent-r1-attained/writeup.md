@@ -20,7 +20,7 @@ and then write: "We do not know whether r₁ is contained in rep(St) or not."
 
 θ = [0; 1, P(m₁), P(m₂), P(m₃), …], where P(m) = (2, 1, 1)^m, 2, 1, 1, 1,
 
-with m₁ ≤ m₂ ≤ ⋯ and m_j → ∞, provided x satisfies case [2]_k of Bugeaud–Kim's Lemma 7.2 for all k ≥ 2. Such an x exists for every such θ (Lemma A): x = 1 M₀ M₁ M₂ ⋯.
+with m₁ ≤ m₂ ≤ ⋯ and m_j → ∞, provided x satisfies case [2]\_k of Bugeaud–Kim's Lemma 7.2 for all k ≥ 2. Such an x exists for every such θ (Lemma A): x = 1 M₀ M₁ M₂ ⋯.
 
 So r₁ = max(rep(St) ∖ {r_max}).
 
@@ -28,23 +28,23 @@ So r₁ = max(rep(St) ∖ {r_max}).
 
 For θ = [0; a₁, a₂, …], q_k are the denominators of the convergents, M₀ = 0, M₁ = 0^{a₁−1}1, M_{k+1} = M_k^{a_{k+1}} M_{k−1}, and M̃_k = (M_k M_{k−1})^{−−} (the last two letters removed). The characteristic word is c_θ = lim M_k.
 
-- **(BK1) Bugeaud–Kim Lemma 7.2 (OW Lemma 1.1).** Each Sturmian word x of slope θ satisfies, for each k ≥ 1, exactly one of three cases. Case [2]_k is x = W_k M_{k−1} M_k M̃_k ⋯ with W_k a non-empty suffix of M_k. If [2]_k holds, then W_{k+1} = W_k M_{k−1}.
+- **(BK1) Bugeaud–Kim Lemma 7.2 (OW Lemma 1.1).** Each Sturmian word x of slope θ satisfies, for each k ≥ 1, exactly one of three cases. Case [2]\_k is x = W_k M_{k−1} M_k M̃_k ⋯ with W_k a non-empty suffix of M_k. If [2]\_k holds, then W_{k+1} = W_k M_{k−1}.
 - Write η_k = q_{k−1}/q_k, t_k = |W_k|/q_k, and
   - A_k = 1 + (1 + η_k)/(t_k + 1 + η_k),
   - B_k = 1 + (t_k + η_k)/(1 + η_k),
   - Φ_k = min(A_k, B_k).
-- **(F) Formula.** If x satisfies [2]_k for all k > K, then rep(x) = liminf_k Φ_k.
+- **(F) Formula.** If x satisfies [2]\_k for all k > K, then rep(x) = liminf_k Φ_k.
   - The upper bound is Bugeaud–Kim Lemma 7.6 (OW Lemma 1.4).
-  - The lower bound is the inequality on r(m, x) in OW's proof of Proposition 4.2, taken from Bugeaud–Kim's proof of Theorem 3.4. Under [2]_k:
+  - The lower bound is the inequality on r(m, x) in OW's proof of Proposition 4.2, taken from Bugeaud–Kim's proof of Theorem 3.4. Under [2]\_k:
     - r(m, x) ≥ m + q_k + q_{k−1} for q_k + q_{k−1} − 1 ≤ m ≤ |W_k| + q_k + q_{k−1} − 2, so on this range r(m, x)/m ≥ 1 + (q_k + q_{k−1})/(|W_k| + q_k + q_{k−1} − 2), which tends to A_k;
     - r(m, x) ≥ m + |W_k| + q_k + q_{k−1} for |W_k| + q_k + q_{k−1} − 1 ≤ m ≤ q_{k+1} + q_k − 2, so on this range r(m, x)/m ≥ 1 + (|W_k| + q_{k−1} + q_k)/(q_{k+1} + q_k − 2). Since W_{k+1} = W_k M_{k−1}, the numerator is |W_{k+1}| + q_k, and the bound is 1 + (t_{k+1} + η_{k+1})/(1 + η_{k+1}) up to O(1/q_{k+1}), which is B_{k+1}.
     - The ranges cover every large m, and the O(1/q_k) terms vanish in the liminf. So rep(x) ≥ min(liminf A_k, liminf B_k).
-  - OW state both for their words x^{(n)}, but the two steps use only "[2]_k for all large k". Under that hypothesis, t_k = η_k (t_{k−1} + η_{k−1}) for k > K (OW (2.1)).
-- **(OW) OW Theorem 4.1.** Let x^{(n)} have slope [0; a₁, …, a_K, P(n), P(n), P(n), …] and satisfy [2]_k for all k > K. Then rep(x^{(n)}) → r₁ as n → ∞. Their Proposition 4.2 gives rep(x^{(n)}) = min over the 3n + 4 phases i of the limits ζ_i, ξ_i of A_k and B_k along k ≡ i mod (3n + 4).
+  - OW state both for their words x^{(n)}, but the two steps use only "[2]\_k for all large k". Under that hypothesis, t_k = η_k (t_{k−1} + η_{k−1}) for k > K (OW (2.1)).
+- **(OW) OW Theorem 4.1.** Let x^{(n)} have slope [0; a₁, …, a_K, P(n), P(n), P(n), …] and satisfy [2]\_k for all k > K. Then rep(x^{(n)}) → r₁ as n → ∞. Their Proposition 4.2 gives rep(x^{(n)}) = min over the 3n + 4 phases i of the limits ζ_i, ξ_i of A_k and B_k along k ≡ i mod (3n + 4).
 
 ## Proof
 
-**Lemma A (existence).** Let θ be irrational, K ≥ 1, and W a non-empty suffix of M_K. Then z = W M_{K−1} M_K M_{K+1} ⋯ is a Sturmian word of slope θ, and it satisfies [2]_k for every k ≥ K, with W_k = W M_{K−1} ⋯ M_{k−2}.
+**Lemma A (existence).** Let θ be irrational, K ≥ 1, and W a non-empty suffix of M_K. Then z = W M_{K−1} M_K M_{K+1} ⋯ is a Sturmian word of slope θ, and it satisfies [2]\_k for every k ≥ K, with W_k = W M_{K−1} ⋯ M_{k−2}.
 
 *Proof.* Let F_k = W M_{K−1} M_K ⋯ M_k. We claim F_k is a suffix of M_{k+1} M_k.
 - Base case: F_K = W M_{K−1} M_K is a suffix of M_K M_{K−1} M_K, which is a suffix of M_{K+1} M_K = M_K^{a_{K+1}} M_{K−1} M_K.
@@ -55,7 +55,7 @@ M_{k+1} M_k is a suffix of M_{k+2}, which is a prefix of c_θ. So every prefix o
 For the cases:
 - By induction, W_k = W M_{K−1} ⋯ M_{k−2} is a non-empty suffix of M_k: W_k M_{k−1} is a suffix of M_k^{a_{k+1}} M_{k−1} = M_{k+1}.
 - z = W_k M_{k−1} M_k M_{k+1} ⋯. M_{k+1} begins with M_k M_{k−1} (if a_{k+1} = 1) or with M_k M_k, which begins with M_k M_{k−1}. Either way M̃_k is a prefix of M_{k+1} M_{k+2} ⋯.
-- So z has the form of case [2]_k, and by the uniqueness in (BK1) case [2]_k holds. ∎
+- So z has the form of case [2]\_k, and by the uniqueness in (BK1) case [2]\_k holds. ∎
 
 (Checked by `scripts/suffix_check.py` for 300 random slopes. `scripts/direct.py` builds x = 1 M₀ M₁ ⋯ for θ of the theorem, with 3·10⁶ letters. It checks balance, computes r(n, x) exactly from a suffix array, and finds r(n, x)/n agreeing with A_k and B_k at the lengths of Lemma 7.6, to within O(1/q_k).)
 
@@ -90,11 +90,11 @@ Definitions, all from scratch:
 - `xw a`: the word M₁ M₀ M₁ M₂ ⋯.
 
 The two hypotheses are exactly the cited facts:
-- `HypF`: (F) for every Sturmian word with bounded partial quotients that is in case [2]_k for all k > K. It says rep(x) = liminf min(A_k, B_k), with η_k = q_{k−1}/q_k and t_k = |W_k|/q_k.
+- `HypF`: (F) for every Sturmian word with bounded partial quotients that is in case [2]\_k for all k > K. It says rep(x) = liminf min(A_k, B_k), with η_k = q_{k−1}/q_k and t_k = |W_k|/q_k.
 - `HypOW`: OW Theorem 4.1 with Proposition 4.2, for K = 1 and a₁ = 1. It says rep(x^{(N)}) → r₁, where x^{(N)} = `xw (aper N)`.
 
 Proved in Lean:
-- Lemma A: `SR.lemmaA` (case [2]_k for every k ≥ 2, with W_k = F_{k−2}) and `SR.sturmian`. Both hold for any partial quotients that are at least 1.
+- Lemma A: `SR.lemmaA` (case [2]\_k for every k ≥ 2, with W_k = F_{k−2}) and `SR.sturmian`. Both hold for any partial quotients that are at least 1.
 - Forgetting the past: `SR.forget`. If D partial quotients agree, then |Φ_k − Φ′_{k′}| ≤ 200 (D+2)(3/4)^D.
 - The alignments for the two bounds: `SR.align_up` and `SR.align_low`.
 - The liminf argument: `SR.rep_eq_r1`.
