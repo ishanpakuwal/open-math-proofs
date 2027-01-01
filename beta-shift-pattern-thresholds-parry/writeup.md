@@ -20,7 +20,7 @@ A **Parry number** is a β > 1 whose greedy β-expansion of 1, d_β(1), is finit
 
 **Theorem.** {B(π) : n ≥ 1, π ∈ S_n} = {1} ∪ {Parry numbers}.
 
-The inclusion "every B(π) is 1 or a Parry number" is known: it follows from Elizalde's 2011 theorem and is stated in É. Charlier's survey *Permutations and shifts* (DLT 2016), Theorem 10. Our Part 1 is a self-contained proof of that known statement. We add that every Parry number occurs (Part 2), which we did not find in earlier work.
+The inclusion "every B(π) is 1 or a Parry number" is known: it follows from Elizalde's 2011 theorem and is stated in É. Charlier's survey *Permutations and shifts* (DLT 2016), Theorem 10. Our Part 1 is a self-contained proof of that known statement. We add that every Parry number occurs (Part 2), which we did not find in earlier work. For β < 2 we also show, by hand, which values occur on S_n for each n (Theorem 2 below).
 
 Since Parry numbers are dense in (1, ∞), every β ≥ 1 is an accumulation point. This part is immediate.
 
@@ -232,6 +232,43 @@ Distinct tails come from the minimality of m, or of i₀ and p. Equal digit sequ
 
 So one permutation is realised at every β′ > β and at no b ≤ β. By definition, B(π) = β. In case (i) the same word x c works for every β′ > β.
 
+## How many points each value needs (β < 2)
+
+This section is proved by hand. It is not in the Lean files.
+
+For a Parry number β, let N(β) be the length of d_β(1) when it is finite, and its preperiod plus its period (smallest possible) when it is infinite. For example N(golden ratio) = 2 (d(1) = 11) and N = 5 for d(1) = 1(0010)^∞.
+
+**Theorem 2.** Let n ≥ 2.
+1. (All β.) If π ∈ S_n and B(π) > 1, then N(B(π)) ≤ n − 1.
+2. (β < 2.) If β ∈ (1, 2) is a Parry number with N(β) ≤ n − 1, then β = B(π) for some π ∈ S_n.
+
+So for β < 2 the values of B on S_n are exactly the Parry numbers with N(β) ≤ n − 1. This confirms the pattern seen in the tables for n ≤ 6. For β > 2 part 2 fails: d_β(1) = 2001 has N = 4 but first appears at n = 6.
+
+*Proof of 1.* Use the proof of Proposition 1 with N = n − 1. Only Case A occurs, and there v = e_k ⋯ e_{N−1} followed by 0^∞, or by (e_a ⋯ e_{N−1})^∞.
+- If v ends in 0^∞, v is finite of length at most N − k.
+- If a ≥ k, v has preperiod a − k and period N − a, so preperiod plus period is N − k.
+- If a < k, v = (e_k ⋯ e_{N−1} e_a ⋯ e_{k−1})^∞ is purely periodic with period N − a.
+
+In every case v has "preperiod plus period" (or finite length) at most N. Now follow Lemma 1.
+- If every tail V_j (j ≥ 1) is below 1, the orbit of 1 is read off v, so d_β(1) = v. The greedy expansion is characterised by "value 1, all proper tails below 1". So N(β) ≤ N.
+- Otherwise the first d ≥ 1 with V_d = 1 is at most the preperiod plus period of v, because the tails repeat from then on. Then d_β(1) = v_0 ⋯ v_{d−1} is finite, so N(β) = d ≤ N. ∎
+
+*Proof of 2.* Here every β′ < 2 has digits 0 and 1 only. Two standard facts about the greedy expansion e(y) of y ∈ [0, 1) are used: y < y′ iff e(y) < e(y′) lexicographically; and every shift of e(y) is lexicographically below the quasi-greedy expansion d*_{β′}(1), which increases strictly with β′.
+
+*Key observation: for β′ ≤ 2, a pattern fixes the digits.* If a point y > 0 of an orbit has digit 0, the next point is β′y > y. If it has digit 1, the next point is β′y − 1 < y, since y(β′ − 1) < 1. So in any realisation of π at any β′ ≤ 2, the digit of the i-th point is 1 exactly when π(i+1) < π(i) (a descent). The pattern alone fixes the first n − 1 digits.
+
+*The pattern.* For β′ slightly above β and ε > 0 small enough, let π_{β′} be the pattern of the first n points of the orbit of x = 1 − ε at β′. Its first N = N(β) digits are those of d*_{β′}(1), which tend to d_β(1) as β′ ↓ β. There are finitely many patterns, so one π occurs for β′ arbitrarily close to β. Then B(π) ≤ β. It remains to show that π is not realised at any β″ ≤ β. Take a realisation at β″ with points y_0, y_1, …; by the key observation its digits agree with those of x at β′.
+
+- *d_β(1) = t finite, of length N.* The first N digits of y_0 are t. So e(y_0) ≥ t 0^∞ = d_β(1) > d*_β(1). But e(y_0) < d*_{β″}(1). So d*_{β″}(1) > d*_β(1), and β″ > β.
+- *d_β(1) = u p^∞ infinite, N = |u| + |p|.* Write d*_{β′}(1) = u p w′ (for β′ close to β). It is above u p^∞, so w′ > p^∞, and hence w′ > p w′: write w′ = p^k q with q not starting with p; then q exceeds p on its first |p| letters, so q > p q. Taking ε small, x_N > x_{|u|} in the orbit of x. So the realisation at β″ has y_N > y_{|u|}. Write e(y_0) = u p e″, where e″ = e(y_N) and p e″ = e(y_{|u|}). Then e″ > p e″ > p p e″ > ⋯, so e″ ≥ p^∞, with equality impossible. Hence e(y_0) > u p p^∞ = d*_β(1). As before, β″ > β.
+
+So B(π) = β, and π ∈ S_n. ∎
+
+*Remarks.*
+- Part 2 of Theorem 2 gives B(decreasing permutation of length n) = the root of x^{n−1} = x^{n−2} + ⋯ + 1, since its digits are 1^{n−1}.
+- The key observation is what lets N + 1 points suffice here: the construction of Part 2 needs the extra prefix 0^L to pin the digits down, and for β < 2 the descents already do that.
+- Computed check: for every Parry β < 2 with N(β) ≤ 7, the pattern of 1 − 10^{−20} at β(1 + 10^{−8}) on N(β) + 1 points has B(π) = β: 137 numbers, no failures (`scripts/lowtest.py`, `scripts/low7.txt`).
+
 ## Lean
 
 Folder `lean/` is a Lake project (Mathlib v4.36.0; run `lake exe cache get` and `lake build`, then `lake env lean Check.lean`). It has 6 files, 1,806 lines, and uses standard axioms only. There is no hypothesis anywhere.
@@ -254,8 +291,8 @@ Theorems:
 - `scripts/B.py` computes B(π) directly. It splits [0,1) into cylinders on which M_β^i is affine, checks the pattern inequalities on each, and bisects in β.
   - For n = 4 and 5 it reproduces Elizalde's table.
   - For n ≤ 6, every value > 1 is a Parry number whose expansion has preperiod + period ≤ n−1 (`b5.txt`, `b6.txt`, `par.py`, `cmp.py`).
-  - For β < 2, the values on S_n (n = 4, 5, 6) are exactly the Parry numbers with preperiod + period ≤ n−1.
-    - **Conjecture (not proved):** this holds for every n. It fails for β > 2: for example d_β(1) = 2001 first appears at n = 6.
+  - For β < 2, the values on S_n (n = 4, 5, 6) are exactly the Parry numbers with N(β) ≤ n−1. Theorem 2 now proves this for every n.
+  - A floating-point fault in an earlier version of `B.py` gave B = 1 to nine permutations ending in a long descent, such as 54321. They were rechecked with the fixed script: their values are Parry numbers already in the tables (54321 gives 1.92756, the root of x⁴ = x³ + x² + x + 1). The list of values did not change; only the counts for the value 1 did.
 - `scripts/construct.py` and `scripts/bulkcheck.py` build the pattern of Part 2. They check Lemma 2 and F5–F7 for all 15,982 Parry expansions with digits ≤ 4 and preperiod + period ≤ 6 (finite and infinite). No failures.
 - `scripts/verify2.py` computes B(π) directly for the constructed π. It gets 2.24698 for 2(01)^∞, 2.10692 for 2001, 1.80194 for 1(10)^∞, 1.38028 for 1001, 2.61803 for 21^∞ and 1.43842 for 1(0010)^∞. These match b̂(d_β(1)).
 
@@ -267,4 +304,4 @@ Theorems:
 
 ## Rerunning the checks
 
-In `scripts/`: `python3 B.py 4` and `python3 B.py 5` reproduce Elizalde's tables; `python3 verify2.py "2|01" "2001" "1|10" "1001" "2|1" "1|0010"` computes B(π) for the constructed patterns (preperiod|period); `python3 bulkcheck.py D M` checks the construction for digits ≤ D and preperiod + period ≤ M.
+In `scripts/`: `python3 B.py 4` and `python3 B.py 5` reproduce Elizalde's tables; `python3 verify2.py "2|01" "2001" "1|10" "1001" "2|1" "1|0010"` computes B(π) for the constructed patterns (preperiod|period); `python3 bulkcheck.py D M` checks the construction for digits ≤ D and preperiod + period ≤ M. `python3 lowtest.py 7` (about ten minutes) checks Theorem 2 (part 2) for every Parry β < 2 with N(β) ≤ 7 (needs mpmath; output as in `low7.txt`).

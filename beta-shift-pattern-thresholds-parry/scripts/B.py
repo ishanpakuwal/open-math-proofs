@@ -32,7 +32,7 @@ def allowed(pi,b):
     return False
 def B(pi):
     n=len(pi)
-    if allowed(pi,1.0000001): return 1.0
+    if allowed(pi,1.0000001) and allowed(pi,1.001) and allowed(pi,1.01): return 1.0
     lo,hi=1.0,float(n)
     while not allowed(pi,hi): hi*=1.5
     for _ in range(45):
