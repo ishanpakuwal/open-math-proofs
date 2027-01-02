@@ -44,7 +44,7 @@ Edge 28 must get colour 1. At vertex 8, 18 and 38 get colours 2 and 3; 18 cannot
 
 ## Companion work
 
-Conjecture 21 of the same paper (every K\_{k,k} is B-factorizable) was refuted for every k ≥ 5 in our result [number 193](../README.md#193-kashiwabaras-conjecture-fails-for-every-complete-bipartite-league-k_kk-with-k--5) of this repository.
+Conjecture 21 of the same paper (every K\_{k,k} is B-factorizable) was refuted for every k ≥ 5 in our result [number 193](../maths.md#193-kashiwabaras-conjecture-fails-for-every-complete-bipartite-league-k_kk-with-k--5) of this repository.
 
 ## Earlier claims
 
