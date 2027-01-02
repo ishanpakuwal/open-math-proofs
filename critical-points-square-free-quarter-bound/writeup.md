@@ -1,4 +1,4 @@
-# A square-free word never has exactly |w|/4 critical points
+# A square-free word never has exactly |w|/4 critical points (and Harju's Problem 1 as printed)
 
 **AI-assisted proof (Claude)**
 
@@ -81,3 +81,24 @@ No property of the ternary alphabet was used: the bound holds for square-free wo
 ## Earlier claims
 
 Searched before the proof work: GitHub issues, code and README searches (arXiv id, title words, "critical factorisation/factorization" with "square-free", "Harju" with "critical"), the usual collections, Z. He's index, DataCite, isitsolved, and OpenAlex (the journal version has no citing works). Nothing found that answers Problem 2.
+
+## Second result: Harju's Problem 1, as printed
+
+In the same paper, Harju writes w\_x = 0x02x10x02x0 for a ternary word x. When w\_x is square-free it has exactly |x| + 3 critical points (his Theorem 11), and he builds such x for the lengths 4^k + 5. He asks (arXiv text, as printed):
+
+> Problem 1. Does there exist, for all n, a word x of length n ≥ 20 such that wx ?
+
+The printed sentence is incomplete. We read it as "such that w\_x is square-free". Read this way, the answer is **no**: no ternary word x of length 24 or 25 makes w\_x square-free.
+
+More precisely, for |x| ≤ 25 such an x exists exactly when |x| ∈ {9, 16, 18, 20, 21, 22, 23}. Such words exist for every length from 26 to 60 (in Lean) and, by computer search, for every length from 26 to 198. Whether they exist for every length n ≥ 26 is open. Examples: |x| = 20 gives x = 12010212021012102012, and |x| = 26 gives x = 12010201210201021012102012.
+
+**Proof.** A finite search. If w\_x is square-free, so is its factor 10x. The search builds x letter by letter and drops every prefix p for which 10p ends in a square. For each complete x that survives, it finds a square in w\_x.
+
+**Lean.** `lean/HarjuProblem1.lean` (about 9 minutes, standard axioms, no `sorry`, no `native_decide`):
+- `HarjuP1.problem1_no`: `¬ ∀ n, 20 ≤ n → ∃ x : List (Fin 3), x.length = n ∧ SqFree (W x)`
+- `HarjuP1.lengths_upto_25`
+- `HarjuP1.exists_26_60`
+
+The search is a Boolean function checked by `decide +kernel`, split into subtrees for lengths 24 and 25. Soundness (`search_sound`) and completeness of the square test (`sqFree_of_hasSq`) connect it to the plain definition: `SqFree l` means that no `u ++ u` with `u ≠ []` is a factor of `l`.
+
+**Checks.** `code/p1.c` is the C search. `code/p1check.py` is an independent Python count: all 7,032 square-free x of length 24 and all 9,198 of length 25 give a square in w\_x.
