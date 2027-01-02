@@ -24,7 +24,7 @@ So the answer to Problem 1 is **no**: 7 is not optimal, and the optimal constant
 
 (Here and below letters are named so that S1 = {aba, cbc}, S2 = {aba, aca}; in the scripts a, b, c are 0, 1, 2.)
 
-## Finite facts (checked by exhaustive search, in Lean: `CU/Search.lean`, `CU/Main.lean`)
+## Finite facts (checked by exhaustive search, `scripts/verify5.py`, and again in Lean)
 
 A word "is unavoidable" in a class if no infinite square-free word of the class avoids it; this is checked by a depth-first search showing that the words avoiding it have bounded length.
 
