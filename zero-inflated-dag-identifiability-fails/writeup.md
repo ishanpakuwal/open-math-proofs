@@ -69,6 +69,46 @@ Let G ≠ G' be Markov equivalent. Remove, one at a time, nodes that are sinks i
 
 Applying Lemma A in G' with V = s and the triple of Lemma B shows that Y\_s given Y\_s ≠ 0 and Y\_P is not a two-component mixture. The rule of Lemma B was also checked exhaustively on all ordered pairs of distinct Markov-equivalent DAGs on 3, 4 and 5 labelled nodes (54; 2,424; 204,400 pairs; scripts/rule.py, mec.py, mec3.py; run `python3 rule.py 4` and `python3 mec3.py 4` from the scripts folder).
 
+## Exactly when does reversal fail? Chains and trees (by hand)
+Setting: the paper's Hurdle model. Each node has log p(y | pa) = α(pa)·1\_y + β(pa)·y − y²/(2v) − log Z(pa), where α and β are Hurdle polynomials in the parents' values and indicators and the variance v is a fixed constant of the node. So P(y ≠ 0 | pa) ∈ (0,1), and given y ≠ 0 the node is N(β(pa)·v, v). Call the law of a node given that it is nonzero its *value law*.
+
+**Theorem C (chains).** Let p be a Hurdle law Markov to the chain G: x₀ → x₁ → … → x\_k. Then p is also a Hurdle law Markov to the reversed chain G': x\_k → … → x₀ if and only if every edge x → y is of one of two types, and the types follow the rule below.
+- *Indicator edge:* α\_y and β\_y depend on x only through 1\_x. Write μ\_a = β\_y(a)·v\_y for a = 0, 1.
+- *Posterior edge:* β\_y does not depend on x, and for x ≠ 0, logit P(y ≠ 0 | x) = ε·log(w₁φ₁(x) / (w₀φ₀(x))) with ε = ±1. Here the value law of x is w₀φ₀ + w₁φ₁ (normalised), a mixture of two Gaussians with the same variance, as explained below. P(y ≠ 0 | x = 0) is free.
+
+Rule: call a node *single* if its value law (marginal under p) is one Gaussian, and *double* if it is a mixture of two Gaussians with distinct means. x₀ is single.
+- The edge out of a single node must be an indicator edge. The child is single if μ₀ = μ₁, and double if μ₀ ≠ μ₁; then its value law is w₀φ₀ + w₁φ₁ with w\_a = P(1\_x = a)·P(y ≠ 0 | 1\_x = a) and φ\_a = N(μ\_a, v\_y).
+- The edge out of a double node must be a posterior edge. The child is then single.
+- x\_k must be single.
+
+So the chains whose law fits both directions are exactly the ones built from indicator links and "mean switch, then posterior" pairs. The example above is the 3-node case single → double → single, with ε = 1.
+
+*Proof sketch.* Under G the reversed conditionals are p(x\_i | x\_{i+1}) ∝ p(x\_i)·p(x\_{i+1} | x\_i), where p(x\_i) is the G-marginal. p is a Hurdle law for G' exactly when x\_k has root form and each of these conditionals has Hurdle form with a fixed variance. Go along the chain.
+1. *Out of a single node x (value law N(m, v\_x)).* Take x\_{i+1} = y = 0. Then log p(x | y = 0) = log p(x) − log Z\_y(x) must be quadratic in x, so log Z\_y(x) = log(1 + c·e^{q(x)}) is a polynomial, with q = α\_y + β\_y²v\_y/2. A nonconstant polynomial q makes that impossible. Along some ray, q → −∞ or q → +∞. If q → −∞, the polynomial log Z\_y tends to 0 along the ray without being 0. If q → +∞, the polynomial log Z\_y − q − log c = log(1 + e^{−q}/c) does the same. Both are impossible, since a polynomial that tends to 0 along a ray is 0. So q is constant. For y ≠ 0, the part of log p(x | y) that depends on x changes by α\_y(x) + β\_y(x)·y between y = 0 and y. This must be affine in x for every y, because the x² coefficient is fixed at −1/(2v\_x). So α\_y and β\_y are affine in x. Then q constant forces both slopes to be 0: the x² term gives the slope of β, and then the x term gives the slope of α. So the edge is an indicator edge. Conversely, an indicator edge gives logit P(x ≠ 0 | y) = const + log(P(y | 1\_x = 1)/P(y | 1\_x = 0)), which is affine in y for y ≠ 0 because the two Gaussians share v\_y. The value law of x given y is unchanged. So the reversed conditional is Hurdle.
+2. *Out of a double node x (value law ∝ w₀φ₀ + w₁φ₁, μ₀ ≠ μ₁, w₀, w₁ > 0).* For y = 0 and for y ≠ 0, the function (w₀φ₀ + w₁φ₁)(x)·P(y | x) must be a Gaussian in x with the node's fixed variance v\_x.
+   - At y = 0 this reads (w₀φ₀ + w₁φ₁)/Z\_y = c·(Gaussian). Letting x → ±∞ forces the Gaussian to be φ\_c for one c ∈ {0, 1}, and then 1/Z\_y = w\_cφ\_c/(w₀φ₀ + w₁φ₁). Adding the y ≠ 0 mass gives the posterior formula with ε = ±1.
+   - At y ≠ 0 we get w\_{c'}φ\_{c'}(x)·N(y; β\_y(x)v\_y, v\_y). Its x² coefficient is −1/(2v\_x) − v\_y·(slope of β\_y)²/2, and β\_y has degree at most 1. So β\_y is constant.
+   - Then y's value law is one Gaussian, so y is single. Conversely, a posterior edge gives x | y = 0 ∝ φ\_c and x | y ≠ 0 ∝ φ\_{c'}, both Hurdle. P(x ≠ 0 | y) depends only on 1\_y.
+3. *x\_k.* It is a root in G', so its value law must be one Gaussian. A double node is a genuine two-component mixture, and two-component Gaussian mixtures are identifiable, so it fails.
+
+For a node x that is not single, step 1's argument shows the edge can't be an indicator edge. Then (w₀φ₀ + w₁φ₁)·f(1\_x) stays a two-component mixture, which is not a Gaussian. Nodes with more than two components never arise, because every child of a single node is single or double.
+
+**Checks.**
+- chainfam.py: 60-digit check that the two joint densities of the 3-node family agree, for both signs ε and 20 random parameter sets (max relative difference 9e-46).
+- chain5.py: a 5-node chain single → double → single → double → single, computed numerically. Each reversed conditional has an exactly quadratic log-density with the right leading coefficient (cubic and quartic fit terms at 1e-14 or below), and the leaf's value law is one Gaussian.
+
+**Trees.** Markov-equivalent trees differ only in the root, and G' reverses exactly the path between the two roots. Every other edge keeps its direction and its conditional, and the marginal of a path node involves only the path before it. So Theorem C applies verbatim to that path, and nothing is required off the path.
+
+**Faithfulness in the 3-node family.** Take z → t → s, single → double → single.
+- Four independences always fail:
+  - z ⊥ t and z ⊥ t | s: P(z ≠ 0 | t) has logit affine in t with slope (μ₁ − μ₀)/v\_t ≠ 0.
+  - t ⊥ s and t ⊥ s | z: P(s ≠ 0 | t) is the posterior, which is not constant.
+- z ⊥ s holds exactly when Cov(P(z ≠ 0 | t), P(s ≠ 0 | t)) = 0. This is an affine equation in the free value P(s ≠ 0 | t = 0), so it picks out at most one value of that parameter.
+- So the family is faithful off a codimension-one set.
+- The same reasoning shows the example above is not an isolated accident: every law of this shape breaks Theorem 10.
+
+**What is not covered.** General Markov-equivalent pairs, which are linked by sequences of covered-edge reversals with parents. Each reversal adds polynomial conditions in the common parents, so no equally clean statement is claimed there.
+
 ## Lean
 lean/ZeroInflatedChain.lean (1,003 lines, Lean 4.36 + Mathlib, standard axioms only, no sorry) proves the m = 3 claim in full: the two laws are equal, and faithfulness is proved for the law itself, as statements about its measures of events.
 
@@ -108,6 +148,7 @@ Faithfulness for general m is by hand (the covariance argument above).
 
 ## Checks and files
 The scripts are in `scripts/`.
+- chainfam.py, chain5.py: checks for Theorem C (see above).
 - chk.py: independent mpmath check of the joints and normalisations, and of P(s ≠ 0 | z) (max relative difference 3e-28).
 - chain3\_check.py: a second independent check.
 - rule.py, mec.py, mec3.py: exhaustive graph checks for the further result.
