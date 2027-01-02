@@ -218,6 +218,7 @@ The thesis and journal literature on variance estimation after 2013 was not sear
 - `scripts/phi4_closed_form.py`: closed form of $`\phi^{GB}_4`$.
 - `scripts/verify_phi.py`: formula (2.3) against the posterior integral.
 - `scripts/arb_check.py`: rigorous enclosure of $`\Delta`$ for the main example (needs `python-flint`).
+- `lean/`: Lake project for Theorem 1 (see the Lean section).
 - `scripts/lower_bound.py`: evaluates the bound $`L(p,k,a)`$ of Theorem 1 and the first $`p`$ with $`L>0`$.
 - `scripts/arb_general.py`: exact $`\phi`$ and rigorous $`\Delta`$ for even $`p`$, even $`a`$, odd $`k`$ (usage: `python3 arb_general.py p k a`).
 - `scripts/rig.py`: the closed form again, with a quadrature check.
@@ -226,4 +227,23 @@ The thesis and journal literature on variance estimation after 2013 was not sear
 
 ## Lean
 
-Not yet. Theorem 1 is a hand proof, and Theorem 2 rests on an interval-arithmetic computation.
+**Not complete.** The Lean project in `lean/` (8 files, about 860 lines, Lean 4.36 with Mathlib; clean build about 1 minute; standard axioms only, checked by `lean/Check.lean`) proves a version of Theorem 1 that starts from the paper's formula (2.3):
+
+- `MS.phi_bounds`: with $`\phi^{GB}_a`$ defined literally by (2.3) (`MS.phiGB`), for $`a<p`$, $`k=n-p-1>0`$, $`H=(a-k-2)/2\ge1`$ and $`0\le R^2<1`$,
+ 
+```math
+c\ \le\ \phi^{GB}_a(R^2)\ \le\ c\Big(13+\frac{6}{\sqrt{H(1-R^2)/A}}\Big),\qquad c=\frac{n-p-1}{n-a-1},\ A=\frac{p-a}2 .
+```
+
+- `MS.risk_bound`: for any probability space and any positive measurable $`S,T`$ with $`E S=k`$, $`E T=p`$ and $`\log S`$ integrable, the Stein-loss risk of $`\phi^{GB}_a(T/(S+T))\,S/k`$ minus that of $`S/k`$ is at least $`-1-\log c-\log(13+6\sqrt m)-\tfrac12\log(p+k)+\tfrac12E\log S`$.
+- `MS.maruyama_strawderman_fails`: for every $`k\ge1`$ and every $`\lambda`$ there is $`P`$ such that for all $`p\ge P`$, with $`n=p+k+1`$ and $`a=p/2`$, the risk difference is strictly positive for all such $`S,T`$ with $`E\log S\ge-\lambda`$.
+
+The Lean route avoids derivatives. Steps 1 and 2 of the hand proof are replaced by two integral inequalities: $`D(r')\ge D(r)+H(r'-r)M(r)`$ with $`M(r)=\int w\,t(1-rt)^{-H-1}`$ (Bernoulli's inequality), and monotonicity of $`M/D`$ in $`r`$ (Chebyshev's correlation inequality). Telescoping from $`r`$ to 1 in $`\lceil H\varepsilon M/D\rceil+1`$ steps then gives $`H\varepsilon\,(M/D)/2\le H\varepsilon/x_0-A\log(1-x_0)`$, which Step 3 (proved in Lean as stated) bounds. The constants are weaker than 7 and 3, which does not matter for the conclusion.
+
+What stays by hand:
+
+- the reduction from the regression model to $`(S,T)`$: at $`\beta=0`$, $`S=\mathrm{RSS}/\sigma^2\sim\chi^2_k`$ and $`T\sim\chi^2_p`$ with $`R^2=T/(S+T)`$, and the risk of $`\delta^{GB}_a`$ at $`\beta=0`$ is the expectation formalised above (independence of $`S`$ and $`T`$ is not needed for the Lean bound);
+- that $`\chi^2_k`$ satisfies $`E S=k`$ and $`E\log S=\psi(k/2)+\log2>-\infty`$, and $`\chi^2_p`$ satisfies $`E T=p`$;
+- that $`\delta_U`$ has constant risk equal to the minimax risk (stated in the paper), so a positive risk difference at one point means $`\delta^{GB}_a`$ is not minimax.
+
+Theorem 2 rests on an interval-arithmetic computation and is not in Lean.
