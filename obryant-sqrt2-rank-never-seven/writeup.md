@@ -32,7 +32,7 @@ and the right side lies in (0, v) ⊂ (0, 1). Hence {f(j)√2} = v·{j√2}. The
 
 **B(f(k)) = B(k).** The map f sends the set counted by B(k) into the set counted by B(f(k)): if j < k and {j√2} < {k√2}, then f(j) < f(k) and {f(j)√2} = v{j√2} < v{k√2} = {f(k)√2}. It is injective. It is also onto: if m < f(k) and {m√2} < {f(k)√2} = v{k√2} < v, then m = f(j) for some j ≥ 1 by the previous paragraph. Monotonicity gives j < k, and dividing by v gives {j√2} < {k√2}.
 
-**Reduction.** If {k√2} < v, the previous paragraph gives j with f(j) = k, so j < k and B(j) = B(k). Repeating, every value of B is a value B(k*) with {k*√2} ≥ v (equality cannot occur, since v is irrational and {k*√2} − v ∈ Z[√2] would have to vanish). Therefore A\_√2 = { B(k) : {k√2} > v }.
+**Reduction.** If {k√2} < v, the previous paragraph gives j with f(j) = k, so j < k and B(j) = B(k). Repeating, every value of B is a value B(k\*) with {k\*√2} ≥ v (equality cannot occur, since v is irrational and {k\*√2} − v ∈ Z[√2] would have to vanish). Therefore A\_√2 = { B(k) : {k√2} > v }.
 
 **Finite check.** If {k√2} > v, then every j < k with {j√2} < v is counted in B(k). There are already 8 such j below 47, namely j = 5, 10, 17, 22, 29, 34, 39, 46. So B(k) ≥ 8 whenever k ≥ 47 and {k√2} > v. The indices k < 47 with {k√2} > v take the values
 
