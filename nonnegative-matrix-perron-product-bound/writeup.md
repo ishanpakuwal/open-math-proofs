@@ -77,7 +77,7 @@ Complete: `lean/GoldbergerNeumann.lean` (1,550 lines, about 10 s, Lean 4.36 with
 
 ## Earlier claims
 
-None found.
+No statement of Conjecture 1.7 being settled was found, but see the 2009 paper below, which may already contain it.
 - Searched: GitHub issues, code and READMEs; Z. He's index; MathNotSlop; 12fn; the open-math-swarm, LuminaBench, Toolblox, kolinhuang, Kazeshima and 1337isnot1337 lists; DataCite (no records on Goldberger–Neumann; "Boyle–Handelman" returns only realizability work); OpenAlex citers of the 2004 paper (3) and of Goldberger–Neumann, Proc. AMS 137 (2009) 1529–1538 (2).
 - D. Goel, Zenodo 24970196 (2026) concerns the Boyle–Handelman *spectral* (realizability) conjecture, a different statement.
-- Not read: the full text of Goldberger–Neumann 2009, whose abstract concerns only the Boyle–Handelman product inequality under trace conditions.
+- **Possible earlier result, not checked.** Goldberger–Neumann, Proc. AMS 137 (2009) 1529–1538 (MR 2470809). Its abstract states the Boyle–Handelman inequality (∗) $`\prod_{i=0}^r(x-\lambda_i)\le x^{r+1}-\lambda_0^{r+1}`$ for $`x\ge\lambda_0`$, and then says: "Here we prove a slightly stronger inequality than in (∗) from which it follows that the Boyle–Handelman conjecture is true." They prove it for lists that satisfy the trace conditions for every $`k\ge1`$: "we do not start from the assumption that the $`\lambda_i`$’s are eigenvalues of a nonnegative matrix." We have not seen that stronger inequality: the full text was not available to us. If it carries a trace term, then at $`x=\lambda_0`$ it may already imply Conjecture 1.7, and so our main result. **We therefore do not claim to be first.** What is new here, as far as we can tell, is the proof (which needs only $`s_1,\dots,s_{k-2}\ge0`$) and the complete Lean formalisation.
