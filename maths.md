@@ -2169,3 +2169,13 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 - **How it is proved.** If some fractional perfect matching of the points avoids a set T of lines, no zero-sum weighting makes every line outside T negative. For each of the 12 main classes, an exact certificate lists fractional perfect matchings such that every set of 5 cells is avoided by one of them. `scripts/paratopy.py` confirms the 12 classes are complete (their sizes add up to the number of Latin squares of order 6).
 - **Lean.** Not complete: the proof is computer-assisted (exact rational arithmetic in `scripts/verify.py`, about 10 s), with no Lean.
 - **Earlier claims.** None found, in the papers citing both versions of the source, OpenAlex title searches, GitHub issue, code and README searches and preprint indexes.
+
+### 326. Bóna: the balanced-vertex probability is not decreasing for plane-oriented recursive trees
+
+**AI-assisted proof (Claude)** · [Folder](bona-balanced-vertices-plane-oriented-trees) · [Write-up](bona-balanced-vertices-plane-oriented-trees/writeup.md)
+
+- **Question.** M. Bóna, *Balanced vertices in labeled rooted trees* ([arXiv:1705.09688](https://arxiv.org/abs/1705.09688)). A vertex is balanced if all downward paths from it to leaves have the same length. Bóna proves that the probability P\_n that a random vertex of a random tree of size n is balanced decreases for decreasing binary trees, and writes in Section 4: "It seems intuitively very likely that in any tree variety [...] the probability [...] will be monotone decreasing." This is an expectation, not a stated conjecture.
+- **Result.** It fails for plane-oriented recursive trees (an increasing tree variety in the Bergeron–Flajolet–Salvy sense, though not one of the three varieties Bóna studies): P\_n decreases up to n = 7 (P\_7 = 20399/24255) and then increases strictly for every n ≥ 7, with limit about 0.88895. Small to modest.
+- **How it is proved.** The expected number of vertices with subtree size m has the closed form (2n−1)/((2m−1)(2m+1)), which gives an exact expression for n(n+1)(P\_{n+1} − P\_n). It is positive once the probability that the root is balanced is small; a generating-function bound shows that this probability decays exponentially, which settles n ≥ 35, and exact rational computation covers 7 ≤ n ≤ 44.
+- **Lean.** Not complete: the proof is by hand, with exact checks (`scripts/port.py`) and a brute-force enumeration for n ≤ 9 (`scripts/brute.py`).
+- **Earlier claims.** None found, in OpenAlex (the paper's one citer treats something else), GitHub issue, code and README searches and preprint indexes. No journal version of the paper was found.
