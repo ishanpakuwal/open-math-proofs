@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for two hundred and eighty-eight results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for two hundred and eighty-nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -204,6 +204,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 286 | [Newkirk: billiards with bombs has a periodic tunnel that works on three columns at once](#286-newkirk-billiards-with-bombs-has-a-periodic-tunnel-that-works-on-three-columns-at-once) | Yes: at slope 11 the ball digs a periodic tunnel that works on three columns at once (in the sense defined in the section), and it does so from all 12 starting regions | **Not complete:** existence and 7 of the 12 starts in Lean; the other 5 starts by an exact computer certificate | None found |
 | 287 | [Maruyama–Strawderman: a generalized Bayes variance estimator that is not minimax](#287-maruyamastrawderman-a-generalized-bayes-variance-estimator-that-is-not-minimax) | No: their conjecture that the estimator is minimax for every a in (2, p) fails for every number of residual degrees of freedom once p is large (explicit lower bound on the risk excess at β = 0), and explicitly at n = 12, p = 10, a = 4 with normal errors | Main theorem (every number of residual degrees of freedom, large p) complete, starting from the regression model; the explicit small cases, n = 12 included, are by interval arithmetic | None found |
 | 288 | [Yu–Drton–Shojaie: zero-inflated Hurdle DAG models are not identifiable without strong polynomials](#288-yudrtonshojaie-zero-inflated-hurdle-dag-models-are-not-identifiable-without-strong-polynomials) | The general identifiability theorem (Theorem 10) and the three-node identifiability claim (Corollary 11) need an extra assumption: a three-node chain gives one law that is Markov and faithful for both z → t → s and s → t → z, meets the hypotheses and is not of two-Gaussian type; the same holds for every m ≥ 3. The authors' theorem under strong Hurdle polynomials is unaffected | Three-node counterexample complete; for every m ≥ 3, equal laws in Lean and faithfulness by hand | None found |
+| 289 | [Goldberger–Neumann: the product conjecture for nonnegative matrices is true](#289-goldbergerneumann-the-product-conjecture-for-nonnegative-matrices-is-true) | Yes: Conjecture 1.7 (inequality (1.12)) is true, with a stronger exponential bound; the polynomial inequality (1.11) in their Conjecture 1.10 stays open | Full result, for the matrix statement as posed, general spectral radius included | None found |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -2132,6 +2133,16 @@ Folder: [zero-inflated-dag-identifiability-fails](zero-inflated-dag-identifiabil
 - **How it is proved.** The two factorisations agree because the normal likelihood ratio e^(t − 1/2) equals the odds of the logistic hurdle σ(t − 1/2). Faithfulness comes from the conditional nonzero probability of each leaf being a non-constant function of t. The write-up also points to the step in the paper's proof that fails.
 - **Lean.** `lean/ZeroInflatedChain.lean` proves the three-node counterexample in full: the two laws on (δ₀ + Lebesgue)³ are equal (`law_eq`) and form a probability measure (`lawG_univ`), the Hurdle-polynomial form and hypotheses hold, z given z ≠ 0 is not a two-Gaussian mixture, z ⊥ s | t holds, and the five other independences fail as statements about the law's measures of events (`law_dep_*`). For every m ≥ 3 the equality of laws is in Lean (`joint_eq_leaves`) and faithfulness is by hand. Lemmas A and B are by hand, with Lemma B's rule checked on all pairs up to 5 nodes.
 - **Earlier claims.** We found no earlier answer. S. Yu's 2020 University of Washington thesis could not be read.
+
+### 289. Goldberger–Neumann: the product conjecture for nonnegative matrices is true
+
+Folder: [nonnegative-matrix-perron-product-bound](nonnegative-matrix-perron-product-bound) · [Write-up](nonnegative-matrix-perron-product-bound/writeup.md)
+
+- **Question.** A. Goldberger and M. Neumann, *An improvement of an inequality of Fiedler leading to a new conjecture on nonnegative matrices* (Czechoslovak Math. J. 54, 2004), Conjecture 1.7: if a nonnegative matrix has spectral radius 1 and nonzero eigenvalues 1, λ₂, …, λₖ (with multiplicity), then ∏(1 − λᵢ) ≤ ∑(1 − λᵢ). The same inequality for spectral radius ρ is (1.12) of their Conjecture 1.10. They proved it when the whole spectrum is real.
+- **Result.** True, with a stronger exponential bound: ∏(1 − λᵢ) ≤ k·exp(−(1 − 2/k)·tr A), using only that the eigenvalues lie in the unit disc and tr Aᵐ ≥ 0 for m ≤ k − 2. Equality holds for the cyclic permutation matrix of order k. The polynomial inequality (1.11) in Conjecture 1.10, which would imply (1.12), is not proved here.
+- **How it is proved.** The cosine polynomial that matches log|1 − e^(iθ)| and its derivative at the nontrivial k-th roots of unity lies above it (Hermite interpolation with a sign-definite remainder), extends to the disc by the maximum principle, and has nonnegative coefficients with first coefficient 1 − 2/k. Summing over the eigenvalues and using the trace conditions gives the exponential bound, and a convexity step turns it into the conjecture.
+- **Lean.** Complete, with nothing cited: `GN.goldberger_neumann_conjecture` states Conjecture 1.7 for a nonnegative real matrix via the roots of its characteristic polynomial, `GN.goldberger_neumann_matrix_rho` and `GN.goldberger_neumann_real` give (1.12) for any spectral radius (the paper's k = 2 case included), and `GN.goldberger_neumann_strong` gives the exponential bound.
+- **Earlier claims.** We found no earlier proof. D. Goel's 2026 work on the Boyle–Handelman spectral (realizability) conjecture is about a different statement. The authors' Proc. AMS 137 (2009) paper was read in abstract only.
 
 ## Physics
 
