@@ -2165,7 +2165,7 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 **AI-assisted proof (Claude)** · [Folder](latin-squares-mms-star-property) · [Write-up](latin-squares-mms-star-property/writeup.md)
 
 - **Question.** F. Ihringer and K. Meagher, *Miklós–Manickam–Singhi conjectures on partial geometries*, Des. Codes Cryptogr. 86 (2018) ([arXiv:1606.06275](https://arxiv.org/abs/1606.06275)): "Any Latin square of order 6 has the MMS star property", that is, in the partial geometry OA(3, 6) every zero-sum weighting of the 18 points has at least 6 lines (cells) of nonnegative weight. They also conjecture that every Latin square of order 7 has the strict MMS star property.
-- **Result.** The order-6 conjecture is true. The order-7 conjecture is not settled. We also note that the paper's literal definition of the strict property fails for every Latin square of order 6, so the usual equality-case reading is probably meant. Small.
+- **Result.** The order-6 conjecture is true. The order-7 conjecture is settled in [327](#327-ihringer-and-meagher-every-latin-square-of-order-7-has-the-strict-mms-star-property). We also note that the paper's literal definition of the strict property fails for every Latin square of order 6, so the usual equality-case reading is probably meant. Small.
 - **How it is proved.** If some fractional perfect matching of the points avoids a set T of lines, no zero-sum weighting makes every line outside T negative. For each of the 12 main classes, an exact certificate lists fractional perfect matchings such that every set of 5 cells is avoided by one of them. `scripts/paratopy.py` confirms the 12 classes are complete (their sizes add up to the number of Latin squares of order 6).
 - **Lean.** Not complete: the proof is computer-assisted (exact rational arithmetic in `scripts/verify.py`, about 10 s), with no Lean.
 - **Earlier claims.** None found, in the papers citing both versions of the source, OpenAlex title searches, GitHub issue, code and README searches and preprint indexes.
@@ -2179,3 +2179,23 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 - **How it is proved.** The expected number of vertices with subtree size m has the closed form (2n−1)/((2m−1)(2m+1)), which gives an exact expression for n(n+1)(P\_{n+1} − P\_n). It is positive once the probability that the root is balanced is small; a generating-function bound shows that this probability decays exponentially, which settles n ≥ 35, and exact rational computation covers 7 ≤ n ≤ 44.
 - **Lean.** Not complete: the proof is by hand, with exact checks (`scripts/port.py`) and a brute-force enumeration for n ≤ 9 (`scripts/brute.py`).
 - **Earlier claims.** None found, in OpenAlex (the paper's one citer treats something else), GitHub issue, code and README searches and preprint indexes. No journal version of the paper was found.
+
+### 327. Ihringer and Meagher: every Latin square of order 7 has the strict MMS star property
+
+**AI-assisted proof (Claude)** · [Folder](latin-squares-order-7-strict-mms-star-property) · [Write-up](latin-squares-order-7-strict-mms-star-property/writeup.md)
+
+- **Question.** F. Ihringer and K. Meagher ([arXiv:1606.06275](https://arxiv.org/abs/1606.06275); Des. Codes Cryptogr. 86 (2018)): "Any Latin square of order 7 has the strict MMS star property." The order-6 companion conjecture is [325](#325-ihringer-and-meagher-every-latin-square-of-order-6-has-the-mms-star-property).
+- **Result.** True under the usual meaning of strict: for every Latin square of order 7 and every zero-sum weighting of the 21 points of OA(3, 7), at least 7 lines have nonnegative weight, and if exactly 7 do, they form a star. The paper's sentence defines strict as "there exists a point for which all the lines through it have nonnegative weight"; read that way it is false, and `scripts/lit7.json` gives an exact integer weighting of the cyclic square in which every point lies on a negative line. Small to modest.
+- **How it is proved.** The nonnegative lines meet the support of every fractional perfect matching. For each of the 147 main classes (completeness checked by `scripts/check7.py`: the class sizes add up to the number of Latin squares of order 7), an exact certificate of fractional perfect matchings is given, and an exhaustive search (`scripts/verify7.py`, about 32 million nodes) shows that every set of at most 7 cells meeting all supports is a star.
+- **Lean.** Not complete: the proof is computer-assisted, in exact rational arithmetic, with no Lean.
+- **Earlier claims.** None found, in the papers citing the arXiv and journal versions (and the 2019 correction, a name fix only), OpenAlex title searches, and GitHub issue, README and code searches for the arXiv id, "MMS star property" and the authors' names.
+
+### 328. Abdolghafourian and Iranmanesh: the divisibility graphs of the alternating groups of degree 9 and 10 have diameter 5
+
+**AI-assisted proof (Claude)** · [Folder](abdolghafourian-iranmanesh-divisibility-graph-alternating) · [Write-up](abdolghafourian-iranmanesh-divisibility-graph-alternating/writeup.md)
+
+- **Question.** A. Abdolghafourian and M. A. Iranmanesh, *Divisibility graph for symmetric and alternating groups* ([arXiv:1407.4323](https://arxiv.org/abs/1407.4323); Comm. Algebra 43 (2015)). The divisibility graph D(G) joins two conjugacy class sizes greater than 1 when one divides the other. Conjecture 1: "The best upper bound for the diameter of D(S<sub>n</sub>) and D(A<sub>n</sub>) is 4."
+- **Result.** False for alternating groups: D(A<sub>9</sub>) and D(A<sub>10</sub>) have diameter 5. In A<sub>9</sub>, the class sizes 2240 (3³) and 11340 (4²·1) are at distance 5, via 2240 – 20160 – 168 – 3024 – 378 – 11340. The symmetric-group half is untouched: D(S<sub>n</sub>) has diameter at most 4 for n ≤ 31 by computation. Very small.
+- **How it is proved.** By hand from the list of class sizes of A<sub>9</sub> (the neighbourhoods of 2240 and 11340 leave no path of length 4), with `scripts/diameters.py` computing all diameters for n ≤ 31.
+- **Lean.** Not complete: by hand, checked by computer.
+- **Earlier claims.** None found, in GitHub issue, code and README searches and preprint indexes; the arXiv texts of the citing papers we could read do not mention the conjecture. We did not read the Communications in Algebra text.

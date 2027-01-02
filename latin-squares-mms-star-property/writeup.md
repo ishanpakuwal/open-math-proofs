@@ -48,7 +48,7 @@ A floating-point MILP run (`scripts/mms.py`) over all 9,408 reduced squares also
 
 *Which definition.* The paper defines the strict property as "for any zero-sum weighting there exists a point for which all the lines through it have nonnegative weight". Read literally, this fails for **every** Latin square of order 6, not just the four with a $`3\times 3`$ subsquare. An MILP finds a zero-sum weighting in each of the 12 classes in which every star has a negative line. The intended meaning is probably the usual MMS equality case: at least $`n`$ nonnegative lines, with exactly $`n`$ only for a star.
 
-*Order 7 under the usual meaning.* The property holds for the cyclic square. It also held in every random square of order 7 sampled so far, where the minimum over weightings that are not a star was at least 8. This is floating-point evidence only. A proof would need the same kind of certificate for all 147 main classes, with $`T`$ ranging over the non-star sets of 7 lines.
+*Order 7.* The strict conjecture for order 7 holds under the usual meaning and fails as literally worded; see [latin-squares-order-7-strict-mms-star-property](../latin-squares-order-7-strict-mms-star-property/).
 
 ## Earlier claims
 
