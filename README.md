@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for three hundred and nine results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for three hundred and ten results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -222,6 +222,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 307 | [Evans: a complete marginal log-linear parameterization that is not smooth](#307-evans-a-complete-marginal-log-linear-parameterization-that-is-not-smooth) | The conjecture "any complete MLL parameterization is smooth" is false for three binary variables: one complete parameterization has a singular Jacobian at a positive distribution. It is not even injective (computer-certified by an interval test, not in Lean). Modest | Singular Jacobian complete; non-injectivity computer-certified | None found; two sources could not be opened |
 | 308 | [Goulart, Nakatsukasa and Rontsis: no constant bounds the spectral-norm error of an approximate PSD projection](#308-goulart-nakatsukasa-and-rontsis-no-constant-bounds-the-spectral-norm-error-of-an-approximate-psd-projection) | The conjecture ‖V̂Λ̂V̂ᵀ − Π₊(A)‖₂² ≤ δ‖R‖₂², "perhaps δ = 2", is false: no size-independent δ works, even when Λ̂ ≻ 0 and the complementary block is ≺ 0; the ratio grows like ln n/π. δ = 2 already fails at size 14. Modest | Full result (the sharp rate by hand) | None found |
 | 309 | [Kandić and Šivic: two simultaneously triangularizable idempotents generate at most 2n − 1 dimensions](#309-kandić-and-šivic-two-simultaneously-triangularizable-idempotents-generate-at-most-2n--1-dimensions) | No to "whether the bound 2n can be obtained for even n": two simultaneously triangularizable complex n×n idempotents generate a unital algebra of dimension at most 2n − 1, which the authors' own example attains. Small | Full result (sharpness is the authors' example) | None found |
+| 310 | [Bemrose, Casazza, Kaftal and Lynch: the unconditional constants of frame expansions](#310-bemrose-casazza-kaftal-and-lynch-the-unconditional-constants-of-frame-expansions) | Both open questions answered. The sharp subset constant is (A+B)/(2√(AB)), so √(B/A) is never approached, in any dimension. Equality with signs ±1 is attained, already in ℝ². Small | Finite frames in ℝ<sup>d</sup> complete; the infinite-dimensional and complex cases by hand (same proof) | None found |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -2336,6 +2337,17 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 - **How it is proved.** With P = 2E − I, Q = 2F − I and U = PQ, the algebra is spanned by U<sup>k</sup> and PU<sup>k</sup> for k < n. In a triangular basis, a monic polynomial of degree n − 1 in U has rank at most one with range e₁, and P acts on it as ±1, which removes U<sup>n−1</sup> from the spanning set.
 - **Lean.** `KS.finrank_adjoin_le` and `KS.finrank_adjoin_le_of_triangularizable` in `lean/KandicSivic.lean` (a single file, about 5 s). Sharpness is the authors' example, checked numerically, not in Lean.
 - **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, author surnames, topic words), preprint indexes and the six works citing the paper. Biswas (LAA 2026) quotes dimensions 2k − 1 and 2k − 2 in terms of the nilpotency index of P − Q, with no statement in terms of n. Not read: Gaines–Laffey–Shapiro (1983) and Biswas–Roy (2024).
+
+
+### 310. Bemrose, Casazza, Kaftal and Lynch: the unconditional constants of frame expansions
+
+**AI-assisted proof (Claude)** · [Folder](frame-unconditional-constants-sharp-bound) · [Write-up](frame-unconditional-constants-sharp-bound/writeup.md)
+
+- **Question.** T. Bemrose, P. G. Casazza, V. Kaftal, R. G. Lynch, *The unconditional constants for Hilbert space frame expansions*, Linear Algebra Appl. 521 (2017) 1–18 ([arXiv:1405.6656](https://arxiv.org/abs/1405.6656)). All unconditional constants of a frame with optimal bounds A ≤ B are at most √(B/A). Two open questions: "whether √(B/A) can be arbitrarily approached in the infinite dimensional case" by the subset constant C<sub>σ</sub>, and whether equality (not only a limit) can be achieved with signs ±1 or with coefficients of modulus at most 1.
+- **Result.** (1) No: for every frame, ‖S<sub>σ</sub>x‖ ≤ (A+B)/(2√(AB))·‖Sx‖, which is less than √(B/A) when A < B, and this bound is sharp for every ratio B/A. (2) Yes: the frame (1, 2), (1, −2) in ℝ² with x = (1, 0) and signs (1, −1) attains √(B/A), and adding a scaled orthonormal basis gives infinite-dimensional examples. For the paper's own infinite example equality is impossible. Small.
+- **How it is proved.** The constant is the classical Kantorovich–Wielandt constant; the proof is short and combines S<sub>σ</sub> ≤ S with the operator inequality (S − A)(B − S) ≥ 0. Only its use to settle the two questions is ours.
+- **Lean.** `UC.partial_frame_bound` (the bound for finite frames in finite-dimensional real spaces) and `UC.φ₀_frame`, `UC.φ₀_bounds_optimal`, `UC.φ₀_sharp`, `UC.φ₀_sign_equality` in `lean/FrameUnconditionalConstants.lean` (a single file, about 5 s). The infinite-dimensional and complex cases, the general-ratio sharpness family and the remark on the paper's example are by hand.
+- **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, author surnames, topic words), preprint indexes and the works citing the paper. Not read: Lynch's 2016 Missouri thesis, *Subsequences of frames and their operators*.
 
 ## Physics
 
