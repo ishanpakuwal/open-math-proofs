@@ -8,7 +8,8 @@
   97-118 (arXiv 2212.03359), and gives series of the kind asked for in Section 7 of
   A. Carpi, F. D'Alessandro, IJFCS 32 (2021).
 
-  Alphabet: Bool (false = a, true = b).  Main results: `CRS.main`, `CRS.main_regular`.
+  Alphabet: Bool (false = a, true = b).  Main results: `CRS.main`, `CRS.main_regular`, and
+  the same over ℕ ∪ {∞}: `CRS.mainE`, `CRS.main_regularE` (via `CRS.cratE_iff`).
   AI-assisted proof (Claude).
 -/
 import Mathlib
@@ -981,5 +982,139 @@ lemma card_classWords (p : ℕ × ℕ) : (classWords p).card = Nat.choose (p.1 +
 end CRS
 
 
+
+namespace CRS
+open Matrix Finset
+
+/-! ## Coefficients in `ℕ∞ = ℕ ∪ {∞}`
+
+The paper works with series with coefficients in `ℕ ∪ {∞}`. We show that a finite-valued
+series that is rational over `ℕ∞` (commutative image of an `ℕ∞`-weighted automaton) is
+rational over `ℕ`, and conversely, and restate the main theorems over `ℕ∞`. -/
+
+def wtE {ι : Type} [Fintype ι] [DecidableEq ι] (u v : ι → ℕ∞) (μ : Bool → Matrix ι ι ℕ∞)
+    (w : List Bool) : ℕ∞ :=
+  u ⬝ᵥ ((w.map μ).prod *ᵥ v)
+
+/-- Rationality over `ℕ∞`: commutative image of an `ℕ∞`-weighted finite automaton. -/
+def CRatE (S : ℕ × ℕ → ℕ∞) : Prop :=
+  ∃ (ι : Type) (_ : Fintype ι) (_ : DecidableEq ι) (u v : ι → ℕ∞) (μ : Bool → Matrix ι ι ℕ∞),
+    ∀ p, S p = ∑ w ∈ classWords p, wtE u v μ w
+
+lemma dot_toNat {ι : Type} [Fintype ι] (x y : ι → ℕ∞) (h : x ⬝ᵥ y ≠ ⊤) :
+    x ⬝ᵥ y = (((fun i => (x i).toNat) ⬝ᵥ (fun i => (y i).toNat) : ℕ) : ℕ∞) := by
+  simp only [dotProduct] at h ⊢
+  rw [Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hi' := (ENat.sum_ne_top.1 h) i hi
+  rw [← ENat.toNat_mul, ENat.natCast_toNat hi']
+
+section trunc
+variable {ι : Type} [Fintype ι] [DecidableEq ι] (v : ι → ℕ∞) (μ : Bool → Matrix ι ι ℕ∞)
+
+/-- Truncated data: replace every `∞` by `0`. -/
+def μT (c : Bool) : Matrix ι ι ℕ := (μ c).map ENat.toNat
+def vT : ι → ℕ := fun i => (v i).toNat
+
+lemma colT_le (w : List Bool) (j : ι) :
+    ((((w.map (μT μ)).prod *ᵥ vT v) j : ℕ) : ℕ∞) ≤ ((w.map μ).prod *ᵥ v) j := by
+  induction w generalizing j with
+  | nil => simp only [List.map_nil, List.prod_nil, one_mulVec]; exact ENat.natCast_toNat_le_self _
+  | cons c w ih =>
+    simp only [List.map_cons, List.prod_cons]
+    rw [← mulVec_mulVec, ← mulVec_mulVec]
+    generalize (w.map (μT μ)).prod *ᵥ vT v = C' at ih
+    generalize (w.map μ).prod *ᵥ v = C at ih
+    simp only [mulVec, dotProduct, Nat.cast_sum, Nat.cast_mul, μT, Matrix.map_apply]
+    apply Finset.sum_le_sum
+    intro i _
+    gcongr
+    · exact ENat.natCast_toNat_le_self _
+    · exact ih i
+
+theorem trunc_weight (w : List Bool) : ∀ r : ι → ℕ∞,
+    r ⬝ᵥ ((w.map μ).prod *ᵥ v) ≠ ⊤ →
+      r ⬝ᵥ ((w.map μ).prod *ᵥ v) =
+        (((fun i => (r i).toNat) ⬝ᵥ ((w.map (μT μ)).prod *ᵥ vT v) : ℕ) : ℕ∞) := by
+  induction w with
+  | nil =>
+    intro r hr
+    simp only [List.map_nil, List.prod_nil, one_mulVec] at hr ⊢
+    exact dot_toNat r v hr
+  | cons c w ih =>
+    intro r hr
+    simp only [List.map_cons, List.prod_cons] at hr ⊢
+    rw [← mulVec_mulVec, dotProduct_mulVec] at hr
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec r, dotProduct_mulVec (fun i => (r i).toNat)]
+    rw [ih _ hr]
+    congr 1
+    simp only [dotProduct]
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases h0 : ((w.map (μT μ)).prod *ᵥ vT v) j = 0
+    · rw [h0, mul_zero, mul_zero]
+    · congr 1
+      have hC : ((w.map μ).prod *ᵥ v) j ≠ 0 := by
+        intro hz
+        have := colT_le v μ w j
+        rw [hz] at this
+        exact h0 (by exact_mod_cast le_antisymm this (zero_le))
+      have hterm := (ENat.sum_ne_top.1 (by simpa [dotProduct] using hr)) j hj
+      have hs : (r ᵥ* μ c) j ≠ ⊤ := by
+        intro ht; rw [ht] at hterm; exact hterm (WithTop.top_mul hC)
+      have := dot_toNat r (fun i => μ c i j) (by simpa [vecMul] using hs)
+      have e : (r ᵥ* μ c) j = r ⬝ᵥ (fun i => μ c i j) := rfl
+      rw [e, this, ENat.toNat_natCast]
+      rfl
+
+end trunc
+
+theorem cratE_iff (S : ℕ × ℕ → ℕ) : CRatE (fun p => (S p : ℕ∞)) ↔ CRat S := by
+  constructor
+  · rintro ⟨ι, i1, i2, u, v, μ, h⟩
+    refine ⟨ι, i1, i2, fun i => (u i).toNat, vT v, μT μ, fun p => ?_⟩
+    have hp := h p
+    have hfin : ∑ w ∈ classWords p, wtE u v μ w ≠ ⊤ := by rw [← hp]; exact ENat.natCast_ne_top _
+    have : ∑ w ∈ classWords p, wtE u v μ w =
+        ((∑ w ∈ classWords p, wt (fun i => (u i).toNat) (vT v) (μT μ) w : ℕ) : ℕ∞) := by
+      rw [Nat.cast_sum]
+      apply Finset.sum_congr rfl
+      intro w hw
+      exact trunc_weight v μ w u ((ENat.sum_ne_top.1 hfin) w hw)
+    rw [this] at hp
+    simp only at hp
+    exact_mod_cast hp
+  · rintro ⟨ι, i1, i2, u, v, μ, h⟩
+    refine ⟨ι, i1, i2, fun i => (u i : ℕ∞), fun i => (v i : ℕ∞),
+      fun c => (μ c).map (Nat.cast : ℕ → ℕ∞), fun p => ?_⟩
+    show ((S p : ℕ) : ℕ∞) = _
+    rw [h p, Nat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro w _
+    have hprod : (w.map fun c => (μ c).map (Nat.cast : ℕ → ℕ∞)) =
+        (w.map μ).map (Nat.castRingHom ℕ∞).mapMatrix := by
+      simp [List.map_map, Function.comp_def, RingHom.mapMatrix_apply]
+    unfold wt wtE
+    rw [hprod, ← map_list_prod]
+    simp only [RingHom.mapMatrix_apply, dotProduct, mulVec, Nat.cast_sum, Nat.cast_mul,
+      Matrix.map_apply, Nat.coe_castRingHom]
+
+/-- **Main theorem over `ℕ ∪ {∞}`.** -/
+theorem mainE : ∃ L : Set (List Bool),
+    CRatE (fun p => (charSeries L p : ℕ∞)) ∧ ¬ CRatE (fun p => (charSeries Lᶜ p : ℕ∞)) := by
+  obtain ⟨L, h1, h2⟩ := main
+  exact ⟨L, (cratE_iff _).2 h1, fun h => h2 ((cratE_iff _).1 h)⟩
+
+theorem main_regularE : ∃ L : Set (List Bool), CRatE (fun p => (charSeries L p : ℕ∞)) ∧
+    (∀ p, charSeries L p ≤ Nat.choose (p.1 + p.2) p.1) ∧
+    ¬ ∃ R, IsRegular R ∧ charSeries R = charSeries L := by
+  obtain ⟨L, h1, h2, h3⟩ := main_regular
+  exact ⟨L, (cratE_iff _).2 h1, fun p => card_classWords p ▸ h2 p, h3⟩
+
+end CRS
+
 #print axioms CRS.main
 #print axioms CRS.main_regular
+#print axioms CRS.mainE
+#print axioms CRS.main_regularE

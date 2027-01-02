@@ -14,7 +14,7 @@ A closely related problem appears in Section 7 of Carpi and D'Alessandro (IJFCS 
 
 **Yes.** There is a language L over {a, b} such that c(L) is rational and c(complement of L) is not. The same c(L) is a rational series satisfying (13) that is not the commutative characteristic series of any regular language. Both statements are proved in Lean.
 
-The series in the paper have coefficients in N ∪ {∞}. Characteristic series are finite-valued, and a finite-valued rational series over N ∪ {∞} is rational over N: lift it to a noncommutative automaton and keep only the states that lie on some path of non-zero weight from an initial state to a final state. A weight ∞ on such a path would give some word, and hence its commutative class, the coefficient ∞. So no ∞ remains. So it is enough to work over N, and the Lean file defines "rational" as the commutative image of an N-weighted finite automaton. That reduction is argued by hand and is not in the Lean file.
+The series in the paper have coefficients in N ∪ {∞}. Characteristic series are finite-valued, and a finite-valued rational series over N ∪ {∞} is rational over N: lift it to a noncommutative automaton and keep only the states that lie on some path of non-zero weight from an initial state to a final state. A weight ∞ on such a path would give some word, and hence its commutative class, the coefficient ∞. So no ∞ remains. So it is enough to work over N, and the Lean file defines "rational" as the commutative image of an N-weighted finite automaton. The Lean file also proves this reduction (`CRS.cratE_iff`, over Mathlib's `ℕ∞`) and states the main theorems over `ℕ∞`; there it avoids path trimming: every `∞` entry is replaced by 0, and an induction shows that no word of finite weight used such an entry.
 
 ## Construction
 
@@ -65,11 +65,12 @@ Suppose c(K) is the commutative image of an automaton (u, μ, v) with nonnegativ
 
 ## Lean
 
-File: `lean/RationalComplement.lean`, 985 lines. It compiles in about 8 seconds with Lean 4.36 and Mathlib, uses only the standard axioms (propext, Classical.choice, Quot.sound), and has no sorry and no native\_decide.
+File: `lean/RationalComplement.lean`, 1120 lines. It compiles in about 11 seconds with Lean 4.36 and Mathlib, uses only the standard axioms (propext, Classical.choice, Quot.sound), and has no sorry and no native\_decide.
 
 - `CRS.main : ∃ L : Set (List Bool), CRat (charSeries L) ∧ ¬ CRat (charSeries Lᶜ)`
 - `CRS.main_regular`: the same L also satisfies charSeries L p ≤ #(words with Parikh vector p) for every p, and charSeries R ≠ charSeries L for every language R accepted by a deterministic finite automaton.
 - `CRS.card_classWords`: the class of p has (p.1 + p.2 choose p.1) words.
+- `CRS.mainE`, `CRS.main_regularE`: the same statements with rationality over ℕ ∪ {∞} (`CRatE`: commutative image of an ℕ∞-weighted automaton), by `CRS.cratE_iff`: a finite-valued series is ℕ∞-rational exactly when it is ℕ-rational.
 
 Definitions:
 
