@@ -12,7 +12,7 @@ T ∼ χ²_p; only E S = k, E T = p and a lower bound on E log S are used. -/
 theorem maruyama_strawderman_fails (k : ℕ) (hk : 1 ≤ k) (lam : ℝ) :
     ∃ P : ℕ, ∀ p : ℕ, P ≤ p →
       ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
-        (S T : Ω → ℝ), Measurable S → Measurable T → (∀ ω, 0 < S ω) → (∀ ω, 0 < T ω) →
+        (S T : Ω → ℝ), Measurable S → Measurable T → (∀ ω, 0 < S ω) → (∀ ω, 0 ≤ T ω) →
         Integrable S μ → Integrable T μ → ∫ ω, S ω ∂μ = k → ∫ ω, T ω ∂μ = p →
         Integrable (fun ω => log (S ω)) μ → -lam ≤ ∫ ω, log (S ω) ∂μ →
         let n := p + k + 1

@@ -26,7 +26,7 @@ theorem risk_bound (n p : ℕ) (a : ℝ) (hpa : a < p) (hH : 1 ≤ (a - ((n:ℝ)
     (hkp : 0 < (n:ℝ) - p - 1)
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (S T : Ω → ℝ) (hSm : Measurable S) (hTm : Measurable T)
-    (hS : ∀ ω, 0 < S ω) (hT : ∀ ω, 0 < T ω) (iS : Integrable S μ) (iT : Integrable T μ)
+    (hS : ∀ ω, 0 < S ω) (hT : ∀ ω, 0 ≤ T ω) (iS : Integrable S μ) (iT : Integrable T μ)
     (eS : ∫ ω, S ω ∂μ = (n:ℝ) - p - 1) (eT : ∫ ω, T ω ∂μ = p)
     (iL : Integrable (fun ω => log (S ω)) μ) :
     let k := (n:ℝ) - p - 1;
@@ -50,7 +50,7 @@ theorem risk_bound (n p : ℕ) (a : ℝ) (hpa : a < p) (hH : 1 ≤ (a - ((n:ℝ)
   have hb : ∀ ω, c ≤ Φ ω ∧ log (Φ ω) ≤ log c + log C0 + (log (S ω + T ω) - log (S ω)) / 2 := by
     intro ω
     have hSω := hS ω; have hTω := hT ω
-    have hr0 : 0 ≤ T ω / (S ω + T ω) := by positivity
+    have hr0 : 0 ≤ T ω / (S ω + T ω) := div_nonneg hTω (by linarith)
     have hr1 : T ω / (S ω + T ω) < 1 := by rw [div_lt_one (by linarith)]; linarith
     obtain ⟨h1, h2⟩ := phi_bounds n p a _ hpa hH hkp hr0 hr1
     refine ⟨h1, ?_⟩
