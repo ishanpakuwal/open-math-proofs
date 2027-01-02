@@ -1,5 +1,5 @@
 import numpy as np, itertools, sys
-sys.path.insert(0,'/home/user/w/idem')
+sys.path.insert(0,'.')
 from s import algdim
 n=int(sys.argv[1]); vals=[int(v) for v in sys.argv[2].split(',')]
 pos=[(i,j) for i in range(n) for j in range(i+1,n)]
