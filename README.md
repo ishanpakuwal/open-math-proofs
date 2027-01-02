@@ -4,7 +4,7 @@ Write-ups, Lean files and check scripts for three hundred and twenty-six results
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
-The prior-art searches were done from 25 to 30 December 2026. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
+The prior-art searches were done from 25 December 2026 to 2 January 2027, each just before its result was added. They can miss things, so "none found" does not mean "first". If you know of an earlier proof or find an error, please open an issue.
 
 ## Overview
 
