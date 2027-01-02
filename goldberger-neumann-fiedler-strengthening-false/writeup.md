@@ -40,4 +40,6 @@ Fiedler's inequality $`\det(\lambda I-A)\le\lambda^n-\rho^n`$ and the Boyle–Ha
 
 ## Earlier claims
 
-None found. Searched: GitHub issues, MathNotSlop, Z. He's index, the OpenAlex citers of the 2004 paper (Kirkland–Neumann 2004, an In Memoriam, Goldberger–Neumann PAMS 2009). The PAMS 2009 abstract concerns only the Boyle–Handelman inequality under trace conditions; its full text was not read (ams.org is blocked here).
+**This was refuted earlier.** The GitHub repository KAVentures/conjectures, folder [conjectures/goldberger-neumann-determinant](https://github.com/KAVentures/conjectures/tree/main/conjectures/goldberger-neumann-determinant) (commit 63d8f07, dated 28 November 2026), gives the family $`A_t=\begin{pmatrix}0&1&0\\0&0&1\\1-t&t&0\end{pmatrix}`$, $`0<t<1`$, which violates (1.11) for every $`x>2`$, refutes Lemma 1.4 (with $`\varepsilon_2=-1`$), Theorem 1.5 and the first assertion of Theorem 1.9, and identifies the same gap in the proof of Lemma 1.4. Our matrix is their $`A_{3/4}`$, and our 0–1 matrix is their $`A_1`$. It is the first refutation we know of; ours is a later, independent example, and what it adds is the complete Lean proof.
+
+Also searched: GitHub issues, MathNotSlop, Z. He's index, the OpenAlex citers of the 2004 paper (Kirkland–Neumann 2004, an In Memoriam, Goldberger–Neumann PAMS 2009). The PAMS 2009 abstract concerns only the Boyle–Handelman inequality under trace conditions; its full text was not read.
