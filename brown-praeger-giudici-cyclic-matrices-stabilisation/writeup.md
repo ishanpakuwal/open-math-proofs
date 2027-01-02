@@ -1,10 +1,10 @@
 # Cyclic matrices in subspace stabilisers: the q⁻ᵈ coefficients stop depending on r
 
-\*\*AI-assisted proof (Claude)\*\*
+**AI-assisted proof (Claude)**
 
 ## The question
 
-S. Brown, C. E. Praeger and M. Giudici, \*Proportions of cyclic matrices in maximal reducible matrix groups and algebras\*, arXiv:1105.4078 (2011), end of §4.4. Let c\_{GL,r}(n) be the proportion of cyclic matrices (characteristic polynomial = minimal polynomial) in the stabiliser GL(V)\_U of an r-dimensional subspace U of V = F\_qⁿ, and c\_{GL,r}(∞) = lim\_{n→∞} c\_{GL,r}(n). The authors prove c\_{GL,r}(∞) = 1 − q⁻² + O(q⁻³). Their equation (37) lists the expansions for r ≤ 7, computed in Mathematica, and they write:
+S. Brown, C. E. Praeger and M. Giudici, *Proportions of cyclic matrices in maximal reducible matrix groups and algebras*, arXiv:1105.4078 (2011), end of §4.4. Let c\_{GL,r}(n) be the proportion of cyclic matrices (characteristic polynomial = minimal polynomial) in the stabiliser GL(V)\_U of an r-dimensional subspace U of V = F\_qⁿ, and c\_{GL,r}(∞) = lim\_{n→∞} c\_{GL,r}(n). The authors prove c\_{GL,r}(∞) = 1 − q⁻² + O(q⁻³). Their equation (37) lists the expansions for r ≤ 7, computed in Mathematica, and they write:
 
 > "we believe that for all d ≥ 0 there exists r\_d such that the coefficient of q^{−d} in the expansion of lim\_{n→∞} c\_{GL,r}(n) as a power series in q^{−1} is the same for all r ≥ r\_d. By Theorem 4.22 this statement is true for d = 0, 1, 2 but remains to be proved for all terms in the expansion."
 
@@ -12,7 +12,7 @@ Their later paper with Glasby (J. Algebra 2014, arXiv:1405.6609, Table 2) repeat
 
 ## Result
 
-\*\*Theorem.\*\* Write x = 1/q, and let f run over the monic irreducible polynomials in F\_q[t], with a = x^{deg f} and s = y^{deg f}. Then
+**Theorem.** Write x = 1/q, and let f run over the monic irreducible polynomials in F\_q[t], with a = x^{deg f} and s = y^{deg f}. Then
 
   c\_{GL,r}(∞) = [yʳ] L(y),  L(y) = (1 − x) ∏\_{f ≠ t} ( 1/((1 − a)(1 − s a)) − a ).
 
@@ -24,7 +24,7 @@ Here g\_1 = −x² + O(x³), and for k ≥ 2 the power series g\_k(x) vanishes t
 
   c\_{GL,r}(∞) = L(0) · (g\_0 + g\_1 + … + g\_r),
 
-and \*\*the coefficient of q^{−d} in c\_{GL,r}(∞) is the same for all r ≥ ⌈d/2⌉\*\*. This proves the conjecture with r\_d = ⌈d/2⌉. For every odd d ≥ 3 this is the least possible r\_d: the q^{−d} coefficient for r = ⌈d/2⌉ − 1 differs from the stable value by ±1 (for example at d = 3, r = 1 gives −2 and every r ≥ 2 gives −3). For even d the least r\_d can be smaller (at d = 6 the coefficient is already fixed from r = 2). The limit r → ∞ exists coefficientwise and equals L(0)·G(1):
+and **the coefficient of q^{−d} in c\_{GL,r}(∞) is the same for all r ≥ ⌈d/2⌉**. This proves the conjecture with r\_d = ⌈d/2⌉. For every odd d ≥ 3 this is the least possible r\_d: the q^{−d} coefficient for r = ⌈d/2⌉ − 1 differs from the stable value by ±1 (for example at d = 3, r = 1 gives −2 and every r ≥ 2 gives −3). For even d the least r\_d can be smaller (at d = 6 the coefficient is already fixed from r = 2). The limit r → ∞ exists coefficientwise and equals L(0)·G(1):
 
   lim\_r c\_{GL,r}(∞) = 1 − q⁻² − 3q⁻³ + q⁻⁴ + 4q⁻⁵ + 4q⁻⁶ − 6q⁻⁷ − 10q⁻⁸ + 2q⁻⁹ + O(q⁻¹⁰).
 
@@ -32,25 +32,25 @@ The formula reproduces all 14 expansions printed in equations (37) and (38) of t
 
 ## Proof
 
-\*\*1. An exact formula for c\_{GL,r}(n).\*\* A cyclic matrix A with characteristic polynomial χ makes V ≅ F\_q[t]/(χ) as an F\_q[t]-module. Its centraliser in GL(V) is the unit group of F\_q[A] ≅ F\_q[t]/(χ), of order Φ(χ) = qⁿ ∏\_{f | χ} (1 − q^{−deg f}). So there are |GL(V)|/Φ(χ) cyclic matrices with characteristic polynomial χ. The A-invariant subspaces are the submodules g(A)V, one for each monic divisor g of χ. So A has exactly d\_r(χ) invariant r-dimensional subspaces, where d\_r(χ) is the number of monic divisors of χ of degree r. GL(V) is transitive on r-subspaces, so all stabilisers have the same number of cyclic elements and |GL(V)\_U| = |GL(V)|/#Gr. Counting pairs (A, U) with A cyclic and U invariant gives
+**1. An exact formula for c\_{GL,r}(n).** A cyclic matrix A with characteristic polynomial χ makes V ≅ F\_q[t]/(χ) as an F\_q[t]-module. Its centraliser in GL(V) is the unit group of F\_q[A] ≅ F\_q[t]/(χ), of order Φ(χ) = qⁿ ∏\_{f | χ} (1 − q^{−deg f}). So there are |GL(V)|/Φ(χ) cyclic matrices with characteristic polynomial χ. The A-invariant subspaces are the submodules g(A)V, one for each monic divisor g of χ. So A has exactly d\_r(χ) invariant r-dimensional subspaces, where d\_r(χ) is the number of monic divisors of χ of degree r. GL(V) is transitive on r-subspaces, so all stabilisers have the same number of cyclic elements and |GL(V)\_U| = |GL(V)|/#Gr. Counting pairs (A, U) with A cyclic and U invariant gives
 
   c\_{GL,r}(n) = Σ\_{χ} d\_r(χ)/Φ(χ),
 
 summed over monic χ of degree n with χ(0) ≠ 0. This was checked against a brute-force count of all cyclic matrices in the stabilisers for q = 2, n = 3, 4 and every r: 7/12, 7/12, 97/168, 13/24, 97/168 (`scripts/brute_force_small.py`, `scripts/exact_formula_small.py`).
 
-\*\*2. Generating function.\*\* Both d\_r (marked by y^{deg}) and 1/Φ are multiplicative over the prime-power factors f^e of χ. With T = (u/q)^{deg f},
+**2. Generating function.** Both d\_r (marked by y^{deg}) and 1/Φ are multiplicative over the prime-power factors f^e of χ. With T = (u/q)^{deg f},
 
   Σ\_{n,r} c\_{GL,r}(n) uⁿ yʳ = ∏\_{f ≠ t} [ 1 + (1/(1 − a)) Σ\_{e ≥ 1} T^e (1 + s + … + s^e) ] = ∏\_{f ≠ t} [ 1 + (1/(1 − a)) (1/((1 − T)(1 − sT)) − 1) ].
 
-\*\*3. The limit n → ∞.\*\* Pull out ∏\_{f≠t} (1 − T)^{−1} = (1 − u/q)/(1 − u) and ∏\_{f≠t} (1 − sT)^{−1} = (1 − yu/q)/(1 − yu). These are the zeta function of F\_q[t] with the factor for t removed. Each remaining factor is 1 + (T + sT − sT²)·a/(1 − a). Since there are fewer than q^d/d irreducibles of degree d, the remaining product converges for |u| < q. So, for each fixed r, the y^r coefficient equals (1 − u/q)/(1 − u) times a function analytic in |u| < q. Therefore c\_{GL,r}(n) converges as n → ∞, geometrically fast, to the value of (1 − u)·(that coefficient) at u = 1. Setting u = 1 gives T = a and the stated L(y).
+**3. The limit n → ∞.** Pull out ∏\_{f≠t} (1 − T)^{−1} = (1 − u/q)/(1 − u) and ∏\_{f≠t} (1 − sT)^{−1} = (1 − yu/q)/(1 − yu). These are the zeta function of F\_q[t] with the factor for t removed. Each remaining factor is 1 + (T + sT − sT²)·a/(1 − a). Since there are fewer than q^d/d irreducibles of degree d, the remaining product converges for |u| < q. So, for each fixed r, the y^r coefficient equals (1 − u/q)/(1 − u) times a function analytic in |u| < q. Therefore c\_{GL,r}(n) converges as n → ∞, geometrically fast, to the value of (1 − u)·(that coefficient) at u = 1. Setting u = 1 gives T = a and the stated L(y).
 
-\*\*4. Factorisation.\*\* A direct computation gives
+**4. Factorisation.** A direct computation gives
 
   1/((1 − a)(1 − sa)) − a = (1/(1 − a) − a) · (1 + s a²(1 − a)/(1 − a + a²))/(1 − sa).
 
 Also ∏\_{f ≠ t} (1 − sa)^{−1} = (1 − xy)/(1 − y), and ∏\_{all f} (1 − s a²) = 1 − q·x²y = 1 − xy (the zeta function of F\_q[t] at xy and at x²y). Multiplying (1 + s a²(1 − a)/D) by (1 − s a²) gives 1 − s a⁴/D − s² a⁴(1 − a)/D, the factor shown in G. (Use (1 − a)/D − 1 = −a²/D for the coefficient of s.) The f = t factor of ∏\_{all f}(1 − s a²) is (1 − x²y). So L(y) = L(0)·G(y)/(1 − y), and [yʳ] L = L(0)(g\_0 + … + g\_r).
 
-\*\*5. Valuations.\*\* Divide each factor of G by (1 − s² a⁴). Since 1 − (1 − a)/D = a²/D, the quotient is 1 + V with
+**5. Valuations.** Divide each factor of G by (1 − s² a⁴). Since 1 − (1 − a)/D = a²/D, the quotient is 1 + V with
 
   V = (−s a⁴ + s² a⁶) / (D (1 − s² a⁴)).
 
@@ -68,7 +68,7 @@ For the prefactor P(y) = (1 − x² y)(1 − x³ y²)/(1 − x⁴ y²), substitu
 
 Now [y^k] G = Σ\_{k₁ + k₂ = k} [y^{k₁}] P · [y^{k₂}] E. Every term with k₂ ≥ 1 has x-order at least 2k₁ − 1 + 2k₂ + 1 ≥ 2k when k₁ ≥ 2, at least 2 + 2k₂ + 1 when k₁ = 1, and at least 2k + 1 when k₁ = 0. So for k ≥ 2 the lowest term of g\_k is the prefactor's (−1)^{k−1} x^{2k−1}, and g\_1 = −x² + O(x³). The product defining L(0) converges x-adically for the same reason (its log has monomials of order ≥ d from degree d). All these series also converge for |x| < 1 and give the analytic functions of step 3. So the "expansion as a power series in q⁻¹" is exactly this series. `scripts/valuation_check.py` confirms the orders and leading coefficients of g\_1, …, g\_8 in exact arithmetic, from the unfactored product.
 
-\*\*6. Stabilisation.\*\* c\_{GL,r}(∞) − c\_{GL,r'}(∞) = L(0)·Σ\_{r < k ≤ r'} g\_k has x-order ≥ 2r + 1 (≥ 2 for r = 0). This exceeds d once r ≥ ⌈d/2⌉. For odd d = 2k − 1 ≥ 3, c\_{GL,k}(∞) − c\_{GL,k−1}(∞) = L(0) g\_k has order exactly d with leading coefficient ±1 (L(0) = 1 + O(x)), so the q^{−d} coefficient changes between r = k − 1 and r = k. ∎
+**6. Stabilisation.** c\_{GL,r}(∞) − c\_{GL,r'}(∞) = L(0)·Σ\_{r < k ≤ r'} g\_k has x-order ≥ 2r + 1 (≥ 2 for r = 0). This exceeds d once r ≥ ⌈d/2⌉. For odd d = 2k − 1 ≥ 3, c\_{GL,k}(∞) − c\_{GL,k−1}(∞) = L(0) g\_k has order exactly d with leading coefficient ±1 (L(0) = 1 + O(x)), so the q^{−d} coefficient changes between r = k − 1 and r = k. ∎
 
 ## The algebra version (the same argument)
 
@@ -80,7 +80,7 @@ where H\_M = ∏\_{all f} (1 + s a²(1 − a)/(1 − a + a²)). Here the monomia
 
 ## Lean
 
-\*\*Status: Not complete.\*\* Lean checks steps 4 to 6 (the formal-series part, from the product formula to stabilisation and sharpness). Steps 1 to 3 are by hand.
+**Status: Not complete.** Lean checks steps 4 to 6 (the formal-series part, from the product formula to stabilisation and sharpness). Steps 1 to 3 are by hand.
 
 Project: `lean/` (Lean 4.36, Mathlib; files `CY/Basic.lean`, `CY/Series.lean`, `CY/Main.lean`, `CY/Extra.lean`, 562 lines). `lake build` succeeds, and `lake env lean Check.lean` prints the axioms; every theorem below depends only on the axioms propext, Classical.choice and Quot.sound. There is no `sorry` and no `native_decide`.
 
