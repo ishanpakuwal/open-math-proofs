@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for three hundred and eighteen results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for three hundred and nineteen results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -231,6 +231,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 316 | [Blázquez-Sanz and Marín Arango: the circulant graphs G(r, N) with r ≥ 5 are hyperenergetic for every N ≥ 2r + 3](#316-blázquez-sanz-and-marín-arango-the-circulant-graphs-gr-n-with-r--5-are-hyperenergetic-for-every-n--2r--3) | True for every N ≥ 2r + 3 (the printed statement also misses the complete graphs K<sub>2r</sub> and K<sub>2r+1</sub>). So for r ≥ 5 the non-hyperenergetic G(r, N) are exactly K<sub>2r</sub>, K<sub>2r+1</sub> and K<sub>2r+2</sub> minus a perfect matching. Computer-assisted. Modest | Not complete (computer-assisted proof, no Lean) | None found |
 | 317 | [Kravchenko, Mazur and Petrenko: the number of generating tuples of Mn(Fq) up to conjugacy increases with q](#317-kravchenko-mazur-and-petrenko-the-number-of-generating-tuples-of-mnfq-up-to-conjugacy-increases-with-q) | Yes to Question 8.5: gen<sub>k,n</sub>(q) is strictly increasing in q for all n and k, except k = 1 with n ≥ 2, where it is identically 0. Very small | Not complete (by hand) | None found |
 | 318 | [Bubenik and Holbrook: no Gerow–Robson density gives a random balanced sample for any n ≥ 5](#318-bubenik-and-holbrook-no-gerowrobson-density-gives-a-random-balanced-sample-for-any-n--5) | For every n ≥ 5 there is no Gerow–Robson density whose distribution is a random balanced sample. This proves the conclusion the conjecture was meant to give, not its literal condition: that B<sub>n</sub> has only real roots is checked numerically for n = 6 to 60, not proved. Small | Not complete (by hand) | None found |
+| 319 | [Li, Pillai and Wolpert: exponent one in the increment bound does not control the supremum](#319-li-pillai-and-wolpert-exponent-one-in-the-increment-bound-does-not-control-the-supremum) | The conjecture holds on [0, 1]: with E\|X<sub>t</sub> − X<sub>s</sub>\|<sup>β</sup> ≤ B<sub>ε</sub>\|t − s\| and B<sub>ε</sub> → 0 the supremum theorem fails, with a counterexample for every real β > 1. For β ≤ 1 the conclusion still holds on [0, 1], and on thin spaces satisfying the entropy condition with γ < 0 the theorem stays true. Very small | Complete for the conjecture itself (β ≤ 1: dyadic levels only in Lean; the full supremum and the literal-reading remark by hand; the entropy condition for [0, 1] is the paper's) | None found |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -2444,6 +2445,16 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 - **How it is proved.** In the paper's Laplace-transform form of the condition, the required transform would vanish at s = −2 while being analytic on the whole real half-line from there, which is impossible for the Laplace transform of a nonnegative function (Landau's theorem). The needed signs come from the monotonicity of densities of sums of uniforms.
 - **Lean.** None; the proof is by hand.
 - **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, the surnames Bubenik, Holbrook and Gerow, topic words), preprint indexes and the five works citing the paper. Only the arXiv text was read, not the journal version.
+
+
+### 319. Li, Pillai and Wolpert: exponent one in the increment bound does not control the supremum
+
+**AI-assisted proof (Claude)** · [Folder](supremum-exponent-one-continuity-counterexample) · [Write-up](supremum-exponent-one-continuity-counterexample/writeup.md)
+
+- **Question.** W. V. Li, N. S. Pillai, R. L. Wolpert, *On the supremum of certain families of stochastic processes*, Statist. Probab. Lett. 80 (2010) 916–921 ([arXiv:0812.4062](https://arxiv.org/abs/0812.4062)). Their Theorem 1 shows sup<sub>T</sub>\|X<sup>ε</sup><sub>t</sub>\| → 0 in probability under E\|X<sup>ε</sup><sub>t</sub> − X<sup>ε</sup><sub>s</sub>\|<sup>β</sup> ≤ B<sub>ε</sub>d(s,t)<sup>1+α</sup> with α > 0 and B<sub>ε</sub> → 0, plus an entropy condition. Conjecture: the theorem "is not true if hypothesis (2) is replaced by E\|X<sup>ε</sup><sub>t</sub> − X<sup>ε</sup><sub>s</sub>\|<sup>β</sup> ≤ B<sub>ε</sub> d(s,t)."
+- **Result.** On [0, 1] it is true for every β > 1: random tents at about 1/ε dyadic scales, each of height ε, give B<sub>ε</sub> = C<sub>β</sub>ε<sup>β</sup> → 0 while sup\|X<sup>ε</sup>\| ≥ 1 always. For β ≤ 1 the conclusion holds on [0, 1] (separable versions), so there the conjecture holds exactly for β > 1. Read literally, keeping the entropy condition with γ < 0, the theorem stays true, so the literal statement fails on thin spaces such as Cantor-type sets. Very small.
+- **Lean.** `LPW.main` (the counterexample for every real β > 1, on an explicit probability space) with `LPW.increment` and `LPW.B_tendsto`, and `LPW.small_beta` (the dyadic-level bound for β ≤ 1) in `lean/ExponentOneSupremum.lean` (a single file). By hand: passing from dyadic levels to the full supremum for β ≤ 1, and the literal-reading remark.
+- **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, the authors' surnames, topic words) and preprint indexes; OpenAlex lists no works citing the paper. We could not read the journal version.
 
 ## Physics
 
