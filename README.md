@@ -1,6 +1,6 @@
 # Open math proofs
 
-Write-ups, Lean files and check scripts for three hundred and twelve results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
+Write-ups, Lean files and check scripts for three hundred and thirteen results on open questions and conjectures in graph theory, combinatorics, computational and applied mathematics, [physics](#physics) and [computer science](#computer-science).
 
 **AI-assisted proofs (Claude).** Treat each result as a claim to be checked. "Lean-checked" below means that Lean accepted the stated formal theorem. It does not replace a person confirming that the formal statement matches the original question.
 
@@ -225,6 +225,7 @@ In the "Lean coverage" column, **not complete** means that part of the main answ
 | 310 | [Bemrose, Casazza, Kaftal and Lynch: the unconditional constants of frame expansions](#310-bemrose-casazza-kaftal-and-lynch-the-unconditional-constants-of-frame-expansions) | Both open questions answered. The sharp subset constant is (A+B)/(2√(AB)), so √(B/A) is never approached, in any dimension. Equality with signs ±1 is attained, already in ℝ². Small | Finite frames in ℝ<sup>d</sup> complete; the infinite-dimensional and complex cases by hand (same proof) | None found |
 | 311 | [Raising a nonnegative correlation can lower the variance of a Gaussian maximum, N = 3](#311-raising-a-nonnegative-correlation-can-lower-the-variance-of-a-gaussian-maximum-n--3) | Huang's Conjecture 1 and the sufficient condition σ<sup>Y</sup> ≥ σ<sup>X</sup> ≥ 0 ⇒ Var(max Y) ≥ Var(max X) are false: with ρ₁₃ = 1/2, ρ₂₃ = 7/8, raising ρ₁₂ from 41/50 to 679/800 lowers Var(max) from 0.86082 to 0.85823. Uses the triangle formula Var(max) = 1 + A/π − P²/(8π) (not claimed as new). Small | Not complete (the final inequality in Lean; the Gaussian formula by hand) | None found; the one citing paper could not be read |
 | 312 | [Brown, Praeger and Giudici: the q⁻ᵈ coefficients of the proportion of cyclic matrices in subspace stabilisers stop depending on r](#312-brown-praeger-and-giudici-the-qᵈ-coefficients-of-the-proportion-of-cyclic-matrices-in-subspace-stabilisers-stop-depending-on-r) | The conjecture holds: the coefficient of q<sup>−d</sup> in lim<sub>n</sub> c<sub>GL,r</sub>(n) is the same for all r ≥ ⌈d/2⌉, which is least possible for every odd d ≥ 3. The algebra version holds for r ≥ d. Modest | Not complete (the formal-series steps in Lean; the count of cyclic matrices and the limit in n by hand) | None found |
+| 313 | [Gutknecht and Barnett: the eigenvalues in the null law of single-regression Granger causality are at most 1](#313-gutknecht-and-barnett-the-eigenvalues-in-the-null-law-of-single-regression-granger-causality-are-at-most-1) | Conjecture 1 is true: the eigenvalues of [Γ<sup>−1</sup>]<sub>yy</sub>Γ<sub>yy\|x</sub> are at most 1. So ordinary χ² critical values with p·n<sub>x</sub>·n<sub>y</sub> degrees of freedom are asymptotically conservative for the single-regression estimator, and the paper's statements made "if Conjecture 1 holds" hold unconditionally. Small | Complete (the two consequences by hand) | None found |
 
 Physics results, described in [physics.md](physics.md):
 
@@ -2372,6 +2373,17 @@ Folder: [critical-points-square-free-quarter-bound](critical-points-square-free-
 - **How it is proved.** Counting cyclic matrices by characteristic polynomial gives c<sub>GL,r</sub>(∞) as the y<sup>r</sup> coefficient of a product over monic irreducibles. After factoring out zeta functions of F<sub>q</sub>[t], the y<sup>k</sup> coefficient of what remains vanishes to order exactly 2k − 1 in 1/q, which gives stabilisation and sharpness.
 - **Lean.** Not complete. `CY.main_inf` in the Lake project in `lean/` proves the formal-series steps: stabilisation for d ≤ 2r and the change at x<sup>2k−1</sup>, for arbitrary block coefficients. By hand: the count of cyclic matrices, the generating function, the limit n → ∞, and the passage from the product over irreducibles to series in 1/q.
 - **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, author surnames, topic words), preprint indexes, and the works citing the paper (the 2014 paper with Glasby repeats the data without a proof). Not read: S. Brown's PhD thesis (University of Western Australia).
+
+
+### 313. Gutknecht and Barnett: the eigenvalues in the null law of single-regression Granger causality are at most 1
+
+**AI-assisted proof (Claude)** · [Folder](granger-single-regression-eigenvalues-at-most-one) · [Write-up](granger-single-regression-eigenvalues-at-most-one/writeup.md)
+
+- **Question.** A. J. Gutknecht and L. Barnett, *Sampling distribution for single-regression Granger causality estimators*, Biometrika 110 (2023) ([arXiv:1911.09625](https://arxiv.org/abs/1911.09625)). Under the null hypothesis the estimator has a generalised χ² limit with weights λ<sub>i</sub>, the eigenvalues of [Γ<sup>−1</sup>]<sub>yy</sub>Γ<sub>yy\|x</sub>. Conjecture 1: "The eigenvalues of [Γ<sup>−1</sup>]<sub>yy</sub>Γ<sub>yy\|x</sub> satisfy λ<sub>i</sub> ≤ 1", which the authors tested empirically but could not prove.
+- **Result.** True. Consequences: the Γ-approximation scale satisfies 0 < β ≤ 2, the mean and variance comparisons with the likelihood-ratio estimator hold, and the limit law is stochastically dominated by χ²(p n<sub>x</sub> n<sub>y</sub>), so ordinary χ² critical values are asymptotically conservative. Small.
+- **How it is proved.** Split the y-process into the part driven by the x-innovations and an independent VAR with innovation covariance Σ<sub>yy\|x</sub>; the partial covariance of the stacked y-lags given the x-lags then dominates Γ<sub>yy\|x</sub> in the Loewner order. Lean checks an algebraic version of the same argument through the two Lyapunov equations.
+- **Lean.** `GCE.conjecture` in `lean/SingleRegressionEigen.lean` (a single file), with the Lyapunov equations and the stability of the null VAR as hypotheses. The two consequences are by hand.
+- **Earlier claims.** None found, in GitHub issue, code and README searches (arXiv id, the authors' surnames, topic words; the authors' own code repositories say nothing on it), preprint indexes and the nine works citing the paper. We could not read the Biometrika text; the quotations are from the arXiv version.
 
 ## Physics
 
